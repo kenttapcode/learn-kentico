@@ -1,0 +1,21 @@
+{
+  "id": "q03-second",
+  "kind": "output",
+  "prompt": "Với false && Read(), Read có chạy?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Không",
+      "why": "Toán tử && dừng ở vế false."
+    },
+    {
+      "id": "b",
+      "text": "Có",
+      "why": "Vế phải có thể bị bỏ qua."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Toán tử && dừng ở vế false."
+}

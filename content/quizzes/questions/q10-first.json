@@ -1,0 +1,21 @@
+{
+  "id": "q10-first",
+  "kind": "output",
+  "prompt": "Thêm ID sau khi định nghĩa Where nhưng trước lần duyệt đầu. ID mới có thể xuất hiện?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Có, nếu đạt predicate",
+      "why": "Enumerable.Where duyệt nguồn khi được enumerate."
+    },
+    {
+      "id": "b",
+      "text": "Không bao giờ",
+      "why": "Định nghĩa query chưa tạo snapshot."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Enumerable.Where duyệt nguồn khi được enumerate."
+}

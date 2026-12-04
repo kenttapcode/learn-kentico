@@ -1,0 +1,19 @@
+{
+  "id": "ex47-templates",
+  "lessonId": "d47",
+  "title": "So hai template",
+  "level": "basic",
+  "optional": false,
+  "prompt": "So landing và content bằng data-template và data-section.",
+  "input": "Hai URL fixture.",
+  "expected": "Cùng corporate-main, Content chỉ có listing.",
+  "acceptance": [
+    "Template không sao chép mã query."
+  ],
+  "hint": "Mở LandingPlans.Create.",
+  "solution": "IReadOnlyList<Section> sections = template == \"content\" ? [listing] : [hero, information, listing];",
+  "explanation": "Bố cục được chọn trước khi tính dữ liệu.",
+  "commonMistakes": [
+    "Đặt query SQL vào từng layout."
+  ]
+}

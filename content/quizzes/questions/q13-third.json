@@ -1,0 +1,21 @@
+{
+  "id": "q13-third",
+  "kind": "single",
+  "prompt": "Obsolete trong LegacyOrder làm gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Tự sửa lỗi sort",
+      "why": "Attribute này không thay logic."
+    },
+    {
+      "id": "a",
+      "text": "Cảnh báo caller khi build",
+      "why": "Metadata được compiler dùng tạo diagnostic."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Metadata được compiler dùng tạo diagnostic."
+}

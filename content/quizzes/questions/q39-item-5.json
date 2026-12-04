@@ -1,0 +1,21 @@
+{
+  "id": "q39-item-5",
+  "kind": "single",
+  "prompt": "aria-current đặt ở đâu?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Breadcrumb hiện tại",
+      "why": "Thông báo vị trí hiện tại."
+    },
+    {
+      "id": "b",
+      "text": "Mọi phần tử",
+      "why": "Chỉ mục đang chọn có nhãn."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Thông báo vị trí hiện tại."
+}

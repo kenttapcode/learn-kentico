@@ -1,0 +1,21 @@
+{
+  "id": "q25-item-2",
+  "kind": "single",
+  "prompt": "Đâu là phạm vi action filter?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Trước routing của mọi request",
+      "why": "Đó là phạm vi middleware."
+    },
+    {
+      "id": "a",
+      "text": "Bên trong MVC khi gọi action",
+      "why": "Filter nhận action context."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Filter nhận action context."
+}

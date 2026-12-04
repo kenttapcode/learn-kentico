@@ -1,0 +1,20 @@
+{
+  "id": "ex01-banner",
+  "lessonId": "d01",
+  "title": "In tên website theo tham số",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Tạo tên hiển thị cho hai website từ cùng một method Banner. Sửa phần banner trong Practice.cs.",
+  "input": "Corporate và News",
+  "expected": "Corporate CMS và News CMS",
+  "acceptance": [
+    "Hai tên đầu vào tạo hai banner tương ứng.",
+    "Chạy dotnet run -- banner và nhận PASS."
+  ],
+  "hint": "Nối site với một khoảng trắng rồi CMS.",
+  "solution": "public static class Branding\n{\n    public static string Banner(string site) => $\"{site} CMS\";\n}",
+  "explanation": "Trả chuỗi giúp cùng method phục vụ console và phép kiểm tự động.",
+  "commonMistakes": [
+    "Hard-code Corporate khiến website thứ hai in sai."
+  ]
+}

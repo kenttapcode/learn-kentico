@@ -1,0 +1,49 @@
+{
+  "id": "m04",
+  "weekId": "w04",
+  "previousId": "m03",
+  "title": "SQL Server và quyền sửa bài",
+  "requirements": [
+    "D22 và EF dùng hai database lab riêng.",
+    "CRUD giữ dữ liệu sau restart và xóa đúng draft được chọn.",
+    "Role editor, validation, antiforgery và lỗi Production được kiểm qua HTTP."
+  ],
+  "stories": [
+    "Editor lưu bài vào SQL Server, mở lại sau restart.",
+    "Visitor đọc public, reader thiếu quyền không sửa được."
+  ],
+  "tasks": [
+    "Tạo CorporateSqlLab bằng T-SQL và CorporateMvcLab bằng migration.",
+    "Wiring SqlArticleRepository qua contract M02 và dùng component category.",
+    "Áp dụng cookie/role, ghi trace có kiểm soát và chạy test."
+  ],
+  "guide": [
+    "Chạy script từ m04/README.md đúng database.",
+    "Dùng sample M03 làm điểm xuất phát, rồi đối chiếu M04 solution.",
+    "Tạo một draft thử, ghi bằng chứng trước/sau xóa draft đó."
+  ],
+  "checklist": [
+    {
+      "id": "seed",
+      "criterion": "Web 2, CMS 0 và News 0 trong báo cáo public."
+    },
+    {
+      "id": "persistence",
+      "criterion": "Dữ liệu draft sau restart chính xác và bài seed còn sau xóa."
+    },
+    {
+      "id": "access",
+      "criterion": "Guest và reader bị chặn, editor đi qua auth và ghi được."
+    },
+    {
+      "id": "validation",
+      "criterion": "Form sai giữ dữ liệu; production trả 500 với trang lỗi chung."
+    }
+  ],
+  "evidence": [
+    "Lịch sử migration, SQL output, unit test và transcript HTTP.",
+    "Dùng LocalDB lab riêng, kiểm role với tài khoản tổng hợp."
+  ],
+  "starter": "samples/m03/solution/Web",
+  "referenceSolution": "samples/m04/solution"
+}

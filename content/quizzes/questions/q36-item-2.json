@@ -1,0 +1,21 @@
+{
+  "id": "q36-item-2",
+  "kind": "single",
+  "prompt": "URL cây được tạo theo gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Cấu trúc và cấu hình page type",
+      "why": "Page có URL feature tham gia."
+    },
+    {
+      "id": "b",
+      "text": "Chỉ title trong Razor",
+      "why": "Razor xử lý HTML."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Page có URL feature tham gia."
+}

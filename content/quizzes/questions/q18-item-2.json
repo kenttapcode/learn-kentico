@@ -1,0 +1,21 @@
+{
+  "id": "q18-item-2",
+  "kind": "single",
+  "prompt": "page=abc khiến ModelState thế nào?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Invalid",
+      "why": "Binder không chuyển được sang int."
+    },
+    {
+      "id": "b",
+      "text": "Valid",
+      "why": "Giá trị string không đáp ứng kiểu."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Binder không chuyển được sang int."
+}

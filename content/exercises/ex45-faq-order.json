@@ -1,0 +1,19 @@
+{
+  "id": "ex45-faq-order",
+  "lessonId": "d45",
+  "title": "Giữ thứ tự FAQ",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Cho câu hỏi số 2 trước số 1 trong bản sao.",
+  "input": "FAQ có hai item.",
+  "expected": "HTML xuất đúng thứ tự cấu hình hiện tại.",
+  "acceptance": [
+    "Không sort theo chuỗi hiển thị."
+  ],
+  "hint": "Duyệt Items nguyên thứ tự.",
+  "solution": "@foreach (var item in Model.Items) { <details><summary>@item.Question</summary><p>@item.Answer</p></details> }",
+  "explanation": "Danh sách cấu hình đã có order.",
+  "commonMistakes": [
+    "OrderBy theo Question."
+  ]
+}

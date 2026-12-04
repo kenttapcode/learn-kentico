@@ -1,0 +1,129 @@
+{
+  "quiz": {
+    "id": "quiz04",
+    "ownerDayId": "d04",
+    "scope": "lesson",
+    "title": "Tự kiểm · Giữ Article hợp lệ sau mọi thay đổi",
+    "revision": 1,
+    "questionIds": [
+      "q04-first",
+      "q04-second",
+      "q04-third",
+      "q04-fourth",
+      "q04-fifth"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q04-first",
+      "kind": "single",
+      "prompt": "Ai có thể gán Title với private set?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Code trong Article",
+          "why": "Quyền ghi được giới hạn ở kiểu khai báo."
+        },
+        {
+          "id": "b",
+          "text": "Bất cứ caller đọc được Title",
+          "why": "Quyền đọc và ghi độc lập."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Quyền ghi được giới hạn ở kiểu khai báo."
+    },
+    {
+      "id": "q04-second",
+      "kind": "output",
+      "prompt": "Hai biến cùng trỏ một Article. Rename qua biến thứ hai thì biến đầu thấy gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Tên ban đầu",
+          "why": "Phép gán tham chiếu không clone dữ liệu."
+        },
+        {
+          "id": "a",
+          "text": "Tên mới",
+          "why": "Hai biến cùng tham chiếu một object."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Hai biến cùng tham chiếu một object."
+    },
+    {
+      "id": "q04-third",
+      "kind": "single",
+      "prompt": "Cách giữ ID cố định sau new?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Property chỉ get nhận giá trị ở constructor",
+          "why": "Constructor được phép khởi tạo property này."
+        },
+        {
+          "id": "b",
+          "text": "Cho Id public set",
+          "why": "Caller có thể thay đổi sau khi tạo."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Constructor được phép khởi tạo property này."
+    },
+    {
+      "id": "q04-fourth",
+      "kind": "bug",
+      "prompt": "Khi nào cần kiểm title?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Sau khi xóa tên cũ",
+          "why": "Exception có thể để lại object sai."
+        },
+        {
+          "id": "a",
+          "text": "Trước khi gán trạng thái mới",
+          "why": "Nếu kiểm thất bại, tên hiện tại còn nguyên."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Nếu kiểm thất bại, tên hiện tại còn nguyên."
+    },
+    {
+      "id": "q04-fifth",
+      "kind": "multi",
+      "prompt": "Chọn hai quy tắc bảo vệ trạng thái Article.",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Cho caller gán Title công khai tùy ý",
+          "why": "Setter tự do bỏ qua bước kiểm title."
+        },
+        {
+          "id": "a",
+          "text": "Khởi tạo ID qua constructor rồi cho đọc",
+          "why": "Caller giữ định danh ổn định."
+        },
+        {
+          "id": "c",
+          "text": "Kiểm title trước khi ghi",
+          "why": "Thất bại vẫn giữ giá trị trước đó."
+        }
+      ],
+      "correctIds": [
+        "a",
+        "c"
+      ],
+      "explanation": "Caller giữ định danh ổn định. Thất bại vẫn giữ giá trị trước đó."
+    }
+  ]
+}

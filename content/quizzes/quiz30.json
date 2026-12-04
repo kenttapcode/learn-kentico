@@ -1,0 +1,14 @@
+{
+  "id": "quiz30",
+  "ownerDayId": "d30",
+  "scope": "lesson",
+  "title": "Tự kiểm · Content tree",
+  "revision": 1,
+  "questionIds": [
+    "q30-item-1",
+    "q30-item-2",
+    "q30-item-3",
+    "q30-item-4",
+    "q30-item-5"
+  ]
+}

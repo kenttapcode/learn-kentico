@@ -1,0 +1,21 @@
+{
+  "id": "q35-item-4",
+  "kind": "single",
+  "prompt": "Phiên bản title public khác draft có thể kiểm ở đâu?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Cùng tab public",
+      "why": "Không có preview tương ứng."
+    },
+    {
+      "id": "a",
+      "text": "Hai ngữ cảnh cùng site/culture",
+      "why": "So visitor và editor preview."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "So visitor và editor preview."
+}

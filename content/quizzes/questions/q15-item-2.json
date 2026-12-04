@@ -1,0 +1,21 @@
+{
+  "id": "q15-item-2",
+  "kind": "single",
+  "prompt": "Action trả View(cards) trước hay sau khi Razor render?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Sau",
+      "why": "Kết quả phải có trước khi MVC thực thi view."
+    },
+    {
+      "id": "a",
+      "text": "Trước",
+      "why": "Action tạo ViewResult mang model."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Action tạo ViewResult mang model."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q23-item-1",
+  "kind": "single",
+  "prompt": "Migration làm gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Đưa schema tới phiên bản mục tiêu",
+      "why": "EF theo dõi migration đã áp dụng."
+    },
+    {
+      "id": "b",
+      "text": "Tự chạy mọi request",
+      "why": "Lab gọi --migrate rõ ràng."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "EF theo dõi migration đã áp dụng."
+}

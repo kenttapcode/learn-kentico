@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz41",
+    "ownerDayId": "d41",
+    "scope": "lesson",
+    "title": "Tự kiểm · Preview và cache theo culture",
+    "revision": 1,
+    "questionIds": [
+      "q41-item-1",
+      "q41-item-2",
+      "q41-item-3",
+      "q41-item-4",
+      "q41-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q41-item-1",
+      "kind": "single",
+      "prompt": "Preview fixture có ghi vào cache public?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Không",
+          "why": "Đọc trực tiếp từ source."
+        },
+        {
+          "id": "b",
+          "text": "Có vì cùng ID",
+          "why": "Hai mode có dữ liệu khác nhau."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Đọc trực tiếp từ source."
+    },
+    {
+      "id": "q41-item-2",
+      "kind": "single",
+      "prompt": "Cache key cần ít nhất gì trong fixture?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Slug duy nhất",
+          "why": "Slug trùng giữa site/culture."
+        },
+        {
+          "id": "a",
+          "text": "Site và culture",
+          "why": "Mỗi cặp có snapshot khác."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Mỗi cặp có snapshot khác."
+    },
+    {
+      "id": "q41-item-3",
+      "kind": "single",
+      "prompt": "Publish làm cache đổi bằng cách nào trong test?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Invalidate đúng scope",
+          "why": "Entry bị xóa để lần đọc sau nạp snapshot mới."
+        },
+        {
+          "id": "b",
+          "text": "Đổi browser theme",
+          "why": "Theme không thay cache nguồn."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Entry bị xóa để lần đọc sau nạp snapshot mới."
+    },
+    {
+      "id": "q41-item-4",
+      "kind": "single",
+      "prompt": "Bạn cần gì để chứng minh dummy key hoạt động?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Chạy unit fixture",
+          "why": "Fixture không có dummy key CMS."
+        },
+        {
+          "id": "a",
+          "text": "Publish trên CMS và xem lần đọc sau",
+          "why": "Đó là hành vi platform."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Đó là hành vi platform."
+    },
+    {
+      "id": "q41-item-5",
+      "kind": "single",
+      "prompt": "vi-VN publish thì en-US trong test thay thế?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Không",
+          "why": "Invalidation được phân theo culture."
+        },
+        {
+          "id": "b",
+          "text": "Có toàn bộ site",
+          "why": "Test chứng minh scope hẹp."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Invalidation được phân theo culture."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q14-case-1",
+  "kind": "single",
+  "prompt": "Draft rank cao xuất hiện trong top hai. Bước nào cần nằm trước Take?",
+  "choices": [
+    {
+      "id": "yes",
+      "text": "Where theo Published",
+      "why": "Chỉ bài hợp lệ mới được tranh vị trí trong trang."
+    },
+    {
+      "id": "no",
+      "text": "Format title",
+      "why": "Format không thay trạng thái publish."
+    }
+  ],
+  "correctIds": [
+    "yes"
+  ],
+  "explanation": "Chỉ bài hợp lệ mới được tranh vị trí trong trang."
+}

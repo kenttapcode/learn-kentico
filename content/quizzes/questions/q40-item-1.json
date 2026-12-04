@@ -1,0 +1,21 @@
+{
+  "id": "q40-item-1",
+  "kind": "single",
+  "prompt": "Thứ gì xác định hai bài trùng title?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Title",
+      "why": "Hai bài cùng tên."
+    },
+    {
+      "id": "a",
+      "text": "ID và path tương ứng",
+      "why": "Title không duy nhất."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Title không duy nhất."
+}

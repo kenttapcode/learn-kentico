@@ -1,0 +1,21 @@
+{
+  "id": "q53-item-4",
+  "kind": "single",
+  "prompt": "Fixture reads có phải SQL roundtrip?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Đúng",
+      "why": "Cần đo provider thật."
+    },
+    {
+      "id": "a",
+      "text": "Không",
+      "why": "Nó đếm method nguồn mô phỏng."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Nó đếm method nguồn mô phỏng."
+}

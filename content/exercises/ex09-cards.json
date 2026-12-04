@@ -1,0 +1,22 @@
+{
+  "id": "ex09-cards",
+  "lessonId": "d09",
+  "optional": false,
+  "title": "Tạo ArticleCard cho trang listing",
+  "level": "intermediate",
+  "prompt": "Dành 35 phút triển khai Cards. Chỉ lấy bài public, ưu tiên rank cao, nếu bằng nhau lấy ID nhỏ trước. Trả về ArticleCard có ID và title. Thêm bài ID 7 public, rank 20 để tự kiểm khóa chính.",
+  "input": "Seed có hai bài public cùng rank 10 và một draft rank 99.",
+  "expected": "Seed: 1 | Razor, 3 | Routing. Khi thêm bài 7: thứ tự ID là 7, 1, 3.",
+  "acceptance": [
+    "dotnet run --project starter -- check-cards trả về 0.",
+    "Mảng rỗng hoặc toàn draft cho kết quả rỗng.",
+    "dotnet run --project starter -- listing in đúng cả ID và tiêu đề."
+  ],
+  "hint": "Sau OrderByDescending, thêm khóa phụ bằng ThenBy. Lấy cả ID và title trong một projection.",
+  "solution": "return articles.Where(a => a.Published)\n    .OrderByDescending(a => a.Rank)\n    .ThenBy(a => a.Id)\n    .Select(a => new ArticleCard(a.Id, a.Title))\n    .ToArray();",
+  "explanation": "Rank quyết định vị trí chính. ThenBy chỉ phá hòa cho các bài cùng rank. Projection tạo contract cho view, giúp view không phải đọc toàn bộ Article.",
+  "commonMistakes": [
+    "OrderBy thứ hai khiến ID trở thành khóa chính.",
+    "Chiếu title quá sớm nên mất rank và ID cần để sắp."
+  ]
+}

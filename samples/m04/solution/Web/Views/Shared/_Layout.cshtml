@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>@ViewData["Title"] · Corporate Website</title></head>
+<body>
+    <header>
+        <nav aria-label="Điều hướng chính">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <a asp-controller="Home" asp-action="About">About</a>
+            <a asp-controller="Articles" asp-action="Index">Articles</a>
+            <a asp-controller="Account" asp-action="Index">Tài khoản</a>
+        </nav>
+    </header>
+    <main>@RenderBody()</main>
+</body>
+</html>

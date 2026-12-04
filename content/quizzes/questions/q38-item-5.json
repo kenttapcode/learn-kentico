@@ -1,0 +1,21 @@
+{
+  "id": "q38-item-5",
+  "kind": "single",
+  "prompt": "Lấy URL Kentico dùng gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Title ghép string",
+      "why": "Title chưa xác định route."
+    },
+    {
+      "id": "a",
+      "text": "IPageUrlRetriever",
+      "why": "Tôn trọng URL đã sinh cho trang."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Tôn trọng URL đã sinh cho trang."
+}

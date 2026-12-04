@@ -1,0 +1,19 @@
+{
+  "id": "ex18-bind",
+  "lessonId": "d18",
+  "title": "Bind q và page",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Định nghĩa lớp ListingInput và dùng FromQuery.",
+  "input": "/articles?q=raz&page=1 và ?page=abc.",
+  "expected": "Có Razor, sau đó HTTP 400.",
+  "acceptance": [
+    "Page sai không chạm service."
+  ],
+  "hint": "Kiểm ModelState.IsValid rồi mới gọi PageAsync.",
+  "solution": "if (!ModelState.IsValid) return BadRequest(\"Bộ lọc không hợp lệ.\");",
+  "explanation": "Kiểm lỗi chuyển kiểu và validation ở action.",
+  "commonMistakes": [
+    "Cho page sai xuống bộ phân trang."
+  ]
+}

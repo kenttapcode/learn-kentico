@@ -1,0 +1,19 @@
+{
+  "id": "ex50-trace",
+  "lessonId": "d50",
+  "title": "Vẽ đường đi của GET",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Chọn URL en-US và category=web.",
+  "input": "Request Landing.",
+  "expected": "Ghi được file host, controller, service, source và view.",
+  "acceptance": [
+    "Một người khác đọc trace và lặp đúng."
+  ],
+  "hint": "Xem ProjectReference và registration sau AddBuilderFixture.",
+  "solution": "Program → LandingController.Index/Read → ILandingArticles/CategoryArticles → ContentFeatures → LandingView → _Articles.",
+  "explanation": "DI quyết định implementation gọi thật.",
+  "commonMistakes": [
+    "Bắt đầu bằng sửa Razor mà chưa xem input."
+  ]
+}

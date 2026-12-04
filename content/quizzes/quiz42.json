@@ -1,0 +1,14 @@
+{
+  "id": "quiz42",
+  "ownerDayId": "d42",
+  "scope": "week",
+  "title": "Tự kiểm · Nghiệm thu M06",
+  "revision": 1,
+  "questionIds": [
+    "q42-item-1",
+    "q42-item-2",
+    "q42-item-3",
+    "q42-item-4",
+    "q42-item-5"
+  ]
+}

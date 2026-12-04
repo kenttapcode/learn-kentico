@@ -1,0 +1,21 @@
+{
+  "id": "q20-item-5",
+  "kind": "single",
+  "prompt": "Token form và cookie cùng phiên quyết định gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Title có hợp lệ hay không",
+      "why": "Title là trách nhiệm validation khác."
+    },
+    {
+      "id": "a",
+      "text": "POST có token hợp lệ",
+      "why": "Global filter kiểm trước action."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Global filter kiểm trước action."
+}

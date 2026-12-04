@@ -1,0 +1,20 @@
+{
+  "id": "ex04-title",
+  "lessonId": "d04",
+  "title": "Chuẩn hóa tiêu đề",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Viết Clean để trim khoảng trắng và ném ArgumentException nếu không có nội dung. Sửa phần title trong Practice.cs.",
+  "input": "\"  Razor \" và \"   \"",
+  "expected": "Razor và ArgumentException",
+  "acceptance": [
+    "Phân biệt tên có khoảng trắng ở hai đầu với tên rỗng.",
+    "Chạy dotnet run -- title và nhận PASS."
+  ],
+  "hint": "Kiểm IsNullOrWhiteSpace trước Trim.",
+  "solution": "public static class Titles\n{\n    public static string Clean(string? value)\n    {\n        if (string.IsNullOrWhiteSpace(value)) throw new ArgumentException(\"Thiếu tiêu đề\");\n        return value.Trim();\n    }\n}",
+  "explanation": "Kết quả Clean luôn sẵn sàng để gán vào Title.",
+  "commonMistakes": [
+    "Gọi Trim trên null trước khi kiểm gây lỗi khác."
+  ]
+}

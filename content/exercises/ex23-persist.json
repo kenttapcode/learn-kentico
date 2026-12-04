@@ -1,0 +1,19 @@
+{
+  "id": "ex23-persist",
+  "lessonId": "d23",
+  "title": "Dựng schema EF và lưu draft",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Chạy migration, tạo draft, sửa title rồi restart app.",
+  "input": "ID 4001, category 1, hai title khác nhau.",
+  "expected": "Title mới còn khi mở Edit lại.",
+  "acceptance": [
+    "Đối chiếu record và migration history trong SSMS."
+  ],
+  "hint": "Đặt env rồi chạy --migrate một lần, dùng cửa sổ editor để đọc draft.",
+  "solution": "dotnet run --project m04/solution/Web -- --migrate\n# Chạy lại web với cùng chuỗi kết nối sau khi tạo và sửa draft.",
+  "explanation": "SQL lưu trạng thái độc lập với tiến trình web.",
+  "commonMistakes": [
+    "Chạy schema viết tay của D22 trong database EF."
+  ]
+}

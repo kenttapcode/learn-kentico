@@ -1,0 +1,14 @@
+{
+  "id": "quiz10",
+  "ownerDayId": "d10",
+  "scope": "lesson",
+  "title": "Tự kiểm · Từ mô tả truy vấn tới snapshot",
+  "revision": 1,
+  "questionIds": [
+    "q10-first",
+    "q10-second",
+    "q10-third",
+    "q10-fourth",
+    "q10-fifth"
+  ]
+}

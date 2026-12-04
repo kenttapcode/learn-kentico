@@ -1,0 +1,14 @@
+{
+  "id": "quiz11",
+  "ownerDayId": "d11",
+  "scope": "lesson",
+  "title": "Tự kiểm · Theo một yêu cầu hủy qua await",
+  "revision": 1,
+  "questionIds": [
+    "q11-first",
+    "q11-second",
+    "q11-third",
+    "q11-fourth",
+    "q11-fifth"
+  ]
+}

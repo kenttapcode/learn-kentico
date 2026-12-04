@@ -1,0 +1,21 @@
+{
+  "id": "q18-item-3",
+  "kind": "single",
+  "prompt": "Đặt filter ở đâu?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Vòng lặp Razor gọi repo",
+      "why": "Trộn render với data access."
+    },
+    {
+      "id": "a",
+      "text": "Service/controller chuẩn bị model",
+      "why": "View đọc dữ liệu đã chuẩn bị."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "View đọc dữ liệu đã chuẩn bị."
+}

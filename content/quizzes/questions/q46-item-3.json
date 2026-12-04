@@ -1,0 +1,21 @@
+{
+  "id": "q46-item-3",
+  "kind": "single",
+  "prompt": "Ai quyết định Alt?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Tên file",
+      "why": "Tên file có thể không mô tả ảnh."
+    },
+    {
+      "id": "a",
+      "text": "Property của widget",
+      "why": "Đặt theo nội dung và ngữ cảnh."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Đặt theo nội dung và ngữ cảnh."
+}

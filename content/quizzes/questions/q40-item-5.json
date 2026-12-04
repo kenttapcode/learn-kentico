@@ -1,0 +1,21 @@
+{
+  "id": "q40-item-5",
+  "kind": "single",
+  "prompt": "Query không có kết quả nên thế nào?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "404 cho mọi filter",
+      "why": "Không có hàng khác với thiếu URL."
+    },
+    {
+      "id": "a",
+      "text": "200 và thông báo rỗng",
+      "why": "Listing vẫn hợp lệ."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Listing vẫn hợp lệ."
+}

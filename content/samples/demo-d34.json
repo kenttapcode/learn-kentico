@@ -1,0 +1,25 @@
+{
+  "id": "demo-d34",
+  "path": "samples/m05/solution/Content/Models.cs",
+  "region": "detail-mapping",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "dotnet run --project m05/solution/Trace -- media",
+  "expected": "Public: Razor; Editor fixture: Razor · bản nháp; Media: (fallback)",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Working with files",
+      "url": "https://docs.kentico.com/13/managing-website-content/working-with-files",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

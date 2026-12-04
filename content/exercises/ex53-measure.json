@@ -1,0 +1,19 @@
+{
+  "id": "ex53-measure",
+  "lessonId": "d53",
+  "title": "Lập bảng cold và warm",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Chạy lệnh Bench hai lần.",
+  "input": "M07, M08, cùng scope Published vi-VN.",
+  "expected": "2/1 và 1/0, cùng ID 7,1.",
+  "acceptance": [
+    "Bảng ghi seed, culture, category trống, limit 2."
+  ],
+  "hint": "CountedSource tăng Reads mỗi lần ReadAsync.",
+  "solution": "int coldReads = source.Reads;\nint warmReads = source.Reads - coldReads;",
+  "explanation": "So delta làm rõ lượt warm.",
+  "commonMistakes": [
+    "Dùng một số milliseconds duy nhất để kết luận tốc độ."
+  ]
+}

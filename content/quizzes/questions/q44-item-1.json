@@ -1,0 +1,21 @@
+{
+  "id": "q44-item-1",
+  "kind": "single",
+  "prompt": "Dữ liệu title thuộc đâu?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Widget type duy nhất",
+      "why": "Type chỉ định nghĩa cấu trúc."
+    },
+    {
+      "id": "a",
+      "text": "Widget instance",
+      "why": "Mỗi vị trí có properties riêng."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Mỗi vị trí có properties riêng."
+}

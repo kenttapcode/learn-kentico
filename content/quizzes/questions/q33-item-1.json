@@ -1,0 +1,21 @@
+{
+  "id": "q33-item-1",
+  "kind": "single",
+  "prompt": "Kiểu dữ liệu đã đọc trả từ IPageRetriever là gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "TreeNode hoặc lớp con generated",
+      "why": "Kết quả có field trang."
+    },
+    {
+      "id": "b",
+      "text": "DocumentQuery duy nhất",
+      "why": "Query mô tả cách đọc."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Kết quả có field trang."
+}

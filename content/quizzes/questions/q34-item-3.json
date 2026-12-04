@@ -1,0 +1,21 @@
+{
+  "id": "q34-item-3",
+  "kind": "single",
+  "prompt": "Trước Publish visitor thấy bản nào?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Draft mới nhất",
+      "why": "Chưa được công bố."
+    },
+    {
+      "id": "a",
+      "text": "Published hiện hành",
+      "why": "Draft chỉ hiện ngữ cảnh editor preview."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Draft chỉ hiện ngữ cảnh editor preview."
+}

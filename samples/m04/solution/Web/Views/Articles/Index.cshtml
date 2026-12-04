@@ -1,0 +1,30 @@
+@model ListingViewModel
+@{ ViewData["Title"] = "Articles"; }
+<h1>Articles</h1>
+@await Component.InvokeAsync("Categories")
+<form method="get" asp-action="Index">
+    <label for="q">Từ khóa</label>
+    <input id="q" name="q" value="@Model.Query" />
+    <button type="submit">Lọc</button>
+</form>
+@if (Model.Cards.Count == 0)
+{
+    <p>Không có bài phù hợp.</p>
+}
+else
+{
+    <ul>
+    @foreach (var card in Model.Cards)
+    {
+        <partial name="_ArticleCard" model="card" />
+    }
+    </ul>
+}
+@if (Model.Page > 1)
+{
+    <a asp-action="Index" asp-route-q="@Model.Query" asp-route-page="@(Model.Page - 1)">Trang trước</a>
+}
+@if (Model.Page < 100 && Model.Cards.Count == 2)
+{
+    <a asp-action="Index" asp-route-q="@Model.Query" asp-route-page="@(Model.Page + 1)">Trang sau</a>
+}

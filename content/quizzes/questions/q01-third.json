@@ -1,0 +1,21 @@
+{
+  "id": "q01-third",
+  "kind": "single",
+  "prompt": "net10.0 trong Lab.csproj mô tả gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Phiên bản đầy đủ của SDK",
+      "why": "SDK còn có feature band và patch."
+    },
+    {
+      "id": "a",
+      "text": "Target framework",
+      "why": "Compiler kiểm API theo target này."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Compiler kiểm API theo target này."
+}

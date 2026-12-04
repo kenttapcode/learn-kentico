@@ -1,0 +1,21 @@
+{
+  "id": "q13-fourth",
+  "kind": "bug",
+  "prompt": "Breakpoint chỉ đi qua OrderBy nhưng chưa thấy selector chạy. Vì sao?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Query chưa được duyệt",
+      "why": "string.Join hoặc ToArray sẽ buộc thực thi."
+    },
+    {
+      "id": "b",
+      "text": "Compiler bỏ toàn bộ sort",
+      "why": "Việc khai báo query xảy ra trước lúc duyệt."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "string.Join hoặc ToArray sẽ buộc thực thi."
+}

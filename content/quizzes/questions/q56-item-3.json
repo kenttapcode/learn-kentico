@@ -1,0 +1,21 @@
+{
+  "id": "q56-item-3",
+  "kind": "single",
+  "prompt": "Vì sao CMS trống ở en-US có thể là kết quả đúng?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Phải fallback mọi lần",
+      "why": "Policy fixture dùng culture rõ."
+    },
+    {
+      "id": "a",
+      "text": "Snapshot culture khác",
+      "why": "Seed không có bài CMS đã publish trong culture đó."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Seed không có bài CMS đã publish trong culture đó."
+}

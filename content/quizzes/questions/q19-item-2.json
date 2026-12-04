@@ -1,0 +1,21 @@
+{
+  "id": "q19-item-2",
+  "kind": "single",
+  "prompt": "Model của partial card là gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Toàn bộ database",
+      "why": "Partial không nhận data access."
+    },
+    {
+      "id": "a",
+      "text": "ArticleCard",
+      "why": "Một card đủ để tạo li và link."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Một card đủ để tạo li và link."
+}

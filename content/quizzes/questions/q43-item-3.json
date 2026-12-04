@@ -1,0 +1,21 @@
+{
+  "id": "q43-item-3",
+  "kind": "single",
+  "prompt": "Có hai section cùng area được không?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Có",
+      "why": "Area có thể chứa một chuỗi section."
+    },
+    {
+      "id": "b",
+      "text": "Mỗi area chỉ có một widget",
+      "why": "Widget thuộc zone."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Area có thể chứa một chuỗi section."
+}

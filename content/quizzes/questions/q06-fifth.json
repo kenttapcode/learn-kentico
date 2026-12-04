@@ -1,0 +1,21 @@
+{
+  "id": "q06-fifth",
+  "kind": "bug",
+  "prompt": "Edit ID thiếu bất ngờ làm Count tăng. Nơi cần xem?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Phép gán indexer",
+      "why": "Gán key mới tạo một entry."
+    },
+    {
+      "id": "b",
+      "text": "TryGetValue",
+      "why": "Đọc qua TryGetValue không thêm entry."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Gán key mới tạo một entry."
+}

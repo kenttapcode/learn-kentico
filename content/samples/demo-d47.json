@@ -1,0 +1,25 @@
+{
+  "id": "demo-d47",
+  "path": "samples/m07/solution/Builder/LandingArticles.cs",
+  "region": "listing-widget",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "GET /vi-VN/content",
+  "expected": "Article Listing có 7,1. ID draft 2 vắng.",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Developing page templates",
+      "url": "https://docs.kentico.com/13/developing-websites/page-builder-development/developing-page-templates",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

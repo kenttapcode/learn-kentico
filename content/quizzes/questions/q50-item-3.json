@@ -1,0 +1,21 @@
+{
+  "id": "q50-item-3",
+  "kind": "single",
+  "prompt": "Xem cạnh project ở đâu?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Class CSS",
+      "why": "CSS không khai báo build graph."
+    },
+    {
+      "id": "a",
+      "text": "ProjectReference",
+      "why": "Cho biết hướng phụ thuộc."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Cho biết hướng phụ thuộc."
+}

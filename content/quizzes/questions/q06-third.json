@@ -1,0 +1,21 @@
+{
+  "id": "q06-third",
+  "kind": "single",
+  "prompt": "Chỉ có IEnumerable<Article>, thao tác nào được bảo đảm?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "foreach",
+      "why": "Nguồn cung cấp enumerator."
+    },
+    {
+      "id": "b",
+      "text": "Truy cập phần tử số 3 bằng indexer",
+      "why": "IEnumerable không định nghĩa indexer."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Nguồn cung cấp enumerator."
+}

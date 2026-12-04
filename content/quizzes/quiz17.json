@@ -1,0 +1,14 @@
+{
+  "id": "quiz17",
+  "ownerDayId": "d17",
+  "scope": "lesson",
+  "title": "Tự kiểm · Routing và route values",
+  "revision": 1,
+  "questionIds": [
+    "q17-item-1",
+    "q17-item-2",
+    "q17-item-3",
+    "q17-item-4",
+    "q17-item-5"
+  ]
+}

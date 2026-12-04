@@ -1,0 +1,37 @@
+{
+  "id": "demo-d23",
+  "path": "samples/m04/solution/Web/Data/SqlArticleRepository.cs",
+  "region": "ef-adapter",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [
+    {
+      "name": "Microsoft.EntityFrameworkCore.SqlServer",
+      "version": "10.0.12"
+    }
+  ],
+  "command": "dotnet run --project m04/solution/Web -- --show-query",
+  "expected": "SQL có WHERE Published và ORDER BY Rank DESC, Id.",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    },
+    {
+      "kind": "build",
+      "status": "pass",
+      "date": "2026-12-04",
+      "target": ".NET SDK 10.0.401 · ASP.NET Core 10.0.12",
+      "detail": "Đã chạy ví dụ trong lab đã đóng gói và kiểm kết quả."
+    }
+  ],
+  "sources": [
+    {
+      "title": "EF Core migrations",
+      "url": "https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

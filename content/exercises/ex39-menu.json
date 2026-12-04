@@ -1,0 +1,19 @@
+{
+  "id": "ex39-menu",
+  "lessonId": "d39",
+  "title": "Lọc node ẩn và giữ thứ tự",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Lấy menu root và tập con dưới Articles.",
+  "input": "Root 10, Articles 11, node ẩn 13.",
+  "expected": "Root 12,11. Menu con không có 13.",
+  "acceptance": [
+    "Tách InMenu khỏi khả năng tồn tại của page."
+  ],
+  "hint": "Lọc theo ParentId và InMenu trước OrderBy.",
+  "solution": "data.Nodes.Where(node => node.ParentId == rootId && node.InMenu).OrderBy(node => node.Order).ThenBy(node => node.Id);",
+  "explanation": "Các node cùng cha được sắp theo ý editor.",
+  "commonMistakes": [
+    "Sắp bởi Title làm sai thứ tự editor."
+  ]
+}

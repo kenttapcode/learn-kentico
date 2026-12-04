@@ -1,0 +1,5 @@
+@model ArticleViewModel
+@{ ViewData["Title"] = Model.Title; }
+<h1>@Model.Title</h1>
+<p>Mã bài @Model.Id</p>
+<a asp-route="article-edit" asp-route-id="@Model.Id">Sửa tiêu đề</a>

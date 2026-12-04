@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz17",
+    "ownerDayId": "d17",
+    "scope": "lesson",
+    "title": "Tự kiểm · Routing và route values",
+    "revision": 1,
+    "questionIds": [
+      "q17-item-1",
+      "q17-item-2",
+      "q17-item-3",
+      "q17-item-4",
+      "q17-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q17-item-1",
+      "kind": "single",
+      "prompt": "ID abc làm Detail chạy không?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Không",
+          "why": "Constraint int loại ở routing."
+        },
+        {
+          "id": "b",
+          "text": "Có rồi thành 0",
+          "why": "Constraint không cho tới bước bind id."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Constraint int loại ở routing."
+    },
+    {
+      "id": "q17-item-2",
+      "kind": "single",
+      "prompt": "ID 99 đúng định dạng, kho không có. Ai trả 404?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Tag Helper",
+          "why": "Tag Helper chỉ sinh link."
+        },
+        {
+          "id": "a",
+          "text": "Detail",
+          "why": "Lookup đã chạy."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Lookup đã chạy."
+    },
+    {
+      "id": "q17-item-3",
+      "kind": "single",
+      "prompt": "Tham số id đến từ đâu trong /articles/3?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Route segment",
+          "why": "Template có placeholder id."
+        },
+        {
+          "id": "b",
+          "text": "Form body",
+          "why": "Đây là GET với route value."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Template có placeholder id."
+    },
+    {
+      "id": "q17-item-4",
+      "kind": "single",
+      "prompt": "Đổi prefix một nơi. Link nào theo prefix mới?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Chuỗi /articles/3",
+          "why": "Chuỗi literal vẫn giữ prefix cũ."
+        },
+        {
+          "id": "a",
+          "text": "Link sinh theo route name",
+          "why": "Template mới được dùng khi generate URL."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Template mới được dùng khi generate URL."
+    },
+    {
+      "id": "q17-item-5",
+      "kind": "single",
+      "prompt": "MapControllers dùng để làm gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Đưa controller endpoints vào pipeline",
+          "why": "Nếu thiếu, các action route chưa được map."
+        },
+        {
+          "id": "b",
+          "text": "Nạp seed",
+          "why": "Seed được đăng ký riêng."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Nếu thiếu, các action route chưa được map."
+    }
+  ]
+}

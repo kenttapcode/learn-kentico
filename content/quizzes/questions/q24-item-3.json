@@ -1,0 +1,21 @@
+{
+  "id": "q24-item-3",
+  "kind": "single",
+  "prompt": "Chuyên mục rỗng hiện số nào?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Không có category",
+      "why": "Truy vấn bắt đầu từ Categories."
+    },
+    {
+      "id": "a",
+      "text": "0",
+      "why": "Projection đếm article thỏa điều kiện."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Projection đếm article thỏa điều kiện."
+}

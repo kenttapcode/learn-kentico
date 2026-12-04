@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vite/
+coverage/
+*.tsbuildinfo
+
+**/bin/
+**/obj/
+test-results/
+playwright-report/

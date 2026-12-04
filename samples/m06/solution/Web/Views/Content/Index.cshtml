@@ -1,0 +1,25 @@
+@model DisplayListing
+@{ var vietnamese = Model.Culture == "vi-VN"; ViewData["Title"] = vietnamese ? "Bài viết" : "Articles"; }
+<h1>@ViewData["Title"]</h1>
+<form method="get" asp-action="Index" asp-route-culture="@Model.Culture">
+    <label for="q">Query</label><input name="q" id="q" value="@Model.Query" />
+    <label for="category">Category</label><input name="category" id="category" value="@Model.Category" />
+    <button type="submit">Search</button>
+</form>
+@if (Model.Data.Items.Count == 0) { <p>@(vietnamese ? "Không có bài phù hợp." : "No matching articles.")</p> }
+<ul>
+@foreach (var item in Model.Data.Items)
+{
+    <li data-id="@item.Id"><a href="@item.Path">@item.Title</a></li>
+}
+</ul>
+<nav aria-label="Pagination">
+@if (Model.Data.Page > 1)
+{
+    <a asp-action="Index" asp-route-culture="@Model.Culture" asp-route-q="@Model.Query" asp-route-category="@Model.Category" asp-route-page="@(Model.Data.Page - 1)">Previous</a>
+}
+@if ((long)Model.Data.Page * Model.Data.Size < Model.Data.Total)
+{
+    <a asp-action="Index" asp-route-culture="@Model.Culture" asp-route-q="@Model.Query" asp-route-category="@Model.Category" asp-route-page="@(Model.Data.Page + 1)">Next</a>
+}
+</nav>

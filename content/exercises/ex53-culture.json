@@ -1,0 +1,19 @@
+{
+  "id": "ex53-culture",
+  "lessonId": "d53",
+  "title": "Đối chiếu invalidation",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Chạy test fixture D42 rồi ghi điều kiện đo instance.",
+  "input": "vi-VN publish, en-US ổn định, preview bypass.",
+  "expected": "Entry đúng culture được nạp lại.",
+  "acceptance": [
+    "Không dùng draft cho public."
+  ],
+  "hint": "Đọc PreviewBypassesCacheAndPublishInvalidatesOnlyOneCulture.",
+  "solution": "cache.Invalidate(scope.Site, scope.Culture);",
+  "explanation": "Fixture chỉ làm mới phạm vi được chọn.",
+  "commonMistakes": [
+    "Xem count fixture như số SQL đã đo."
+  ]
+}

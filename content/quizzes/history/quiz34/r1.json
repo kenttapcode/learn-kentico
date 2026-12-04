@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz34",
+    "ownerDayId": "d34",
+    "scope": "lesson",
+    "title": "Tự kiểm · Media và hai phiên bản",
+    "revision": 1,
+    "questionIds": [
+      "q34-item-1",
+      "q34-item-2",
+      "q34-item-3",
+      "q34-item-4",
+      "q34-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q34-item-1",
+      "kind": "single",
+      "prompt": "Tệp dùng cho nhiều trang phù hợp ở đâu?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Attachment bắt buộc",
+          "why": "Attachment gắn với page."
+        },
+        {
+          "id": "a",
+          "text": "Media library",
+          "why": "Có thể dùng lại giữa các trang."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Có thể dùng lại giữa các trang."
+    },
+    {
+      "id": "q34-item-2",
+      "kind": "single",
+      "prompt": "Không có ảnh nên render gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Fallback với title còn nguyên",
+          "why": "Ảnh tùy chọn."
+        },
+        {
+          "id": "b",
+          "text": "Img src rỗng",
+          "why": "Không có URL hợp lệ."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Ảnh tùy chọn."
+    },
+    {
+      "id": "q34-item-3",
+      "kind": "single",
+      "prompt": "Trước Publish visitor thấy bản nào?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Draft mới nhất",
+          "why": "Chưa được công bố."
+        },
+        {
+          "id": "a",
+          "text": "Published hiện hành",
+          "why": "Draft chỉ hiện ngữ cảnh editor preview."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Draft chỉ hiện ngữ cảnh editor preview."
+    },
+    {
+      "id": "q34-item-4",
+      "kind": "single",
+      "prompt": "ALT có vai trò gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Mô tả ảnh trong ngữ cảnh hiển thị",
+          "why": "Hỗ trợ tiếp cận."
+        },
+        {
+          "id": "b",
+          "text": "Đặt version trang",
+          "why": "Version do workflow quản lý."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Hỗ trợ tiếp cận."
+    },
+    {
+      "id": "q34-item-5",
+      "kind": "single",
+      "prompt": "Fixture media test xác nhận gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Upload CMS đã thành công",
+          "why": "Chưa kiểm thao tác thật."
+        },
+        {
+          "id": "a",
+          "text": "Mapper và trạng thái mô hình",
+          "why": "Logic được kiểm trên seed."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Logic được kiểm trên seed."
+    }
+  ]
+}

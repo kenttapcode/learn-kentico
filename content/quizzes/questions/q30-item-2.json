@@ -1,0 +1,21 @@
+{
+  "id": "q30-item-2",
+  "kind": "single",
+  "prompt": "URL có thể khác theo culture không?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Có",
+      "why": "Routing tạo URL trong từng ngữ cảnh."
+    },
+    {
+      "id": "b",
+      "text": "Không",
+      "why": "ID vẫn có thể giống dù URL khác."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Routing tạo URL trong từng ngữ cảnh."
+}

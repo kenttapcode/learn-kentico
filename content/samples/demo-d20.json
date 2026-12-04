@@ -1,0 +1,32 @@
+{
+  "id": "demo-d20",
+  "path": "samples/m03/solution/Web/Controllers/ArticlesController.cs",
+  "region": "edit-title",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "GET http://localhost:5165/articles/1/edit",
+  "expected": "Title trống báo lỗi. Title hợp lệ POST 302 sang GET /articles/1.",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    },
+    {
+      "kind": "build",
+      "status": "pass",
+      "date": "2026-12-04",
+      "target": ".NET SDK 10.0.401 · ASP.NET Core 10.0.12",
+      "detail": "Đã chạy ví dụ trong lab đã đóng gói và kiểm kết quả."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Model validation",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/mvc/models/validation?view=aspnetcore-10.0",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

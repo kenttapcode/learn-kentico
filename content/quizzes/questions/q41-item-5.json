@@ -1,0 +1,21 @@
+{
+  "id": "q41-item-5",
+  "kind": "single",
+  "prompt": "vi-VN publish thì en-US trong test thay thế?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Không",
+      "why": "Invalidation được phân theo culture."
+    },
+    {
+      "id": "b",
+      "text": "Có toàn bộ site",
+      "why": "Test chứng minh scope hẹp."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Invalidation được phân theo culture."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q16-item-3",
+  "kind": "single",
+  "prompt": "GET /articles rỗng nên trả gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "404",
+      "why": "Không có hàng vẫn là kết quả hợp lệ."
+    },
+    {
+      "id": "a",
+      "text": "200 với trạng thái rỗng",
+      "why": "Resource listing tồn tại."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Resource listing tồn tại."
+}

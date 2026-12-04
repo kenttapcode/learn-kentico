@@ -1,0 +1,20 @@
+{
+  "id": "ex08-keep",
+  "lessonId": "d08",
+  "title": "Viết extension Keep",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Duyệt nguồn một lần. Chỉ thêm ID của phần tử đạt predicate, giữ nguyên thứ tự nguồn. Sửa phần keep trong Practice.cs.",
+  "input": "3 public, 2 draft, 1 public. Predicate Published hoặc Id < 3.",
+  "expected": "3,1 hoặc 2,1",
+  "acceptance": [
+    "Hai điều kiện dùng cùng vòng duyệt và nguồn rỗng cho danh sách rỗng.",
+    "Chạy dotnet run -- keep và nhận PASS."
+  ],
+  "hint": "Gọi test(a) bên trong foreach.",
+  "solution": "public static class Filters\n{\n    public static List<int> Keep(this IEnumerable<Article> rows, Func<Article,bool> test)\n    {\n        var ids = new List<int>();\n        foreach (var a in rows)\n            if (test(a)) ids.Add(a.Id);\n        return ids;\n    }\n}",
+  "explanation": "Method chịu trách nhiệm duyệt, caller chịu trách nhiệm chọn điều kiện.",
+  "commonMistakes": [
+    "Dùng thuộc tính Published trực tiếp trong Keep sẽ bỏ qua predicate thứ hai."
+  ]
+}

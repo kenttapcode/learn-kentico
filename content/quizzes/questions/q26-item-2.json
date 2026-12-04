@@ -1,0 +1,21 @@
+{
+  "id": "q26-item-2",
+  "kind": "single",
+  "prompt": "Reader mở editor bị gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Forbid",
+      "why": "Đã xác thực nhưng sai role."
+    },
+    {
+      "id": "b",
+      "text": "Challenge vì chưa login",
+      "why": "Reader đã có danh tính."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Đã xác thực nhưng sai role."
+}

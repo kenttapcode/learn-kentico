@@ -1,0 +1,21 @@
+{
+  "id": "q56-item-2",
+  "kind": "single",
+  "prompt": "Lỗi related được xác nhận ra sao?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Test đỏ rồi xanh đúng predicate",
+      "why": "Test phản ánh nguyên nhân."
+    },
+    {
+      "id": "b",
+      "text": "Chỉ rebuild",
+      "why": "Build không đo kết quả."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Test phản ánh nguyên nhân."
+}

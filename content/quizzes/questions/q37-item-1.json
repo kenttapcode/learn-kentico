@@ -1,0 +1,21 @@
+{
+  "id": "q37-item-1",
+  "kind": "single",
+  "prompt": "Page trong DocumentQuery bắt đầu từ đâu?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "0",
+      "why": "Page(1, size) là trang hai."
+    },
+    {
+      "id": "b",
+      "text": "1",
+      "why": "UI mới dùng chỉ số 1."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Page(1, size) là trang hai."
+}

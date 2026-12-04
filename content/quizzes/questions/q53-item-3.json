@@ -1,0 +1,21 @@
+{
+  "id": "q53-item-3",
+  "kind": "single",
+  "prompt": "Luôn so kết quả nào trước/sau?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "ID và scope",
+      "why": "Perf thay đổi nhưng kết quả phải đúng."
+    },
+    {
+      "id": "b",
+      "text": "Chỉ thời gian",
+      "why": "Có thể nhanh vì trả thiếu."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Perf thay đổi nhưng kết quả phải đúng."
+}

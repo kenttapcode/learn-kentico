@@ -1,0 +1,21 @@
+{
+  "id": "q02-third",
+  "kind": "single",
+  "prompt": "Kiểu nào lưu ngày đăng chưa biết?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "DateTime?",
+      "why": "Nullable cho biết giá trị ngày có hiện diện hay chưa."
+    },
+    {
+      "id": "b",
+      "text": "DateTime.MinValue như một ngày thật",
+      "why": "Dùng sentinel khiến UI phải đoán trạng thái."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Nullable cho biết giá trị ngày có hiện diện hay chưa."
+}

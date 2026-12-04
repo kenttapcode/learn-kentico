@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz37",
+    "ownerDayId": "d37",
+    "scope": "lesson",
+    "title": "Tự kiểm · Cột và phân trang tại nguồn",
+    "revision": 1,
+    "questionIds": [
+      "q37-item-1",
+      "q37-item-2",
+      "q37-item-3",
+      "q37-item-4",
+      "q37-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q37-item-1",
+      "kind": "single",
+      "prompt": "Page trong DocumentQuery bắt đầu từ đâu?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "0",
+          "why": "Page(1, size) là trang hai."
+        },
+        {
+          "id": "b",
+          "text": "1",
+          "why": "UI mới dùng chỉ số 1."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Page(1, size) là trang hai."
+    },
+    {
+      "id": "q37-item-2",
+      "kind": "single",
+      "prompt": "Cột nào không cần cho card giản lược?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Title",
+          "why": "Title là dữ liệu hiển thị."
+        },
+        {
+          "id": "a",
+          "text": "Body",
+          "why": "Card chỉ cần trường nhận dạng và title."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Card chỉ cần trường nhận dạng và title."
+    },
+    {
+      "id": "q37-item-3",
+      "kind": "single",
+      "prompt": "Khi nào sort?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Trước paging",
+          "why": "Mỗi cửa sổ dựa trên cùng thứ tự."
+        },
+        {
+          "id": "b",
+          "text": "Sau khi lấy từng page",
+          "why": "Các trang dễ không phản ánh ưu tiên."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Mỗi cửa sổ dựa trên cùng thứ tự."
+    },
+    {
+      "id": "q37-item-4",
+      "kind": "single",
+      "prompt": "Tie xử lý bằng gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Chọn ngẫu nhiên",
+          "why": "Hai lượt có thể đổi thứ tự."
+        },
+        {
+          "id": "a",
+          "text": "NodeID ổn định",
+          "why": "Khóa phụ phá hòa."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Khóa phụ phá hòa."
+    },
+    {
+      "id": "q37-item-5",
+      "kind": "single",
+      "prompt": "Fixture có đo SQL CMS không?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Không",
+          "why": "Kết quả lấy từ mảng."
+        },
+        {
+          "id": "b",
+          "text": "Có nếu cùng ID",
+          "why": "Giống output không chứng minh chi phí truy vấn."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Kết quả lấy từ mảng."
+    }
+  ]
+}

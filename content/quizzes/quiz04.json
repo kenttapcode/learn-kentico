@@ -1,0 +1,14 @@
+{
+  "id": "quiz04",
+  "ownerDayId": "d04",
+  "scope": "lesson",
+  "title": "Tự kiểm · Giữ Article hợp lệ sau mọi thay đổi",
+  "revision": 1,
+  "questionIds": [
+    "q04-first",
+    "q04-second",
+    "q04-third",
+    "q04-fourth",
+    "q04-fifth"
+  ]
+}

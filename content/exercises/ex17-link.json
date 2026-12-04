@@ -1,0 +1,19 @@
+{
+  "id": "ex17-link",
+  "lessonId": "d17",
+  "title": "Sinh link theo route name",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Thay href ghép chuỗi trong card bằng Tag Helper.",
+  "input": "Card ID 3.",
+  "expected": "href=/articles/3.",
+  "acceptance": [
+    "Mở link khi đổi thử prefix articles."
+  ],
+  "hint": "Truyền ID qua asp-route-id.",
+  "solution": "<a asp-route=\"article-detail\" asp-route-id=\"@Model.Id\">@Model.Title</a>",
+  "explanation": "Routing sinh URL từ template và giá trị.",
+  "commonMistakes": [
+    "Nhầm asp-route với tên controller."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "quiz40",
+  "ownerDayId": "d40",
+  "scope": "lesson",
+  "title": "Tự kiểm · Tìm, lọc và phân trang",
+  "revision": 1,
+  "questionIds": [
+    "q40-item-1",
+    "q40-item-2",
+    "q40-item-3",
+    "q40-item-4",
+    "q40-item-5"
+  ]
+}

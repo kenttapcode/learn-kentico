@@ -1,0 +1,21 @@
+{
+  "id": "q49-item-5",
+  "kind": "single",
+  "prompt": "Form đúng kiểm gì thêm ngoài 302?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Receipt và đúng một submission",
+      "why": "Cần bằng chứng state."
+    },
+    {
+      "id": "b",
+      "text": "Chỉ tiêu đề trang",
+      "why": "Heading không xác nhận lưu."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Cần bằng chứng state."
+}

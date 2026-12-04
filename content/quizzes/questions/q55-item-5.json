@@ -1,0 +1,21 @@
+{
+  "id": "q55-item-5",
+  "kind": "single",
+  "prompt": "Ca editor chưa chạy ghi gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "not-run và điều kiện mở lại",
+      "why": "Bằng chứng đúng phạm vi."
+    },
+    {
+      "id": "b",
+      "text": "Pass vì build xanh",
+      "why": "Build chưa thao tác editor."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Bằng chứng đúng phạm vi."
+}

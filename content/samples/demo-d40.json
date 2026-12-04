@@ -1,0 +1,25 @@
+{
+  "id": "demo-d40",
+  "path": "samples/m06/solution/Core/ContentFeatures.cs",
+  "region": "listing-query",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "GET /vi-VN/articles?category=web&page=2",
+  "expected": "ID 3 trên trang hai; trang một ID 7,1.",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Reference DocumentQuery methods",
+      "url": "https://docs.kentico.com/13/custom-development/working-with-pages-in-the-api/reference-documentquery-methods",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

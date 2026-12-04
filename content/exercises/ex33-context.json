@@ -1,0 +1,19 @@
+{
+  "id": "ex33-context",
+  "lessonId": "d33",
+  "title": "Lập ca kiểm query trên CMS",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Viết bảng expected cho site, culture và preview.",
+  "input": "Article đã publish ở vi-VN, có draft mới.",
+  "expected": "Visitor thấy bản publish, editor preview thấy draft.",
+  "acceptance": [
+    "Bảng ghi rõ instance not-run nếu chưa vào được."
+  ],
+  "hint": "So tab public và editor, tránh dùng cùng trạng thái cache.",
+  "solution": "Ghi page type, alias parent, site, culture, title bản public và title bản draft. Build riêng lớp adapter.",
+  "explanation": "Compile kiểm API; hành vi version/culture cần request thật.",
+  "commonMistakes": [
+    "Nhìn build thành công rồi đánh dấu preview đạt."
+  ]
+}

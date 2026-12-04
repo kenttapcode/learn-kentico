@@ -1,0 +1,21 @@
+{
+  "id": "q14-case-5",
+  "kind": "single",
+  "prompt": "Chọn điểm chốt kết quả listing trong PageAsync.",
+  "choices": [
+    {
+      "id": "yes",
+      "text": "ToArray sau Select",
+      "why": "Tại đây dãy đã lọc, sắp và cắt trang được duyệt."
+    },
+    {
+      "id": "no",
+      "text": "Khai báo biến rows ở đầu method",
+      "why": "Tạo biến không thực thi toàn bộ chuỗi toán tử."
+    }
+  ],
+  "correctIds": [
+    "yes"
+  ],
+  "explanation": "Tại đây dãy đã lọc, sắp và cắt trang được duyệt."
+}

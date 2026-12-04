@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz06",
+    "ownerDayId": "d06",
+    "scope": "lesson",
+    "title": "Tự kiểm · Chọn collection cho kho bài",
+    "revision": 1,
+    "questionIds": [
+      "q06-first",
+      "q06-second",
+      "q06-third",
+      "q06-fourth",
+      "q06-fifth"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q06-first",
+      "kind": "single",
+      "prompt": "Collection nào cố định độ dài?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Array",
+          "why": "Length được quyết định khi tạo."
+        },
+        {
+          "id": "b",
+          "text": "List<T>",
+          "why": "List có thể tăng khi Add."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Length được quyết định khi tạo."
+    },
+    {
+      "id": "q06-second",
+      "kind": "output",
+      "prompt": "TryAdd vào key đã có trả gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "true và ghi đè",
+          "why": "Đó không phải contract của TryAdd."
+        },
+        {
+          "id": "a",
+          "text": "false",
+          "why": "Giá trị cũ được giữ."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Giá trị cũ được giữ."
+    },
+    {
+      "id": "q06-third",
+      "kind": "single",
+      "prompt": "Chỉ có IEnumerable<Article>, thao tác nào được bảo đảm?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "foreach",
+          "why": "Nguồn cung cấp enumerator."
+        },
+        {
+          "id": "b",
+          "text": "Truy cập phần tử số 3 bằng indexer",
+          "why": "IEnumerable không định nghĩa indexer."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Nguồn cung cấp enumerator."
+    },
+    {
+      "id": "q06-fourth",
+      "kind": "single",
+      "prompt": "Tại sao chọn Dictionary<int,Article>?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Dictionary tự giữ thứ tự theo title",
+          "why": "Cần sắp xếp theo yêu cầu hiển thị."
+        },
+        {
+          "id": "a",
+          "text": "ID duy nhất dùng làm khóa",
+          "why": "Có thể tìm bài bằng ID."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Có thể tìm bài bằng ID."
+    },
+    {
+      "id": "q06-fifth",
+      "kind": "bug",
+      "prompt": "Edit ID thiếu bất ngờ làm Count tăng. Nơi cần xem?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Phép gán indexer",
+          "why": "Gán key mới tạo một entry."
+        },
+        {
+          "id": "b",
+          "text": "TryGetValue",
+          "why": "Đọc qua TryGetValue không thêm entry."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Gán key mới tạo một entry."
+    }
+  ]
+}

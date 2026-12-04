@@ -1,0 +1,19 @@
+{
+  "id": "ex19-empty",
+  "lessonId": "d19",
+  "title": "Đặt ranh giới cho list rỗng",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Dùng partial ArticleCard và giữ heading độc lập.",
+  "input": "q=none-none.",
+  "expected": "Có h1 Articles và thông báo.",
+  "acceptance": [
+    "Có 0 card khi rỗng và card có href khi lọc đúng."
+  ],
+  "hint": "Đặt h1 trước if.",
+  "solution": "<h1>Articles</h1>\n@if (Model.Cards.Count == 0) { <p>Không có bài phù hợp.</p> }",
+  "explanation": "Tiêu đề mô tả trang dù dữ liệu rỗng.",
+  "commonMistakes": [
+    "Đặt h1 bên trong foreach."
+  ]
+}

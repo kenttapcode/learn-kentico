@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz56",
+    "ownerDayId": "d56",
+    "scope": "final",
+    "title": "Tự kiểm · Đánh giá cuối khóa",
+    "revision": 1,
+    "questionIds": [
+      "q56-item-1",
+      "q56-item-2",
+      "q56-item-3",
+      "q56-item-4",
+      "q56-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q56-item-1",
+      "kind": "single",
+      "prompt": "Một trace tốt cần gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Tên widget duy nhất",
+          "why": "Thiếu luồng xử lý."
+        },
+        {
+          "id": "a",
+          "text": "Đường file và dữ liệu qua từng lớp",
+          "why": "Reviewer tự lặp request."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Reviewer tự lặp request."
+    },
+    {
+      "id": "q56-item-2",
+      "kind": "single",
+      "prompt": "Lỗi related được xác nhận ra sao?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Test đỏ rồi xanh đúng predicate",
+          "why": "Test phản ánh nguyên nhân."
+        },
+        {
+          "id": "b",
+          "text": "Chỉ rebuild",
+          "why": "Build không đo kết quả."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Test phản ánh nguyên nhân."
+    },
+    {
+      "id": "q56-item-3",
+      "kind": "single",
+      "prompt": "Vì sao CMS trống ở en-US có thể là kết quả đúng?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Phải fallback mọi lần",
+          "why": "Policy fixture dùng culture rõ."
+        },
+        {
+          "id": "a",
+          "text": "Snapshot culture khác",
+          "why": "Seed không có bài CMS đã publish trong culture đó."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Seed không có bài CMS đã publish trong culture đó."
+    },
+    {
+      "id": "q56-item-4",
+      "kind": "single",
+      "prompt": "Artifact nào cần smoke qua HTTP?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Gói publish ứng dụng",
+          "why": "Kiểm view và asset thực tế."
+        },
+        {
+          "id": "b",
+          "text": "Chỉ file csproj",
+          "why": "Chưa có chương trình chạy."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Kiểm view và asset thực tế."
+    },
+    {
+      "id": "q56-item-5",
+      "kind": "single",
+      "prompt": "Thay đổi page type/thông tin content phân loại thế nào?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Đẩy cùng file Razor vào mọi kênh",
+          "why": "Trộn artifact và dữ liệu."
+        },
+        {
+          "id": "a",
+          "text": "Xem phạm vi CI và staging của từng item",
+          "why": "Có goals và thủ tục riêng."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Có goals và thủ tục riêng."
+    }
+  ]
+}

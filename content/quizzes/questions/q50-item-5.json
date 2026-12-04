@@ -1,0 +1,21 @@
+{
+  "id": "q50-item-5",
+  "kind": "single",
+  "prompt": "Culture lấy ở đâu trong URL này?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Alt của ảnh",
+      "why": "Không liên quan."
+    },
+    {
+      "id": "a",
+      "text": "Route",
+      "why": "Controller tạo scope cho truy vấn."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Controller tạo scope cho truy vấn."
+}

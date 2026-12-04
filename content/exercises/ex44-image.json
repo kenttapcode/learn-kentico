@@ -1,0 +1,19 @@
+{
+  "id": "ex44-image",
+  "lessonId": "d44",
+  "title": "Cho phép Hero không ảnh",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Chỉ render img với local path hợp lệ.",
+  "input": "Hero A null, Hero B có ảnh.",
+  "expected": "A không có img. B có img và ALT.",
+  "acceptance": [
+    "GET asset ảnh trả 200."
+  ],
+  "hint": "Dùng WidgetRules.LocalTarget.",
+  "solution": "@if (WidgetRules.LocalTarget(Model.Image) is { } image) { <img src=\"@image\" alt=\"@Model.Alt\" /> }",
+  "explanation": "Không sinh request tới nguồn rỗng.",
+  "commonMistakes": [
+    "Gán src mặc định rỗng."
+  ]
+}

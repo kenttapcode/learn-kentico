@@ -1,0 +1,21 @@
+{
+  "id": "q46-item-1",
+  "kind": "single",
+  "prompt": "Một section có thể có mấy zone?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Chỉ một",
+      "why": "Hai cột thường có hai zone."
+    },
+    {
+      "id": "a",
+      "text": "Một hoặc nhiều",
+      "why": "Section quyết định bố cục."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Section quyết định bố cục."
+}

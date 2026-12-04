@@ -1,0 +1,21 @@
+{
+  "id": "q44-item-5",
+  "kind": "single",
+  "prompt": "Bằng chứng save/reload lấy ở đâu?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Output build DLL",
+      "why": "Compile chưa chứng minh thao tác UI."
+    },
+    {
+      "id": "a",
+      "text": "Editor trên sandbox",
+      "why": "Cần hành vi persistence của Kentico."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Cần hành vi persistence của Kentico."
+}

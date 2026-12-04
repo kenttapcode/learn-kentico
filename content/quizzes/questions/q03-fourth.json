@@ -1,0 +1,21 @@
+{
+  "id": "q03-fourth",
+  "kind": "single",
+  "prompt": "Khi nào nên catch KeyNotFoundException?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Khi caller có phản hồi cho ID thiếu",
+      "why": "Caller có thể hiển thị MISSING rồi tiếp tục."
+    },
+    {
+      "id": "b",
+      "text": "Cho mọi lỗi parse",
+      "why": "Lỗi parse có kiểu khác."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Caller có thể hiển thị MISSING rồi tiếp tục."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "demo-d54",
+  "path": "samples/m08/solution/Site/Program.cs",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "dotnet publish m08/solution/Site -c Release -o ./fixture-release",
+  "expected": "Artifact fixture gồm ReleaseSite và assets BuilderWeb.",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Setting up continuous integration",
+      "url": "https://docs.kentico.com/13/developing-websites/setting-up-continuous-integration",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

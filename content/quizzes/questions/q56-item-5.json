@@ -1,0 +1,21 @@
+{
+  "id": "q56-item-5",
+  "kind": "single",
+  "prompt": "Thay đổi page type/thông tin content phân loại thế nào?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Đẩy cùng file Razor vào mọi kênh",
+      "why": "Trộn artifact và dữ liệu."
+    },
+    {
+      "id": "a",
+      "text": "Xem phạm vi CI và staging của từng item",
+      "why": "Có goals và thủ tục riêng."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Có goals và thủ tục riêng."
+}

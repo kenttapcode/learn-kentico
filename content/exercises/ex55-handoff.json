@@ -1,0 +1,19 @@
+{
+  "id": "ex55-handoff",
+  "lessonId": "d55",
+  "title": "Viết phiếu bàn giao ngắn",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Ghi lệnh, môi trường, output và trạng thái sandbox.",
+  "input": "Unit/HTTP fixture và bridge CMS.",
+  "expected": "Ba mức có bằng chứng riêng.",
+  "acceptance": [
+    "Có test ID và người có thể lặp lại."
+  ],
+  "hint": "Dùng checklist KX13-P8.",
+  "solution": "Build bridge 13.0.219. Fixture test: pass cùng ID quan sát. PB-02: not-run; cần editor có quyền lưu và reload.",
+  "explanation": "Người nhận biết chính xác bước cần làm lại.",
+  "commonMistakes": [
+    "Ghi tất cả pass dù chỉ chạy fixture."
+  ]
+}

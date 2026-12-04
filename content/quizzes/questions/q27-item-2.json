@@ -1,0 +1,21 @@
+{
+  "id": "q27-item-2",
+  "kind": "single",
+  "prompt": "POST thiếu token đi tới action không?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Tự được thêm token ở server",
+      "why": "Server kiểm token nhận được."
+    },
+    {
+      "id": "a",
+      "text": "Bị từ chối trước action ghi",
+      "why": "Filter xác minh token."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Filter xác minh token."
+}

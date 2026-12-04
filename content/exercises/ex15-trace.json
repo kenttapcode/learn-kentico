@@ -1,0 +1,19 @@
+{
+  "id": "ex15-trace",
+  "lessonId": "d15",
+  "title": "Ghi transcript từ request đến response",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Mở GET /, tìm bốn dòng log cùng TraceId rồi đánh dấu chỗ response bắt đầu có HTML.",
+  "input": "Môi trường Development và một lần mở Home.",
+  "expected": "1 request → 2 Index → 3 Razor → 4 response 200.",
+  "acceptance": [
+    "Giải thích được mốc 3 xảy ra sau khi action trả ViewResult."
+  ],
+  "hint": "Lọc log theo một TraceId để bỏ qua request favicon.",
+  "solution": "Đặt breakpoint ở return View(cards) rồi Continue. Breakpoint ở Index.cshtml dừng sau đó với Model đã có card. Đối chiếu Response trong Network.",
+  "explanation": "Quá trình thực thi ViewResult diễn ra sau action.",
+  "commonMistakes": [
+    "Nhìn DOM cuối mà bỏ qua Response thì chưa xác định HTML đến từ đâu."
+  ]
+}

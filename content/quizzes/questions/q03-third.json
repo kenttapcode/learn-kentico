@@ -1,0 +1,21 @@
+{
+  "id": "q03-third",
+  "kind": "single",
+  "prompt": "Cần bỏ qua lệnh sai và nhận lệnh tiếp theo trong vòng lặp. Chọn gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "break",
+      "why": "break kết thúc vòng lặp."
+    },
+    {
+      "id": "a",
+      "text": "continue",
+      "why": "Lệnh chuyển sang lượt kế tiếp."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Lệnh chuyển sang lượt kế tiếp."
+}

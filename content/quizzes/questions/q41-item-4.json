@@ -1,0 +1,21 @@
+{
+  "id": "q41-item-4",
+  "kind": "single",
+  "prompt": "Bạn cần gì để chứng minh dummy key hoạt động?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Chạy unit fixture",
+      "why": "Fixture không có dummy key CMS."
+    },
+    {
+      "id": "a",
+      "text": "Publish trên CMS và xem lần đọc sau",
+      "why": "Đó là hành vi platform."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Đó là hành vi platform."
+}

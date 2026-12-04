@@ -1,0 +1,29 @@
+{
+  "id": "m08",
+  "weekId": "w08",
+  "previousId": "m07",
+  "title": "Phát hành và bàn giao",
+  "requirements": [
+    "Dùng feature category, sửa related và lập kế hoạch phát hành."
+  ],
+  "stories": [
+    "Developer lần theo request, bảo vệ thay đổi bằng test và phân loại nội dung khi phát hành."
+  ],
+  "tasks": [
+    "Đo source cold/warm, chạy red/green, publish artifact fixture và làm final."
+  ],
+  "starter": "samples/m08/starter",
+  "guide": [
+    "Mở starter, test trên seed cố định, theo runbook. Ghi các thao tác CMS chưa có môi trường."
+  ],
+  "checklist": [
+    {
+      "id": "acceptance",
+      "criterion": "Có patch, log đỏ/xanh, hai quiz đúng scope, hai culture, runbook và rubric D56."
+    }
+  ],
+  "referenceSolution": "samples/m08/solution",
+  "evidence": [
+    "D56 HTTP/MSTest và artifact publish loopback. OPS-01–03, PERF-01 cần sandbox."
+  ]
+}

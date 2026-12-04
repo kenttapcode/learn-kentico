@@ -1,0 +1,21 @@
+{
+  "id": "q36-item-1",
+  "kind": "single",
+  "prompt": "Controller cần làm gì khi lookup fixture null?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Render title rỗng",
+      "why": "URL detail thiếu resource."
+    },
+    {
+      "id": "a",
+      "text": "Trả NotFound",
+      "why": "Không có trang ở scope đã chọn."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Không có trang ở scope đã chọn."
+}

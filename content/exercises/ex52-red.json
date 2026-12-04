@@ -1,0 +1,19 @@
+{
+  "id": "ex52-red",
+  "lessonId": "d52",
+  "title": "Tái hiện trong bản sao",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Tạm bỏ điều kiện loại ID ở RelatedAsync.",
+  "input": "ID 1, category web, limit 2.",
+  "expected": "Related thành 7,1 và test đỏ.",
+  "acceptance": [
+    "Assertion cần nêu 7,3."
+  ],
+  "hint": "Dùng bộ test đã có seed trùng title.",
+  "solution": "var rows = data.Articles.Where(article => article.Category == category); // Ticket cố ý tái hiện",
+  "explanation": "Một biến thể có lỗi giúp khẳng định test có lực.",
+  "commonMistakes": [
+    "Tạo lỗi ở route rồi coi đó là test related."
+  ]
+}

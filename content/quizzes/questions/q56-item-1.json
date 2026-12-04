@@ -1,0 +1,21 @@
+{
+  "id": "q56-item-1",
+  "kind": "single",
+  "prompt": "Một trace tốt cần gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Tên widget duy nhất",
+      "why": "Thiếu luồng xử lý."
+    },
+    {
+      "id": "a",
+      "text": "Đường file và dữ liệu qua từng lớp",
+      "why": "Reviewer tự lặp request."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Reviewer tự lặp request."
+}

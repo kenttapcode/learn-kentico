@@ -1,0 +1,21 @@
+{
+  "id": "q14-case-4",
+  "kind": "single",
+  "prompt": "Để thử nguồn rỗng, cần sửa gì?",
+  "choices": [
+    {
+      "id": "no",
+      "text": "Xóa toàn bộ seed dùng chung",
+      "why": "Điều đó làm các ca còn lại phụ thuộc thứ tự."
+    },
+    {
+      "id": "yes",
+      "text": "Truyền repo fake rỗng vào constructor",
+      "why": "Service tái dùng contract."
+    }
+  ],
+  "correctIds": [
+    "yes"
+  ],
+  "explanation": "Service tái dùng contract."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q27-item-5",
+  "kind": "single",
+  "prompt": "Lỗi Production gửi gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Status 500 và thông báo chung",
+      "why": "Chi tiết chẩn đoán thuộc log server."
+    },
+    {
+      "id": "b",
+      "text": "Stack trace .NET",
+      "why": "Chi tiết nội bộ không cần cho browser."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Chi tiết chẩn đoán thuộc log server."
+}

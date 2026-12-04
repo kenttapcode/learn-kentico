@@ -1,0 +1,21 @@
+{
+  "id": "q53-item-5",
+  "kind": "single",
+  "prompt": "Publish test invalidates ở đâu?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Đúng site/culture",
+      "why": "Giữ cache của culture khác."
+    },
+    {
+      "id": "b",
+      "text": "Toàn bộ browser",
+      "why": "Không cần tác động rộng."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Giữ cache của culture khác."
+}

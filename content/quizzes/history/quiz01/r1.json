@@ -1,0 +1,129 @@
+{
+  "quiz": {
+    "id": "quiz01",
+    "ownerDayId": "d01",
+    "scope": "lesson",
+    "title": "Tự kiểm · Từ project đến ứng dụng chạy được",
+    "revision": 1,
+    "questionIds": [
+      "q01-first",
+      "q01-second",
+      "q01-third",
+      "q01-fourth",
+      "q01-fifth"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q01-first",
+      "kind": "single",
+      "prompt": "Lệnh nào đọc SDK được chọn ở thư mục hiện tại?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "dotnet --list-runtimes",
+          "why": "Danh sách runtime có thể gồm nhiều phiên bản."
+        },
+        {
+          "id": "a",
+          "text": "dotnet --version",
+          "why": "SDK resolver xét global.json từ thư mục làm việc."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "SDK resolver xét global.json từ thư mục làm việc."
+    },
+    {
+      "id": "q01-second",
+      "kind": "output",
+      "prompt": "Sau khi sửa chuỗi trong source, chạy DLL cũ sẽ in gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Chuỗi ở lần build cuối",
+          "why": "DLL chứa mã đã biên dịch."
+        },
+        {
+          "id": "b",
+          "text": "Chuỗi vừa sửa",
+          "why": "Gọi DLL không đọc lại Program.cs."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "DLL chứa mã đã biên dịch."
+    },
+    {
+      "id": "q01-third",
+      "kind": "single",
+      "prompt": "net10.0 trong Lab.csproj mô tả gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Phiên bản đầy đủ của SDK",
+          "why": "SDK còn có feature band và patch."
+        },
+        {
+          "id": "a",
+          "text": "Target framework",
+          "why": "Compiler kiểm API theo target này."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Compiler kiểm API theo target này."
+    },
+    {
+      "id": "q01-fourth",
+      "kind": "single",
+      "prompt": "Xperience 13 administration dùng runtime nào?",
+      "choices": [
+        {
+          "id": "a",
+          "text": ".NET Framework",
+          "why": "Web Forms thuộc ứng dụng administration."
+        },
+        {
+          "id": "b",
+          "text": ".NET 10 của console lab",
+          "why": "Lab console là ứng dụng riêng."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Web Forms thuộc ứng dụng administration."
+    },
+    {
+      "id": "q01-fifth",
+      "kind": "multi",
+      "prompt": "Chọn hai vị trí kiểm khi chạy một project mới trên máy khác.",
+      "choices": [
+        {
+          "id": "c",
+          "text": "TargetFramework và runtime đã cài",
+          "why": "Hai thông tin này giúp xác định runtime có nạp được DLL."
+        },
+        {
+          "id": "a",
+          "text": "global.json và SDK được chọn",
+          "why": "Lệnh build cần SDK tương thích với thiết lập của repo."
+        },
+        {
+          "id": "b",
+          "text": "Đuôi .cs của file",
+          "why": "Đuôi file chưa xác định framework cần để chạy."
+        }
+      ],
+      "correctIds": [
+        "a",
+        "c"
+      ],
+      "explanation": "Lệnh build cần SDK tương thích với thiết lập của repo. Hai thông tin này giúp xác định runtime có nạp được DLL."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "quiz19",
+  "ownerDayId": "d19",
+  "scope": "lesson",
+  "title": "Tự kiểm · Layout và partial",
+  "revision": 1,
+  "questionIds": [
+    "q19-item-1",
+    "q19-item-2",
+    "q19-item-3",
+    "q19-item-4",
+    "q19-item-5"
+  ]
+}

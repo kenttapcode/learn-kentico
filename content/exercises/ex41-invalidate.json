@@ -1,0 +1,19 @@
+{
+  "id": "ex41-invalidate",
+  "lessonId": "d41",
+  "title": "Mô phỏng publish có chọn scope",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Làm nóng hai cache, mô phỏng publish ID 1 ở vi-VN rồi invalidation.",
+  "input": "Title mới ở vi-VN, en-US giữ cũ.",
+  "expected": "Sau invalidation vi-VN đổi, en-US giữ.",
+  "acceptance": [
+    "Chỉ entry đúng site/culture bị xóa."
+  ],
+  "hint": "SimulatePublish rồi cache.Invalidate(scope.Site, scope.Culture).",
+  "solution": "source.SimulatePublish(scope, row with { Title = \"Razor đã phát hành\" });\ncache.Invalidate(scope.Site, scope.Culture);",
+  "explanation": "Sự kiện fixture làm mới đúng phạm vi.",
+  "commonMistakes": [
+    "Coi fixture invalidation là bằng chứng dummy key đã được CMS phát."
+  ]
+}

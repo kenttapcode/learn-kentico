@@ -1,0 +1,21 @@
+{
+  "id": "q31-item-3",
+  "kind": "single",
+  "prompt": "Rank nên dùng kiểu gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Integer",
+      "why": "Sort trên giá trị số."
+    },
+    {
+      "id": "b",
+      "text": "Text",
+      "why": "Thứ tự từ điển có thể sai."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Sort trên giá trị số."
+}

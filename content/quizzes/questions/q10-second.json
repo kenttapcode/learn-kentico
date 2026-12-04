@@ -1,0 +1,21 @@
+{
+  "id": "q10-second",
+  "kind": "single",
+  "prompt": "ToList trên dãy object có tự clone từng Article?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Có",
+      "why": "Deep clone đòi code riêng."
+    },
+    {
+      "id": "a",
+      "text": "Không",
+      "why": "List mới giữ các tham chiếu được duyệt."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "List mới giữ các tham chiếu được duyệt."
+}

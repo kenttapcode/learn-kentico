@@ -1,0 +1,21 @@
+{
+  "id": "q40-item-3",
+  "kind": "single",
+  "prompt": "Related loại bài hiện tại bằng gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Title",
+      "why": "Sẽ loại nhầm bài trùng title."
+    },
+    {
+      "id": "a",
+      "text": "ID",
+      "why": "Khóa duy nhất."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Khóa duy nhất."
+}

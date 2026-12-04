@@ -1,0 +1,21 @@
+{
+  "id": "q04-third",
+  "kind": "single",
+  "prompt": "Cách giữ ID cố định sau new?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Property chỉ get nhận giá trị ở constructor",
+      "why": "Constructor được phép khởi tạo property này."
+    },
+    {
+      "id": "b",
+      "text": "Cho Id public set",
+      "why": "Caller có thể thay đổi sau khi tạo."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Constructor được phép khởi tạo property này."
+}

@@ -1,0 +1,87 @@
+@model LandingView
+<!doctype html>
+<html lang="@Model.Plan.Culture">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@Model.Plan.Title · Corporate Website</title>
+    <link rel="stylesheet" href="/_content/BuilderWeb/builder.css" />
+</head>
+<body>
+<main data-template="@Model.Plan.Template">
+    <nav aria-label="Template fixture">
+        <a asp-route="fixture-landing" asp-route-culture="@Model.Plan.Culture" asp-route-template="landing">Landing</a>
+        <a asp-route="fixture-landing" asp-route-culture="@Model.Plan.Culture" asp-route-template="content">Content</a>
+    </nav>
+    <h1>@Model.Plan.Title</h1>
+    @if (Model.CategoryFilter)
+    {
+        <form method="get" asp-route="fixture-landing" asp-route-culture="@Model.Plan.Culture" asp-route-template="@Model.Plan.Template" aria-label="Lọc bài trong fixture">
+            <label for="category">Chuyên mục</label>
+            <select id="category" name="category">
+                <option value="">Tất cả</option>
+                <option value="web" selected="@(Model.SelectedCategory == "web")">Web</option>
+                <option value="cms" selected="@(Model.SelectedCategory == "cms")">CMS</option>
+            </select>
+            <button type="submit">Lọc bài</button>
+        </form>
+    }
+    <div data-area="@Model.Plan.Main.Id">
+    @foreach (var section in Model.Plan.Main.Sections)
+    {
+        <section class="builder-section" aria-label="@(section.Id)" data-section="@(section.Id)">
+        @foreach (var zone in section.Zones)
+        {
+            <div class="builder-zone" data-zone="@zone.Id">
+            @foreach (var widget in zone.Widgets)
+            {
+                <div class="widget" data-widget="@widget.InstanceId">
+                @switch (widget)
+                {
+                    case Hero hero:
+                        <partial name="_Hero" model="hero" />
+                        break;
+                    case Faq faq:
+                        <partial name="_Faq" model="faq" />
+                        break;
+                    case Cta call:
+                        <partial name="_Cta" model="call" />
+                        break;
+                    case ImageText story:
+                        <partial name="_ImageText" model="story" />
+                        break;
+                    case Articles config:
+                        <partial name="_Articles" model="Model.Listings[config.InstanceId]" />
+                        break;
+                }
+                </div>
+            }
+            </div>
+        }
+        </section>
+    }
+    </div>
+    <section id="contact" class="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact Form · Fixture</h2>
+        <form method="post" asp-action="Contact" asp-route-culture="@Model.Plan.Culture" asp-route-template="@Model.Plan.Template">
+            <label asp-for="Contact.Email">Email giả</label>
+            <input asp-for="Contact.Email" />
+            <span asp-validation-for="Contact.Email"></span>
+            <label asp-for="Contact.Topic">Chủ đề</label>
+            <select asp-for="Contact.Topic">
+                <option value="">Chọn chủ đề</option>
+                @foreach (var topic in ContactTopics.Options)
+                {
+                    <option value="@topic">@topic</option>
+                }
+            </select>
+            <span asp-validation-for="Contact.Topic"></span>
+            <label asp-for="Contact.Message">Nội dung giả</label>
+            <textarea asp-for="Contact.Message"></textarea>
+            <span asp-validation-for="Contact.Message"></span>
+            <button type="submit">Gửi fixture</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

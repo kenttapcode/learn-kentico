@@ -1,0 +1,14 @@
+{
+  "id": "quiz43",
+  "ownerDayId": "d43",
+  "scope": "lesson",
+  "title": "Tự kiểm · Cấu trúc Page Builder",
+  "revision": 1,
+  "questionIds": [
+    "q43-item-1",
+    "q43-item-2",
+    "q43-item-3",
+    "q43-item-4",
+    "q43-item-5"
+  ]
+}

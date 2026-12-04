@@ -1,0 +1,21 @@
+{
+  "id": "q34-item-1",
+  "kind": "single",
+  "prompt": "Tệp dùng cho nhiều trang phù hợp ở đâu?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Attachment bắt buộc",
+      "why": "Attachment gắn với page."
+    },
+    {
+      "id": "a",
+      "text": "Media library",
+      "why": "Có thể dùng lại giữa các trang."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Có thể dùng lại giữa các trang."
+}

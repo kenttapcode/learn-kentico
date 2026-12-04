@@ -1,0 +1,21 @@
+{
+  "id": "q48-item-5",
+  "kind": "single",
+  "prompt": "Form Builder lưu thật kiểm nơi nào?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Chỉ trong console fixture",
+      "why": "Console không nhìn database Kentico."
+    },
+    {
+      "id": "a",
+      "text": "Administration sandbox",
+      "why": "Đối chiếu submission và quyền."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Đối chiếu submission và quyền."
+}

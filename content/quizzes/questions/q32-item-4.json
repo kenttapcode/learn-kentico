@@ -1,0 +1,21 @@
+{
+  "id": "q32-item-4",
+  "kind": "single",
+  "prompt": "Fixture ArticleVersion chứng minh gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Mapper hoạt động trên shape đã định",
+      "why": "Test không phụ thuộc CMS."
+    },
+    {
+      "id": "b",
+      "text": "Tool Kentico đã sinh class",
+      "why": "Cần thực hiện trên instance."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Test không phụ thuộc CMS."
+}

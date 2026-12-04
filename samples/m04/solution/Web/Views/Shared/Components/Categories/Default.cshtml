@@ -1,0 +1,10 @@
+@model CategoryCount[]
+<aside aria-label="Chuyên mục">
+    <h2>Chuyên mục</h2>
+    <ul>
+    @foreach (var item in Model)
+    {
+        <li>@item.Name (@item.PublicCount)</li>
+    }
+    </ul>
+</aside>

@@ -1,0 +1,129 @@
+{
+  "quiz": {
+    "id": "quiz11",
+    "ownerDayId": "d11",
+    "scope": "lesson",
+    "title": "Tự kiểm · Theo một yêu cầu hủy qua await",
+    "revision": 1,
+    "questionIds": [
+      "q11-first",
+      "q11-second",
+      "q11-third",
+      "q11-fourth",
+      "q11-fifth"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q11-first",
+      "kind": "single",
+      "prompt": "Ai có quyền gọi Cancel trong mô hình này?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Mọi nơi chỉ có CancellationToken",
+          "why": "Token cho đọc trạng thái và đăng ký."
+        },
+        {
+          "id": "a",
+          "text": "Caller giữ CancellationTokenSource",
+          "why": "Source điều khiển tín hiệu."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Source điều khiển tín hiệu."
+    },
+    {
+      "id": "q11-second",
+      "kind": "single",
+      "prompt": "Task<int> sau await cho gì khi thành công?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Giá trị int",
+          "why": "await lấy kết quả hoàn tất."
+        },
+        {
+          "id": "b",
+          "text": "Thread mới",
+          "why": "async không yêu cầu thêm thread."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "await lấy kết quả hoàn tất."
+    },
+    {
+      "id": "q11-third",
+      "kind": "bug",
+      "prompt": "Bỏ token trong Task.Delay có tác dụng gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Delay tự biết token của caller",
+          "why": "Token phải được truyền rõ."
+        },
+        {
+          "id": "a",
+          "text": "Delay có thể chờ hết hạn",
+          "why": "Delay chưa đăng ký hủy."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Delay chưa đăng ký hủy."
+    },
+    {
+      "id": "q11-fourth",
+      "kind": "single",
+      "prompt": "CancellationToken đã hủy có dùng lại cho request mới?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nên tạo source mới",
+          "why": "Trạng thái hủy không tự trở lại bình thường."
+        },
+        {
+          "id": "b",
+          "text": "Chờ một giây rồi tái sử dụng",
+          "why": "Thời gian không reset token."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Trạng thái hủy không tự trở lại bình thường."
+    },
+    {
+      "id": "q11-fifth",
+      "kind": "multi",
+      "prompt": "Chọn hai thay đổi giúp thao tác chờ kết thúc sớm.",
+      "choices": [
+        {
+          "id": "c",
+          "text": "Giữ token khi đi qua service đến repository",
+          "why": "Tầng chờ phải nhận cùng tín hiệu để phản ứng."
+        },
+        {
+          "id": "a",
+          "text": "Truyền token của caller vào Task.Delay",
+          "why": "Thao tác đợi đăng ký tín hiệu từ đúng source."
+        },
+        {
+          "id": "b",
+          "text": "Thay Task.Delay bằng Thread.Sleep",
+          "why": "Thread.Sleep chặn thread và không nhận token."
+        }
+      ],
+      "correctIds": [
+        "a",
+        "c"
+      ],
+      "explanation": "Thao tác đợi đăng ký tín hiệu từ đúng source. Tầng chờ phải nhận cùng tín hiệu để phản ứng."
+    }
+  ]
+}

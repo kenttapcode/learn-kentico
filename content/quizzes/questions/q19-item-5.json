@@ -1,0 +1,21 @@
+{
+  "id": "q19-item-5",
+  "kind": "single",
+  "prompt": "HTML Razor được tạo ở đâu trong lab?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Server",
+      "why": "MVC render view trước khi trả response."
+    },
+    {
+      "id": "b",
+      "text": "Trình duyệt tự biên dịch cshtml",
+      "why": "Browser nhận HTML."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "MVC render view trước khi trả response."
+}

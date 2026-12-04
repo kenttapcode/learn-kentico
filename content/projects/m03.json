@@ -1,0 +1,49 @@
+{
+  "id": "m03",
+  "weekId": "w03",
+  "previousId": "m02",
+  "title": "Website ASP.NET Core MVC",
+  "requirements": [
+    "Home, About, Listing và Detail mở từ URL trực tiếp.",
+    "Home giữ ArticleService và dữ liệu public từ M02.",
+    "Validation phía server, 404 và PRG có bằng chứng."
+  ],
+  "stories": [
+    "Visitor đọc bài public từ Home và từ link đã chia sẻ.",
+    "Editor thử sửa tên trong lab MVC cục bộ."
+  ],
+  "tasks": [
+    "Tạo MVC host, map endpoint, gọi ArticleService bằng DI.",
+    "Thêm action, route, filter, ViewModel, layout và partial.",
+    "Nghiệm thu form sai, redirect và khác biệt 404 routing/lookup."
+  ],
+  "guide": [
+    "Mở starter để kiểm trace D15 từ request tới Razor.",
+    "Tiếp tục D16–D20 trong cùng thư mục làm việc.",
+    "Chạy transcript của README và so reference ở D21."
+  ],
+  "checklist": [
+    {
+      "id": "home",
+      "criterion": "GET / render 1 Razor và 3 Routing, không có draft."
+    },
+    {
+      "id": "routes",
+      "criterion": "GET About, Listing, Detail hiện 200. ID sai dạng, thiếu hoặc draft trả 404."
+    },
+    {
+      "id": "render",
+      "criterion": "Layout dùng lại và listing rỗng giữ heading."
+    },
+    {
+      "id": "form",
+      "criterion": "POST sai giữ input và title cũ, POST đúng redirect tới GET."
+    }
+  ],
+  "evidence": [
+    "Transcript gồm bốn URL, log TraceId, status và redirect.",
+    "Test HTTP dùng seed M02 trong bộ nhớ."
+  ],
+  "starter": "samples/m03/starter",
+  "referenceSolution": "samples/m03/solution"
+}

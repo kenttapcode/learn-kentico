@@ -1,0 +1,21 @@
+{
+  "id": "q22-item-3",
+  "kind": "single",
+  "prompt": "CMS chỉ có draft. Đếm public mong đợi?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "1",
+      "why": "Đó là kết quả đếm toàn bộ."
+    },
+    {
+      "id": "a",
+      "text": "0",
+      "why": "Draft không khớp ON."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Draft không khớp ON."
+}

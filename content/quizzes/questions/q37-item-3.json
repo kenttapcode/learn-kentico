@@ -1,0 +1,21 @@
+{
+  "id": "q37-item-3",
+  "kind": "single",
+  "prompt": "Khi nào sort?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Trước paging",
+      "why": "Mỗi cửa sổ dựa trên cùng thứ tự."
+    },
+    {
+      "id": "b",
+      "text": "Sau khi lấy từng page",
+      "why": "Các trang dễ không phản ánh ưu tiên."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Mỗi cửa sổ dựa trên cùng thứ tự."
+}

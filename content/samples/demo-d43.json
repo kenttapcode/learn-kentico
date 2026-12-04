@@ -1,0 +1,25 @@
+{
+  "id": "demo-d43",
+  "path": "samples/m07/solution/Builder/LandingPlans.cs",
+  "region": "editable-area",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "GET /vi-VN/landing",
+  "expected": "corporate-main chứa hero/lead, information/actions và listing/main.",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Page Builder development",
+      "url": "https://docs.kentico.com/13/developing-websites/page-builder-development",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

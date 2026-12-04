@@ -1,0 +1,129 @@
+{
+  "quiz": {
+    "id": "quiz08",
+    "ownerDayId": "d08",
+    "scope": "lesson",
+    "title": "Tự kiểm · Truyền điều kiện lọc qua delegate",
+    "revision": 1,
+    "questionIds": [
+      "q08-first",
+      "q08-second",
+      "q08-third",
+      "q08-fourth",
+      "q08-fifth"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q08-first",
+      "kind": "single",
+      "prompt": "Func<Article,bool> nhận mấy đối số?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Một Article",
+          "why": "Kiểu cuối của Func là kiểu kết quả."
+        },
+        {
+          "id": "b",
+          "text": "Hai đối số",
+          "why": "bool là kiểu trả về."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Kiểu cuối của Func là kiểu kết quả."
+    },
+    {
+      "id": "q08-second",
+      "kind": "output",
+      "prompt": "a => a.Id == 3 áp dụng lên ID 2 trả gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "2",
+          "why": "Lambda trả bool."
+        },
+        {
+          "id": "a",
+          "text": "false",
+          "why": "So sánh 2 với 3 sai."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "So sánh 2 với 3 sai."
+    },
+    {
+      "id": "q08-third",
+      "kind": "single",
+      "prompt": "Tham số đầu của extension kiểu cổ điển có từ khóa gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "this",
+          "why": "Nó là đối tượng đứng trước dấu chấm."
+        },
+        {
+          "id": "b",
+          "text": "out",
+          "why": "out dành cho tham số xuất."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Nó là đối tượng đứng trước dấu chấm."
+    },
+    {
+      "id": "q08-fourth",
+      "kind": "single",
+      "prompt": "Khi nào thân predicate chạy?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Ngay khi viết biểu thức lambda",
+          "why": "Khai báo không đưa một Article vào hàm."
+        },
+        {
+          "id": "a",
+          "text": "Khi caller hoặc vòng duyệt gọi nó",
+          "why": "Tạo delegate chỉ chuẩn bị hành vi."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Tạo delegate chỉ chuẩn bị hành vi."
+    },
+    {
+      "id": "q08-fifth",
+      "kind": "multi",
+      "prompt": "Chọn hai điều đúng về extension Keep đang viết.",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Caller phải sửa vòng foreach mỗi lần đổi predicate",
+          "why": "Method giữ nguyên khi nhận một callback mới."
+        },
+        {
+          "id": "a",
+          "text": "Điều kiện được gọi với từng Article",
+          "why": "Vòng foreach truyền phần tử hiện tại vào delegate."
+        },
+        {
+          "id": "c",
+          "text": "Có thể gọi dưới dạng Filters.Keep(rows, test)",
+          "why": "Cú pháp kiểu extension cũng có dạng gọi static tương ứng."
+        }
+      ],
+      "correctIds": [
+        "a",
+        "c"
+      ],
+      "explanation": "Vòng foreach truyền phần tử hiện tại vào delegate. Cú pháp kiểu extension cũng có dạng gọi static tương ứng."
+    }
+  ]
+}

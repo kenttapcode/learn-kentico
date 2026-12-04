@@ -1,0 +1,21 @@
+{
+  "id": "q07-case-1",
+  "kind": "single",
+  "prompt": "Sau add 4, add 4, edit 4 trên seed 3 bài, có bao nhiêu bản ghi?",
+  "choices": [
+    {
+      "id": "yes",
+      "text": "4",
+      "why": "Chỉ lần tạo đầu làm tăng Count."
+    },
+    {
+      "id": "no",
+      "text": "6",
+      "why": "Edit và lần tạo trùng không thêm bài."
+    }
+  ],
+  "correctIds": [
+    "yes"
+  ],
+  "explanation": "Chỉ lần tạo đầu làm tăng Count."
+}

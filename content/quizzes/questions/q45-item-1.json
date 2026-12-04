@@ -1,0 +1,21 @@
+{
+  "id": "q45-item-1",
+  "kind": "single",
+  "prompt": "Editor chọn page qua selector luôn lưu URL hiển thị?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Tùy contract selector",
+      "why": "Có thể lưu tham chiếu cần resolve."
+    },
+    {
+      "id": "b",
+      "text": "Luôn là URL tuyệt đối",
+      "why": "Editor widget có nhiều kiểu selector."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Có thể lưu tham chiếu cần resolve."
+}

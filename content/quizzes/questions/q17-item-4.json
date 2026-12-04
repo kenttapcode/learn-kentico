@@ -1,0 +1,21 @@
+{
+  "id": "q17-item-4",
+  "kind": "single",
+  "prompt": "Đổi prefix một nơi. Link nào theo prefix mới?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Chuỗi /articles/3",
+      "why": "Chuỗi literal vẫn giữ prefix cũ."
+    },
+    {
+      "id": "a",
+      "text": "Link sinh theo route name",
+      "why": "Template mới được dùng khi generate URL."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Template mới được dùng khi generate URL."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ex06-find",
+  "lessonId": "d06",
+  "title": "Tra cứu có kết quả dự phòng",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Viết lookup trên IReadOnlyDictionary, trả MISSING khi khóa vắng. Sửa phần find trong Practice.cs.",
+  "input": "Kho {1: Razor}, tìm 1 và 9",
+  "expected": "Razor, MISSING",
+  "acceptance": [
+    "Khóa vắng được xử lý và Count không đổi.",
+    "Chạy dotnet run -- find và nhận PASS."
+  ],
+  "hint": "TryGetValue cấp cả cờ tìm thấy và giá trị.",
+  "solution": "public static class Search\n{\n    public static string Title(IReadOnlyDictionary<int,string> rows, int id) =>\n        rows.TryGetValue(id, out var title) ? title : \"MISSING\";\n}",
+  "explanation": "Interface chỉ đọc giữ phần tìm kiếm tách khỏi phần sửa.",
+  "commonMistakes": [
+    "Đọc rows[id] trước khi kiểm có thể ném lỗi."
+  ]
+}

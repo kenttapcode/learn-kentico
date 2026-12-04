@@ -1,0 +1,49 @@
+{
+  "id": "demo-d36",
+  "path": "samples/m05/kentico/KenticoContentExamples.cs",
+  "region": "kentico-page-context",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [
+    {
+      "name": "Kentico.Xperience.AspNetCore.WebApp",
+      "version": "13.0.219"
+    },
+    {
+      "name": "System.Security.Cryptography.Pkcs",
+      "version": "10.0.13"
+    }
+  ],
+  "command": "dotnet build m05/kentico/KenticoBridge.csproj",
+  "expected": "Build context và URL API. Fixture /en-US/articles/razor trả Razor guide.",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    },
+    {
+      "kind": "build",
+      "status": "pass",
+      "date": "2026-12-04",
+      "target": "net10.0 · WebApp 13.0.219",
+      "detail": "KenticoBridge đã biên dịch với package đã pin."
+    },
+    {
+      "kind": "instance",
+      "status": "not-run",
+      "date": "2026-12-04",
+      "detail": "Chờ sandbox và quyền truy cập theo CMS-01."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Setting up content tree-based routing",
+      "url": "https://docs.kentico.com/13/developing-websites/implementing-routing/content-tree-based-routing/setting-up-content-tree-based-routing",
+      "checkedOn": "2026-12-04"
+    }
+  ],
+  "track": "kx13-core",
+  "version": "Xperience 13 Refresh 14 · hotfix 13.0.219"
+}

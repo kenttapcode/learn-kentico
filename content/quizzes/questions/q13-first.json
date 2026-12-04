@@ -1,0 +1,21 @@
+{
+  "id": "q13-first",
+  "kind": "single",
+  "prompt": "Build nhiều project bằng tệp nào?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Program.cs",
+      "why": "Tệp này là source của một project."
+    },
+    {
+      "id": "a",
+      "text": "Corporate.slnx",
+      "why": "Solution nhóm project cần build."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Solution nhóm project cần build."
+}

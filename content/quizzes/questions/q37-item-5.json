@@ -1,0 +1,21 @@
+{
+  "id": "q37-item-5",
+  "kind": "single",
+  "prompt": "Fixture có đo SQL CMS không?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Không",
+      "why": "Kết quả lấy từ mảng."
+    },
+    {
+      "id": "b",
+      "text": "Có nếu cùng ID",
+      "why": "Giống output không chứng minh chi phí truy vấn."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Kết quả lấy từ mảng."
+}

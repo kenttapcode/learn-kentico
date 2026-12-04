@@ -1,0 +1,14 @@
+{
+  "id": "quiz01",
+  "ownerDayId": "d01",
+  "scope": "lesson",
+  "title": "Tự kiểm · Từ project đến ứng dụng chạy được",
+  "revision": 1,
+  "questionIds": [
+    "q01-first",
+    "q01-second",
+    "q01-third",
+    "q01-fourth",
+    "q01-fifth"
+  ]
+}

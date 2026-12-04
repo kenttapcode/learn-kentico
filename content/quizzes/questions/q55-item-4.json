@@ -1,0 +1,21 @@
+{
+  "id": "q55-item-4",
+  "kind": "single",
+  "prompt": "Quiz D55 và tuần 8 khác ở đâu?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Gộp chung một attempt",
+      "why": "Mất điểm riêng."
+    },
+    {
+      "id": "a",
+      "text": "ID khác, history độc lập",
+      "why": "Mỗi scope giữ lần nộp."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Mỗi scope giữ lần nộp."
+}

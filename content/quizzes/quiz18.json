@@ -1,0 +1,14 @@
+{
+  "id": "quiz18",
+  "ownerDayId": "d18",
+  "scope": "lesson",
+  "title": "Tự kiểm · Binding và ViewModel",
+  "revision": 1,
+  "questionIds": [
+    "q18-item-1",
+    "q18-item-2",
+    "q18-item-3",
+    "q18-item-4",
+    "q18-item-5"
+  ]
+}

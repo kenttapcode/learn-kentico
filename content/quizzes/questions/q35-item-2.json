@@ -1,0 +1,21 @@
+{
+  "id": "q35-item-2",
+  "kind": "single",
+  "prompt": "Ca thiếu license ghi mức gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Build pass thay thế",
+      "why": "Hai mức bằng chứng khác nhau."
+    },
+    {
+      "id": "a",
+      "text": "Instance not-run",
+      "why": "Nêu điều kiện chạy lại."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Nêu điều kiện chạy lại."
+}

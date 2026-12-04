@@ -1,0 +1,19 @@
+{
+  "id": "ex43-tree",
+  "lessonId": "d43",
+  "title": "Vẽ cây có chú thích",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Từ DOM và code, ghi quan hệ của Hero A và CTA.",
+  "input": "/vi-VN/landing.",
+  "expected": "hero/lead/hero-a và information/actions/cta-contact.",
+  "acceptance": [
+    "Phân biệt area với zone."
+  ],
+  "hint": "Tìm data-area và đi lần xuống.",
+  "solution": "Landing → corporate-main → hero → lead → hero-a. Landing → corporate-main → information → actions → cta-contact.",
+  "explanation": "Zone chứa widget, còn area chứa section.",
+  "commonMistakes": [
+    "Đặt widget trực tiếp ngang cấp area."
+  ]
+}

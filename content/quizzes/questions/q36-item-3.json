@@ -1,0 +1,21 @@
+{
+  "id": "q36-item-3",
+  "kind": "single",
+  "prompt": "Custom route cần gì nếu tính năng cần page context?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Chỉ đặt CSS class",
+      "why": "CSS ngoài luồng."
+    },
+    {
+      "id": "a",
+      "text": "Xác định page và initialize context",
+      "why": "Tích hợp phải biết page hiện tại."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Tích hợp phải biết page hiện tại."
+}

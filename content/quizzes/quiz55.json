@@ -1,0 +1,14 @@
+{
+  "id": "quiz55",
+  "ownerDayId": "d55",
+  "scope": "lesson",
+  "title": "Tự kiểm · Review và bàn giao",
+  "revision": 1,
+  "questionIds": [
+    "q55-item-1",
+    "q55-item-2",
+    "q55-item-3",
+    "q55-item-4",
+    "q55-item-5"
+  ]
+}

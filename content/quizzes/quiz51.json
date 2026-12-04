@@ -1,0 +1,14 @@
+{
+  "id": "quiz51",
+  "ownerDayId": "d51",
+  "scope": "lesson",
+  "title": "Tự kiểm · Category cho widget",
+  "revision": 1,
+  "questionIds": [
+    "q51-item-1",
+    "q51-item-2",
+    "q51-item-3",
+    "q51-item-4",
+    "q51-item-5"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "quiz07",
+  "ownerDayId": "d07",
+  "scope": "week",
+  "title": "Đánh giá tuần 1 · Console Article Manager",
+  "revision": 1,
+  "questionIds": [
+    "q07-case-1",
+    "q07-case-2",
+    "q07-case-3",
+    "q07-case-4",
+    "q07-case-5"
+  ]
+}

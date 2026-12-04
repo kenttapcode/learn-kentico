@@ -1,0 +1,19 @@
+{
+  "id": "ex51-default",
+  "lessonId": "d51",
+  "title": "Bảo vệ giá trị trống",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "So baseline với M08 khi category rỗng.",
+  "input": "Hai lần cùng seed và vi-VN.",
+  "expected": "ID 7,1 như M07.",
+  "acceptance": [
+    "M08/CMS khác baseline, M08/trống giống."
+  ],
+  "hint": "Dùng test baseline sequence.",
+  "solution": "CollectionAssert.AreEqual(Ids(original), Ids(await after.LoadAsync(\"vi-VN\", config with { Category = \"\" }, default)));",
+  "explanation": "Bài trống giữ tương thích.",
+  "commonMistakes": [
+    "Coi chuỗi rỗng là một category thật."
+  ]
+}

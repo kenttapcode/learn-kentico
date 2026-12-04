@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz18",
+    "ownerDayId": "d18",
+    "scope": "lesson",
+    "title": "Tự kiểm · Binding và ViewModel",
+    "revision": 1,
+    "questionIds": [
+      "q18-item-1",
+      "q18-item-2",
+      "q18-item-3",
+      "q18-item-4",
+      "q18-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q18-item-1",
+      "kind": "single",
+      "prompt": "q và page đến từ đâu?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "CSS selector",
+          "why": "Selector không liên quan HTTP binding."
+        },
+        {
+          "id": "a",
+          "text": "Query string",
+          "why": "FromQuery chỉ rõ nguồn."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "FromQuery chỉ rõ nguồn."
+    },
+    {
+      "id": "q18-item-2",
+      "kind": "single",
+      "prompt": "page=abc khiến ModelState thế nào?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Invalid",
+          "why": "Binder không chuyển được sang int."
+        },
+        {
+          "id": "b",
+          "text": "Valid",
+          "why": "Giá trị string không đáp ứng kiểu."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Binder không chuyển được sang int."
+    },
+    {
+      "id": "q18-item-3",
+      "kind": "single",
+      "prompt": "Đặt filter ở đâu?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Vòng lặp Razor gọi repo",
+          "why": "Trộn render với data access."
+        },
+        {
+          "id": "a",
+          "text": "Service/controller chuẩn bị model",
+          "why": "View đọc dữ liệu đã chuẩn bị."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "View đọc dữ liệu đã chuẩn bị."
+    },
+    {
+      "id": "q18-item-4",
+      "kind": "single",
+      "prompt": "DTO ArticleCard có nhiệm vụ gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Chuyển các field cần thiết",
+          "why": "ID và title đủ cho card."
+        },
+        {
+          "id": "b",
+          "text": "Quản lý session",
+          "why": "DTO là cấu trúc dữ liệu."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "ID và title đủ cho card."
+    },
+    {
+      "id": "q18-item-5",
+      "kind": "single",
+      "prompt": "page mặc định trong lab là bao nhiêu?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "0",
+          "why": "Theo quy ước paging bắt đầu từ 1."
+        },
+        {
+          "id": "a",
+          "text": "1",
+          "why": "Property khởi tạo giá trị 1."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Property khởi tạo giá trị 1."
+    }
+  ]
+}

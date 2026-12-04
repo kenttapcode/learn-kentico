@@ -1,0 +1,20 @@
+{
+  "id": "ex03-dispatch",
+  "lessonId": "d03",
+  "title": "Phân loại lệnh",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Viết Dispatch cho list, quit và lệnh lạ. Chấp nhận khoảng trắng và chữ hoa. Sửa phần dispatch trong Practice.cs.",
+  "input": "\" oops \", \"LIST\", \"quit\"",
+  "expected": "UNKNOWN, LIST, QUIT",
+  "acceptance": [
+    "Lệnh lạ vẫn cho phép gọi Dispatch với lệnh kế.",
+    "Chạy dotnet run -- dispatch và nhận PASS."
+  ],
+  "hint": "Trim rồi dùng ToLowerInvariant trước switch.",
+  "solution": "public static class Menu\n{\n    public static string Dispatch(string command) => command.Trim().ToLowerInvariant() switch\n    {\n        \"list\" => \"LIST\",\n        \"quit\" => \"QUIT\",\n        _ => \"UNKNOWN\"\n    };\n}",
+  "explanation": "Mỗi lệnh tạo một phản hồi độc lập, nên dễ kiểm từ console lẫn test.",
+  "commonMistakes": [
+    "So sánh trước Trim làm sai lệnh nhập có dấu cách."
+  ]
+}

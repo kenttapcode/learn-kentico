@@ -1,0 +1,21 @@
+{
+  "id": "q49-item-3",
+  "kind": "single",
+  "prompt": "Test fixture nào xác nhận draft?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Danh sách công khai vắng ID 2",
+      "why": "Dữ liệu mô phỏng có draft riêng."
+    },
+    {
+      "id": "b",
+      "text": "Build assembly",
+      "why": "Không chạy kết quả."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Dữ liệu mô phỏng có draft riêng."
+}

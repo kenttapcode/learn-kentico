@@ -1,0 +1,21 @@
+{
+  "id": "q28-item-3",
+  "kind": "single",
+  "prompt": "Đo được bền vững bằng cách nào?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Giữ tab chưa reload",
+      "why": "Nội dung cũ có thể ở DOM."
+    },
+    {
+      "id": "a",
+      "text": "Restart web và đọc cùng draft",
+      "why": "Process mới nhìn dữ liệu DB đã lưu."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Process mới nhìn dữ liệu DB đã lưu."
+}

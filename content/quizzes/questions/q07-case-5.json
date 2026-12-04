@@ -1,0 +1,21 @@
+{
+  "id": "q07-case-5",
+  "kind": "single",
+  "prompt": "Điểm nào bảo vệ title khi có thêm caller mới?",
+  "choices": [
+    {
+      "id": "yes",
+      "text": "Article.Rename và constructor",
+      "why": "Mọi caller đi qua quy tắc domain."
+    },
+    {
+      "id": "no",
+      "text": "Riêng formatter",
+      "why": "Formatter chỉ đọc trạng thái."
+    }
+  ],
+  "correctIds": [
+    "yes"
+  ],
+  "explanation": "Mọi caller đi qua quy tắc domain."
+}

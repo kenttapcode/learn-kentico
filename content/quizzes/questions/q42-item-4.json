@@ -1,0 +1,21 @@
+{
+  "id": "q42-item-4",
+  "kind": "single",
+  "prompt": "Từ unit test có chứng minh preview editor CMS không?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Không",
+      "why": "Cần tài khoản và request thật."
+    },
+    {
+      "id": "b",
+      "text": "Có nếu fixture giống",
+      "why": "Fixture chỉ mô phỏng logic."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Cần tài khoản và request thật."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ex34-missing-media",
+  "lessonId": "d34",
+  "title": "Kiểm fallback cho ảnh trống",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Cho MediaUrl là whitespace và map Article.",
+  "input": "Title Razor không có ảnh.",
+  "expected": "MediaUrl null, detail vẫn hiện title.",
+  "acceptance": [
+    "Razor đi vào nhánh thông báo ảnh thiếu."
+  ],
+  "hint": "String.IsNullOrWhiteSpace ở mapper.",
+  "solution": "string? media = string.IsNullOrWhiteSpace(article.MediaUrl) ? null : article.MediaUrl;",
+  "explanation": "Biểu diễn thiếu ảnh bằng null giúp test nhánh render.",
+  "commonMistakes": [
+    "Render img với src rỗng."
+  ]
+}

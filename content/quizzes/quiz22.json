@@ -1,0 +1,14 @@
+{
+  "id": "quiz22",
+  "ownerDayId": "d22",
+  "scope": "lesson",
+  "title": "Tự kiểm · JOIN và COUNT",
+  "revision": 1,
+  "questionIds": [
+    "q22-item-1",
+    "q22-item-2",
+    "q22-item-3",
+    "q22-item-4",
+    "q22-item-5"
+  ]
+}

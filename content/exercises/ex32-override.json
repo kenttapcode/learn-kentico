@@ -1,0 +1,19 @@
+{
+  "id": "ex32-override",
+  "lessonId": "d32",
+  "title": "Ưu tiên metadata do editor nhập",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Giữ một SEO title riêng cho ID 3.",
+  "input": "Title Routing, SEO Routing và MVC.",
+  "expected": "Heading Routing và metadata Routing và MVC.",
+  "acceptance": [
+    "So hai field riêng trong DTO."
+  ],
+  "hint": "Fallback chỉ chạy cho null hoặc whitespace.",
+  "solution": "var mapped = ArticleMapper.ToDetail(row, node.Path);\n// Assert mapped.Title và mapped.SeoTitle theo input.",
+  "explanation": "Title hiển thị và title metadata có trách nhiệm riêng.",
+  "commonMistakes": [
+    "Ghi đè SEO title bằng title mọi lần."
+  ]
+}

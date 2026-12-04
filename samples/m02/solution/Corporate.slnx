@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Domain/Domain.csproj" />
+  <Project Path="Services/Services.csproj" />
+  <Project Path="Cli/Cli.csproj" />
+  <Project Path="Checks/Checks.csproj" />
+</Solution>

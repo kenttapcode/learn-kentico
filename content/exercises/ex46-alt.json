@@ -1,0 +1,19 @@
+{
+  "id": "ex46-alt",
+  "lessonId": "d46",
+  "title": "Kiểm Image and Text",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Render hình với ALT có nghĩa hoặc bỏ img khi không có đường dẫn.",
+  "input": "Asset layout.png, alt mô tả sơ đồ.",
+  "expected": "Có img và alt ở case có ảnh.",
+  "acceptance": [
+    "Text vẫn hiển thị ở case thiếu ảnh."
+  ],
+  "hint": "Đọc partial _ImageText và WidgetRules.",
+  "solution": "<img src=\"@image\" alt=\"@Model.Alt\" />",
+  "explanation": "ALT lấy từ ngữ cảnh của widget.",
+  "commonMistakes": [
+    "Dùng tên file làm ALT mọi lần."
+  ]
+}

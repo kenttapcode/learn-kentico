@@ -1,0 +1,20 @@
+{
+  "id": "ex10-freeze",
+  "lessonId": "d10",
+  "title": "Chốt danh sách ID public",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Trả snapshot ID của bài public theo thứ tự đang duyệt. Thử thêm bài sau khi gọi method. Sửa phần freeze trong Practice.cs.",
+  "input": "3 public, 2 draft, sau đó thêm 4 public",
+  "expected": "Snapshot vẫn chỉ có ID 3",
+  "acceptance": [
+    "Việc thêm bản ghi vào nguồn sau khi gọi không đổi snapshot.",
+    "Chạy dotnet run -- freeze và nhận PASS."
+  ],
+  "hint": "Select ID trước khi gọi ToArray.",
+  "solution": "public static class Snapshot\n{\n    public static int[] PublicIds(IEnumerable<Article> rows) => rows.Where(a=>a.Published).Select(a=>a.Id).ToArray();\n}",
+  "explanation": "Mảng chứa các int đã lấy ở thời điểm gọi.",
+  "commonMistakes": [
+    "Trả toàn bộ ID trước khi lọc để lọt draft."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q40-item-2",
+  "kind": "single",
+  "prompt": "Total tính lúc nào?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Sau filter trước paging",
+      "why": "Total mô tả toàn bộ tập kết quả."
+    },
+    {
+      "id": "b",
+      "text": "Sau Take",
+      "why": "Số hàng trang không cho biết còn trang."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Total mô tả toàn bộ tập kết quả."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q45-item-3",
+  "kind": "single",
+  "prompt": "CTA thiếu đích nên xử lý?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Bỏ link",
+      "why": "Không có đích hợp lệ."
+    },
+    {
+      "id": "b",
+      "text": "href=\"#\" mọi lúc",
+      "why": "Sinh vùng tương tác lỗi."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Không có đích hợp lệ."
+}

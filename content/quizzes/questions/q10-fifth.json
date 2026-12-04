@@ -1,0 +1,21 @@
+{
+  "id": "q10-fifth",
+  "kind": "single",
+  "prompt": "Hai record hòa Rank, làm sao có thứ tự xác định?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "ThenBy theo ID duy nhất",
+      "why": "Khóa phụ phá hòa."
+    },
+    {
+      "id": "b",
+      "text": "Bỏ mọi sort trước Take",
+      "why": "Nguồn có thể trả thứ tự khác."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Khóa phụ phá hòa."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q05-fourth",
+  "kind": "single",
+  "prompt": "Khi muốn hoán đổi prefix độc lập nên truyền gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Đối tượng cung cấp prefix",
+      "why": "Composition cho phép cấu hình độc lập."
+    },
+    {
+      "id": "b",
+      "text": "ID của Article thay cho prefix",
+      "why": "ID thuộc dữ liệu bài viết."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Composition cho phép cấu hình độc lập."
+}

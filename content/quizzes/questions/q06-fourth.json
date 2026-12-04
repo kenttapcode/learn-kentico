@@ -1,0 +1,21 @@
+{
+  "id": "q06-fourth",
+  "kind": "single",
+  "prompt": "Tại sao chọn Dictionary<int,Article>?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Dictionary tự giữ thứ tự theo title",
+      "why": "Cần sắp xếp theo yêu cầu hiển thị."
+    },
+    {
+      "id": "a",
+      "text": "ID duy nhất dùng làm khóa",
+      "why": "Có thể tìm bài bằng ID."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Có thể tìm bài bằng ID."
+}

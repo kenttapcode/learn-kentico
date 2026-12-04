@@ -1,0 +1,21 @@
+{
+  "id": "q21-item-5",
+  "kind": "single",
+  "prompt": "Làm sao chứng minh refresh không ghi?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Network chỉ có GET sau redirect",
+      "why": "Quan sát HTTP method thực tế."
+    },
+    {
+      "id": "b",
+      "text": "Chỉ xem title cuối",
+      "why": "Hai lần POST có thể cùng cho một title."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Quan sát HTTP method thực tế."
+}

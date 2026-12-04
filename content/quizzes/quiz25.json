@@ -1,0 +1,14 @@
+{
+  "id": "quiz25",
+  "ownerDayId": "d25",
+  "scope": "lesson",
+  "title": "Tự kiểm · Pipeline và logging",
+  "revision": 1,
+  "questionIds": [
+    "q25-item-1",
+    "q25-item-2",
+    "q25-item-3",
+    "q25-item-4",
+    "q25-item-5"
+  ]
+}

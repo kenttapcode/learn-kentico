@@ -1,0 +1,120 @@
+{
+  "id": "kx13-runtime",
+  "topic": "Product, runtime, package và hotfix",
+  "variants": [
+    {
+      "track": "k12-mvc5",
+      "runtime": ".NET Framework · ASP.NET MVC 5",
+      "package": "Kentico.AspNet.Mvc",
+      "versionRange": "Kentico 12 Service Pack, hotfix theo dự án",
+      "sources": [
+        {
+          "title": "K12 MVC overview",
+          "url": "https://docs.kentico.com/k12sp/developing-websites/mvc-development-overview",
+          "checkedOn": "2026-12-04"
+        }
+      ],
+      "support": "supported",
+      "implementation": "Admin và live site MVC 5, route trong System.Web.Mvc. Dùng tài liệu Service Pack đúng dự án.",
+      "checks": [
+        {
+          "kind": "docs",
+          "status": "pass",
+          "date": "2026-12-04",
+          "detail": "Đối chiếu tài liệu chính thức theo track."
+        }
+      ]
+    },
+    {
+      "track": "kx13-mvc5",
+      "runtime": ".NET Framework 4.8 hoặc mới hơn theo bảng hỗ trợ",
+      "package": "Kentico.Xperience.AspNet.Mvc5",
+      "versionRange": "Khớp admin/database Xperience 13",
+      "sources": [
+        {
+          "title": "System requirements",
+          "url": "https://docs.kentico.com/13/installation/system-requirements",
+          "checkedOn": "2026-12-04"
+        },
+        {
+          "title": "Installing integration packages",
+          "url": "https://docs.kentico.com/13/developing-websites/starting-with-mvc-development/installing-xperience-integration-packages",
+          "checkedOn": "2026-12-04"
+        }
+      ],
+      "support": "supported",
+      "implementation": "Admin Web Forms và live site MVC 5. Khớp phiên bản package Kentico.Xperience.AspNet.Mvc5 với database.",
+      "checks": [
+        {
+          "kind": "docs",
+          "status": "pass",
+          "date": "2026-12-04",
+          "detail": "Đối chiếu tài liệu chính thức theo track."
+        }
+      ]
+    },
+    {
+      "track": "kx13-core",
+      "runtime": "ASP.NET Core MVC · net10.0",
+      "package": "Kentico.Xperience.AspNetCore.WebApp",
+      "versionRange": "Tối thiểu 13.0.197, code mẫu biên dịch 13.0.219",
+      "sources": [
+        {
+          "title": "Release notes",
+          "url": "https://docs.kentico.com/13/release-notes-xperience-13",
+          "checkedOn": "2026-12-04"
+        },
+        {
+          "title": "ASP.NET Core development",
+          "url": "https://docs.kentico.com/13/developing-websites/developing-xperience-applications-using-asp-net-core",
+          "checkedOn": "2026-12-04"
+        }
+      ],
+      "support": "supported",
+      "implementation": "Admin Web Forms .NET Framework và live site MVC Core dùng chung database. Mốc .NET 10 là Refresh 14.",
+      "checks": [
+        {
+          "kind": "docs",
+          "status": "pass",
+          "date": "2026-12-04",
+          "detail": "Đối chiếu tài liệu chính thức theo track."
+        },
+        {
+          "kind": "build",
+          "status": "pass",
+          "date": "2026-12-04",
+          "target": "net10.0 · WebApp 13.0.219",
+          "detail": "Biên dịch KenticoBridge và các ví dụ dùng API có trong project."
+        },
+        {
+          "kind": "instance",
+          "status": "not-run",
+          "date": "2026-12-04",
+          "detail": "Cần sandbox có quyền và hai culture. Xem biểu mẫu CMS-01."
+        }
+      ]
+    },
+    {
+      "track": "xbyk",
+      "runtime": "ASP.NET Core · theo release Xperience by Kentico",
+      "versionRange": "Đối chiếu theo release của project",
+      "sources": [
+        {
+          "title": "Upgrade code guidance",
+          "url": "https://docs.kentico.com/modules/upgrade-overview/adjust-your-code-and-adapt",
+          "checkedOn": "2026-12-04"
+        }
+      ],
+      "support": "supported",
+      "implementation": "Product khác thế hệ với website channel và content types. Dùng docs và package riêng của release.",
+      "checks": [
+        {
+          "kind": "docs",
+          "status": "pass",
+          "date": "2026-12-04",
+          "detail": "Đối chiếu tài liệu chính thức theo track."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "demo-d24",
+  "path": "samples/m04/solution/Web/ViewComponents/CategoriesViewComponent.cs",
+  "region": "category-component",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [
+    {
+      "name": "Microsoft.EntityFrameworkCore.SqlServer",
+      "version": "10.0.12"
+    }
+  ],
+  "command": "GET http://localhost:5166/articles",
+  "expected": "Chuyên mục · Web (2), CMS (0), News (0).",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    },
+    {
+      "kind": "build",
+      "status": "pass",
+      "date": "2026-12-04",
+      "target": ".NET SDK 10.0.401 · ASP.NET Core 10.0.12",
+      "detail": "Đã chạy ví dụ trong lab đã đóng gói và kiểm kết quả."
+    }
+  ],
+  "sources": [
+    {
+      "title": "View components",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/mvc/views/view-components?view=aspnetcore-10.0",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

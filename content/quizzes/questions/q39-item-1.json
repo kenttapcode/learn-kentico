@@ -1,0 +1,21 @@
+{
+  "id": "q39-item-1",
+  "kind": "single",
+  "prompt": "Cờ InMenu ảnh hưởng phần nào?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Navigation",
+      "why": "Cờ chọn node để hiển thị."
+    },
+    {
+      "id": "b",
+      "text": "Định danh của node",
+      "why": "ID không đổi."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Cờ chọn node để hiển thị."
+}

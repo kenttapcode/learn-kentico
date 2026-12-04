@@ -1,0 +1,21 @@
+{
+  "id": "q51-item-5",
+  "kind": "single",
+  "prompt": "Category save/reload cần ca nào?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "PB-04",
+      "why": "Thực hiện bằng editor sandbox."
+    },
+    {
+      "id": "b",
+      "text": "Chỉ HTTP fixture",
+      "why": "Fixture mô phỏng config."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Thực hiện bằng editor sandbox."
+}

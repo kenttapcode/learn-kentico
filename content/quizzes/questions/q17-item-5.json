@@ -1,0 +1,21 @@
+{
+  "id": "q17-item-5",
+  "kind": "single",
+  "prompt": "MapControllers dùng để làm gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Đưa controller endpoints vào pipeline",
+      "why": "Nếu thiếu, các action route chưa được map."
+    },
+    {
+      "id": "b",
+      "text": "Nạp seed",
+      "why": "Seed được đăng ký riêng."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Nếu thiếu, các action route chưa được map."
+}

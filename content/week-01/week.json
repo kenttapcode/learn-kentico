@@ -1,0 +1,19 @@
+{
+  "id": "w01",
+  "number": 1,
+  "title": "C# và Console Article Manager",
+  "outcomes": [
+    "Tự lần theo một lỗi null hoặc input sai."
+  ],
+  "dayIds": [
+    "d01",
+    "d02",
+    "d03",
+    "d04",
+    "d05",
+    "d06",
+    "d07"
+  ],
+  "assessmentId": "d07",
+  "milestoneId": "m01"
+}

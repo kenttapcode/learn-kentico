@@ -1,0 +1,21 @@
+{
+  "id": "q27-item-1",
+  "kind": "single",
+  "prompt": "Đâu là unit test domain?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Gọi Rename rồi assert trạng thái",
+      "why": "Test trực tiếp một hành vi của Article."
+    },
+    {
+      "id": "b",
+      "text": "POST auth vào LocalDB",
+      "why": "Đó là integration test."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Test trực tiếp một hành vi của Article."
+}

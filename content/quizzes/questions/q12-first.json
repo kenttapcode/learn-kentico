@@ -1,0 +1,21 @@
+{
+  "id": "q12-first",
+  "kind": "single",
+  "prompt": "Lifetime nào tạo mới ở mỗi lần resolve?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Transient",
+      "why": "Mỗi yêu cầu resolve tạo instance riêng."
+    },
+    {
+      "id": "b",
+      "text": "Scoped",
+      "why": "Scoped tái dùng instance trong scope."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Mỗi yêu cầu resolve tạo instance riêng."
+}

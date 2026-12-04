@@ -1,0 +1,19 @@
+{
+  "id": "w05",
+  "number": 5,
+  "title": "Content model trong Xperience 13",
+  "outcomes": [
+    "Chứng minh nguồn nội dung đi qua adapter tới view."
+  ],
+  "dayIds": [
+    "d29",
+    "d30",
+    "d31",
+    "d32",
+    "d33",
+    "d34",
+    "d35"
+  ],
+  "assessmentId": "d35",
+  "milestoneId": "m05"
+}

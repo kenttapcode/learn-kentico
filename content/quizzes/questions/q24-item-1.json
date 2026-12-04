@@ -1,0 +1,21 @@
+{
+  "id": "q24-item-1",
+  "kind": "single",
+  "prompt": "Khi vùng Razor cần đọc dữ liệu riêng, chọn gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Partial gọi DB trực tiếp",
+      "why": "Partial hợp với model đã chuẩn bị."
+    },
+    {
+      "id": "a",
+      "text": "View Component có DI",
+      "why": "Nó chuẩn bị model trước render."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Nó chuẩn bị model trước render."
+}

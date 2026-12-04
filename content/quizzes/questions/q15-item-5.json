@@ -1,0 +1,21 @@
+{
+  "id": "q15-item-5",
+  "kind": "single",
+  "prompt": "Kiểm nào chứng minh HTML list đã được server gửi?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Đọc response body của GET /",
+      "why": "HTML có li trước khi JavaScript chạy."
+    },
+    {
+      "id": "b",
+      "text": "Xem tên class controller trong IDE",
+      "why": "Tên class chưa cho biết response chứa gì."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "HTML có li trước khi JavaScript chạy."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q51-item-1",
+  "kind": "single",
+  "prompt": "Category rỗng nên trả gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Danh sách mặc định",
+      "why": "Bỏ điều kiện category."
+    },
+    {
+      "id": "b",
+      "text": "List luôn rỗng",
+      "why": "Trống là chưa chọn."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Bỏ điều kiện category."
+}

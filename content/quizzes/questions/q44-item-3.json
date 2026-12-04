@@ -1,0 +1,21 @@
+{
+  "id": "q44-item-3",
+  "kind": "single",
+  "prompt": "Ảnh tùy chọn trống render sao?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Render img trống",
+      "why": "Browser có thể gọi URL sai."
+    },
+    {
+      "id": "a",
+      "text": "Bỏ img",
+      "why": "Không sinh src rỗng."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Không sinh src rỗng."
+}

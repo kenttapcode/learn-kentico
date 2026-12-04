@@ -1,0 +1,19 @@
+{
+  "id": "w08",
+  "number": 8,
+  "title": "Phát triển, sửa lỗi và phát hành",
+  "outcomes": [
+    "Tự trace request, sửa lỗi, thêm test và lập kế hoạch chuyển môi trường."
+  ],
+  "dayIds": [
+    "d50",
+    "d51",
+    "d52",
+    "d53",
+    "d54",
+    "d55",
+    "d56"
+  ],
+  "assessmentId": "d56",
+  "milestoneId": "m08"
+}

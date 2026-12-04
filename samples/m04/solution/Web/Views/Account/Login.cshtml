@@ -1,0 +1,9 @@
+@model LoginInput
+@{ ViewData["Title"] = "Đăng nhập"; }
+<h1>Đăng nhập</h1>
+<form method="post" asp-action="Login">
+    <div asp-validation-summary="All"></div>
+    <label asp-for="Username">Tên đăng nhập</label><input asp-for="Username" autocomplete="username" />
+    <label asp-for="Password">Mật khẩu</label><input asp-for="Password" autocomplete="current-password" />
+    <button type="submit">Đăng nhập</button>
+</form>

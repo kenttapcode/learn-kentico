@@ -1,0 +1,21 @@
+{
+  "id": "q55-item-3",
+  "kind": "single",
+  "prompt": "Code review nên ghi gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "File, hành vi, cách tái hiện",
+      "why": "Reviewer tiếp theo có thể kiểm."
+    },
+    {
+      "id": "b",
+      "text": "Chỉ ý thích cá nhân",
+      "why": "Thiếu bằng chứng."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Reviewer tiếp theo có thể kiểm."
+}

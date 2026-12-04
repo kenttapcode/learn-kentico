@@ -1,0 +1,21 @@
+{
+  "id": "q10-fourth",
+  "kind": "output",
+  "prompt": "Trang thứ 2 với size 3 cần Skip bao nhiêu?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "6",
+      "why": "6 là offset của trang 3."
+    },
+    {
+      "id": "a",
+      "text": "3",
+      "why": "Offset bắt đầu từ (2-1)*3."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Offset bắt đầu từ (2-1)*3."
+}

@@ -1,0 +1,31 @@
+{
+  "id": "demo-d12",
+  "path": "samples/m02/day-12/Program.cs",
+  "region": "demo-d12",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [
+    {
+      "name": "Microsoft.AspNetCore.App",
+      "version": "10.0.12"
+    }
+  ],
+  "command": "dotnet run",
+  "expected": "True",
+  "checks": [
+    {
+      "kind": "build",
+      "status": "pass",
+      "date": "2026-12-04",
+      "target": ".NET SDK 10.0.401",
+      "detail": "Đối chiếu stdout của ví dụ từ ZIP bằng test:lab."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Service lifetimes",
+      "url": "https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/service-lifetimes",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

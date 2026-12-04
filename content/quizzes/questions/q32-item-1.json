@@ -1,0 +1,21 @@
+{
+  "id": "q32-item-1",
+  "kind": "single",
+  "prompt": "Sửa field CMS nên làm gì với class sinh?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Viết trực tiếp vào file sinh",
+      "why": "Lần sinh sau có thể ghi đè."
+    },
+    {
+      "id": "a",
+      "text": "Tái sinh code",
+      "why": "Class phản ánh schema hiện hành."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Class phản ánh schema hiện hành."
+}

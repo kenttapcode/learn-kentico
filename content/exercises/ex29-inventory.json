@@ -1,0 +1,19 @@
+{
+  "id": "ex29-inventory",
+  "lessonId": "d29",
+  "title": "Lập bảng phiên bản",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Tìm ba dấu vết target, package và assembly.",
+  "input": "Dự án và dữ liệu khảo sát trong ZIP.",
+  "expected": "Admin v4.8, live site sẵn net8.0, package/assembly 13.0.197.",
+  "acceptance": [
+    "Ghi riêng baseline .NET 10 và mức bằng chứng."
+  ],
+  "hint": "Dùng mục Quan sát của CMS-01 để bắt đầu.",
+  "solution": "Admin → CMSApp.csproj + CMS.Base.dll. Live site → TargetFramework + PackageReference. Đối chiếu trang hệ thống của instance được cấp.",
+  "explanation": "Runtime, assembly và version instance là ba quan sát có nguồn khác nhau.",
+  "commonMistakes": [
+    "Suy ra live site target net10.0 từ SDK đã cài."
+  ]
+}

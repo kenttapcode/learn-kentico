@@ -1,0 +1,14 @@
+{
+  "id": "quiz13",
+  "ownerDayId": "d13",
+  "scope": "lesson",
+  "title": "Tự kiểm · Lần theo lỗi sắp xếp qua solution",
+  "revision": 1,
+  "questionIds": [
+    "q13-first",
+    "q13-second",
+    "q13-third",
+    "q13-fourth",
+    "q13-fifth"
+  ]
+}

@@ -1,0 +1,6 @@
+@model IReadOnlyList<Corporate.Content.ListingItem>
+<h2>Article Listing</h2>
+@if (Model.Count == 0) { <p>Không có bài phù hợp.</p> }
+<ul>
+@foreach (var row in Model) { <li><a href="@row.Path">@row.Title</a></li> }
+</ul>

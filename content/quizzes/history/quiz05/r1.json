@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz05",
+    "ownerDayId": "d05",
+    "scope": "lesson",
+    "title": "Tự kiểm · Chọn cách trình bày qua interface",
+    "revision": 1,
+    "questionIds": [
+      "q05-first",
+      "q05-second",
+      "q05-third",
+      "q05-fourth",
+      "q05-fifth"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q05-first",
+      "kind": "single",
+      "prompt": "Parameter nào giúp nhận cả hai formatter?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "TitleFormatter",
+          "why": "Chỉ nhận kiểu cụ thể và lớp con tương thích."
+        },
+        {
+          "id": "a",
+          "text": "IFormatter",
+          "why": "Cả hai class cùng thực hiện hợp đồng."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Cả hai class cùng thực hiện hợp đồng."
+    },
+    {
+      "id": "q05-second",
+      "kind": "single",
+      "prompt": "Abstract class có thể new trực tiếp?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Không",
+          "why": "Cần instance của class cụ thể."
+        },
+        {
+          "id": "b",
+          "text": "Có nếu có method public",
+          "why": "Method public không làm class thành concrete."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Cần instance của class cụ thể."
+    },
+    {
+      "id": "q05-third",
+      "kind": "single",
+      "prompt": "Ai quyết định implementation được gọi?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Tên biến",
+          "why": "Đổi tên biến không đổi hành vi."
+        },
+        {
+          "id": "a",
+          "text": "Instance của formatter",
+          "why": "Runtime dispatch qua interface."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Runtime dispatch qua interface."
+    },
+    {
+      "id": "q05-fourth",
+      "kind": "single",
+      "prompt": "Khi muốn hoán đổi prefix độc lập nên truyền gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Đối tượng cung cấp prefix",
+          "why": "Composition cho phép cấu hình độc lập."
+        },
+        {
+          "id": "b",
+          "text": "ID của Article thay cho prefix",
+          "why": "ID thuộc dữ liệu bài viết."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Composition cho phép cấu hình độc lập."
+    },
+    {
+      "id": "q05-fifth",
+      "kind": "bug",
+      "prompt": "Class có method đúng chữ ký nhưng chưa khai báo IFormatter sẽ ra sao khi truyền vào Line?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Compiler tự coi là IFormatter",
+          "why": "Suy luận theo hình dạng không áp dụng ở đây."
+        },
+        {
+          "id": "a",
+          "text": "Compiler báo không tương thích",
+          "why": "C# yêu cầu khai báo quan hệ kiểu."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "C# yêu cầu khai báo quan hệ kiểu."
+    }
+  ]
+}

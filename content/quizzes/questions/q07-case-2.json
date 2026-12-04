@@ -1,0 +1,21 @@
+{
+  "id": "q07-case-2",
+  "kind": "single",
+  "prompt": "Editor nhập edit 3 toàn dấu cách. Sau lỗi cần kiểm gì?",
+  "choices": [
+    {
+      "id": "no",
+      "text": "Chỉ kiểm có thông báo",
+      "why": "Thông báo vẫn có thể đi kèm thay đổi sai."
+    },
+    {
+      "id": "yes",
+      "text": "Tên cũ và ID 3 còn nguyên",
+      "why": "Validation phải xảy ra trước khi ghi."
+    }
+  ],
+  "correctIds": [
+    "yes"
+  ],
+  "explanation": "Validation phải xảy ra trước khi ghi."
+}

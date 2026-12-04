@@ -1,0 +1,19 @@
+{
+  "id": "ex26-session",
+  "lessonId": "d26",
+  "title": "Quan sát trạng thái session",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Mở /account hai lần, ghi bộ đếm và kiểm việc reader vẫn thiếu quyền.",
+  "input": "Cookie của reader.",
+  "expected": "Bộ đếm 1 rồi 2, edit vẫn denied.",
+  "acceptance": [
+    "Giải thích vai trò không đổi khi session thay đổi."
+  ],
+  "hint": "Mở AccountController.Index, tìm Session.GetInt32.",
+  "solution": "var visits = (HttpContext.Session.GetInt32(\"AccountVisits\") ?? 0) + 1;",
+  "explanation": "Session đếm lượt, claim giữ role.",
+  "commonMistakes": [
+    "Dùng số lượt mở để suy ra quyền."
+  ]
+}

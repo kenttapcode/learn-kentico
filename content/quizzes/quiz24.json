@@ -1,0 +1,14 @@
+{
+  "id": "quiz24",
+  "ownerDayId": "d24",
+  "scope": "lesson",
+  "title": "Tự kiểm · View Component",
+  "revision": 1,
+  "questionIds": [
+    "q24-item-1",
+    "q24-item-2",
+    "q24-item-3",
+    "q24-item-4",
+    "q24-item-5"
+  ]
+}

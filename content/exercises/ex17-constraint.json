@@ -1,0 +1,19 @@
+{
+  "id": "ex17-constraint",
+  "lessonId": "d17",
+  "title": "Giới hạn route detail",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Thêm kiểm số nguyên và min(1).",
+  "input": "abc, 0, 1.",
+  "expected": "404, 404, 200.",
+  "acceptance": [
+    "Breakpoint chỉ chạy cho 1."
+  ],
+  "hint": "Ghép constraint vào template của detail.",
+  "solution": "[HttpGet(\"{id:int:min(1)}\", Name = \"article-detail\")]",
+  "explanation": "Constraint dùng ở bước routing.",
+  "commonMistakes": [
+    "Dùng query string thay cho segment mà không sửa template."
+  ]
+}

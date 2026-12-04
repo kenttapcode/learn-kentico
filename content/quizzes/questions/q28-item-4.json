@@ -1,0 +1,21 @@
+{
+  "id": "q28-item-4",
+  "kind": "single",
+  "prompt": "Guest và reader có ghi được không?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Cả hai bị chặn theo cơ chế khác nhau",
+      "why": "Challenge và forbid tách biệt."
+    },
+    {
+      "id": "b",
+      "text": "Reader ghi được vì có cookie",
+      "why": "Role Reader không đủ quyền."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Challenge và forbid tách biệt."
+}

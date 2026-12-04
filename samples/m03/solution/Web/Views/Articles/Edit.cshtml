@@ -1,0 +1,9 @@
+@model EditTitle
+@{ ViewData["Title"] = "Sửa tiêu đề"; }
+<h1>Sửa tiêu đề</h1>
+<form method="post" asp-route="article-edit" asp-route-id="@ViewContext.RouteData.Values["id"]" asp-antiforgery="true">
+    <label asp-for="Title">Tiêu đề</label>
+    <input asp-for="Title" />
+    <span asp-validation-for="Title"></span>
+    <button type="submit">Lưu</button>
+</form>

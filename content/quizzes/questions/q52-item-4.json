@@ -1,0 +1,21 @@
+{
+  "id": "q52-item-4",
+  "kind": "single",
+  "prompt": "Test đỏ cần chứng minh gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Sai đúng danh sách related",
+      "why": "Tránh lỗi giả do build/fixture."
+    },
+    {
+      "id": "b",
+      "text": "Cứ có exit code lỗi",
+      "why": "Có thể sai vì lý do khác."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Tránh lỗi giả do build/fixture."
+}

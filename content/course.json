@@ -1,0 +1,21 @@
+{
+  "id": "corporate-mvc",
+  "contentVersion": "0.5.0",
+  "language": "vi",
+  "title": "Kentico MVC · Corporate Website CMS",
+  "defaultTrack": "kx13-core",
+  "outcomes": [
+    "Xây dựng và kiểm thử một website MVC lấy nội dung từ Kentico.",
+    "Theo dõi một request từ URL qua controller đến dữ liệu và Razor View."
+  ],
+  "weekIds": [
+    "w01",
+    "w02",
+    "w03",
+    "w04",
+    "w05",
+    "w06",
+    "w07",
+    "w08"
+  ]
+}

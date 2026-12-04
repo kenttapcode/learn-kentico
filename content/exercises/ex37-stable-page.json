@@ -1,0 +1,19 @@
+{
+  "id": "ex37-stable-page",
+  "lessonId": "d37",
+  "title": "Giữ hai trang ổn định",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Sort rank giảm rồi unique ID tăng trước khi page.",
+  "input": "Rank 20 ở ID 7, rank 10 ở ID 1 và 3.",
+  "expected": "Size 2, trang một 7,1, hai 3.",
+  "acceptance": [
+    "Không trùng ID."
+  ],
+  "hint": "Page index của provider bắt đầu từ 0.",
+  "solution": "query.OrderBy(\"Rank DESC, NodeID ASC\").Page(page - 1, size);",
+  "explanation": "Sort toàn phần xử lý tie trước khi cắt trang.",
+  "commonMistakes": [
+    "Dùng Page(1, size) cho trang UI đầu."
+  ]
+}

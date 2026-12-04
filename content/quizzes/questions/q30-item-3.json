@@ -1,0 +1,21 @@
+{
+  "id": "q30-item-3",
+  "kind": "single",
+  "prompt": "Node ẩn còn trong cây không?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Không",
+      "why": "Ẩn không xóa node."
+    },
+    {
+      "id": "a",
+      "text": "Có",
+      "why": "InMenu chỉ điều khiển hiển thị."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "InMenu chỉ điều khiển hiển thị."
+}

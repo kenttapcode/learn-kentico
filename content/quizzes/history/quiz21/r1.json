@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz21",
+    "ownerDayId": "d21",
+    "scope": "week",
+    "title": "Tự kiểm · Nghiệm thu M03",
+    "revision": 1,
+    "questionIds": [
+      "q21-item-1",
+      "q21-item-2",
+      "q21-item-3",
+      "q21-item-4",
+      "q21-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q21-item-1",
+      "kind": "single",
+      "prompt": "Phân biệt 404 routing với lookup bằng cách nào?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Breakpoint ở Detail",
+          "why": "Route sai không vào action."
+        },
+        {
+          "id": "b",
+          "text": "Chỉ xem status 404",
+          "why": "Hai đường có chung status."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Route sai không vào action."
+    },
+    {
+      "id": "q21-item-2",
+      "kind": "single",
+      "prompt": "Nơi kiểm binding trước ghi là đâu?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Layout",
+          "why": "Layout không xử lý POST."
+        },
+        {
+          "id": "a",
+          "text": "ModelState trong POST",
+          "why": "Controller quyết định trả form lỗi."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Controller quyết định trả form lỗi."
+    },
+    {
+      "id": "q21-item-3",
+      "kind": "single",
+      "prompt": "Khi đổi repo, phần nào có thể giữ?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Contract, service và ViewModel",
+          "why": "Controller/view dựa vào đầu ra đã định."
+        },
+        {
+          "id": "b",
+          "text": "DbContext trong view",
+          "why": "View không cần biết adapter."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Controller/view dựa vào đầu ra đã định."
+    },
+    {
+      "id": "q21-item-4",
+      "kind": "single",
+      "prompt": "GET filter không có bài trả status nào?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "404",
+          "why": "URL listing vẫn tồn tại."
+        },
+        {
+          "id": "a",
+          "text": "200",
+          "why": "Listing và trạng thái rỗng là hợp lệ."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Listing và trạng thái rỗng là hợp lệ."
+    },
+    {
+      "id": "q21-item-5",
+      "kind": "single",
+      "prompt": "Làm sao chứng minh refresh không ghi?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Network chỉ có GET sau redirect",
+          "why": "Quan sát HTTP method thực tế."
+        },
+        {
+          "id": "b",
+          "text": "Chỉ xem title cuối",
+          "why": "Hai lần POST có thể cùng cho một title."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Quan sát HTTP method thực tế."
+    }
+  ]
+}

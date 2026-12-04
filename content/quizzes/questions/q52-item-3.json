@@ -1,0 +1,21 @@
+{
+  "id": "q52-item-3",
+  "kind": "single",
+  "prompt": "Lọc trước Take vì sao?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Chỉ cho CSS",
+      "why": "Không liên quan."
+    },
+    {
+      "id": "a",
+      "text": "Để đủ kết quả hợp lệ",
+      "why": "Cắt trước có thể lấy mất slot."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Cắt trước có thể lấy mất slot."
+}

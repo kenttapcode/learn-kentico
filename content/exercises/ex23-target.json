@@ -1,0 +1,19 @@
+{
+  "id": "ex23-target",
+  "lessonId": "d23",
+  "title": "Xóa duy nhất draft vừa tạo",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Ở màn Edit của ID dùng trong bài trước, gửi form Delete. Kiểm ID seed 1 còn.",
+  "input": "Draft 4001 và seed 1.",
+  "expected": "4001 vắng, ID 1 vẫn Razor.",
+  "acceptance": [
+    "Controller gọi store với ID đúng và store xóa tối đa một hàng."
+  ],
+  "hint": "Kiểm Where trước ExecuteDeleteAsync.",
+  "solution": "await db.Articles.Where(row => row.Id == id).ExecuteDeleteAsync(token);",
+  "explanation": "Predicate theo khóa chính giới hạn thao tác.",
+  "commonMistakes": [
+    "Bỏ predicate ID."
+  ]
+}

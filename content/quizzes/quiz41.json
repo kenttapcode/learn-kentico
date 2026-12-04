@@ -1,0 +1,14 @@
+{
+  "id": "quiz41",
+  "ownerDayId": "d41",
+  "scope": "lesson",
+  "title": "Tự kiểm · Preview và cache theo culture",
+  "revision": 1,
+  "questionIds": [
+    "q41-item-1",
+    "q41-item-2",
+    "q41-item-3",
+    "q41-item-4",
+    "q41-item-5"
+  ]
+}

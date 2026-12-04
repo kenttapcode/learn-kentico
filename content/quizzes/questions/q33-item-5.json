@@ -1,0 +1,21 @@
+{
+  "id": "q33-item-5",
+  "kind": "single",
+  "prompt": "Để chọn đúng subtype trong query làm sao?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Truyền page type hoặc dùng generated type",
+      "why": "Truy vấn biết lớp trang cần đọc."
+    },
+    {
+      "id": "b",
+      "text": "Dựa vào slug bất kỳ",
+      "why": "Slug không xác định class code."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Truy vấn biết lớp trang cần đọc."
+}

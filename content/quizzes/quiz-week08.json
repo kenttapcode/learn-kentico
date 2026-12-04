@@ -1,0 +1,14 @@
+{
+  "id": "quiz-week08",
+  "ownerDayId": "d55",
+  "scope": "week",
+  "title": "Ôn tuần 8 · Feature, sửa lỗi và phát hành",
+  "revision": 1,
+  "questionIds": [
+    "q-week08-1",
+    "q-week08-2",
+    "q-week08-3",
+    "q-week08-4",
+    "q-week08-5"
+  ]
+}

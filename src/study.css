@@ -1,0 +1,145 @@
+.workbench {
+  max-width: 920px;
+}
+.workbench h1 {
+  line-height: 1.15;
+}
+.workbench p,
+.workbench li,
+.study-notes {
+  overflow-wrap: anywhere;
+}
+.workbench pre {
+  overflow: auto;
+}
+.dashboard-progress,
+.study-notes {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(1rem, 3vw, 2rem);
+  margin: 1.5rem 0;
+}
+.dashboard-progress h2,
+.study-notes h2 {
+  margin-top: 0;
+}
+.dashboard-progress h3 {
+  margin: 1.6rem 0 0.6rem;
+}
+.stat-grid,
+.week-progress,
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+  gap: 1rem;
+}
+.stat-grid > div {
+  border-left: 3px solid var(--accent);
+  padding-left: 0.8rem;
+}
+.stat-grid small,
+.resource-list small {
+  display: block;
+  color: var(--muted);
+}
+.stat-grid b {
+  display: block;
+  font-size: 1.25rem;
+}
+.week-progress {
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+}
+.week-progress progress {
+  display: block;
+  width: 100%;
+  accent-color: var(--accent);
+  height: 0.6rem;
+  margin-top: 0.3rem;
+}
+.filters {
+  align-items: end;
+}
+.field {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.7rem 0;
+  font-weight: 600;
+}
+.field textarea,
+.field input,
+.field select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 6px;
+  padding: 0.6rem;
+  font: inherit;
+  font-weight: 400;
+}
+.field textarea {
+  resize: vertical;
+  min-height: 5rem;
+}
+.resource-list {
+  list-style: none;
+  padding: 0;
+}
+.resource-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0.9rem 1rem;
+}
+.resource-list li p {
+  margin: 0.4rem 0;
+  color: var(--muted);
+}
+.history-question {
+  border-top: 1px solid var(--line);
+  margin-top: 1.2rem;
+}
+.study-notes table {
+  border-collapse: collapse;
+}
+.study-notes td,
+.study-notes th {
+  border-bottom: 1px solid var(--line);
+  padding: 0.4rem 0.65rem;
+  text-align: left;
+}
+.storage-warning {
+  margin: 0;
+  padding: 0.7rem 5%;
+  background: var(--wash);
+  color: var(--ink);
+  border-bottom: 2px solid var(--accent);
+}
+.drawer-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.site-header nav small {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 767px) {
+  .site-header .desktop-nav {
+    display: none;
+  }
+  .panel-heading {
+    flex-wrap: wrap;
+  }
+  .week-progress {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .resource-list li {
+    flex-wrap: wrap;
+  }
+}

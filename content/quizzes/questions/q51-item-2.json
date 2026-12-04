@@ -1,0 +1,21 @@
+{
+  "id": "q51-item-2",
+  "kind": "single",
+  "prompt": "CMS ở vi-VN có ID gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "2",
+      "why": "Draft không thuộc scope."
+    },
+    {
+      "id": "a",
+      "text": "8",
+      "why": "ID 2 là draft."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "ID 2 là draft."
+}

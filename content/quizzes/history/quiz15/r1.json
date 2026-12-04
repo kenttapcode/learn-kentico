@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz15",
+    "ownerDayId": "d15",
+    "scope": "lesson",
+    "title": "Tự kiểm · Vòng đời request MVC",
+    "revision": 1,
+    "questionIds": [
+      "q15-item-1",
+      "q15-item-2",
+      "q15-item-3",
+      "q15-item-4",
+      "q15-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q15-item-1",
+      "kind": "single",
+      "prompt": "GET / chọn action nhờ phần nào?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Routing và HttpGet",
+          "why": "Endpoint gắn mẫu URL và HTTP method."
+        },
+        {
+          "id": "b",
+          "text": "Layout Razor",
+          "why": "Layout chạy khi đã chọn được view."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Endpoint gắn mẫu URL và HTTP method."
+    },
+    {
+      "id": "q15-item-2",
+      "kind": "single",
+      "prompt": "Action trả View(cards) trước hay sau khi Razor render?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Sau",
+          "why": "Kết quả phải có trước khi MVC thực thi view."
+        },
+        {
+          "id": "a",
+          "text": "Trước",
+          "why": "Action tạo ViewResult mang model."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Action tạo ViewResult mang model."
+    },
+    {
+      "id": "q15-item-3",
+      "kind": "single",
+      "prompt": "Dòng nào dùng cùng logic M02?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "PageAsync(\"\", 1, 2, token)",
+          "why": "Service thực hiện lọc, sắp và chiếu card."
+        },
+        {
+          "id": "b",
+          "text": "foreach trong view",
+          "why": "Vòng lặp chỉ in model."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Service thực hiện lọc, sắp và chiếu card."
+    },
+    {
+      "id": "q15-item-4",
+      "kind": "output",
+      "prompt": "Seed có draft ID 2 và hai bài public rank bằng nhau. ID đầu Home là gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "2",
+          "why": "Draft bị loại trong Where."
+        },
+        {
+          "id": "a",
+          "text": "1",
+          "why": "Khóa phụ Id tăng dần phá hòa."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Khóa phụ Id tăng dần phá hòa."
+    },
+    {
+      "id": "q15-item-5",
+      "kind": "single",
+      "prompt": "Kiểm nào chứng minh HTML list đã được server gửi?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Đọc response body của GET /",
+          "why": "HTML có li trước khi JavaScript chạy."
+        },
+        {
+          "id": "b",
+          "text": "Xem tên class controller trong IDE",
+          "why": "Tên class chưa cho biết response chứa gì."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "HTML có li trước khi JavaScript chạy."
+    }
+  ]
+}

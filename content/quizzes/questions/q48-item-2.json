@@ -1,0 +1,21 @@
+{
+  "id": "q48-item-2",
+  "kind": "single",
+  "prompt": "POST hợp lệ trả gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Redirect sang receipt",
+      "why": "PRG phân biệt ghi và đọc."
+    },
+    {
+      "id": "b",
+      "text": "Form sai",
+      "why": "Form đã hợp lệ."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "PRG phân biệt ghi và đọc."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q04-second",
+  "kind": "output",
+  "prompt": "Hai biến cùng trỏ một Article. Rename qua biến thứ hai thì biến đầu thấy gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Tên ban đầu",
+      "why": "Phép gán tham chiếu không clone dữ liệu."
+    },
+    {
+      "id": "a",
+      "text": "Tên mới",
+      "why": "Hai biến cùng tham chiếu một object."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Hai biến cùng tham chiếu một object."
+}

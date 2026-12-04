@@ -1,0 +1,21 @@
+{
+  "id": "q54-item-2",
+  "kind": "single",
+  "prompt": "CIRepository chứa gì theo mục đích?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "File serialize object được hỗ trợ",
+      "why": "Review diff và restore theo quy trình."
+    },
+    {
+      "id": "b",
+      "text": "Một database backup đầy đủ",
+      "why": "Backup là việc riêng."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Review diff và restore theo quy trình."
+}

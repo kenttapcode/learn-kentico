@@ -1,0 +1,21 @@
+{
+  "id": "q50-item-4",
+  "kind": "single",
+  "prompt": "Generated code nên thay thế bằng cách nào khi schema đổi?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Tái sinh từ schema",
+      "why": "Giữ code tự viết ở mapper."
+    },
+    {
+      "id": "b",
+      "text": "Sửa file sinh giữ mã khác",
+      "why": "Lần sinh tiếp có thể ghi đè."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Giữ code tự viết ở mapper."
+}

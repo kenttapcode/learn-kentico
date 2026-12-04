@@ -1,0 +1,44 @@
+{
+  "id": "m06",
+  "weekId": "w06",
+  "previousId": "m05",
+  "title": "Nội dung động, localization và cache",
+  "requirements": [
+    "Listing lọc và phân trang, detail có SEO, related và breadcrumb.",
+    "Routing 404, hai culture và public/preview tách biệt.",
+    "Kiểm cache/invalidation fixture, ghi ca phải thử trên CMS."
+  ],
+  "stories": [
+    "Visitor mở nội dung đúng culture và đi qua menu, listing và related.",
+    "Editor thấy draft trong context preview và cập nhật bản public sau publish."
+  ],
+  "tasks": [
+    "Nối mapper M05 vào MVC fixture.",
+    "Hoàn thiện navigation, URL, search, paging và related.",
+    "Chạy HTTP và bộ test cache theo culture."
+  ],
+  "starter": "samples/m06/starter",
+  "guide": [
+    "Chạy Trace và kiểm seed M05 trước.",
+    "Chạy Web và unit test của M06.",
+    "Nếu đã có instance, áp dụng ma trận CMS-01 cho routing và cache."
+  ],
+  "checklist": [
+    {
+      "id": "list",
+      "criterion": "Hai trang size 2 có thứ tự 7,1 và 3, giữ filter."
+    },
+    {
+      "id": "detail",
+      "criterion": "Razor vi-VN, Razor guide en-US, thiếu page 404 và thiếu ảnh có fallback."
+    },
+    {
+      "id": "version",
+      "criterion": "Preview test không ghi cache public, publish fixture hiện cập nhật sau invalidation."
+    }
+  ],
+  "referenceSolution": "samples/m06/solution",
+  "evidence": [
+    "HTTP matrix, bộ test .NET và trạng thái KX-P7-03 đến 07."
+  ]
+}

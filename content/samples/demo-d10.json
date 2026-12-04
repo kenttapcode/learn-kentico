@@ -1,0 +1,26 @@
+{
+  "id": "demo-d10",
+  "path": "samples/m02/day-10/Program.cs",
+  "region": "demo-d10",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "dotnet run",
+  "expected": "3,4\n3",
+  "checks": [
+    {
+      "kind": "build",
+      "status": "pass",
+      "date": "2026-12-04",
+      "target": ".NET SDK 10.0.401",
+      "detail": "Đối chiếu stdout của ví dụ từ ZIP bằng test:lab."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Deferred execution and lazy evaluation",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/linq/deferred-execution-lazy-evaluation",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

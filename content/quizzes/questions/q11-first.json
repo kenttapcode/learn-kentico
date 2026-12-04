@@ -1,0 +1,21 @@
+{
+  "id": "q11-first",
+  "kind": "single",
+  "prompt": "Ai có quyền gọi Cancel trong mô hình này?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Mọi nơi chỉ có CancellationToken",
+      "why": "Token cho đọc trạng thái và đăng ký."
+    },
+    {
+      "id": "a",
+      "text": "Caller giữ CancellationTokenSource",
+      "why": "Source điều khiển tín hiệu."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Source điều khiển tín hiệu."
+}

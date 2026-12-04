@@ -1,0 +1,21 @@
+{
+  "id": "q41-item-1",
+  "kind": "single",
+  "prompt": "Preview fixture có ghi vào cache public?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Không",
+      "why": "Đọc trực tiếp từ source."
+    },
+    {
+      "id": "b",
+      "text": "Có vì cùng ID",
+      "why": "Hai mode có dữ liệu khác nhau."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Đọc trực tiếp từ source."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q02-first",
+  "kind": "output",
+  "prompt": "TryParse(\"abc\", out int id) cho cặp nào?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "false và 0",
+      "why": "Định dạng sai nên bool là false và out nhận mặc định."
+    },
+    {
+      "id": "b",
+      "text": "true và 0",
+      "why": "0 ở out chưa thể dùng để kết luận parse thành công."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Định dạng sai nên bool là false và out nhận mặc định."
+}

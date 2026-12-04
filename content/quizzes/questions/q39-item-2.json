@@ -1,0 +1,21 @@
+{
+  "id": "q39-item-2",
+  "kind": "single",
+  "prompt": "Breadcrumb chạy hướng nào trước khi đảo?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Từ title A-Z",
+      "why": "Title không biểu diễn cha."
+    },
+    {
+      "id": "a",
+      "text": "Từ current về root",
+      "why": "Lần ParentId lên trên."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Lần ParentId lên trên."
+}

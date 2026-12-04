@@ -1,0 +1,21 @@
+{
+  "id": "q42-item-2",
+  "kind": "single",
+  "prompt": "D28 sang M06 phần gì tiếp tục?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "DTO và ranh giới MVC",
+      "why": "Adapter thay nguồn đọc trong capstone."
+    },
+    {
+      "id": "b",
+      "text": "Ghi thẳng EF vào bảng CMS",
+      "why": "Chỉ dùng API và editor tương ứng."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Adapter thay nguồn đọc trong capstone."
+}

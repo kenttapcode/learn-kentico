@@ -1,0 +1,9 @@
+@model ImageText
+<article>
+    <h2>@Model.Heading</h2>
+    @if (WidgetRules.LocalTarget(Model.Image) is { } image)
+    {
+        <img src="@image" alt="@Model.Alt" width="320" height="160" />
+    }
+    <p>@Model.Text</p>
+</article>

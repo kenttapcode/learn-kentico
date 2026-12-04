@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz-week08",
+    "ownerDayId": "d55",
+    "scope": "week",
+    "title": "Ôn tuần 8 · Feature, sửa lỗi và phát hành",
+    "revision": 1,
+    "questionIds": [
+      "q-week08-1",
+      "q-week08-2",
+      "q-week08-3",
+      "q-week08-4",
+      "q-week08-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q-week08-1",
+      "kind": "single",
+      "prompt": "Ứng dụng chọn implementation category ở đâu?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Program.cs của M08",
+          "why": "Composition root chọn CategoryArticles."
+        },
+        {
+          "id": "b",
+          "text": "Bộ CSS của widget",
+          "why": "CSS không ảnh hưởng DI."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Composition root chọn CategoryArticles."
+    },
+    {
+      "id": "q-week08-2",
+      "kind": "single",
+      "prompt": "Related loại bản ghi nào?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Mọi bài có cùng tiêu đề",
+          "why": "Sẽ làm mất bài liên quan khác."
+        },
+        {
+          "id": "a",
+          "text": "ID hiện tại",
+          "why": "Tiêu đề có thể trùng."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Tiêu đề có thể trùng."
+    },
+    {
+      "id": "q-week08-3",
+      "kind": "single",
+      "prompt": "Cold và warm nên giữ giống gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Seed, culture, filter và kết quả",
+          "why": "Chỉ khác trạng thái cache đã nạp."
+        },
+        {
+          "id": "b",
+          "text": "Mỗi lần đổi dữ liệu seed",
+          "why": "Không còn phép so sánh có kiểm soát."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Chỉ khác trạng thái cache đã nạp."
+    },
+    {
+      "id": "q-week08-4",
+      "kind": "single",
+      "prompt": "Chuyển artifact và nội dung bằng một thao tác có hợp lý?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Gộp mọi thứ bằng staging",
+          "why": "Staging không deploy binary."
+        },
+        {
+          "id": "a",
+          "text": "Phân loại theo runbook",
+          "why": "Code, cấu hình object và content có artifact khác nhau."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Code, cấu hình object và content có artifact khác nhau."
+    },
+    {
+      "id": "q-week08-5",
+      "kind": "single",
+      "prompt": "Nếu chưa có editor sandbox ghi mức gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Runtime not-run",
+          "why": "Nêu quyền và môi trường cần để mở lại."
+        },
+        {
+          "id": "b",
+          "text": "Pass sau khi build",
+          "why": "Build chỉ xác minh code biên dịch."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Nêu quyền và môi trường cần để mở lại."
+    }
+  ]
+}

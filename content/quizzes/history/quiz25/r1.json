@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz25",
+    "ownerDayId": "d25",
+    "scope": "lesson",
+    "title": "Tự kiểm · Pipeline và logging",
+    "revision": 1,
+    "questionIds": [
+      "q25-item-1",
+      "q25-item-2",
+      "q25-item-3",
+      "q25-item-4",
+      "q25-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q25-item-1",
+      "kind": "single",
+      "prompt": "Env ConnectionStrings__Corporate ánh xạ tới đâu?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ConnectionStrings:Corporate",
+          "why": "Dấu gạch dưới kép là phân cách khóa phân cấp."
+        },
+        {
+          "id": "b",
+          "text": "Tên file CSS",
+          "why": "Configuration không liên quan CSS."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Dấu gạch dưới kép là phân cách khóa phân cấp."
+    },
+    {
+      "id": "q25-item-2",
+      "kind": "single",
+      "prompt": "Đâu là phạm vi action filter?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Trước routing của mọi request",
+          "why": "Đó là phạm vi middleware."
+        },
+        {
+          "id": "a",
+          "text": "Bên trong MVC khi gọi action",
+          "why": "Filter nhận action context."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Filter nhận action context."
+    },
+    {
+      "id": "q25-item-3",
+      "kind": "single",
+      "prompt": "Log request end đọc status lúc nào?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sau await next",
+          "why": "Pipeline trong đã đặt status."
+        },
+        {
+          "id": "b",
+          "text": "Trước await next",
+          "why": "Chưa chắc là status cuối."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Pipeline trong đã đặt status."
+    },
+    {
+      "id": "q25-item-4",
+      "kind": "single",
+      "prompt": "Action after trước Razor vì sao?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Razor chạy ngay trong method PageAsync",
+          "why": "Service trả dữ liệu."
+        },
+        {
+          "id": "a",
+          "text": "Action trả ViewResult trước",
+          "why": "MVC còn bước render."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "MVC còn bước render."
+    },
+    {
+      "id": "q25-item-5",
+      "kind": "single",
+      "prompt": "Đưa gì vào log để nối các mốc?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "TraceIdentifier",
+          "why": "ID chung cho một request."
+        },
+        {
+          "id": "b",
+          "text": "Connection string",
+          "why": "Có thể chứa cấu hình nhạy cảm."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "ID chung cho một request."
+    }
+  ]
+}

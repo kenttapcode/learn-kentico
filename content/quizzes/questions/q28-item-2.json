@@ -1,0 +1,21 @@
+{
+  "id": "q28-item-2",
+  "kind": "single",
+  "prompt": "Dòng nào đánh dấu SQL chạy ở adapter?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "ToArrayAsync",
+      "why": "Provider truy xuất SQL và nạp kết quả."
+    },
+    {
+      "id": "b",
+      "text": "Khai báo DbSet",
+      "why": "Nguồn chưa được duyệt."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Provider truy xuất SQL và nạp kết quả."
+}

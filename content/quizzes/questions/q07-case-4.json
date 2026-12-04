@@ -1,0 +1,21 @@
+{
+  "id": "q07-case-4",
+  "kind": "single",
+  "prompt": "Lệnh find 99 nên trả gì?",
+  "choices": [
+    {
+      "id": "no",
+      "text": "Thoát chương trình",
+      "why": "Editor còn cần nhập lệnh kế."
+    },
+    {
+      "id": "yes",
+      "text": "MISSING rồi tiếp tục vòng lặp",
+      "why": "ID thiếu là tình huống dự kiến."
+    }
+  ],
+  "correctIds": [
+    "yes"
+  ],
+  "explanation": "ID thiếu là tình huống dự kiến."
+}

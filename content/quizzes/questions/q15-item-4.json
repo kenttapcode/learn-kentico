@@ -1,0 +1,21 @@
+{
+  "id": "q15-item-4",
+  "kind": "output",
+  "prompt": "Seed có draft ID 2 và hai bài public rank bằng nhau. ID đầu Home là gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "2",
+      "why": "Draft bị loại trong Where."
+    },
+    {
+      "id": "a",
+      "text": "1",
+      "why": "Khóa phụ Id tăng dần phá hòa."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Khóa phụ Id tăng dần phá hòa."
+}

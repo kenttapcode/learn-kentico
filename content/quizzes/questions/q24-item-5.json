@@ -1,0 +1,21 @@
+{
+  "id": "q24-item-5",
+  "kind": "single",
+  "prompt": "Tag Helper giúp sinh gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Role của cookie",
+      "why": "Role do xác thực và cấp quyền."
+    },
+    {
+      "id": "a",
+      "text": "Href/action và token phù hợp",
+      "why": "Dựa route và cấu hình form."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Dựa route và cấu hình form."
+}

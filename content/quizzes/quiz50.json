@@ -1,0 +1,14 @@
+{
+  "id": "quiz50",
+  "ownerDayId": "d50",
+  "scope": "lesson",
+  "title": "Tự kiểm · Trace từ URL tới Razor",
+  "revision": 1,
+  "questionIds": [
+    "q50-item-1",
+    "q50-item-2",
+    "q50-item-3",
+    "q50-item-4",
+    "q50-item-5"
+  ]
+}

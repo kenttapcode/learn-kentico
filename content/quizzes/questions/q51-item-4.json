@@ -1,0 +1,21 @@
+{
+  "id": "q51-item-4",
+  "kind": "single",
+  "prompt": "Đổi category có đổi API view không?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Luôn phải thêm DbContext",
+      "why": "Tạo coupling thừa."
+    },
+    {
+      "id": "a",
+      "text": "Không",
+      "why": "ListingItem vẫn giữ contract."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "ListingItem vẫn giữ contract."
+}

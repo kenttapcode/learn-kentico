@@ -1,0 +1,21 @@
+{
+  "id": "q49-item-4",
+  "kind": "single",
+  "prompt": "Bằng chứng drag-drop lấy ở đâu?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Alternate=true",
+      "why": "Chỉ thay config mẫu."
+    },
+    {
+      "id": "a",
+      "text": "Editor sandbox và reload",
+      "why": "Phải quan sát cấu hình lưu thật."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Phải quan sát cấu hình lưu thật."
+}

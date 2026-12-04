@@ -1,0 +1,21 @@
+{
+  "id": "q56-item-4",
+  "kind": "single",
+  "prompt": "Artifact nào cần smoke qua HTTP?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Gói publish ứng dụng",
+      "why": "Kiểm view và asset thực tế."
+    },
+    {
+      "id": "b",
+      "text": "Chỉ file csproj",
+      "why": "Chưa có chương trình chạy."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Kiểm view và asset thực tế."
+}

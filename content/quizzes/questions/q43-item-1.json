@@ -1,0 +1,21 @@
+{
+  "id": "q43-item-1",
+  "kind": "single",
+  "prompt": "Cấp nào chứa widget instance?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Zone",
+      "why": "Section chia các zone."
+    },
+    {
+      "id": "b",
+      "text": "Page trực tiếp",
+      "why": "Page có template và area."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Section chia các zone."
+}

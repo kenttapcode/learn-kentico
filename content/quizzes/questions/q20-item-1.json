@@ -1,0 +1,21 @@
+{
+  "id": "q20-item-1",
+  "kind": "single",
+  "prompt": "Input sai nên trả gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Redirect rồi đọc lỗi cũ",
+      "why": "ModelState thuộc request đã xong."
+    },
+    {
+      "id": "a",
+      "text": "View có ModelState",
+      "why": "Thông báo xuất hiện cùng attempted value."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Thông báo xuất hiện cùng attempted value."
+}

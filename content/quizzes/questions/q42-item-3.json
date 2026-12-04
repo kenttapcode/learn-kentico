@@ -1,0 +1,21 @@
+{
+  "id": "q42-item-3",
+  "kind": "single",
+  "prompt": "Related không được chứa gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Mọi title giống",
+      "why": "Có thể là bản ghi khác."
+    },
+    {
+      "id": "a",
+      "text": "ID đang xem",
+      "why": "Loại đúng bản ghi."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Loại đúng bản ghi."
+}

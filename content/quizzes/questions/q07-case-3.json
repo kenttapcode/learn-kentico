@@ -1,0 +1,21 @@
+{
+  "id": "q07-case-3",
+  "kind": "single",
+  "prompt": "Vì sao tách Execute khỏi Console.ReadLine?",
+  "choices": [
+    {
+      "id": "yes",
+      "text": "Có thể đưa chuỗi lệnh vào test trực tiếp",
+      "why": "Vòng đọc và xử lý lệnh có đầu vào khác nhau."
+    },
+    {
+      "id": "no",
+      "text": "Để tạo kho mới cho mỗi lệnh",
+      "why": "Kho mới sẽ mất thay đổi cũ."
+    }
+  ],
+  "correctIds": [
+    "yes"
+  ],
+  "explanation": "Vòng đọc và xử lý lệnh có đầu vào khác nhau."
+}

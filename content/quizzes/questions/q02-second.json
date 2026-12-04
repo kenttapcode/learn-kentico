@@ -1,0 +1,21 @@
+{
+  "id": "q02-second",
+  "kind": "single",
+  "prompt": "Kiểm nào còn thiếu khi TryParse(\"0\") thành công?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "raw != null",
+      "why": "Chuỗi \"0\" đã có giá trị."
+    },
+    {
+      "id": "a",
+      "text": "id > 0",
+      "why": "Domain yêu cầu ID dương."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Domain yêu cầu ID dương."
+}

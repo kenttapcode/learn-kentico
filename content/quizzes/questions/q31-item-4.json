@@ -1,0 +1,21 @@
+{
+  "id": "q31-item-4",
+  "kind": "single",
+  "prompt": "Tên code field dùng ở đâu?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Chỉ nhãn editor",
+      "why": "Nhãn có thể khác code."
+    },
+    {
+      "id": "a",
+      "text": "Adapter và generated class",
+      "why": "Đây là định danh máy đọc."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Đây là định danh máy đọc."
+}

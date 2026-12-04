@@ -1,0 +1,21 @@
+{
+  "id": "q54-item-5",
+  "kind": "single",
+  "prompt": "Publish fixture chứng minh gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Staging CMS đã chạy",
+      "why": "Cần hai sandbox."
+    },
+    {
+      "id": "a",
+      "text": "Gói local build và phục vụ được",
+      "why": "Chạy trên loopback."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Chạy trên loopback."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q12-fourth",
+  "kind": "single",
+  "prompt": "Khi scope kết thúc ai dispose dịch vụ do container tạo?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Mọi caller đều phải tự dispose mỗi lần gọi",
+      "why": "Dispose sớm sẽ ảnh hưởng caller khác."
+    },
+    {
+      "id": "a",
+      "text": "Scope/container",
+      "why": "Container quản lý instance mà nó tạo."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Container quản lý instance mà nó tạo."
+}

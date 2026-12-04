@@ -1,0 +1,21 @@
+{
+  "id": "q04-first",
+  "kind": "single",
+  "prompt": "Ai có thể gán Title với private set?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Code trong Article",
+      "why": "Quyền ghi được giới hạn ở kiểu khai báo."
+    },
+    {
+      "id": "b",
+      "text": "Bất cứ caller đọc được Title",
+      "why": "Quyền đọc và ghi độc lập."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Quyền ghi được giới hạn ở kiểu khai báo."
+}

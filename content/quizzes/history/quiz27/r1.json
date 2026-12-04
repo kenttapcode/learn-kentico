@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz27",
+    "ownerDayId": "d27",
+    "scope": "lesson",
+    "title": "Tự kiểm · Kiểm form và lỗi",
+    "revision": 1,
+    "questionIds": [
+      "q27-item-1",
+      "q27-item-2",
+      "q27-item-3",
+      "q27-item-4",
+      "q27-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q27-item-1",
+      "kind": "single",
+      "prompt": "Đâu là unit test domain?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Gọi Rename rồi assert trạng thái",
+          "why": "Test trực tiếp một hành vi của Article."
+        },
+        {
+          "id": "b",
+          "text": "POST auth vào LocalDB",
+          "why": "Đó là integration test."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Test trực tiếp một hành vi của Article."
+    },
+    {
+      "id": "q27-item-2",
+      "kind": "single",
+      "prompt": "POST thiếu token đi tới action không?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Tự được thêm token ở server",
+          "why": "Server kiểm token nhận được."
+        },
+        {
+          "id": "a",
+          "text": "Bị từ chối trước action ghi",
+          "why": "Filter xác minh token."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Filter xác minh token."
+    },
+    {
+      "id": "q27-item-3",
+      "kind": "single",
+      "prompt": "Dữ liệu form dài hơn 120 kiểm ở đâu?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ModelState",
+          "why": "Validation dùng StringLength."
+        },
+        {
+          "id": "b",
+          "text": "Auth cookie",
+          "why": "Cookie mang danh tính."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Validation dùng StringLength."
+    },
+    {
+      "id": "q27-item-4",
+      "kind": "single",
+      "prompt": "Sau validation sai cần kiểm thêm gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Chỉ số dòng log",
+          "why": "Log không thay thế đọc dữ liệu."
+        },
+        {
+          "id": "a",
+          "text": "Dữ liệu cũ còn nguyên",
+          "why": "Status và thông báo chưa chứng minh không ghi."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Status và thông báo chưa chứng minh không ghi."
+    },
+    {
+      "id": "q27-item-5",
+      "kind": "single",
+      "prompt": "Lỗi Production gửi gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Status 500 và thông báo chung",
+          "why": "Chi tiết chẩn đoán thuộc log server."
+        },
+        {
+          "id": "b",
+          "text": "Stack trace .NET",
+          "why": "Chi tiết nội bộ không cần cho browser."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Chi tiết chẩn đoán thuộc log server."
+    }
+  ]
+}

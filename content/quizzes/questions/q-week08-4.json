@@ -1,0 +1,21 @@
+{
+  "id": "q-week08-4",
+  "kind": "single",
+  "prompt": "Chuyển artifact và nội dung bằng một thao tác có hợp lý?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Gộp mọi thứ bằng staging",
+      "why": "Staging không deploy binary."
+    },
+    {
+      "id": "a",
+      "text": "Phân loại theo runbook",
+      "why": "Code, cấu hình object và content có artifact khác nhau."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Code, cấu hình object và content có artifact khác nhau."
+}

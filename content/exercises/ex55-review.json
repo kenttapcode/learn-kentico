@@ -1,0 +1,19 @@
+{
+  "id": "ex55-review",
+  "lessonId": "d55",
+  "title": "Review một testcase",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Tìm test default và cms, thêm assertion về culture khi cần.",
+  "input": "Base fixture và CategoryArticles.",
+  "expected": "Default giống M07, cms chỉ 8 ở vi-VN, en-US rỗng.",
+  "acceptance": [
+    "Test chạy trên ZIP tạm."
+  ],
+  "hint": "Không thay dữ liệu seed để làm test xanh.",
+  "solution": "Assert.AreEqual(0, (await after.LoadAsync(\"en-US\", config with { Category = \"cms\" }, default)).Count);",
+  "explanation": "Test bảo vệ chính sách dữ liệu cross-culture.",
+  "commonMistakes": [
+    "Test một culture rồi suy mọi culture."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ex36-route",
+  "lessonId": "d36",
+  "title": "So hai đường diễn giải URL",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Truy cập hai culture và đường dẫn không có trang.",
+  "input": "Razor tại vi-VN, en-US, missing.",
+  "expected": "200 Razor, 200 Razor guide, 404.",
+  "acceptance": [
+    "View trả title đúng theo scope."
+  ],
+  "hint": "Kiểm PublicScope và node.Path.",
+  "solution": "var detail = await features.DetailAsync(scope, $\"/{culture}/articles/{slug}\", token);\nif (detail is null) return NotFound();",
+  "explanation": "Scope giới hạn snapshot trước khi tìm URL.",
+  "commonMistakes": [
+    "Ghép fallback sang một culture khác mà chưa có yêu cầu."
+  ]
+}

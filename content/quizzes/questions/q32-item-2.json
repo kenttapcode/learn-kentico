@@ -1,0 +1,21 @@
+{
+  "id": "q32-item-2",
+  "kind": "single",
+  "prompt": "Nơi xử lý SEO fallback?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Mapper",
+      "why": "DTO đã sẵn sàng cho view."
+    },
+    {
+      "id": "b",
+      "text": "Controller gọi DB từ Razor",
+      "why": "Tách layer bị phá vỡ."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "DTO đã sẵn sàng cho view."
+}

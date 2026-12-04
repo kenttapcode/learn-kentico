@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz43",
+    "ownerDayId": "d43",
+    "scope": "lesson",
+    "title": "Tự kiểm · Cấu trúc Page Builder",
+    "revision": 1,
+    "questionIds": [
+      "q43-item-1",
+      "q43-item-2",
+      "q43-item-3",
+      "q43-item-4",
+      "q43-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q43-item-1",
+      "kind": "single",
+      "prompt": "Cấp nào chứa widget instance?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Zone",
+          "why": "Section chia các zone."
+        },
+        {
+          "id": "b",
+          "text": "Page trực tiếp",
+          "why": "Page có template và area."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Section chia các zone."
+    },
+    {
+      "id": "q43-item-2",
+      "kind": "single",
+      "prompt": "Area đặt ở đâu?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Trong từng widget",
+          "why": "Widget nằm thấp hơn area."
+        },
+        {
+          "id": "a",
+          "text": "Trong view của template/page",
+          "why": "Nó là điểm gắn editable."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Nó là điểm gắn editable."
+    },
+    {
+      "id": "q43-item-3",
+      "kind": "single",
+      "prompt": "Có hai section cùng area được không?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Có",
+          "why": "Area có thể chứa một chuỗi section."
+        },
+        {
+          "id": "b",
+          "text": "Mỗi area chỉ có một widget",
+          "why": "Widget thuộc zone."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Area có thể chứa một chuỗi section."
+    },
+    {
+      "id": "q43-item-4",
+      "kind": "single",
+      "prompt": "Fixture chứng minh thao tác editor chưa?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Đã lưu cấu hình thật vào CMS",
+          "why": "Fixture không kết nối Xperience."
+        },
+        {
+          "id": "a",
+          "text": "Chỉ chứng minh cấu trúc và render",
+          "why": "PB-01 cần sandbox."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "PB-01 cần sandbox."
+    },
+    {
+      "id": "q43-item-5",
+      "kind": "single",
+      "prompt": "Công việc nào cần identifier ổn định?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Giữ liên kết với cấu hình đã lưu",
+          "why": "Tên chức năng tránh đổi tùy ý."
+        },
+        {
+          "id": "b",
+          "text": "Chỉ đổi màu CSS",
+          "why": "CSS không tác động định danh."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Tên chức năng tránh đổi tùy ý."
+    }
+  ]
+}

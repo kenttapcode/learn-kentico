@@ -1,0 +1,21 @@
+{
+  "id": "q47-item-3",
+  "kind": "single",
+  "prompt": "ID draft 2 xuất hiện trên visitor?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Không",
+      "why": "Widget đọc Published."
+    },
+    {
+      "id": "b",
+      "text": "Có nếu rank cao",
+      "why": "Sort sau policy publish."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Widget đọc Published."
+}

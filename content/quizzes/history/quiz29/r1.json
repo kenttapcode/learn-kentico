@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz29",
+    "ownerDayId": "d29",
+    "scope": "lesson",
+    "title": "Tự kiểm · Hai ứng dụng Xperience",
+    "revision": 1,
+    "questionIds": [
+      "q29-item-1",
+      "q29-item-2",
+      "q29-item-3",
+      "q29-item-4",
+      "q29-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q29-item-1",
+      "kind": "single",
+      "prompt": "Ai quản lý page type?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Administration",
+          "why": "Đây là ứng dụng editor."
+        },
+        {
+          "id": "b",
+          "text": "Browser visitor",
+          "why": "Visitor đọc nội dung của live site."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Đây là ứng dụng editor."
+    },
+    {
+      "id": "q29-item-2",
+      "kind": "single",
+      "prompt": "Live site Core học trên phiên bản nào?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Kentico 12 MVC 5",
+          "why": "Khác product và runtime."
+        },
+        {
+          "id": "a",
+          "text": "Xperience 13 Refresh 14 trở lên",
+          "why": "Đây là baseline .NET 10."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Đây là baseline .NET 10."
+    },
+    {
+      "id": "q29-item-3",
+      "kind": "single",
+      "prompt": "File nào cho biết target của live site trên đĩa?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Csproj",
+          "why": "TargetFramework công bố TFM."
+        },
+        {
+          "id": "b",
+          "text": "dotnet --version",
+          "why": "Lệnh này cho SDK được chọn."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "TargetFramework công bố TFM."
+    },
+    {
+      "id": "q29-item-4",
+      "kind": "single",
+      "prompt": "Bằng chứng nào biết editor vào được?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Tên LocalDB",
+          "why": "Tên môi trường chỉ là ứng viên."
+        },
+        {
+          "id": "a",
+          "text": "Đăng nhập và quan sát quyền đã cấp trên sandbox",
+          "why": "Cần xác minh hành vi thật."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Cần xác minh hành vi thật."
+    },
+    {
+      "id": "q29-item-5",
+      "kind": "single",
+      "prompt": "Project fixture có cần CMS chạy không?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Không",
+          "why": "Fixture dùng dữ liệu C# trong bộ nhớ."
+        },
+        {
+          "id": "b",
+          "text": "Có để mở SQL Kentico",
+          "why": "Trace không kết nối SQL."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Fixture dùng dữ liệu C# trong bộ nhớ."
+    }
+  ]
+}

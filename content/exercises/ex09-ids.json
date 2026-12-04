@@ -1,0 +1,21 @@
+{
+  "id": "ex09-ids",
+  "lessonId": "d09",
+  "optional": false,
+  "title": "Lọc ID cho danh sách public",
+  "level": "basic",
+  "prompt": "Trong starter/Listing.cs, hoàn thiện PublishedIds. Chỉ giữ bài đã publish rồi trả về ID tăng dần. Dành 20 phút, bao gồm tự thử một input rỗng.",
+  "input": "ID 3 public, 2 draft, 1 public.",
+  "expected": "1, 3",
+  "acceptance": [
+    "dotnet run --project starter -- check-ids trả về 0.",
+    "Nguồn không đổi thứ tự, ID 2 không xuất hiện."
+  ],
+  "hint": "Viết điều kiện bool trước. Sau đó sắp và chiếu ID. Chỉ gọi ToArray ở cuối.",
+  "solution": "return articles.Where(a => a.Published)\n    .OrderBy(a => a.Id)\n    .Select(a => a.Id)\n    .ToArray();",
+  "explanation": "Where loại draft trước khi sắp. OrderBy quyết định thứ tự. ToArray thực thi truy vấn để trả int[].",
+  "commonMistakes": [
+    "In luôn ID theo thứ tự seed.",
+    "Dùng Array.Sort trên mảng đầu vào, làm đổi thứ tự dữ liệu gốc."
+  ]
+}

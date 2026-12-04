@@ -1,0 +1,21 @@
+{
+  "id": "q23-item-4",
+  "kind": "single",
+  "prompt": "Sau rename trong DbContext, khi nào hàng được ghi?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Ngay khi gán Title",
+      "why": "Chỉ object đang đổi."
+    },
+    {
+      "id": "a",
+      "text": "SaveChangesAsync",
+      "why": "EF phát UPDATE cho tracked entity."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "EF phát UPDATE cho tracked entity."
+}

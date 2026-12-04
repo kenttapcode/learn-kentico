@@ -1,0 +1,21 @@
+{
+  "id": "q53-item-1",
+  "kind": "single",
+  "prompt": "Cold đo lúc nào?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Cache chưa có entry",
+      "why": "Reset đúng scope."
+    },
+    {
+      "id": "b",
+      "text": "Sau khi warm nhiều lần",
+      "why": "Đó là phép đo khác."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Reset đúng scope."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q48-item-4",
+  "kind": "single",
+  "prompt": "Inbox fixture giữ qua restart không?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Không",
+      "why": "Dữ liệu ở RAM."
+    },
+    {
+      "id": "b",
+      "text": "Có vì có nhận receipt",
+      "why": "Receipt không phải database."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Dữ liệu ở RAM."
+}

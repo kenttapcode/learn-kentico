@@ -1,0 +1,9 @@
+@model int
+@{ ViewData["Title"] = "Tài khoản"; }
+<h1>Tài khoản @User.Identity?.Name</h1>
+<p>Lượt mở trang trong phiên: @Model</p>
+<form method="post" asp-action="Logout"><button type="submit">Đăng xuất</button></form>
+@if (User.IsInRole("Editor"))
+{
+    <a asp-controller="Editor" asp-action="Create">Tạo bài</a>
+}

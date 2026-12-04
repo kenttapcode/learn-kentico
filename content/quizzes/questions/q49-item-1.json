@@ -1,0 +1,21 @@
+{
+  "id": "q49-item-1",
+  "kind": "single",
+  "prompt": "Hai Hero phải dùng gì khác nhau?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Properties từng instance",
+      "why": "Cùng type không dùng chung cấu hình."
+    },
+    {
+      "id": "b",
+      "text": "Hai type khác nhau",
+      "why": "Một type render nhiều lần."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Cùng type không dùng chung cấu hình."
+}

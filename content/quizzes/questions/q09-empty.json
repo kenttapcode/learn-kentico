@@ -1,0 +1,21 @@
+{
+  "id": "q09-empty",
+  "kind": "boolean",
+  "prompt": "Với nguồn rỗng (khác null), Where(...).Select(...).ToArray() trả về mảng rỗng.",
+  "choices": [
+    {
+      "id": "opt-0",
+      "text": "Đúng",
+      "why": "Không có phần tử để lọc hoặc chiếu, nên mảng có độ dài 0."
+    },
+    {
+      "id": "opt-1",
+      "text": "Sai",
+      "why": "Các toán tử này không yêu cầu nguồn phải có phần tử đầu tiên."
+    }
+  ],
+  "correctIds": [
+    "opt-0"
+  ],
+  "explanation": "Không có phần tử để lọc hoặc chiếu, nên mảng có độ dài 0."
+}

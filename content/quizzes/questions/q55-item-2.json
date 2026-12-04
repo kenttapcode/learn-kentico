@@ -1,0 +1,21 @@
+{
+  "id": "q55-item-2",
+  "kind": "single",
+  "prompt": "Điều gì chứng minh chạy sạch?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Copy log cũ",
+      "why": "Log không tái hiện."
+    },
+    {
+      "id": "a",
+      "text": "Giải nén lại và chạy theo README",
+      "why": "Không dựa state cá nhân."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Không dựa state cá nhân."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q22-item-1",
+  "kind": "single",
+  "prompt": "JOIN nào giữ News khi không có article?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "INNER JOIN",
+      "why": "Không có cặp khớp sẽ mất hàng."
+    },
+    {
+      "id": "a",
+      "text": "LEFT JOIN từ Category",
+      "why": "Category nằm ở bảng giữ mọi hàng."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Category nằm ở bảng giữ mọi hàng."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "quiz26",
+  "ownerDayId": "d26",
+  "scope": "lesson",
+  "title": "Tự kiểm · Đăng nhập và phân quyền",
+  "revision": 1,
+  "questionIds": [
+    "q26-item-1",
+    "q26-item-2",
+    "q26-item-3",
+    "q26-item-4",
+    "q26-item-5"
+  ]
+}

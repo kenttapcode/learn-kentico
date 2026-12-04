@@ -1,0 +1,44 @@
+{
+  "id": "m05",
+  "weekId": "w05",
+  "previousId": "m04",
+  "title": "Nguồn nội dung Xperience 13",
+  "requirements": [
+    "Cây Home/About/Articles, Article và Category có code ổn định.",
+    "Mapper và repository fixture tái sử dụng ArticleService M02.",
+    "Phân loại docs, build và instance theo từng ca."
+  ],
+  "stories": [
+    "Editor quản lý bài viết và media ở administration.",
+    "Developer kiểm dữ liệu tổng hợp dù sandbox chưa sẵn sàng."
+  ],
+  "tasks": [
+    "Đọc CMS-01 rồi kiểm type, tree và field code.",
+    "Chạy mapper và contract test trên fixture.",
+    "Build bridge Kentico rồi chạy checklist khi có instance phù hợp."
+  ],
+  "starter": "samples/m05/starter",
+  "guide": [
+    "Giữ contract đọc của M04 và ArticleService.",
+    "Chạy các lệnh Trace trong README.",
+    "Đối chiếu Page Type thật và workflow theo checklist CMS-01."
+  ],
+  "checklist": [
+    {
+      "id": "tree",
+      "criterion": "Đúng parent, thứ tự và site với dữ liệu seed."
+    },
+    {
+      "id": "map",
+      "criterion": "Đổi title map đúng, fallback ảnh và metadata."
+    },
+    {
+      "id": "versions",
+      "criterion": "So published và preview fixture, phân biệt ca CMS not-run."
+    }
+  ],
+  "referenceSolution": "samples/m05/solution",
+  "evidence": [
+    "Output Trace, build KenticoBridge 13.0.219 và bảng ca KX-P7-01 đến 05."
+  ]
+}

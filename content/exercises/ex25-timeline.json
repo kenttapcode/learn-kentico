@@ -1,0 +1,19 @@
+{
+  "id": "ex25-timeline",
+  "lessonId": "d25",
+  "title": "Lắp hai marker request",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Ghi trước và sau await next.",
+  "input": "GET Home.",
+  "expected": "Hai log chung TraceId, cuối có 200.",
+  "acceptance": [
+    "Mốc cuối đến sau Razor."
+  ],
+  "hint": "Dùng context.TraceIdentifier.",
+  "solution": "await next(context);\napp.Logger.LogInformation(\"Request {Trace} end {Status}\", context.TraceIdentifier, context.Response.StatusCode);",
+  "explanation": "Code sau await chạy khi phần pipeline bên trong hoàn tất.",
+  "commonMistakes": [
+    "Ghi status trước await next và tưởng đó là kết quả cuối."
+  ]
+}

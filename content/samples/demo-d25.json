@@ -1,0 +1,37 @@
+{
+  "id": "demo-d25",
+  "path": "samples/m04/solution/Web/Program.cs",
+  "region": "mvc-pipeline",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [
+    {
+      "name": "Microsoft.EntityFrameworkCore.SqlServer",
+      "version": "10.0.12"
+    }
+  ],
+  "command": "GET http://localhost:5166/",
+  "expected": "Một TraceId nối log Request, Action, Razor và status 200.",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    },
+    {
+      "kind": "build",
+      "status": "pass",
+      "date": "2026-12-04",
+      "target": ".NET SDK 10.0.401 · ASP.NET Core 10.0.12",
+      "detail": "Đã chạy ví dụ trong lab đã đóng gói và kiểm kết quả."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ASP.NET Core middleware",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/?view=aspnetcore-10.0",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

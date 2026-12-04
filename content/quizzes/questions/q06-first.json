@@ -1,0 +1,21 @@
+{
+  "id": "q06-first",
+  "kind": "single",
+  "prompt": "Collection nào cố định độ dài?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Array",
+      "why": "Length được quyết định khi tạo."
+    },
+    {
+      "id": "b",
+      "text": "List<T>",
+      "why": "List có thể tăng khi Add."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Length được quyết định khi tạo."
+}

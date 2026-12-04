@@ -1,0 +1,6 @@
+@model ComponentViewModel<ImageTextProperties>
+<article>
+    <h2>@Model.Properties.Heading</h2>
+    @if (WidgetRules.LocalTarget(Model.Properties.Image) is { } url) { <img src="@url" alt="@Model.Properties.Alt" /> }
+    <p>@Model.Properties.Text</p>
+</article>

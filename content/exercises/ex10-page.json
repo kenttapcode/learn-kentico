@@ -1,0 +1,20 @@
+{
+  "id": "ex10-page",
+  "lessonId": "d10",
+  "title": "Tạo hai trang trên cùng seed",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Viết Read với IQueryable. Lọc Published, sort Rank giảm và Id tăng, Skip/Take rồi trả mảng ID. Chặn tham số page hoặc size không dương. Sửa phần page trong Practice.cs.",
+  "input": "3 và 1 public rank 10, 2 draft rank 99, 7 public rank 20. Size 2.",
+  "expected": "Trang 1 là 7,1. Trang 2 là 3.",
+  "acceptance": [
+    "Trang ngoài phạm vi rỗng, ID không lặp và draft không xuất hiện.",
+    "Chạy dotnet run -- page và nhận PASS."
+  ],
+  "hint": "Dùng ThenBy để giữ khóa sắp chính.",
+  "solution": "public static class Pages\n{\n    public static int[] Read(IQueryable<Article> rows,int page,int size)\n    {\n        ArgumentOutOfRangeException.ThrowIfLessThan(page,1);\n        ArgumentOutOfRangeException.ThrowIfLessThan(size,1);\n        return rows.Where(a=>a.Published).OrderByDescending(a=>a.Rank).ThenBy(a=>a.Id)\n            .Skip(checked((page-1)*size)).Take(size).Select(a=>a.Id).ToArray();\n    }\n}",
+  "explanation": "AsQueryable ở ca này cho phép kiểm logic với provider trong bộ nhớ.",
+  "commonMistakes": [
+    "OrderBy lần hai làm mất ưu tiên của Rank."
+  ]
+}

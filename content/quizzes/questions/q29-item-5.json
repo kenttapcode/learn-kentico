@@ -1,0 +1,21 @@
+{
+  "id": "q29-item-5",
+  "kind": "single",
+  "prompt": "Project fixture có cần CMS chạy không?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Không",
+      "why": "Fixture dùng dữ liệu C# trong bộ nhớ."
+    },
+    {
+      "id": "b",
+      "text": "Có để mở SQL Kentico",
+      "why": "Trace không kết nối SQL."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Fixture dùng dữ liệu C# trong bộ nhớ."
+}

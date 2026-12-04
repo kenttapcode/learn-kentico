@@ -1,0 +1,20 @@
+{
+  "id": "ex13-boundary",
+  "lessonId": "d13",
+  "title": "Tách format khỏi sort",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Viết ListingText nhận dãy ID đã xếp và in một ID mỗi dòng với prefix #. Giữ nguyên thứ tự đã giao, kể cả thứ tự không tăng. Sửa phần boundary trong Practice.cs.",
+  "input": "7,1,3 và dãy rỗng",
+  "expected": "#7, #1, #3 trên ba dòng, hoặc chuỗi rỗng.",
+  "acceptance": [
+    "Formatter không thay thứ tự, không truy cập repo.",
+    "Chạy dotnet run -- boundary và nhận PASS."
+  ],
+  "hint": "Dùng string.Join(Environment.NewLine, ...).",
+  "solution": "public static class ListingText\n{\n    public static string Format(IEnumerable<int> ids) => string.Join(Environment.NewLine,ids.Select(id=>$\"#{id}\"));\n}",
+  "explanation": "Thay prefix độc lập với thứ tự do service quyết định.",
+  "commonMistakes": [
+    "Sắp tăng dần trong formatter che mất thứ tự rank."
+  ]
+}

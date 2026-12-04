@@ -1,0 +1,19 @@
+{
+  "id": "ex54-rollback",
+  "lessonId": "d54",
+  "title": "Chọn smoke và rollback",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Lập điều kiện dừng và minh họa quay lại artifact.",
+  "input": "Fixture release A/B, schema tương thích.",
+  "expected": "Mở lại baseline và smoke public đạt.",
+  "acceptance": [
+    "Ghi riêng backup khi schema/content bị thay đổi."
+  ],
+  "hint": "Hash artifacts, giữ thư mục riêng.",
+  "solution": "Dừng candidate, khởi động baseline trên loopback, thử Home/Listing/Detail, ghi log. Với DB schema không tương thích, cần kế hoạch restore và người quyết định.",
+  "explanation": "Rollback code khác phục hồi dữ liệu.",
+  "commonMistakes": [
+    "Copy đè artifact baseline, mất đường quay lại."
+  ]
+}

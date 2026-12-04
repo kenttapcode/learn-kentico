@@ -1,0 +1,21 @@
+{
+  "id": "q08-fourth",
+  "kind": "single",
+  "prompt": "Khi nào thân predicate chạy?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Ngay khi viết biểu thức lambda",
+      "why": "Khai báo không đưa một Article vào hàm."
+    },
+    {
+      "id": "a",
+      "text": "Khi caller hoặc vòng duyệt gọi nó",
+      "why": "Tạo delegate chỉ chuẩn bị hành vi."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Tạo delegate chỉ chuẩn bị hành vi."
+}

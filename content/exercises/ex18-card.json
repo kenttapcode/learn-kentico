@@ -1,0 +1,19 @@
+{
+  "id": "ex18-card",
+  "lessonId": "d18",
+  "title": "Map ViewModel cho listing",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Trả query đã trim, page, cards. Razor giữ query trong input.",
+  "input": "q có dấu cách quanh RAZ.",
+  "expected": "Filter đúng và input giữ RAZ.",
+  "acceptance": [
+    "Index.cshtml không tham chiếu repo."
+  ],
+  "hint": "Dùng new ListingViewModel(query, input.Page, cards).",
+  "solution": "return View(new ListingViewModel(query, input.Page, cards));",
+  "explanation": "View nhận đúng dữ liệu đã chuẩn bị để hiển thị.",
+  "commonMistakes": [
+    "Dùng Article domain làm input model."
+  ]
+}

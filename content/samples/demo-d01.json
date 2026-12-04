@@ -1,0 +1,26 @@
+{
+  "id": "demo-d01",
+  "path": "samples/m01/day-01/Program.cs",
+  "region": "demo-d01",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "dotnet run",
+  "expected": "Corporate CMS",
+  "checks": [
+    {
+      "kind": "build",
+      "status": "pass",
+      "date": "2026-12-04",
+      "target": ".NET SDK 10.0.401",
+      "detail": "Đối chiếu stdout của ví dụ từ ZIP bằng test:lab."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Lệnh dotnet",
+      "url": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

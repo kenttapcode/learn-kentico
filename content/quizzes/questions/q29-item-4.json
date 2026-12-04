@@ -1,0 +1,21 @@
+{
+  "id": "q29-item-4",
+  "kind": "single",
+  "prompt": "Bằng chứng nào biết editor vào được?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Tên LocalDB",
+      "why": "Tên môi trường chỉ là ứng viên."
+    },
+    {
+      "id": "a",
+      "text": "Đăng nhập và quan sát quyền đã cấp trên sandbox",
+      "why": "Cần xác minh hành vi thật."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Cần xác minh hành vi thật."
+}

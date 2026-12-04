@@ -1,0 +1,19 @@
+{
+  "id": "ex30-scope",
+  "lessonId": "d30",
+  "title": "Tách site và culture",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Đọc cùng ID từ corporate và partner, rồi so hai culture corporate.",
+  "input": "ID 1 ở corporate, partner không có Article.",
+  "expected": "vi-VN Razor, en-US Razor guide.",
+  "acceptance": [
+    "Partner trả danh sách bài rỗng."
+  ],
+  "hint": "Tạo ContentScope với site và culture rõ.",
+  "solution": "await source.ReadAsync(new ContentScope(\"partner\", \"vi-VN\", Visibility.Published), token);",
+  "explanation": "Lookup phạm vi trước khi dùng ID.",
+  "commonMistakes": [
+    "Gộp toàn bộ site vào một danh sách theo ID."
+  ]
+}

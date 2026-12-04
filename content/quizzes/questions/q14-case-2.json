@@ -1,0 +1,21 @@
+{
+  "id": "q14-case-2",
+  "kind": "single",
+  "prompt": "Đổi thứ tự input làm hai ID hòa rank đổi chỗ. Thiếu gì?",
+  "choices": [
+    {
+      "id": "no",
+      "text": "Một OrderBy thứ hai theo title",
+      "why": "Có thể thay ưu tiên rank và title vẫn trùng."
+    },
+    {
+      "id": "yes",
+      "text": "Khóa phụ duy nhất",
+      "why": "ThenBy Id phá hòa xác định."
+    }
+  ],
+  "correctIds": [
+    "yes"
+  ],
+  "explanation": "ThenBy Id phá hòa xác định."
+}

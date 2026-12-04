@@ -1,0 +1,19 @@
+{
+  "id": "ex37-columns",
+  "lessonId": "d37",
+  "title": "Chọn cột cho danh sách",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Bỏ Body khỏi query listing và giữ ID cùng field cần thiết.",
+  "input": "Article có Title, Summary, Body, Rank.",
+  "expected": "Danh sách truy vấn cột tối thiểu đủ cho mẫu.",
+  "acceptance": [
+    "Detail tải field riêng khi cần."
+  ],
+  "hint": "Đọc Columns và khóa sắp xếp đang dùng.",
+  "solution": "query.Columns(\"NodeID\", \"NodeAliasPath\", \"DocumentName\", \"Title\", \"Rank\");",
+  "explanation": "Projection giúp giảm lượng field.",
+  "commonMistakes": [
+    "Bỏ ID rồi phải tìm lại từng bài để sinh link."
+  ]
+}

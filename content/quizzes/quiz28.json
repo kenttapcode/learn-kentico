@@ -1,0 +1,14 @@
+{
+  "id": "quiz28",
+  "ownerDayId": "d28",
+  "scope": "week",
+  "title": "Tự kiểm · Nghiệm thu M04",
+  "revision": 1,
+  "questionIds": [
+    "q28-item-1",
+    "q28-item-2",
+    "q28-item-3",
+    "q28-item-4",
+    "q28-item-5"
+  ]
+}

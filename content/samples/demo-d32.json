@@ -1,0 +1,25 @@
+{
+  "id": "demo-d32",
+  "path": "samples/m05/solution/Content/Models.cs",
+  "region": "detail-mapping",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "dotnet run --project m05/solution/Trace -- map",
+  "expected": "Before: Razor; After: Razor mới; SEO: Razor mới",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Generating classes for Xperience objects",
+      "url": "https://docs.kentico.com/13/developing-websites/generating-classes-for-xperience-objects",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

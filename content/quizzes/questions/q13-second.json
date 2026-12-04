@@ -1,0 +1,21 @@
+{
+  "id": "q13-second",
+  "kind": "single",
+  "prompt": "Gói DI ngoài repo được ghi ở đâu?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "PackageReference",
+      "why": "Có package ID và version."
+    },
+    {
+      "id": "b",
+      "text": "ProjectReference",
+      "why": "Tham chiếu này trỏ tới project local."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Có package ID và version."
+}

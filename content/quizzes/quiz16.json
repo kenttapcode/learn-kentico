@@ -1,0 +1,14 @@
+{
+  "id": "quiz16",
+  "ownerDayId": "d16",
+  "scope": "lesson",
+  "title": "Tự kiểm · Controller và kết quả",
+  "revision": 1,
+  "questionIds": [
+    "q16-item-1",
+    "q16-item-2",
+    "q16-item-3",
+    "q16-item-4",
+    "q16-item-5"
+  ]
+}

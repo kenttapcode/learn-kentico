@@ -1,0 +1,19 @@
+{
+  "id": "ex20-invalid",
+  "lessonId": "d20",
+  "title": "Giữ attempted value",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Thêm Required và max 120 vào EditTitle. Kiểm lỗi vào ModelState.",
+  "input": "Chuỗi rỗng và chuỗi 121 ký tự.",
+  "expected": "Form có lỗi, DB/RAM không đổi.",
+  "acceptance": [
+    "Chuỗi quá dài vẫn còn trong field."
+  ],
+  "hint": "Cho asp-validation-for cùng tên với asp-for.",
+  "solution": "if (!ModelState.IsValid) return View(input);",
+  "explanation": "Razor dựng lại form từ ModelState của POST.",
+  "commonMistakes": [
+    "Redirect khi input sai làm mất lỗi của request."
+  ]
+}

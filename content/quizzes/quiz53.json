@@ -1,0 +1,14 @@
+{
+  "id": "quiz53",
+  "ownerDayId": "d53",
+  "scope": "lesson",
+  "title": "Tự kiểm · Cold, warm và invalidation",
+  "revision": 1,
+  "questionIds": [
+    "q53-item-1",
+    "q53-item-2",
+    "q53-item-3",
+    "q53-item-4",
+    "q53-item-5"
+  ]
+}

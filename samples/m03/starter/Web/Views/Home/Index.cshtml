@@ -1,0 +1,21 @@
+@model ArticleCard[]
+@inject ILogger<CorporateMvc.Controllers.HomeController> Logger
+@{
+    Logger.LogInformation("MVC {TraceId} 3 Razor Index", Context.TraceIdentifier);
+}
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8" /><title>Corporate Website</title></head>
+<body>
+    <main>
+        <h1>Corporate Website</h1>
+        <h2>Bài nổi bật</h2>
+        <ul>
+        @foreach (var card in Model)
+        {
+            <li data-id="@card.Id">@card.Title</li>
+        }
+        </ul>
+    </main>
+</body>
+</html>

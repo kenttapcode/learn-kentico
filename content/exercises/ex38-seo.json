@@ -1,0 +1,19 @@
+{
+  "id": "ex38-seo",
+  "lessonId": "d38",
+  "title": "Kiểm SEO fallback",
+  "level": "basic",
+  "optional": false,
+  "prompt": "So hai bài một có SeoTitle và một bỏ trống.",
+  "input": "Razor và Routing.",
+  "expected": "Razor dùng title; Routing dùng Routing và MVC.",
+  "acceptance": [
+    "HTML h1 giữ Title khác metadata nếu có override."
+  ],
+  "hint": "Mở head trong Network Response.",
+  "solution": "string seoTitle = string.IsNullOrWhiteSpace(article.SeoTitle) ? article.Title : article.SeoTitle;",
+  "explanation": "Mapper ưu tiên dữ liệu rõ ràng và có mặc định.",
+  "commonMistakes": [
+    "Dùng SeoTitle làm h1 mọi lần."
+  ]
+}

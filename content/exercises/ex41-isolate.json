@@ -1,0 +1,19 @@
+{
+  "id": "ex41-isolate",
+  "lessonId": "d41",
+  "title": "So hai culture và preview",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Đọc Razor vi-VN, en-US và preview vi-VN, rồi đọc lại public.",
+  "input": "Cùng ID 1.",
+  "expected": "Razor, Razor guide, Razor · bản nháp, Razor.",
+  "acceptance": [
+    "Preview không thay entry public."
+  ],
+  "hint": "Preview bypass PublicationCache.",
+  "solution": "if (scope.Mode == Visibility.Preview) return await source.ReadAsync(scope, token);",
+  "explanation": "Không tái sử dụng snapshot editor qua public.",
+  "commonMistakes": [
+    "Key chỉ có node ID hoặc slug."
+  ]
+}

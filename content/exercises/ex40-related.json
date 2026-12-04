@@ -1,0 +1,19 @@
+{
+  "id": "ex40-related",
+  "lessonId": "d40",
+  "title": "Bỏ bài đang xem khỏi related",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Chọn cùng category, ID khác current, sort rồi Take(2).",
+  "input": "ID 1, category web.",
+  "expected": "Related 7,3.",
+  "acceptance": [
+    "Không loại theo title vì có hai bài Razor."
+  ],
+  "hint": "So sánh Id trước Take.",
+  "solution": "data.Articles.Where(row => row.Id != id && row.Category == category).OrderByDescending(row => row.Rank).ThenBy(row => row.Id).Take(2);",
+  "explanation": "ID xác định chính xác bản ghi.",
+  "commonMistakes": [
+    "Loại bản ghi cùng title làm mất ID 7."
+  ]
+}

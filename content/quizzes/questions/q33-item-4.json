@@ -1,0 +1,21 @@
+{
+  "id": "q33-item-4",
+  "kind": "single",
+  "prompt": "Unit test repo fixture chứng minh gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "CMS preview đã chạy",
+      "why": "Cần instance để biết."
+    },
+    {
+      "id": "a",
+      "text": "Contract và mapping hoạt động",
+      "why": "Dữ liệu test xác định."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Dữ liệu test xác định."
+}

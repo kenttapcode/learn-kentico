@@ -1,0 +1,8 @@
+@model Hero
+<article>
+    <h2>@Model.Title</h2>
+    @if (WidgetRules.LocalTarget(Model.Image) is { } image)
+    {
+        <img src="@image" alt="@Model.Alt" width="320" height="160" />
+    }
+</article>

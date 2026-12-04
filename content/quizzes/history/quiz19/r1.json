@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz19",
+    "ownerDayId": "d19",
+    "scope": "lesson",
+    "title": "Tự kiểm · Layout và partial",
+    "revision": 1,
+    "questionIds": [
+      "q19-item-1",
+      "q19-item-2",
+      "q19-item-3",
+      "q19-item-4",
+      "q19-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q19-item-1",
+      "kind": "single",
+      "prompt": "Layout chèn nội dung trang bằng gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "RenderBody",
+          "why": "Kết quả view được đặt vào vị trí định trước."
+        },
+        {
+          "id": "b",
+          "text": "ModelState",
+          "why": "ModelState chứa input và lỗi."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Kết quả view được đặt vào vị trí định trước."
+    },
+    {
+      "id": "q19-item-2",
+      "kind": "single",
+      "prompt": "Model của partial card là gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Toàn bộ database",
+          "why": "Partial không nhận data access."
+        },
+        {
+          "id": "a",
+          "text": "ArticleCard",
+          "why": "Một card đủ để tạo li và link."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Một card đủ để tạo li và link."
+    },
+    {
+      "id": "q19-item-3",
+      "kind": "single",
+      "prompt": "H1 Articles đặt ở đâu?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ngoài nhánh có kết quả",
+          "why": "H1 vẫn hiện ở trạng thái rỗng."
+        },
+        {
+          "id": "b",
+          "text": "Bên trong foreach",
+          "why": "Nhiều kết quả sẽ tạo nhiều heading."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "H1 vẫn hiện ở trạng thái rỗng."
+    },
+    {
+      "id": "q19-item-4",
+      "kind": "single",
+      "prompt": "Muốn bố cục dùng chung bắt đầu ở file nào?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Connection string",
+          "why": "Chuỗi kết nối không tác động layout."
+        },
+        {
+          "id": "a",
+          "text": "_ViewStart.cshtml",
+          "why": "Nơi set Layout cho Views."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Nơi set Layout cho Views."
+    },
+    {
+      "id": "q19-item-5",
+      "kind": "single",
+      "prompt": "HTML Razor được tạo ở đâu trong lab?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Server",
+          "why": "MVC render view trước khi trả response."
+        },
+        {
+          "id": "b",
+          "text": "Trình duyệt tự biên dịch cshtml",
+          "why": "Browser nhận HTML."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "MVC render view trước khi trả response."
+    }
+  ]
+}

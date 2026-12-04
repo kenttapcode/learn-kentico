@@ -1,0 +1,21 @@
+{
+  "id": "q29-item-2",
+  "kind": "single",
+  "prompt": "Live site Core học trên phiên bản nào?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Kentico 12 MVC 5",
+      "why": "Khác product và runtime."
+    },
+    {
+      "id": "a",
+      "text": "Xperience 13 Refresh 14 trở lên",
+      "why": "Đây là baseline .NET 10."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Đây là baseline .NET 10."
+}

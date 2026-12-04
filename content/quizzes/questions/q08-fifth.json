@@ -1,0 +1,27 @@
+{
+  "id": "q08-fifth",
+  "kind": "multi",
+  "prompt": "Chọn hai điều đúng về extension Keep đang viết.",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Caller phải sửa vòng foreach mỗi lần đổi predicate",
+      "why": "Method giữ nguyên khi nhận một callback mới."
+    },
+    {
+      "id": "a",
+      "text": "Điều kiện được gọi với từng Article",
+      "why": "Vòng foreach truyền phần tử hiện tại vào delegate."
+    },
+    {
+      "id": "c",
+      "text": "Có thể gọi dưới dạng Filters.Keep(rows, test)",
+      "why": "Cú pháp kiểu extension cũng có dạng gọi static tương ứng."
+    }
+  ],
+  "correctIds": [
+    "a",
+    "c"
+  ],
+  "explanation": "Vòng foreach truyền phần tử hiện tại vào delegate. Cú pháp kiểu extension cũng có dạng gọi static tương ứng."
+}

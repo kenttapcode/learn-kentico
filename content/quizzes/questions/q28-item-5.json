@@ -1,0 +1,21 @@
+{
+  "id": "q28-item-5",
+  "kind": "single",
+  "prompt": "Khi xóa draft thử, kiểm gì thêm?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Chỉ coi status 302 là đủ",
+      "why": "Redirect chưa kiểm dữ liệu còn lại."
+    },
+    {
+      "id": "a",
+      "text": "Bài seed vẫn còn",
+      "why": "Chứng minh phạm vi xóa đúng ID."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Chứng minh phạm vi xóa đúng ID."
+}

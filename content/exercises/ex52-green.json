@@ -1,0 +1,19 @@
+{
+  "id": "ex52-green",
+  "lessonId": "d52",
+  "title": "Sửa predicate và giữ DTO",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Loại current ID trước sort/Take.",
+  "input": "Cùng dữ liệu ở bài trước.",
+  "expected": "7,3 và test xanh.",
+  "acceptance": [
+    "Bài ID 7 cùng title vẫn có mặt."
+  ],
+  "hint": "Dùng so sánh Id.",
+  "solution": "var rows = data.Articles.Where(article => article.Id != id && article.Category == category);",
+  "explanation": "Khóa ID phân biệt hai bài trùng tên.",
+  "commonMistakes": [
+    "So Title và bỏ nhầm ID 7."
+  ]
+}

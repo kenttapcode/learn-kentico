@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz48",
+    "ownerDayId": "d48",
+    "scope": "lesson",
+    "title": "Tự kiểm · Contact Form",
+    "revision": 1,
+    "questionIds": [
+      "q48-item-1",
+      "q48-item-2",
+      "q48-item-3",
+      "q48-item-4",
+      "q48-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q48-item-1",
+      "kind": "single",
+      "prompt": "BindableProperty phục vụ phần nào?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Route detail",
+          "why": "Không liên quan routing."
+        },
+        {
+          "id": "a",
+          "text": "Nhận giá trị bound của component",
+          "why": "Nối input của view với model."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Nối input của view với model."
+    },
+    {
+      "id": "q48-item-2",
+      "kind": "single",
+      "prompt": "POST hợp lệ trả gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Redirect sang receipt",
+          "why": "PRG phân biệt ghi và đọc."
+        },
+        {
+          "id": "b",
+          "text": "Form sai",
+          "why": "Form đã hợp lệ."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "PRG phân biệt ghi và đọc."
+    },
+    {
+      "id": "q48-item-3",
+      "kind": "single",
+      "prompt": "POST sai có lưu không?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Có và xóa ngay",
+          "why": "Không tạo record từ đầu."
+        },
+        {
+          "id": "a",
+          "text": "Không",
+          "why": "ModelState được kiểm trước Add."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "ModelState được kiểm trước Add."
+    },
+    {
+      "id": "q48-item-4",
+      "kind": "single",
+      "prompt": "Inbox fixture giữ qua restart không?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Không",
+          "why": "Dữ liệu ở RAM."
+        },
+        {
+          "id": "b",
+          "text": "Có vì có nhận receipt",
+          "why": "Receipt không phải database."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Dữ liệu ở RAM."
+    },
+    {
+      "id": "q48-item-5",
+      "kind": "single",
+      "prompt": "Form Builder lưu thật kiểm nơi nào?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Chỉ trong console fixture",
+          "why": "Console không nhìn database Kentico."
+        },
+        {
+          "id": "a",
+          "text": "Administration sandbox",
+          "why": "Đối chiếu submission và quyền."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Đối chiếu submission và quyền."
+    }
+  ]
+}

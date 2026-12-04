@@ -1,0 +1,6 @@
+{
+  "id": "ipageretriever",
+  "title": "IPageRetriever",
+  "sourceUrl": "https://docs.kentico.com/13/custom-development/working-with-pages-in-the-api",
+  "body": "Trong Kentico Xperience 13, IPageRetriever là service truy xuất trang trong ngữ cảnh live site. Service dùng DocumentQuery hoặc MultiDocumentQuery và áp dụng site, culture cùng phiên bản nội dung theo request. Khi làm lab D09, nguồn là collection trong bộ nhớ. Truy xuất qua CMS sẽ được thực hành ở D33."
+}

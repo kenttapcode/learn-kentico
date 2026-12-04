@@ -1,0 +1,19 @@
+{
+  "id": "w07",
+  "number": 7,
+  "title": "Page Builder và Form Builder",
+  "outcomes": [
+    "Ráp một landing page bằng các component đã làm."
+  ],
+  "dayIds": [
+    "d43",
+    "d44",
+    "d45",
+    "d46",
+    "d47",
+    "d48",
+    "d49"
+  ],
+  "assessmentId": "d49",
+  "milestoneId": "m07"
+}

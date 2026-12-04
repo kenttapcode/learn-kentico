@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz47",
+    "ownerDayId": "d47",
+    "scope": "lesson",
+    "title": "Tự kiểm · Template và bài public",
+    "revision": 1,
+    "questionIds": [
+      "q47-item-1",
+      "q47-item-2",
+      "q47-item-3",
+      "q47-item-4",
+      "q47-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q47-item-1",
+      "kind": "single",
+      "prompt": "Template sở hữu điều gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bố cục toàn trang",
+          "why": "Widget cung cấp vùng nội dung cụ thể."
+        },
+        {
+          "id": "b",
+          "text": "SQL filters",
+          "why": "Query nằm service."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Widget cung cấp vùng nội dung cụ thể."
+    },
+    {
+      "id": "q47-item-2",
+      "kind": "single",
+      "prompt": "Limit cho biết gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Số widget trong area",
+          "why": "Area quản lý vùng khác."
+        },
+        {
+          "id": "a",
+          "text": "Giới hạn số bài widget",
+          "why": "Có thể khác giữa instance."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Có thể khác giữa instance."
+    },
+    {
+      "id": "q47-item-3",
+      "kind": "single",
+      "prompt": "ID draft 2 xuất hiện trên visitor?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Không",
+          "why": "Widget đọc Published."
+        },
+        {
+          "id": "b",
+          "text": "Có nếu rank cao",
+          "why": "Sort sau policy publish."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Widget đọc Published."
+    },
+    {
+      "id": "q47-item-4",
+      "kind": "single",
+      "prompt": "Hai template fixture chứng minh chọn template ở CMS?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Đã chạy vì có URL local",
+          "why": "URL local là fixture."
+        },
+        {
+          "id": "a",
+          "text": "Chưa",
+          "why": "Đăng ký và lưu thật cần sandbox."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Đăng ký và lưu thật cần sandbox."
+    },
+    {
+      "id": "q47-item-5",
+      "kind": "single",
+      "prompt": "M07 lấy core ArticleService từ đâu?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "M02",
+          "why": "Giữ contract và nguồn mô phỏng mới."
+        },
+        {
+          "id": "b",
+          "text": "Razor query trực tiếp",
+          "why": "View chỉ render."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Giữ contract và nguồn mô phỏng mới."
+    }
+  ]
+}

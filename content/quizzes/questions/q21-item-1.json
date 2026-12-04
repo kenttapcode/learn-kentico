@@ -1,0 +1,21 @@
+{
+  "id": "q21-item-1",
+  "kind": "single",
+  "prompt": "Phân biệt 404 routing với lookup bằng cách nào?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Breakpoint ở Detail",
+      "why": "Route sai không vào action."
+    },
+    {
+      "id": "b",
+      "text": "Chỉ xem status 404",
+      "why": "Hai đường có chung status."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Route sai không vào action."
+}

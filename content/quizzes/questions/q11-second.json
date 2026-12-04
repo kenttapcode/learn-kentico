@@ -1,0 +1,21 @@
+{
+  "id": "q11-second",
+  "kind": "single",
+  "prompt": "Task<int> sau await cho gì khi thành công?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Giá trị int",
+      "why": "await lấy kết quả hoàn tất."
+    },
+    {
+      "id": "b",
+      "text": "Thread mới",
+      "why": "async không yêu cầu thêm thread."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "await lấy kết quả hoàn tất."
+}

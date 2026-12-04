@@ -1,0 +1,21 @@
+{
+  "id": "q02-fourth",
+  "kind": "single",
+  "prompt": "Đọc EOF từ Console.ReadLine nhận gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "\"0\"",
+      "why": "Số 0 chỉ xuất hiện khi người dùng nhập nó."
+    },
+    {
+      "id": "a",
+      "text": "null",
+      "why": "Luồng đầu vào đã kết thúc."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Luồng đầu vào đã kết thúc."
+}

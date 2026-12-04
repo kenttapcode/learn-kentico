@@ -1,0 +1,25 @@
+{
+  "id": "demo-d30",
+  "path": "samples/m05/solution/Content/FixtureSource.cs",
+  "region": "fixture-read",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "dotnet run --project m05/solution/Trace -- tree",
+  "expected": "Site corporate · 10 root · 12 About rồi 11 Articles; Article 1 có parent 11.",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Working with pages",
+      "url": "https://docs.kentico.com/13/managing-website-content/working-with-pages",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

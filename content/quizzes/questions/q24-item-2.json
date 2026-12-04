@@ -1,0 +1,21 @@
+{
+  "id": "q24-item-2",
+  "kind": "single",
+  "prompt": "Default.cshtml của component nhận gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "CategoryCount[]",
+      "why": "View đọc danh sách và số đếm."
+    },
+    {
+      "id": "b",
+      "text": "DbContext",
+      "why": "DbContext thuộc lớp đọc dữ liệu."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "View đọc danh sách và số đếm."
+}

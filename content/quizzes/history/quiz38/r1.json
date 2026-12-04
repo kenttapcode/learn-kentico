@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz38",
+    "ownerDayId": "d38",
+    "scope": "lesson",
+    "title": "Tự kiểm · Detail và SEO",
+    "revision": 1,
+    "questionIds": [
+      "q38-item-1",
+      "q38-item-2",
+      "q38-item-3",
+      "q38-item-4",
+      "q38-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q38-item-1",
+      "kind": "single",
+      "prompt": "SeoTitle trắng lấy từ gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Slug",
+          "why": "Slug dùng cho URL."
+        },
+        {
+          "id": "a",
+          "text": "Title",
+          "why": "Title là fallback."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Title là fallback."
+    },
+    {
+      "id": "q38-item-2",
+      "kind": "single",
+      "prompt": "Description thiếu lấy từ gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Summary",
+          "why": "Đoạn tóm tắt phù hợp metadata."
+        },
+        {
+          "id": "b",
+          "text": "Connection string",
+          "why": "Cấu hình DB không dùng cho HTML."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Đoạn tóm tắt phù hợp metadata."
+    },
+    {
+      "id": "q38-item-3",
+      "kind": "single",
+      "prompt": "Razor nhận gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "IPageRetriever bắt buộc",
+          "why": "Query ở adapter."
+        },
+        {
+          "id": "a",
+          "text": "DetailPage",
+          "why": "DTO model đã chuẩn bị."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "DTO model đã chuẩn bị."
+    },
+    {
+      "id": "q38-item-4",
+      "kind": "single",
+      "prompt": "HTTP 404 chọn ở đâu?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Controller",
+          "why": "Action quyết định kết quả."
+        },
+        {
+          "id": "b",
+          "text": "Trong CSS",
+          "why": "CSS không đặt status."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Action quyết định kết quả."
+    },
+    {
+      "id": "q38-item-5",
+      "kind": "single",
+      "prompt": "Lấy URL Kentico dùng gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Title ghép string",
+          "why": "Title chưa xác định route."
+        },
+        {
+          "id": "a",
+          "text": "IPageUrlRetriever",
+          "why": "Tôn trọng URL đã sinh cho trang."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Tôn trọng URL đã sinh cho trang."
+    }
+  ]
+}

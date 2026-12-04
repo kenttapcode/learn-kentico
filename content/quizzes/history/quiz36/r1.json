@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz36",
+    "ownerDayId": "d36",
+    "scope": "lesson",
+    "title": "Tự kiểm · Đi đường từ URL đến page",
+    "revision": 1,
+    "questionIds": [
+      "q36-item-1",
+      "q36-item-2",
+      "q36-item-3",
+      "q36-item-4",
+      "q36-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q36-item-1",
+      "kind": "single",
+      "prompt": "Controller cần làm gì khi lookup fixture null?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Render title rỗng",
+          "why": "URL detail thiếu resource."
+        },
+        {
+          "id": "a",
+          "text": "Trả NotFound",
+          "why": "Không có trang ở scope đã chọn."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Không có trang ở scope đã chọn."
+    },
+    {
+      "id": "q36-item-2",
+      "kind": "single",
+      "prompt": "URL cây được tạo theo gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Cấu trúc và cấu hình page type",
+          "why": "Page có URL feature tham gia."
+        },
+        {
+          "id": "b",
+          "text": "Chỉ title trong Razor",
+          "why": "Razor xử lý HTML."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Page có URL feature tham gia."
+    },
+    {
+      "id": "q36-item-3",
+      "kind": "single",
+      "prompt": "Custom route cần gì nếu tính năng cần page context?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Chỉ đặt CSS class",
+          "why": "CSS ngoài luồng."
+        },
+        {
+          "id": "a",
+          "text": "Xác định page và initialize context",
+          "why": "Tích hợp phải biết page hiện tại."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Tích hợp phải biết page hiện tại."
+    },
+    {
+      "id": "q36-item-4",
+      "kind": "single",
+      "prompt": "Ai đọc page context?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "IPageDataContextRetriever",
+          "why": "Service đọc trang gắn request."
+        },
+        {
+          "id": "b",
+          "text": "Query string luôn đủ",
+          "why": "Path có thể do routing sinh."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Service đọc trang gắn request."
+    },
+    {
+      "id": "q36-item-5",
+      "kind": "single",
+      "prompt": "Fixture thiếu fr-FR cho kết quả nào?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Từ đó biết CMS sẽ fallback hay không",
+          "why": "CMS cần đối chiếu settings."
+        },
+        {
+          "id": "a",
+          "text": "404",
+          "why": "App demo khóa culture hỗ trợ."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "App demo khóa culture hỗ trợ."
+    }
+  ]
+}

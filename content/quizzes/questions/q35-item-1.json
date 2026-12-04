@@ -1,0 +1,21 @@
+{
+  "id": "q35-item-1",
+  "kind": "single",
+  "prompt": "Đổi data source ảnh hưởng trực tiếp lớp nào?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Adapter",
+      "why": "Interface giữ service hiện hữu."
+    },
+    {
+      "id": "b",
+      "text": "Razor bắt buộc",
+      "why": "View dùng DTO."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Interface giữ service hiện hữu."
+}

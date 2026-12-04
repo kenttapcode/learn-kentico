@@ -1,0 +1,21 @@
+{
+  "id": "q52-item-1",
+  "kind": "single",
+  "prompt": "Bản lỗi với ID 1 trả related nào?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "7,3",
+      "why": "Đó là kết quả đã sửa."
+    },
+    {
+      "id": "a",
+      "text": "7,1",
+      "why": "Predicate thiếu loại ID."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Predicate thiếu loại ID."
+}

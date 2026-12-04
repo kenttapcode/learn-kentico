@@ -1,0 +1,21 @@
+{
+  "id": "q44-item-2",
+  "kind": "single",
+  "prompt": "RegisterWidget làm gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Đăng ký type với builder",
+      "why": "Kentico đưa type vào toolbox phù hợp."
+    },
+    {
+      "id": "b",
+      "text": "Lưu title của mọi trang",
+      "why": "Title thuộc cấu hình instance."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Kentico đưa type vào toolbox phù hợp."
+}

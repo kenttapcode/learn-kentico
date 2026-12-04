@@ -1,0 +1,21 @@
+{
+  "id": "q32-item-3",
+  "kind": "single",
+  "prompt": "Có SeoTitle riêng thì metadata dùng gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Title mọi lúc",
+      "why": "Title chỉ là fallback."
+    },
+    {
+      "id": "a",
+      "text": "SeoTitle",
+      "why": "Đó là giá trị editor chọn."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Đó là giá trị editor chọn."
+}

@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz55",
+    "ownerDayId": "d55",
+    "scope": "lesson",
+    "title": "Tự kiểm · Review và bàn giao",
+    "revision": 1,
+    "questionIds": [
+      "q55-item-1",
+      "q55-item-2",
+      "q55-item-3",
+      "q55-item-4",
+      "q55-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q55-item-1",
+      "kind": "single",
+      "prompt": "Test unit phạm vi nào?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Một hành vi hẹp",
+          "why": "Ví dụ filter hoặc validation."
+        },
+        {
+          "id": "b",
+          "text": "Toàn bộ staging",
+          "why": "Cần hai môi trường."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Ví dụ filter hoặc validation."
+    },
+    {
+      "id": "q55-item-2",
+      "kind": "single",
+      "prompt": "Điều gì chứng minh chạy sạch?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Copy log cũ",
+          "why": "Log không tái hiện."
+        },
+        {
+          "id": "a",
+          "text": "Giải nén lại và chạy theo README",
+          "why": "Không dựa state cá nhân."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Không dựa state cá nhân."
+    },
+    {
+      "id": "q55-item-3",
+      "kind": "single",
+      "prompt": "Code review nên ghi gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "File, hành vi, cách tái hiện",
+          "why": "Reviewer tiếp theo có thể kiểm."
+        },
+        {
+          "id": "b",
+          "text": "Chỉ ý thích cá nhân",
+          "why": "Thiếu bằng chứng."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Reviewer tiếp theo có thể kiểm."
+    },
+    {
+      "id": "q55-item-4",
+      "kind": "single",
+      "prompt": "Quiz D55 và tuần 8 khác ở đâu?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Gộp chung một attempt",
+          "why": "Mất điểm riêng."
+        },
+        {
+          "id": "a",
+          "text": "ID khác, history độc lập",
+          "why": "Mỗi scope giữ lần nộp."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Mỗi scope giữ lần nộp."
+    },
+    {
+      "id": "q55-item-5",
+      "kind": "single",
+      "prompt": "Ca editor chưa chạy ghi gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "not-run và điều kiện mở lại",
+          "why": "Bằng chứng đúng phạm vi."
+        },
+        {
+          "id": "b",
+          "text": "Pass vì build xanh",
+          "why": "Build chưa thao tác editor."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Bằng chứng đúng phạm vi."
+    }
+  ]
+}

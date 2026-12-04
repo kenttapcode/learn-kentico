@@ -1,0 +1,19 @@
+{
+  "id": "ex39-crumb",
+  "lessonId": "d39",
+  "title": "Dựng breadcrumb từ node hiện tại",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Bắt đầu ID 1 và lần ParentId tới root.",
+  "input": "1 → 11 → 10.",
+  "expected": "Render 10,11,1 với aria-current ở 1.",
+  "acceptance": [
+    "URL đều cùng culture."
+  ],
+  "hint": "Dùng Dictionary theo Id và Reverse ở cuối.",
+  "solution": "while (cursor?.ParentId is int id && nodes.TryGetValue(id, out var parent)) { trail.Add(parent); cursor = parent; }\ntrail.Reverse();",
+  "explanation": "Giữ cấu trúc quan hệ độc lập biểu diễn URL.",
+  "commonMistakes": [
+    "Cắt URL bằng Split để tự đoán cha."
+  ]
+}

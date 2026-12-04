@@ -1,0 +1,21 @@
+{
+  "id": "q30-item-4",
+  "kind": "single",
+  "prompt": "Thứ tự dùng cho menu lấy từ đâu?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Order trong cùng group parent",
+      "why": "Chỉ so các node cùng cha."
+    },
+    {
+      "id": "b",
+      "text": "Chuỗi title tăng dần",
+      "why": "Editor đặt thứ tự riêng."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Chỉ so các node cùng cha."
+}

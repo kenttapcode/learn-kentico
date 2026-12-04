@@ -1,0 +1,21 @@
+{
+  "id": "q03-first",
+  "kind": "single",
+  "prompt": "return trong Dispatch trả quyền điều khiển về đâu?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Thoát toàn tiến trình",
+      "why": "Entry point vẫn đang chạy."
+    },
+    {
+      "id": "a",
+      "text": "Caller của Dispatch",
+      "why": "Stack quay về vị trí gọi method."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Stack quay về vị trí gọi method."
+}

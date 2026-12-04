@@ -1,0 +1,49 @@
+{
+  "id": "demo-d33",
+  "path": "samples/m05/kentico/KenticoArticleRepository.cs",
+  "region": "kentico-retrieval",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [
+    {
+      "name": "Kentico.Xperience.AspNetCore.WebApp",
+      "version": "13.0.219"
+    },
+    {
+      "name": "System.Security.Cryptography.Pkcs",
+      "version": "10.0.13"
+    }
+  ],
+  "command": "dotnet build m05/kentico/KenticoBridge.csproj",
+  "expected": "Build net10.0 với WebApp 13.0.219. Kết quả fixture retrieve là 7,1.",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    },
+    {
+      "kind": "build",
+      "status": "pass",
+      "date": "2026-12-04",
+      "target": "net10.0 · WebApp 13.0.219",
+      "detail": "KenticoBridge đã biên dịch với package đã pin."
+    },
+    {
+      "kind": "instance",
+      "status": "not-run",
+      "date": "2026-12-04",
+      "detail": "Chờ sandbox và quyền truy cập theo CMS-01."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Working with pages in the API",
+      "url": "https://docs.kentico.com/13/custom-development/working-with-pages-in-the-api",
+      "checkedOn": "2026-12-04"
+    }
+  ],
+  "track": "kx13-core",
+  "version": "Xperience 13 Refresh 14 · hotfix 13.0.219"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ex43-area",
+  "lessonId": "d43",
+  "title": "Chọn ID và kiểm hai template",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Đối chiếu Landing với Content.",
+  "input": "Hai template fixture.",
+  "expected": "Cùng area corporate-main, Content chứa section listing.",
+  "acceptance": [
+    "Ghi ca PB-01 và quyền mở editor."
+  ],
+  "hint": "Xem LandingPlans.Create và Views/Landing/Index.cshtml.",
+  "solution": "Giữ identifier corporate-main. Chọn sections theo template, giữ ổn định các zone cùng chức năng.",
+  "explanation": "ID giúp đọc cấu hình lâu dài.",
+  "commonMistakes": [
+    "Đổi cả identifier chỉ để thử tiêu đề hiển thị."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ex16-missing",
+  "lessonId": "d16",
+  "title": "Lookup khi không có bài public",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Thêm Detail trả 404 cho draft lẫn ID thiếu.",
+  "input": "1 public, 2 draft, 99 thiếu.",
+  "expected": "200, 404, 404.",
+  "acceptance": [
+    "Ba GET có status như yêu cầu."
+  ],
+  "hint": "Lọc Published trước khi map title.",
+  "solution": "var article = rows.FirstOrDefault(a => a.Id == id && a.Published);\nreturn article is null ? NotFound() : View(new ArticleViewModel(article.Id, article.Title));",
+  "explanation": "Controller có nhánh cho dữ liệu vắng trước khi render.",
+  "commonMistakes": [
+    "Trả view rỗng cho ID thiếu."
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz45",
+    "ownerDayId": "d45",
+    "scope": "lesson",
+    "title": "Tự kiểm · FAQ và CTA",
+    "revision": 1,
+    "questionIds": [
+      "q45-item-1",
+      "q45-item-2",
+      "q45-item-3",
+      "q45-item-4",
+      "q45-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q45-item-1",
+      "kind": "single",
+      "prompt": "Editor chọn page qua selector luôn lưu URL hiển thị?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tùy contract selector",
+          "why": "Có thể lưu tham chiếu cần resolve."
+        },
+        {
+          "id": "b",
+          "text": "Luôn là URL tuyệt đối",
+          "why": "Editor widget có nhiều kiểu selector."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Có thể lưu tham chiếu cần resolve."
+    },
+    {
+      "id": "q45-item-2",
+      "kind": "single",
+      "prompt": "FAQ theo thứ tự nào?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Alphabet",
+          "why": "Có thể thay đổi trình tự mong đợi."
+        },
+        {
+          "id": "a",
+          "text": "Thứ tự properties",
+          "why": "Đây là thứ tự editor chọn."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Đây là thứ tự editor chọn."
+    },
+    {
+      "id": "q45-item-3",
+      "kind": "single",
+      "prompt": "CTA thiếu đích nên xử lý?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bỏ link",
+          "why": "Không có đích hợp lệ."
+        },
+        {
+          "id": "b",
+          "text": "href=\"#\" mọi lúc",
+          "why": "Sinh vùng tương tác lỗi."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Không có đích hợp lệ."
+    },
+    {
+      "id": "q45-item-4",
+      "kind": "single",
+      "prompt": "Chọn/lưu/reload selector kiểm ở đâu?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Build Razor",
+          "why": "Compile không thao tác UI."
+        },
+        {
+          "id": "a",
+          "text": "Sandbox editor",
+          "why": "Cần tích hợp KX thật."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Cần tích hợp KX thật."
+    },
+    {
+      "id": "q45-item-5",
+      "kind": "single",
+      "prompt": "EditingComponent điều khiển gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Control nhập liệu",
+          "why": "Property type vẫn mô tả giá trị."
+        },
+        {
+          "id": "b",
+          "text": "HTTP route",
+          "why": "Route thuộc app host."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Property type vẫn mô tả giá trị."
+    }
+  ]
+}

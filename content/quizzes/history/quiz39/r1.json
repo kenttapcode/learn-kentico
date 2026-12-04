@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz39",
+    "ownerDayId": "d39",
+    "scope": "lesson",
+    "title": "Tự kiểm · Menu và breadcrumb",
+    "revision": 1,
+    "questionIds": [
+      "q39-item-1",
+      "q39-item-2",
+      "q39-item-3",
+      "q39-item-4",
+      "q39-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q39-item-1",
+      "kind": "single",
+      "prompt": "Cờ InMenu ảnh hưởng phần nào?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Navigation",
+          "why": "Cờ chọn node để hiển thị."
+        },
+        {
+          "id": "b",
+          "text": "Định danh của node",
+          "why": "ID không đổi."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Cờ chọn node để hiển thị."
+    },
+    {
+      "id": "q39-item-2",
+      "kind": "single",
+      "prompt": "Breadcrumb chạy hướng nào trước khi đảo?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Từ title A-Z",
+          "why": "Title không biểu diễn cha."
+        },
+        {
+          "id": "a",
+          "text": "Từ current về root",
+          "why": "Lần ParentId lên trên."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Lần ParentId lên trên."
+    },
+    {
+      "id": "q39-item-3",
+      "kind": "single",
+      "prompt": "Lấy URL trang Kentico ở đâu?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "IPageUrlRetriever",
+          "why": "API trả URL đã tính."
+        },
+        {
+          "id": "b",
+          "text": "Alias path luôn bằng URL",
+          "why": "Đường dẫn nội dung và URL không nhất thiết giống."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "API trả URL đã tính."
+    },
+    {
+      "id": "q39-item-4",
+      "kind": "single",
+      "prompt": "Admin muốn thay thứ tự cùng nhóm. Đọc gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "ID lớn hơn đứng trước",
+          "why": "ID dùng để phá hòa."
+        },
+        {
+          "id": "a",
+          "text": "Order/NodeOrder",
+          "why": "Đó là thứ tự editor đặt."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Đó là thứ tự editor đặt."
+    },
+    {
+      "id": "q39-item-5",
+      "kind": "single",
+      "prompt": "aria-current đặt ở đâu?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Breadcrumb hiện tại",
+          "why": "Thông báo vị trí hiện tại."
+        },
+        {
+          "id": "b",
+          "text": "Mọi phần tử",
+          "why": "Chỉ mục đang chọn có nhãn."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Thông báo vị trí hiện tại."
+    }
+  ]
+}

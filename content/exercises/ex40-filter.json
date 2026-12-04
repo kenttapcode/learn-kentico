@@ -1,0 +1,19 @@
+{
+  "id": "ex40-filter",
+  "lessonId": "d40",
+  "title": "Giữ bộ lọc khi phân trang",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Tạo link Next chứa page, q và category.",
+  "input": "category=web, q rỗng, page 1.",
+  "expected": "Next tới page 2 có category=web và ID 3.",
+  "acceptance": [
+    "Trang 1 có 7,1; trang 2 không trùng."
+  ],
+  "hint": "Truyền asp-route-category và asp-route-q.",
+  "solution": "asp-route-category=\"@Model.Category\" asp-route-q=\"@Model.Query\" asp-route-page=\"@(Model.Data.Page + 1)\"",
+  "explanation": "Link giữ trạng thái của filter trên URL.",
+  "commonMistakes": [
+    "Chỉ đổi page mà bỏ category."
+  ]
+}

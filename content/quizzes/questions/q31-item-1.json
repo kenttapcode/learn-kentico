@@ -1,0 +1,21 @@
+{
+  "id": "q31-item-1",
+  "kind": "single",
+  "prompt": "CategoryCode là field hay control?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Field",
+      "why": "Nó lưu giá trị."
+    },
+    {
+      "id": "b",
+      "text": "Control",
+      "why": "Drop-down là cách nhập field."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Nó lưu giá trị."
+}

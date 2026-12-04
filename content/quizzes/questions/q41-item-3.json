@@ -1,0 +1,21 @@
+{
+  "id": "q41-item-3",
+  "kind": "single",
+  "prompt": "Publish làm cache đổi bằng cách nào trong test?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Invalidate đúng scope",
+      "why": "Entry bị xóa để lần đọc sau nạp snapshot mới."
+    },
+    {
+      "id": "b",
+      "text": "Đổi browser theme",
+      "why": "Theme không thay cache nguồn."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Entry bị xóa để lần đọc sau nạp snapshot mới."
+}

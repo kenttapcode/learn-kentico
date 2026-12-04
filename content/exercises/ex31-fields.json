@@ -1,0 +1,19 @@
+{
+  "id": "ex31-fields",
+  "lessonId": "d31",
+  "title": "Viết đặc tả field",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Phân loại title, rank và SEO title.",
+  "input": "Title thật và metadata có thể trống.",
+  "expected": "Text bắt buộc, Integer tùy chọn, Text tùy chọn.",
+  "acceptance": [
+    "Ghi control và giá trị fallback."
+  ],
+  "hint": "Title bắt buộc giúp SEO dùng title an toàn.",
+  "solution": "Title → Text(120), required. Rank → Integer, mặc định 0. SeoTitle → Text(120), tùy chọn và fallback Title.",
+  "explanation": "Form control không đổi kiểu dữ liệu lưu.",
+  "commonMistakes": [
+    "Đặt SEO title required dù có fallback."
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz53",
+    "ownerDayId": "d53",
+    "scope": "lesson",
+    "title": "Tự kiểm · Cold, warm và invalidation",
+    "revision": 1,
+    "questionIds": [
+      "q53-item-1",
+      "q53-item-2",
+      "q53-item-3",
+      "q53-item-4",
+      "q53-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q53-item-1",
+      "kind": "single",
+      "prompt": "Cold đo lúc nào?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Cache chưa có entry",
+          "why": "Reset đúng scope."
+        },
+        {
+          "id": "b",
+          "text": "Sau khi warm nhiều lần",
+          "why": "Đó là phép đo khác."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Reset đúng scope."
+    },
+    {
+      "id": "q53-item-2",
+      "kind": "single",
+      "prompt": "Warm M08 gọi source bao nhiêu?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "2",
+          "why": "Đó là cold M07."
+        },
+        {
+          "id": "a",
+          "text": "0",
+          "why": "Snapshot public đã có."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Snapshot public đã có."
+    },
+    {
+      "id": "q53-item-3",
+      "kind": "single",
+      "prompt": "Luôn so kết quả nào trước/sau?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ID và scope",
+          "why": "Perf thay đổi nhưng kết quả phải đúng."
+        },
+        {
+          "id": "b",
+          "text": "Chỉ thời gian",
+          "why": "Có thể nhanh vì trả thiếu."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Perf thay đổi nhưng kết quả phải đúng."
+    },
+    {
+      "id": "q53-item-4",
+      "kind": "single",
+      "prompt": "Fixture reads có phải SQL roundtrip?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Đúng",
+          "why": "Cần đo provider thật."
+        },
+        {
+          "id": "a",
+          "text": "Không",
+          "why": "Nó đếm method nguồn mô phỏng."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Nó đếm method nguồn mô phỏng."
+    },
+    {
+      "id": "q53-item-5",
+      "kind": "single",
+      "prompt": "Publish test invalidates ở đâu?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Đúng site/culture",
+          "why": "Giữ cache của culture khác."
+        },
+        {
+          "id": "b",
+          "text": "Toàn bộ browser",
+          "why": "Không cần tác động rộng."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Giữ cache của culture khác."
+    }
+  ]
+}

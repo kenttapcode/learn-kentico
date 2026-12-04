@@ -1,0 +1,21 @@
+{
+  "id": "q-week08-1",
+  "kind": "single",
+  "prompt": "Ứng dụng chọn implementation category ở đâu?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Program.cs của M08",
+      "why": "Composition root chọn CategoryArticles."
+    },
+    {
+      "id": "b",
+      "text": "Bộ CSS của widget",
+      "why": "CSS không ảnh hưởng DI."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Composition root chọn CategoryArticles."
+}

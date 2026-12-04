@@ -1,0 +1,21 @@
+{
+  "id": "q23-item-5",
+  "kind": "single",
+  "prompt": "Chọn nơi tạo schema viết tay D22?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "CorporateSqlLab",
+      "why": "CorporateMvcLab dành cho migration EF."
+    },
+    {
+      "id": "b",
+      "text": "CorporateMvcLab",
+      "why": "Tránh lẫn hai cách tạo schema."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "CorporateMvcLab dành cho migration EF."
+}

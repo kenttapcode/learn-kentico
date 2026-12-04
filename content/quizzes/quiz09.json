@@ -1,0 +1,15 @@
+{
+  "id": "quiz09",
+  "ownerDayId": "d09",
+  "scope": "lesson",
+  "title": "Kiểm tra kiến thức LINQ",
+  "revision": 1,
+  "questionIds": [
+    "q09-filter",
+    "q09-shape",
+    "q09-order",
+    "q09-time",
+    "q09-empty",
+    "q09-debug"
+  ]
+}

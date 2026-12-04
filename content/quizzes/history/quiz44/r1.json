@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz44",
+    "ownerDayId": "d44",
+    "scope": "lesson",
+    "title": "Tự kiểm · Hero theo instance",
+    "revision": 1,
+    "questionIds": [
+      "q44-item-1",
+      "q44-item-2",
+      "q44-item-3",
+      "q44-item-4",
+      "q44-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q44-item-1",
+      "kind": "single",
+      "prompt": "Dữ liệu title thuộc đâu?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Widget type duy nhất",
+          "why": "Type chỉ định nghĩa cấu trúc."
+        },
+        {
+          "id": "a",
+          "text": "Widget instance",
+          "why": "Mỗi vị trí có properties riêng."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Mỗi vị trí có properties riêng."
+    },
+    {
+      "id": "q44-item-2",
+      "kind": "single",
+      "prompt": "RegisterWidget làm gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Đăng ký type với builder",
+          "why": "Kentico đưa type vào toolbox phù hợp."
+        },
+        {
+          "id": "b",
+          "text": "Lưu title của mọi trang",
+          "why": "Title thuộc cấu hình instance."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Kentico đưa type vào toolbox phù hợp."
+    },
+    {
+      "id": "q44-item-3",
+      "kind": "single",
+      "prompt": "Ảnh tùy chọn trống render sao?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Render img trống",
+          "why": "Browser có thể gọi URL sai."
+        },
+        {
+          "id": "a",
+          "text": "Bỏ img",
+          "why": "Không sinh src rỗng."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Không sinh src rỗng."
+    },
+    {
+      "id": "q44-item-4",
+      "kind": "single",
+      "prompt": "Dùng cùng partial có làm title giống nhau?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Không",
+          "why": "Mỗi lần render có một model khác."
+        },
+        {
+          "id": "b",
+          "text": "Có",
+          "why": "Partial không dùng chung model."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Mỗi lần render có một model khác."
+    },
+    {
+      "id": "q44-item-5",
+      "kind": "single",
+      "prompt": "Bằng chứng save/reload lấy ở đâu?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Output build DLL",
+          "why": "Compile chưa chứng minh thao tác UI."
+        },
+        {
+          "id": "a",
+          "text": "Editor trên sandbox",
+          "why": "Cần hành vi persistence của Kentico."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Cần hành vi persistence của Kentico."
+    }
+  ]
+}

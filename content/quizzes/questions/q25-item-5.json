@@ -1,0 +1,21 @@
+{
+  "id": "q25-item-5",
+  "kind": "single",
+  "prompt": "Đưa gì vào log để nối các mốc?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "TraceIdentifier",
+      "why": "ID chung cho một request."
+    },
+    {
+      "id": "b",
+      "text": "Connection string",
+      "why": "Có thể chứa cấu hình nhạy cảm."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "ID chung cho một request."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q24-item-4",
+  "kind": "single",
+  "prompt": "View Component trả gì cho browser?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "HTML trong response",
+      "why": "MVC render cả trang ở server."
+    },
+    {
+      "id": "b",
+      "text": "Một endpoint JSON riêng",
+      "why": "Component không phải action public."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "MVC render cả trang ở server."
+}

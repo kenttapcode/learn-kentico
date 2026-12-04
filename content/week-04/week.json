@@ -1,0 +1,19 @@
+{
+  "id": "w04",
+  "number": 4,
+  "title": "SQL Server và vận hành MVC",
+  "outcomes": [
+    "Khôi phục lab từ hướng dẫn và kiểm tra quyền."
+  ],
+  "dayIds": [
+    "d22",
+    "d23",
+    "d24",
+    "d25",
+    "d26",
+    "d27",
+    "d28"
+  ],
+  "assessmentId": "d28",
+  "milestoneId": "m04"
+}

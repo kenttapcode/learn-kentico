@@ -1,0 +1,21 @@
+{
+  "id": "q55-item-1",
+  "kind": "single",
+  "prompt": "Test unit phạm vi nào?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Một hành vi hẹp",
+      "why": "Ví dụ filter hoặc validation."
+    },
+    {
+      "id": "b",
+      "text": "Toàn bộ staging",
+      "why": "Cần hai môi trường."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Ví dụ filter hoặc validation."
+}

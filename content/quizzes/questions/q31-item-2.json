@@ -1,0 +1,21 @@
+{
+  "id": "q31-item-2",
+  "kind": "single",
+  "prompt": "SEO title có thể bỏ trống?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Không",
+      "why": "Bài có title bắt buộc làm fallback."
+    },
+    {
+      "id": "a",
+      "text": "Có",
+      "why": "Mapper dùng title khi thiếu."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Mapper dùng title khi thiếu."
+}

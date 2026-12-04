@@ -1,0 +1,21 @@
+{
+  "id": "q42-item-1",
+  "kind": "single",
+  "prompt": "Đầu tiên kiểm gì khi hai culture lẫn title?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "CSS của metadata",
+      "why": "CSS không chọn dữ liệu."
+    },
+    {
+      "id": "a",
+      "text": "Scope và cache key",
+      "why": "Hai lớp quyết định snapshot đọc."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Hai lớp quyết định snapshot đọc."
+}

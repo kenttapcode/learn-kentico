@@ -1,0 +1,21 @@
+{
+  "id": "q54-item-3",
+  "kind": "single",
+  "prompt": "Staging cần xác minh gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Chỉ tên CSS",
+      "why": "Không đủ."
+    },
+    {
+      "id": "a",
+      "text": "Nguồn/đích, version, permission và dependency",
+      "why": "Đồng bộ có tác động dữ liệu."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Đồng bộ có tác động dữ liệu."
+}

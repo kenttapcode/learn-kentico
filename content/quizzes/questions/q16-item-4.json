@@ -1,0 +1,21 @@
+{
+  "id": "q16-item-4",
+  "kind": "single",
+  "prompt": "Controller nên đưa gì cho detail view?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "ArticleViewModel",
+      "why": "Chỉ dữ liệu hiển thị cần thiết."
+    },
+    {
+      "id": "b",
+      "text": "DbContext",
+      "why": "View sẽ phụ thuộc tầng lưu trữ."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Chỉ dữ liệu hiển thị cần thiết."
+}

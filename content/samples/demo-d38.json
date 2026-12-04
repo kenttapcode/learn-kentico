@@ -1,0 +1,49 @@
+{
+  "id": "demo-d38",
+  "path": "samples/m05/kentico/KenticoContentExamples.cs",
+  "region": "kentico-map",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [
+    {
+      "name": "Kentico.Xperience.AspNetCore.WebApp",
+      "version": "13.0.219"
+    },
+    {
+      "name": "System.Security.Cryptography.Pkcs",
+      "version": "10.0.13"
+    }
+  ],
+  "command": "dotnet build m05/kentico/KenticoBridge.csproj",
+  "expected": "Build adapter map từ TreeNode. HTML fixture có title và description fallback.",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    },
+    {
+      "kind": "build",
+      "status": "pass",
+      "date": "2026-12-04",
+      "target": "net10.0 · WebApp 13.0.219",
+      "detail": "KenticoBridge đã biên dịch với package đã pin."
+    },
+    {
+      "kind": "instance",
+      "status": "not-run",
+      "date": "2026-12-04",
+      "detail": "Chờ sandbox và quyền truy cập theo CMS-01."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Editing metadata of pages",
+      "url": "https://docs.kentico.com/13/managing-website-content/working-with-pages/editing-metadata-of-pages",
+      "checkedOn": "2026-12-04"
+    }
+  ],
+  "track": "kx13-core",
+  "version": "Xperience 13 Refresh 14 · hotfix 13.0.219"
+}

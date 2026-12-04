@@ -1,0 +1,129 @@
+{
+  "quiz": {
+    "id": "quiz12",
+    "ownerDayId": "d12",
+    "scope": "lesson",
+    "title": "Tự kiểm · Lắp ArticleService từ dependency",
+    "revision": 1,
+    "questionIds": [
+      "q12-first",
+      "q12-second",
+      "q12-third",
+      "q12-fourth",
+      "q12-fifth"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q12-first",
+      "kind": "single",
+      "prompt": "Lifetime nào tạo mới ở mỗi lần resolve?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Transient",
+          "why": "Mỗi yêu cầu resolve tạo instance riêng."
+        },
+        {
+          "id": "b",
+          "text": "Scoped",
+          "why": "Scoped tái dùng instance trong scope."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Mỗi yêu cầu resolve tạo instance riêng."
+    },
+    {
+      "id": "q12-second",
+      "kind": "single",
+      "prompt": "Hai scope cùng resolve một singleton thì sao?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Khác instance",
+          "why": "Tách scope chỉ tách đối tượng scoped."
+        },
+        {
+          "id": "a",
+          "text": "Cùng instance",
+          "why": "Singleton thuộc root container."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Singleton thuộc root container."
+    },
+    {
+      "id": "q12-third",
+      "kind": "single",
+      "prompt": "Ai nên chọn SeedRepo?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Composition root",
+          "why": "Nơi này biết cấu hình và implementation."
+        },
+        {
+          "id": "b",
+          "text": "ArticleService.Count",
+          "why": "Tạo repo tại đây làm khó thay fake."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Nơi này biết cấu hình và implementation."
+    },
+    {
+      "id": "q12-fourth",
+      "kind": "single",
+      "prompt": "Khi scope kết thúc ai dispose dịch vụ do container tạo?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Mọi caller đều phải tự dispose mỗi lần gọi",
+          "why": "Dispose sớm sẽ ảnh hưởng caller khác."
+        },
+        {
+          "id": "a",
+          "text": "Scope/container",
+          "why": "Container quản lý instance mà nó tạo."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Container quản lý instance mà nó tạo."
+    },
+    {
+      "id": "q12-fifth",
+      "kind": "multi",
+      "prompt": "Chọn hai quan sát kiểm được với DI lab.",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Hai scope luôn nhận cùng SeedRepo khi dùng AddScoped",
+          "why": "Kho scoped tách identity theo scope."
+        },
+        {
+          "id": "a",
+          "text": "Hai lần resolve scoped trong A nhận cùng instance",
+          "why": "Container nhớ instance từ lần đầu trong scope A."
+        },
+        {
+          "id": "c",
+          "text": "Có thể truyền EmptyRepo trực tiếp qua constructor",
+          "why": "Bản thân service nhận contract dù caller tự new hoặc dùng container."
+        }
+      ],
+      "correctIds": [
+        "a",
+        "c"
+      ],
+      "explanation": "Container nhớ instance từ lần đầu trong scope A. Bản thân service nhận contract dù caller tự new hoặc dùng container."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q25-item-4",
+  "kind": "single",
+  "prompt": "Action after trước Razor vì sao?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Razor chạy ngay trong method PageAsync",
+      "why": "Service trả dữ liệu."
+    },
+    {
+      "id": "a",
+      "text": "Action trả ViewResult trước",
+      "why": "MVC còn bước render."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "MVC còn bước render."
+}

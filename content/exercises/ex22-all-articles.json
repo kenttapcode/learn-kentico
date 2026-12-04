@@ -1,0 +1,19 @@
+{
+  "id": "ex22-all-articles",
+  "lessonId": "d22",
+  "title": "Đếm mọi trạng thái",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Bỏ điều kiện Published nhưng giữ nhóm rỗng. Đối chiếu tổng với số hàng Article.",
+  "input": "Cùng seed.",
+  "expected": "Web 2, CMS 1, News 0.",
+  "acceptance": [
+    "Tổng bằng 3."
+  ],
+  "hint": "Giữ COUNT(a.Id) và khóa join.",
+  "solution": "SELECT c.Name, COUNT(a.Id) FROM dbo.Categories c\nLEFT JOIN dbo.Articles a ON a.CategoryId = c.Id\nGROUP BY c.Id,c.Name ORDER BY c.Id;",
+  "explanation": "CMS có một draft đã được tính.",
+  "commonMistakes": [
+    "Dùng COUNT(*) làm News thành 1."
+  ]
+}

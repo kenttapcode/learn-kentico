@@ -1,0 +1,21 @@
+{
+  "id": "q40-item-4",
+  "kind": "single",
+  "prompt": "Route Next nên giữ gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "q và category",
+      "why": "Đổi trang trong cùng tập dữ liệu."
+    },
+    {
+      "id": "b",
+      "text": "Chỉ size",
+      "why": "Filter sẽ về mặc định."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Đổi trang trong cùng tập dữ liệu."
+}

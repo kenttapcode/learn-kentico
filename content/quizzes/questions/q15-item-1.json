@@ -1,0 +1,21 @@
+{
+  "id": "q15-item-1",
+  "kind": "single",
+  "prompt": "GET / chọn action nhờ phần nào?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Routing và HttpGet",
+      "why": "Endpoint gắn mẫu URL và HTTP method."
+    },
+    {
+      "id": "b",
+      "text": "Layout Razor",
+      "why": "Layout chạy khi đã chọn được view."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Endpoint gắn mẫu URL và HTTP method."
+}

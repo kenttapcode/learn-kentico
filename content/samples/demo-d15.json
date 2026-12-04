@@ -1,0 +1,32 @@
+{
+  "id": "demo-d15",
+  "path": "samples/m03/starter/Web/Controllers/HomeController.cs",
+  "region": "home-request",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "dotnet run --project m03/starter/Web -- --environment Development --urls http://localhost:5165",
+  "expected": "GET / → 200 · 1 Razor, 3 Routing",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    },
+    {
+      "kind": "build",
+      "status": "pass",
+      "date": "2026-12-04",
+      "target": ".NET SDK 10.0.401 · ASP.NET Core 10.0.12",
+      "detail": "Đã chạy ví dụ trong lab đã đóng gói và kiểm kết quả."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Overview of ASP.NET Core MVC",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/mvc/overview?view=aspnetcore-10.0",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

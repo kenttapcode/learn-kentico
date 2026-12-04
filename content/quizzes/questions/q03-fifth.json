@@ -1,0 +1,21 @@
+{
+  "id": "q03-fifth",
+  "kind": "single",
+  "prompt": "Method trả string còn một nhánh rơi đến cuối sẽ ra sao?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Tự trả chuỗi rỗng",
+      "why": "C# không tự cung cấp chuỗi mặc định."
+    },
+    {
+      "id": "a",
+      "text": "Compiler báo thiếu return",
+      "why": "Mọi đường đi hoàn tất phải trả giá trị."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Mọi đường đi hoàn tất phải trả giá trị."
+}

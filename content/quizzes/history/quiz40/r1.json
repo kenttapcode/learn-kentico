@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz40",
+    "ownerDayId": "d40",
+    "scope": "lesson",
+    "title": "Tự kiểm · Tìm, lọc và phân trang",
+    "revision": 1,
+    "questionIds": [
+      "q40-item-1",
+      "q40-item-2",
+      "q40-item-3",
+      "q40-item-4",
+      "q40-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q40-item-1",
+      "kind": "single",
+      "prompt": "Thứ gì xác định hai bài trùng title?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Title",
+          "why": "Hai bài cùng tên."
+        },
+        {
+          "id": "a",
+          "text": "ID và path tương ứng",
+          "why": "Title không duy nhất."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Title không duy nhất."
+    },
+    {
+      "id": "q40-item-2",
+      "kind": "single",
+      "prompt": "Total tính lúc nào?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sau filter trước paging",
+          "why": "Total mô tả toàn bộ tập kết quả."
+        },
+        {
+          "id": "b",
+          "text": "Sau Take",
+          "why": "Số hàng trang không cho biết còn trang."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Total mô tả toàn bộ tập kết quả."
+    },
+    {
+      "id": "q40-item-3",
+      "kind": "single",
+      "prompt": "Related loại bài hiện tại bằng gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Title",
+          "why": "Sẽ loại nhầm bài trùng title."
+        },
+        {
+          "id": "a",
+          "text": "ID",
+          "why": "Khóa duy nhất."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Khóa duy nhất."
+    },
+    {
+      "id": "q40-item-4",
+      "kind": "single",
+      "prompt": "Route Next nên giữ gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "q và category",
+          "why": "Đổi trang trong cùng tập dữ liệu."
+        },
+        {
+          "id": "b",
+          "text": "Chỉ size",
+          "why": "Filter sẽ về mặc định."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Đổi trang trong cùng tập dữ liệu."
+    },
+    {
+      "id": "q40-item-5",
+      "kind": "single",
+      "prompt": "Query không có kết quả nên thế nào?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "404 cho mọi filter",
+          "why": "Không có hàng khác với thiếu URL."
+        },
+        {
+          "id": "a",
+          "text": "200 và thông báo rỗng",
+          "why": "Listing vẫn hợp lệ."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Listing vẫn hợp lệ."
+    }
+  ]
+}

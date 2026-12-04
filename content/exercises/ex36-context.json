@@ -1,0 +1,19 @@
+{
+  "id": "ex36-context",
+  "lessonId": "d36",
+  "title": "Giải thích custom route trên CMS",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Vẽ route truyền slug và context do app phải thiết lập.",
+  "input": "Route CMS tự sinh và route ứng dụng chọn bằng code.",
+  "expected": "Hai sơ đồ chỉ rõ ai định vị page.",
+  "acceptance": [
+    "Ghi not-run cho phần CMS nếu thiếu sandbox."
+  ],
+  "hint": "Dùng IPageDataContextRetriever khi context đã có.",
+  "solution": "TreeNode page = context.Retrieve<TreeNode>().Page;",
+  "explanation": "Đọc context cần request đã được Kentico xác định page.",
+  "commonMistakes": [
+    "Gọi context retriever từ console không có live site request."
+  ]
+}

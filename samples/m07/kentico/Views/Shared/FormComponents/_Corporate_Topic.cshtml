@@ -1,0 +1,8 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using Kentico.Web.Mvc
+@model TopicComponent
+@{
+    var attributes = ViewData.Kentico().GetEditorHtmlAttributes();
+    var items = ContactTopics.Options.Select(topic => new SelectListItem(topic, topic));
+}
+@Html.DropDownListFor(m => m.Selected, items, "Chọn chủ đề", attributes)

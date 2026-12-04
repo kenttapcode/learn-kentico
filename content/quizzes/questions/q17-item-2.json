@@ -1,0 +1,21 @@
+{
+  "id": "q17-item-2",
+  "kind": "single",
+  "prompt": "ID 99 đúng định dạng, kho không có. Ai trả 404?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Tag Helper",
+      "why": "Tag Helper chỉ sinh link."
+    },
+    {
+      "id": "a",
+      "text": "Detail",
+      "why": "Lookup đã chạy."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Lookup đã chạy."
+}

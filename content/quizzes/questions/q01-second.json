@@ -1,0 +1,21 @@
+{
+  "id": "q01-second",
+  "kind": "output",
+  "prompt": "Sau khi sửa chuỗi trong source, chạy DLL cũ sẽ in gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Chuỗi ở lần build cuối",
+      "why": "DLL chứa mã đã biên dịch."
+    },
+    {
+      "id": "b",
+      "text": "Chuỗi vừa sửa",
+      "why": "Gọi DLL không đọc lại Program.cs."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "DLL chứa mã đã biên dịch."
+}

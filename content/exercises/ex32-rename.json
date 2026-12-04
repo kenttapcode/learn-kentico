@@ -1,0 +1,19 @@
+{
+  "id": "ex32-rename",
+  "lessonId": "d32",
+  "title": "Map title mới",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Đổi title của ID 1 trong fixture rồi map.",
+  "input": "Razor → Razor mới.",
+  "expected": "Detail.Title và SeoTitle đều Razor mới.",
+  "acceptance": [
+    "Article ID và path không đổi."
+  ],
+  "hint": "Dùng with trên record rồi gọi mapper.",
+  "solution": "var result = ArticleMapper.ToDetail(row with { Title = \"Razor mới\" }, node.Path);",
+  "explanation": "Mapper đọc title mới ở thời điểm gọi.",
+  "commonMistakes": [
+    "Hard-code title trong Razor."
+  ]
+}

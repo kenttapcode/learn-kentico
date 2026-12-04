@@ -1,0 +1,21 @@
+{
+  "id": "q23-item-3",
+  "kind": "single",
+  "prompt": "Filter ArticleService M02 trong mẫu chạy ở đâu?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "RAM sau adapter",
+      "why": "Adapter đã trả IReadOnlyList."
+    },
+    {
+      "id": "b",
+      "text": "Toàn bộ ở SQL",
+      "why": "Service nhận collection đã materialize."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Adapter đã trả IReadOnlyList."
+}

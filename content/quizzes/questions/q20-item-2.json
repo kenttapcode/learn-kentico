@@ -1,0 +1,21 @@
+{
+  "id": "q20-item-2",
+  "kind": "single",
+  "prompt": "POST thành công trả gì trong lab?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "302 rồi GET detail",
+      "why": "Đó là Post/Redirect/Get."
+    },
+    {
+      "id": "b",
+      "text": "Render luôn view tại POST",
+      "why": "Refresh có thể lặp POST."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Đó là Post/Redirect/Get."
+}

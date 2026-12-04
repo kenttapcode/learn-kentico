@@ -1,0 +1,14 @@
+{
+  "id": "quiz06",
+  "ownerDayId": "d06",
+  "scope": "lesson",
+  "title": "Tự kiểm · Chọn collection cho kho bài",
+  "revision": 1,
+  "questionIds": [
+    "q06-first",
+    "q06-second",
+    "q06-third",
+    "q06-fourth",
+    "q06-fifth"
+  ]
+}

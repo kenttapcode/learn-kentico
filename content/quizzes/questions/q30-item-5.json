@@ -1,0 +1,21 @@
+{
+  "id": "q30-item-5",
+  "kind": "single",
+  "prompt": "Partner cùng culture có hiện bài corporate?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Có",
+      "why": "Culture giống chưa xác định site."
+    },
+    {
+      "id": "a",
+      "text": "Không",
+      "why": "Site là một phần của scope."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Site là một phần của scope."
+}

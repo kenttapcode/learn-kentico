@@ -1,0 +1,21 @@
+{
+  "id": "q38-item-2",
+  "kind": "single",
+  "prompt": "Description thiếu lấy từ gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Summary",
+      "why": "Đoạn tóm tắt phù hợp metadata."
+    },
+    {
+      "id": "b",
+      "text": "Connection string",
+      "why": "Cấu hình DB không dùng cho HTML."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Đoạn tóm tắt phù hợp metadata."
+}

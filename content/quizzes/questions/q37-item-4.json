@@ -1,0 +1,21 @@
+{
+  "id": "q37-item-4",
+  "kind": "single",
+  "prompt": "Tie xử lý bằng gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Chọn ngẫu nhiên",
+      "why": "Hai lượt có thể đổi thứ tự."
+    },
+    {
+      "id": "a",
+      "text": "NodeID ổn định",
+      "why": "Khóa phụ phá hòa."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Khóa phụ phá hòa."
+}

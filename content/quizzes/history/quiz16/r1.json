@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz16",
+    "ownerDayId": "d16",
+    "scope": "lesson",
+    "title": "Tự kiểm · Controller và kết quả",
+    "revision": 1,
+    "questionIds": [
+      "q16-item-1",
+      "q16-item-2",
+      "q16-item-3",
+      "q16-item-4",
+      "q16-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q16-item-1",
+      "kind": "single",
+      "prompt": "View(cards) tạo object nào?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Article[]",
+          "why": "Dãy là model, không phải action result."
+        },
+        {
+          "id": "a",
+          "text": "ViewResult",
+          "why": "MVC sẽ thực thi để render."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "MVC sẽ thực thi để render."
+    },
+    {
+      "id": "q16-item-2",
+      "kind": "single",
+      "prompt": "Status đúng khi ID thiếu?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "404",
+          "why": "Resource hiện không tồn tại trong public site."
+        },
+        {
+          "id": "b",
+          "text": "200",
+          "why": "Trang detail không có dữ liệu để render."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Resource hiện không tồn tại trong public site."
+    },
+    {
+      "id": "q16-item-3",
+      "kind": "single",
+      "prompt": "GET /articles rỗng nên trả gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "404",
+          "why": "Không có hàng vẫn là kết quả hợp lệ."
+        },
+        {
+          "id": "a",
+          "text": "200 với trạng thái rỗng",
+          "why": "Resource listing tồn tại."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Resource listing tồn tại."
+    },
+    {
+      "id": "q16-item-4",
+      "kind": "single",
+      "prompt": "Controller nên đưa gì cho detail view?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ArticleViewModel",
+          "why": "Chỉ dữ liệu hiển thị cần thiết."
+        },
+        {
+          "id": "b",
+          "text": "DbContext",
+          "why": "View sẽ phụ thuộc tầng lưu trữ."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Chỉ dữ liệu hiển thị cần thiết."
+    },
+    {
+      "id": "q16-item-5",
+      "kind": "single",
+      "prompt": "Draft có ID hợp lệ nhưng visitor mở URL trực tiếp. Kết quả?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "200",
+          "why": "ID hợp lệ chưa chứng minh có quyền xem."
+        },
+        {
+          "id": "a",
+          "text": "404",
+          "why": "Lookup public xét trạng thái publish."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Lookup public xét trạng thái publish."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q49-item-2",
+  "kind": "single",
+  "prompt": "CTA chưa có đích thì sao?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Dẫn tới URL ngẫu nhiên",
+      "why": "Không đáp ứng dữ liệu editor."
+    },
+    {
+      "id": "a",
+      "text": "Bỏ link",
+      "why": "Tránh sinh href sai."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Tránh sinh href sai."
+}

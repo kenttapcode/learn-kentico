@@ -1,0 +1,20 @@
+{
+  "id": "ex11-forward",
+  "lessonId": "d11",
+  "title": "Truyền token từ service qua repository",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Gọi delegate read bằng token nhận ở RunAsync. Trả task cho caller. Kiểm cả token giữa lúc đang đợi. Sửa phần forward trong Practice.cs.",
+  "input": "Caller bắt đầu chờ vô hạn rồi Cancel.",
+  "expected": "Task kết thúc sớm theo trạng thái hủy.",
+  "acceptance": [
+    "Repository nhận đúng token và caller không chờ đến timeout.",
+    "Chạy dotnet run -- forward và nhận PASS."
+  ],
+  "hint": "Có thể trả thẳng task của repository nếu không có xử lý sau await.",
+  "solution": "public static class Service\n{\n    public static Task<int> RunAsync(Func<CancellationToken,Task<int>> read,CancellationToken token) => read(token);\n}",
+  "explanation": "Cùng token liên kết quyết định của caller với tác vụ đang chờ.",
+  "commonMistakes": [
+    "Truyền CancellationToken.None làm mất tín hiệu hủy."
+  ]
+}

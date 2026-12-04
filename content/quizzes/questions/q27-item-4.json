@@ -1,0 +1,21 @@
+{
+  "id": "q27-item-4",
+  "kind": "single",
+  "prompt": "Sau validation sai cần kiểm thêm gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Chỉ số dòng log",
+      "why": "Log không thay thế đọc dữ liệu."
+    },
+    {
+      "id": "a",
+      "text": "Dữ liệu cũ còn nguyên",
+      "why": "Status và thông báo chưa chứng minh không ghi."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Status và thông báo chưa chứng minh không ghi."
+}

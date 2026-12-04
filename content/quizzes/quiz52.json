@@ -1,0 +1,14 @@
+{
+  "id": "quiz52",
+  "ownerDayId": "d52",
+  "scope": "lesson",
+  "title": "Tự kiểm · Hồi quy related articles",
+  "revision": 1,
+  "questionIds": [
+    "q52-item-1",
+    "q52-item-2",
+    "q52-item-3",
+    "q52-item-4",
+    "q52-item-5"
+  ]
+}

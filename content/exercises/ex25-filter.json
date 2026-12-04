@@ -1,0 +1,19 @@
+{
+  "id": "ex25-filter",
+  "lessonId": "d25",
+  "title": "Xác định ranh giới filter",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Đặt log vào action filter và so Home với URL không có endpoint.",
+  "input": "GET / và /missing-route.",
+  "expected": "Chỉ Home có Action before/after.",
+  "acceptance": [
+    "Không in nội dung cấu hình/secret."
+  ],
+  "hint": "Đăng ký filter ở AddControllersWithViews trong Development.",
+  "solution": "if (builder.Environment.IsDevelopment()) options.Filters.AddService<ActionTraceFilter>();",
+  "explanation": "Filter chỉ được MVC gọi khi thực thi action.",
+  "commonMistakes": [
+    "Mong filter chạy cho mọi 404."
+  ]
+}

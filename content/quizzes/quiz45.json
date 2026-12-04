@@ -1,0 +1,14 @@
+{
+  "id": "quiz45",
+  "ownerDayId": "d45",
+  "scope": "lesson",
+  "title": "Tự kiểm · FAQ và CTA",
+  "revision": 1,
+  "questionIds": [
+    "q45-item-1",
+    "q45-item-2",
+    "q45-item-3",
+    "q45-item-4",
+    "q45-item-5"
+  ]
+}

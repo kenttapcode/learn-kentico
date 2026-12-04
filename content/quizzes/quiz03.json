@@ -1,0 +1,14 @@
+{
+  "id": "quiz03",
+  "ownerDayId": "d03",
+  "scope": "lesson",
+  "title": "Tự kiểm · Điều phối lệnh và phục hồi sau lỗi",
+  "revision": 1,
+  "questionIds": [
+    "q03-first",
+    "q03-second",
+    "q03-third",
+    "q03-fourth",
+    "q03-fifth"
+  ]
+}

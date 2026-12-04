@@ -1,0 +1,14 @@
+{
+  "id": "quiz44",
+  "ownerDayId": "d44",
+  "scope": "lesson",
+  "title": "Tự kiểm · Hero theo instance",
+  "revision": 1,
+  "questionIds": [
+    "q44-item-1",
+    "q44-item-2",
+    "q44-item-3",
+    "q44-item-4",
+    "q44-item-5"
+  ]
+}

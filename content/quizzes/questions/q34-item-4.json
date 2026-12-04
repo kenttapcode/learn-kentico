@@ -1,0 +1,21 @@
+{
+  "id": "q34-item-4",
+  "kind": "single",
+  "prompt": "ALT có vai trò gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Mô tả ảnh trong ngữ cảnh hiển thị",
+      "why": "Hỗ trợ tiếp cận."
+    },
+    {
+      "id": "b",
+      "text": "Đặt version trang",
+      "why": "Version do workflow quản lý."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Hỗ trợ tiếp cận."
+}

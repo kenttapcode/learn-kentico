@@ -1,0 +1,9 @@
+@model ComponentViewModel<FaqProperties>
+@foreach (var pair in new[] { (Model.Properties.QuestionOne, Model.Properties.AnswerOne),
+    (Model.Properties.QuestionTwo, Model.Properties.AnswerTwo) })
+{
+    if (!string.IsNullOrWhiteSpace(pair.Item1))
+    {
+        <details><summary>@pair.Item1</summary><p>@pair.Item2</p></details>
+    }
+}

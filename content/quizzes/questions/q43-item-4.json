@@ -1,0 +1,21 @@
+{
+  "id": "q43-item-4",
+  "kind": "single",
+  "prompt": "Fixture chứng minh thao tác editor chưa?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Đã lưu cấu hình thật vào CMS",
+      "why": "Fixture không kết nối Xperience."
+    },
+    {
+      "id": "a",
+      "text": "Chỉ chứng minh cấu trúc và render",
+      "why": "PB-01 cần sandbox."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "PB-01 cần sandbox."
+}

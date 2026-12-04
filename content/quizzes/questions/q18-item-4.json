@@ -1,0 +1,21 @@
+{
+  "id": "q18-item-4",
+  "kind": "single",
+  "prompt": "DTO ArticleCard có nhiệm vụ gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Chuyển các field cần thiết",
+      "why": "ID và title đủ cho card."
+    },
+    {
+      "id": "b",
+      "text": "Quản lý session",
+      "why": "DTO là cấu trúc dữ liệu."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "ID và title đủ cho card."
+}

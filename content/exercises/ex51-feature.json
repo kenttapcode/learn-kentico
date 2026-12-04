@@ -1,0 +1,19 @@
+{
+  "id": "ex51-feature",
+  "lessonId": "d51",
+  "title": "Truyền category tới query",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Tạo category field và truyền vào ListAsync.",
+  "input": "cms ở vi-VN.",
+  "expected": "Một kết quả ID 8.",
+  "acceptance": [
+    "Scope public và limit không đổi."
+  ],
+  "hint": "Truyền settings.Category, giữ Published.",
+  "solution": "var listing = await content.ListAsync(scope, null, settings.Category, 1, WidgetRules.TakeLimit(settings.Limit), token);",
+  "explanation": "Service M06 đã có filter.",
+  "commonMistakes": [
+    "Tạo query mới trong partial."
+  ]
+}

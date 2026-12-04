@@ -1,0 +1,21 @@
+{
+  "id": "q23-item-2",
+  "kind": "single",
+  "prompt": "Bước nào cuối adapter materialize kết quả?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Khai báo db.Articles",
+      "why": "DbSet mới là nguồn query."
+    },
+    {
+      "id": "a",
+      "text": "ToArrayAsync",
+      "why": "Provider gửi câu SQL và đọc hàng."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Provider gửi câu SQL và đọc hàng."
+}

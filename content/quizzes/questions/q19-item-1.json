@@ -1,0 +1,21 @@
+{
+  "id": "q19-item-1",
+  "kind": "single",
+  "prompt": "Layout chèn nội dung trang bằng gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "RenderBody",
+      "why": "Kết quả view được đặt vào vị trí định trước."
+    },
+    {
+      "id": "b",
+      "text": "ModelState",
+      "why": "ModelState chứa input và lỗi."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Kết quả view được đặt vào vị trí định trước."
+}

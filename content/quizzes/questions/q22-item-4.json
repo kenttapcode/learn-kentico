@@ -1,0 +1,21 @@
+{
+  "id": "q22-item-4",
+  "kind": "single",
+  "prompt": "Để giữ nhóm rỗng, đặt a.Published=1 ở đâu?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "ON",
+      "why": "Điều kiện chọn cặp trước khi bổ sung NULL."
+    },
+    {
+      "id": "b",
+      "text": "WHERE sau JOIN",
+      "why": "WHERE loại hàng NULL."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Điều kiện chọn cặp trước khi bổ sung NULL."
+}

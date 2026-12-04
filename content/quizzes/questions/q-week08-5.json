@@ -1,0 +1,21 @@
+{
+  "id": "q-week08-5",
+  "kind": "single",
+  "prompt": "Nếu chưa có editor sandbox ghi mức gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Runtime not-run",
+      "why": "Nêu quyền và môi trường cần để mở lại."
+    },
+    {
+      "id": "b",
+      "text": "Pass sau khi build",
+      "why": "Build chỉ xác minh code biên dịch."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Nêu quyền và môi trường cần để mở lại."
+}

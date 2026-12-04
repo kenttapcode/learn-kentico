@@ -1,0 +1,19 @@
+{
+  "id": "ex31-category",
+  "lessonId": "d31",
+  "title": "Nhập hai bài cùng category",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Dùng mã web cho Razor và Routing.",
+  "input": "Category Code web, Title Web Development.",
+  "expected": "Filter theo web thấy cả hai ID 1 và 3.",
+  "acceptance": [
+    "Đổi display title của category, mã trên bài giữ nguyên."
+  ],
+  "hint": "Dùng mã category làm giá trị option.",
+  "solution": "Lưu CategoryCode=web trên cả hai bài. Khi render, map code web tới nhãn editor.",
+  "explanation": "Code ổn định giúp quan hệ tồn tại qua đổi nhãn.",
+  "commonMistakes": [
+    "Lưu toàn bộ nhãn có thể thay đổi vào giá trị filter."
+  ]
+}

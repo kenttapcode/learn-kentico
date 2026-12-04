@@ -1,0 +1,31 @@
+{
+  "id": "demo-d22",
+  "path": "samples/m04/sql/02-counts.sql",
+  "language": "sql",
+  "runtime": "SQL Server 17",
+  "dependencies": [],
+  "command": "sqlcmd -S $labServer -E -C -b -d CorporateSqlLab -i m04/sql/02-counts.sql",
+  "expected": "Web 2 · CMS 0 · News 0.",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    },
+    {
+      "kind": "build",
+      "status": "pass",
+      "date": "2026-12-04",
+      "target": "SQL Server LocalDB 17.0.4025.3",
+      "detail": "Đã chạy ví dụ trong lab đã đóng gói và kiểm kết quả."
+    }
+  ],
+  "sources": [
+    {
+      "title": "FROM and JOIN (T-SQL)",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql?view=sql-server-ver17",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

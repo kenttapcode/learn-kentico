@@ -1,0 +1,21 @@
+{
+  "id": "q26-item-5",
+  "kind": "single",
+  "prompt": "Khách chưa login tìm /articles/1 có cần đăng nhập?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Có với mọi URL",
+      "why": "Role giới hạn phần editor."
+    },
+    {
+      "id": "a",
+      "text": "Không, nếu bài public",
+      "why": "Route public cho phép đọc."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Route public cho phép đọc."
+}

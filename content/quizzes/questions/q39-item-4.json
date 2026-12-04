@@ -1,0 +1,21 @@
+{
+  "id": "q39-item-4",
+  "kind": "single",
+  "prompt": "Admin muốn thay thứ tự cùng nhóm. Đọc gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "ID lớn hơn đứng trước",
+      "why": "ID dùng để phá hòa."
+    },
+    {
+      "id": "a",
+      "text": "Order/NodeOrder",
+      "why": "Đó là thứ tự editor đặt."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Đó là thứ tự editor đặt."
+}

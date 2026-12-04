@@ -1,0 +1,26 @@
+{
+  "id": "demo-d02",
+  "path": "samples/m01/day-02/Program.cs",
+  "region": "demo-d02",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "dotnet run",
+  "expected": "True | 7",
+  "checks": [
+    {
+      "kind": "build",
+      "status": "pass",
+      "date": "2026-12-04",
+      "target": ".NET SDK 10.0.401",
+      "detail": "Đối chiếu stdout của ví dụ từ ZIP bằng test:lab."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nullable value types",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/nullable-value-types",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

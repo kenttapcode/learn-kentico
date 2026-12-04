@@ -1,0 +1,21 @@
+{
+  "id": "q39-item-3",
+  "kind": "single",
+  "prompt": "Lấy URL trang Kentico ở đâu?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "IPageUrlRetriever",
+      "why": "API trả URL đã tính."
+    },
+    {
+      "id": "b",
+      "text": "Alias path luôn bằng URL",
+      "why": "Đường dẫn nội dung và URL không nhất thiết giống."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "API trả URL đã tính."
+}

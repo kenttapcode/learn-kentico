@@ -1,0 +1,21 @@
+{
+  "id": "q31-item-5",
+  "kind": "single",
+  "prompt": "Ai quản lý trạng thái publish?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Workflow/CMS",
+      "why": "Trạng thái đến từ vòng đời trang."
+    },
+    {
+      "id": "b",
+      "text": "Một text field Title",
+      "why": "Title không kiểm trạng thái."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Trạng thái đến từ vòng đời trang."
+}

@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz32",
+    "ownerDayId": "d32",
+    "scope": "lesson",
+    "title": "Tự kiểm · Generated classes và mapper",
+    "revision": 1,
+    "questionIds": [
+      "q32-item-1",
+      "q32-item-2",
+      "q32-item-3",
+      "q32-item-4",
+      "q32-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q32-item-1",
+      "kind": "single",
+      "prompt": "Sửa field CMS nên làm gì với class sinh?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Viết trực tiếp vào file sinh",
+          "why": "Lần sinh sau có thể ghi đè."
+        },
+        {
+          "id": "a",
+          "text": "Tái sinh code",
+          "why": "Class phản ánh schema hiện hành."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Class phản ánh schema hiện hành."
+    },
+    {
+      "id": "q32-item-2",
+      "kind": "single",
+      "prompt": "Nơi xử lý SEO fallback?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Mapper",
+          "why": "DTO đã sẵn sàng cho view."
+        },
+        {
+          "id": "b",
+          "text": "Controller gọi DB từ Razor",
+          "why": "Tách layer bị phá vỡ."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "DTO đã sẵn sàng cho view."
+    },
+    {
+      "id": "q32-item-3",
+      "kind": "single",
+      "prompt": "Có SeoTitle riêng thì metadata dùng gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Title mọi lúc",
+          "why": "Title chỉ là fallback."
+        },
+        {
+          "id": "a",
+          "text": "SeoTitle",
+          "why": "Đó là giá trị editor chọn."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Đó là giá trị editor chọn."
+    },
+    {
+      "id": "q32-item-4",
+      "kind": "single",
+      "prompt": "Fixture ArticleVersion chứng minh gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Mapper hoạt động trên shape đã định",
+          "why": "Test không phụ thuộc CMS."
+        },
+        {
+          "id": "b",
+          "text": "Tool Kentico đã sinh class",
+          "why": "Cần thực hiện trên instance."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Test không phụ thuộc CMS."
+    },
+    {
+      "id": "q32-item-5",
+      "kind": "single",
+      "prompt": "ID nên đổi khi rename title?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Có",
+          "why": "Title không phải khóa."
+        },
+        {
+          "id": "a",
+          "text": "Không",
+          "why": "ID định danh ổn định."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "ID định danh ổn định."
+    }
+  ]
+}

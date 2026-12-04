@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz33",
+    "ownerDayId": "d33",
+    "scope": "lesson",
+    "title": "Tự kiểm · Adapter truy xuất trang",
+    "revision": 1,
+    "questionIds": [
+      "q33-item-1",
+      "q33-item-2",
+      "q33-item-3",
+      "q33-item-4",
+      "q33-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q33-item-1",
+      "kind": "single",
+      "prompt": "Kiểu dữ liệu đã đọc trả từ IPageRetriever là gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "TreeNode hoặc lớp con generated",
+          "why": "Kết quả có field trang."
+        },
+        {
+          "id": "b",
+          "text": "DocumentQuery duy nhất",
+          "why": "Query mô tả cách đọc."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Kết quả có field trang."
+    },
+    {
+      "id": "q33-item-2",
+      "kind": "single",
+      "prompt": "IPageRetriever thêm gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "CSS của page",
+          "why": "CSS không ảnh hưởng truy vấn."
+        },
+        {
+          "id": "a",
+          "text": "Site, culture và version theo request",
+          "why": "Service dựa ngữ cảnh tích hợp."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Service dựa ngữ cảnh tích hợp."
+    },
+    {
+      "id": "q33-item-3",
+      "kind": "single",
+      "prompt": "PublishedVersion nghĩa là gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Chọn dữ liệu bản publish",
+          "why": "Tách với lọc trang hiện đang public."
+        },
+        {
+          "id": "b",
+          "text": "Chỉ kiểm title có giá trị",
+          "why": "Title không quyết định version."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Tách với lọc trang hiện đang public."
+    },
+    {
+      "id": "q33-item-4",
+      "kind": "single",
+      "prompt": "Unit test repo fixture chứng minh gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "CMS preview đã chạy",
+          "why": "Cần instance để biết."
+        },
+        {
+          "id": "a",
+          "text": "Contract và mapping hoạt động",
+          "why": "Dữ liệu test xác định."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Dữ liệu test xác định."
+    },
+    {
+      "id": "q33-item-5",
+      "kind": "single",
+      "prompt": "Để chọn đúng subtype trong query làm sao?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Truyền page type hoặc dùng generated type",
+          "why": "Truy vấn biết lớp trang cần đọc."
+        },
+        {
+          "id": "b",
+          "text": "Dựa vào slug bất kỳ",
+          "why": "Slug không xác định class code."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Truy vấn biết lớp trang cần đọc."
+    }
+  ]
+}

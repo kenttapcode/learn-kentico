@@ -1,0 +1,20 @@
+{
+  "id": "ex12-inject",
+  "lessonId": "d12",
+  "title": "Đọc Count qua repository truyền vào",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Tạo ArticleService nhận IRepo ở constructor. Count lấy dữ liệu từ instance đó. Sửa phần inject trong Practice.cs.",
+  "input": "SeedRepo và EmptyRepo",
+  "expected": "3 và 0",
+  "acceptance": [
+    "Cùng service type hoạt động với hai nguồn.",
+    "Chạy dotnet run -- inject và nhận PASS."
+  ],
+  "hint": "Lưu repo trong field hoặc dùng primary constructor.",
+  "solution": "public sealed class ArticleService(IRepo repo)\n{\n    public int Count() => repo.Count();\n}",
+  "explanation": "Fake tạo được từ test vì service chỉ phụ thuộc contract.",
+  "commonMistakes": [
+    "new SeedRepo bên trong Count làm sai ca repo rỗng."
+  ]
+}

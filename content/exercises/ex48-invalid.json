@@ -1,0 +1,19 @@
+{
+  "id": "ex48-invalid",
+  "lessonId": "d48",
+  "title": "Từ chối input sai",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Thử email sai hoặc topic ngoài allowlist bằng một POST test có token.",
+  "input": "bad-email, Unknown.",
+  "expected": "Validation, count vẫn 0.",
+  "acceptance": [
+    "Giữ giá trị nhập để sửa."
+  ],
+  "hint": "Kiểm ModelState trước Add.",
+  "solution": "if (!ModelState.IsValid) return View(\"Index\", await Read(culture, template, false, null, input, token));",
+  "explanation": "Bản lỗi quay lại form với thông tin đã bind.",
+  "commonMistakes": [
+    "Chỉ kiểm input bằng browser."
+  ]
+}

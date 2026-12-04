@@ -1,0 +1,21 @@
+{
+  "id": "q01-first",
+  "kind": "single",
+  "prompt": "Lệnh nào đọc SDK được chọn ở thư mục hiện tại?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "dotnet --list-runtimes",
+      "why": "Danh sách runtime có thể gồm nhiều phiên bản."
+    },
+    {
+      "id": "a",
+      "text": "dotnet --version",
+      "why": "SDK resolver xét global.json từ thư mục làm việc."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "SDK resolver xét global.json từ thư mục làm việc."
+}

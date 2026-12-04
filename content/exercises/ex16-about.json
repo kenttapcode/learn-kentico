@@ -1,0 +1,19 @@
+{
+  "id": "ex16-about",
+  "lessonId": "d16",
+  "title": "Thêm About",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Thêm action GET /about và About.cshtml.",
+  "input": "Một URL tĩnh.",
+  "expected": "HTTP 200 và heading About.",
+  "acceptance": [
+    "Mở URL ở tab mới và thấy đúng heading."
+  ],
+  "hint": "Đặt Views/Home/About.cshtml tương ứng HomeController.",
+  "solution": "[HttpGet(\"/about\")]\npublic IActionResult About() => View();",
+  "explanation": "MVC dùng tên action suy ra tên view.",
+  "commonMistakes": [
+    "Đặt view sai thư mục."
+  ]
+}

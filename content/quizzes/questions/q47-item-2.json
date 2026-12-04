@@ -1,0 +1,21 @@
+{
+  "id": "q47-item-2",
+  "kind": "single",
+  "prompt": "Limit cho biết gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Số widget trong area",
+      "why": "Area quản lý vùng khác."
+    },
+    {
+      "id": "a",
+      "text": "Giới hạn số bài widget",
+      "why": "Có thể khác giữa instance."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Có thể khác giữa instance."
+}

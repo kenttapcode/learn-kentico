@@ -1,0 +1,5 @@
+@model Cta
+@if (WidgetRules.LocalTarget(Model.Target) is { } href)
+{
+    <a class="button" href="@href">@Model.Label</a>
+}

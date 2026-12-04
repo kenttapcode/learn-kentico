@@ -1,0 +1,21 @@
+{
+  "id": "q35-item-3",
+  "kind": "single",
+  "prompt": "Nơi tạo type trên Xperience?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Administration",
+      "why": "Editor/admin làm việc với mô hình."
+    },
+    {
+      "id": "b",
+      "text": "Code CSS",
+      "why": "CSS không quản lý schema."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Editor/admin làm việc với mô hình."
+}

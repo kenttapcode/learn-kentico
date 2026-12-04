@@ -1,0 +1,21 @@
+{
+  "id": "q47-item-5",
+  "kind": "single",
+  "prompt": "M07 lấy core ArticleService từ đâu?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "M02",
+      "why": "Giữ contract và nguồn mô phỏng mới."
+    },
+    {
+      "id": "b",
+      "text": "Razor query trực tiếp",
+      "why": "View chỉ render."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Giữ contract và nguồn mô phỏng mới."
+}

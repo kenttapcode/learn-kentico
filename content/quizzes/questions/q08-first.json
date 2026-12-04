@@ -1,0 +1,21 @@
+{
+  "id": "q08-first",
+  "kind": "single",
+  "prompt": "Func<Article,bool> nhận mấy đối số?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Một Article",
+      "why": "Kiểu cuối của Func là kiểu kết quả."
+    },
+    {
+      "id": "b",
+      "text": "Hai đối số",
+      "why": "bool là kiểu trả về."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Kiểu cuối của Func là kiểu kết quả."
+}

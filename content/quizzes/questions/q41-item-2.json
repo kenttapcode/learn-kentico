@@ -1,0 +1,21 @@
+{
+  "id": "q41-item-2",
+  "kind": "single",
+  "prompt": "Cache key cần ít nhất gì trong fixture?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Slug duy nhất",
+      "why": "Slug trùng giữa site/culture."
+    },
+    {
+      "id": "a",
+      "text": "Site và culture",
+      "why": "Mỗi cặp có snapshot khác."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Mỗi cặp có snapshot khác."
+}

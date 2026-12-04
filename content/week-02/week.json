@@ -1,0 +1,19 @@
+{
+  "id": "w02",
+  "number": 2,
+  "title": "C# nâng cao và service truy vấn",
+  "outcomes": [
+    "Giải thích đi từ lệnh tìm đến repository và kết quả."
+  ],
+  "dayIds": [
+    "d08",
+    "d09",
+    "d10",
+    "d11",
+    "d12",
+    "d13",
+    "d14"
+  ],
+  "assessmentId": "d14",
+  "milestoneId": "m02"
+}

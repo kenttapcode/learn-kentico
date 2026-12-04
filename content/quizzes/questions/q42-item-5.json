@@ -1,0 +1,21 @@
+{
+  "id": "q42-item-5",
+  "kind": "single",
+  "prompt": "Trước khi sang P8 ghi gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Chỉ tên widget",
+      "why": "P8 cần môi trường để chạy builder."
+    },
+    {
+      "id": "a",
+      "text": "Ca thiết bị/instance chưa chạy và điều kiện mở lại",
+      "why": "Bằng chứng được phân loại đúng."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Bằng chứng được phân loại đúng."
+}

@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz07",
+    "ownerDayId": "d07",
+    "scope": "week",
+    "title": "Đánh giá tuần 1 · Console Article Manager",
+    "revision": 1,
+    "questionIds": [
+      "q07-case-1",
+      "q07-case-2",
+      "q07-case-3",
+      "q07-case-4",
+      "q07-case-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q07-case-1",
+      "kind": "single",
+      "prompt": "Sau add 4, add 4, edit 4 trên seed 3 bài, có bao nhiêu bản ghi?",
+      "choices": [
+        {
+          "id": "yes",
+          "text": "4",
+          "why": "Chỉ lần tạo đầu làm tăng Count."
+        },
+        {
+          "id": "no",
+          "text": "6",
+          "why": "Edit và lần tạo trùng không thêm bài."
+        }
+      ],
+      "correctIds": [
+        "yes"
+      ],
+      "explanation": "Chỉ lần tạo đầu làm tăng Count."
+    },
+    {
+      "id": "q07-case-2",
+      "kind": "single",
+      "prompt": "Editor nhập edit 3 toàn dấu cách. Sau lỗi cần kiểm gì?",
+      "choices": [
+        {
+          "id": "no",
+          "text": "Chỉ kiểm có thông báo",
+          "why": "Thông báo vẫn có thể đi kèm thay đổi sai."
+        },
+        {
+          "id": "yes",
+          "text": "Tên cũ và ID 3 còn nguyên",
+          "why": "Validation phải xảy ra trước khi ghi."
+        }
+      ],
+      "correctIds": [
+        "yes"
+      ],
+      "explanation": "Validation phải xảy ra trước khi ghi."
+    },
+    {
+      "id": "q07-case-3",
+      "kind": "single",
+      "prompt": "Vì sao tách Execute khỏi Console.ReadLine?",
+      "choices": [
+        {
+          "id": "yes",
+          "text": "Có thể đưa chuỗi lệnh vào test trực tiếp",
+          "why": "Vòng đọc và xử lý lệnh có đầu vào khác nhau."
+        },
+        {
+          "id": "no",
+          "text": "Để tạo kho mới cho mỗi lệnh",
+          "why": "Kho mới sẽ mất thay đổi cũ."
+        }
+      ],
+      "correctIds": [
+        "yes"
+      ],
+      "explanation": "Vòng đọc và xử lý lệnh có đầu vào khác nhau."
+    },
+    {
+      "id": "q07-case-4",
+      "kind": "single",
+      "prompt": "Lệnh find 99 nên trả gì?",
+      "choices": [
+        {
+          "id": "no",
+          "text": "Thoát chương trình",
+          "why": "Editor còn cần nhập lệnh kế."
+        },
+        {
+          "id": "yes",
+          "text": "MISSING rồi tiếp tục vòng lặp",
+          "why": "ID thiếu là tình huống dự kiến."
+        }
+      ],
+      "correctIds": [
+        "yes"
+      ],
+      "explanation": "ID thiếu là tình huống dự kiến."
+    },
+    {
+      "id": "q07-case-5",
+      "kind": "single",
+      "prompt": "Điểm nào bảo vệ title khi có thêm caller mới?",
+      "choices": [
+        {
+          "id": "yes",
+          "text": "Article.Rename và constructor",
+          "why": "Mọi caller đi qua quy tắc domain."
+        },
+        {
+          "id": "no",
+          "text": "Riêng formatter",
+          "why": "Formatter chỉ đọc trạng thái."
+        }
+      ],
+      "correctIds": [
+        "yes"
+      ],
+      "explanation": "Mọi caller đi qua quy tắc domain."
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz35",
+    "ownerDayId": "d35",
+    "scope": "week",
+    "title": "Tự kiểm · Nghiệm thu M05",
+    "revision": 1,
+    "questionIds": [
+      "q35-item-1",
+      "q35-item-2",
+      "q35-item-3",
+      "q35-item-4",
+      "q35-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q35-item-1",
+      "kind": "single",
+      "prompt": "Đổi data source ảnh hưởng trực tiếp lớp nào?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Adapter",
+          "why": "Interface giữ service hiện hữu."
+        },
+        {
+          "id": "b",
+          "text": "Razor bắt buộc",
+          "why": "View dùng DTO."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Interface giữ service hiện hữu."
+    },
+    {
+      "id": "q35-item-2",
+      "kind": "single",
+      "prompt": "Ca thiếu license ghi mức gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Build pass thay thế",
+          "why": "Hai mức bằng chứng khác nhau."
+        },
+        {
+          "id": "a",
+          "text": "Instance not-run",
+          "why": "Nêu điều kiện chạy lại."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Nêu điều kiện chạy lại."
+    },
+    {
+      "id": "q35-item-3",
+      "kind": "single",
+      "prompt": "Nơi tạo type trên Xperience?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Administration",
+          "why": "Editor/admin làm việc với mô hình."
+        },
+        {
+          "id": "b",
+          "text": "Code CSS",
+          "why": "CSS không quản lý schema."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Editor/admin làm việc với mô hình."
+    },
+    {
+      "id": "q35-item-4",
+      "kind": "single",
+      "prompt": "Phiên bản title public khác draft có thể kiểm ở đâu?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Cùng tab public",
+          "why": "Không có preview tương ứng."
+        },
+        {
+          "id": "a",
+          "text": "Hai ngữ cảnh cùng site/culture",
+          "why": "So visitor và editor preview."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "So visitor và editor preview."
+    },
+    {
+      "id": "q35-item-5",
+      "kind": "single",
+      "prompt": "M05 bàn giao gì cho M06?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Seed, DTO và contract đọc",
+          "why": "Nền cho routing và feature."
+        },
+        {
+          "id": "b",
+          "text": "Cơ chế staging đã chạy",
+          "why": "Staging là ca riêng."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Nền cho routing và feature."
+    }
+  ]
+}

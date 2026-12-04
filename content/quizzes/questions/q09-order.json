@@ -1,0 +1,26 @@
+{
+  "id": "q09-order",
+  "kind": "best",
+  "prompt": "Listing cần rank giảm dần, cùng rank thì ID tăng dần. Chọn chuỗi đúng.",
+  "choices": [
+    {
+      "id": "opt-1",
+      "text": "OrderByDescending(a => a.Rank).OrderBy(a => a.Id)",
+      "why": "OrderBy thứ hai đặt ID làm khóa chính mới."
+    },
+    {
+      "id": "opt-2",
+      "text": "OrderBy(a => a.Id).ThenBy(a => a.Rank)",
+      "why": "Chuỗi này ưu tiên ID trước rank."
+    },
+    {
+      "id": "opt-0",
+      "text": "OrderByDescending(a => a.Rank).ThenBy(a => a.Id)",
+      "why": "ThenBy thêm khóa phụ trong từng nhóm rank."
+    }
+  ],
+  "correctIds": [
+    "opt-0"
+  ],
+  "explanation": "ThenBy thêm khóa phụ trong từng nhóm rank."
+}

@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz26",
+    "ownerDayId": "d26",
+    "scope": "lesson",
+    "title": "Tự kiểm · Đăng nhập và phân quyền",
+    "revision": 1,
+    "questionIds": [
+      "q26-item-1",
+      "q26-item-2",
+      "q26-item-3",
+      "q26-item-4",
+      "q26-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q26-item-1",
+      "kind": "single",
+      "prompt": "Authentication tạo gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Dữ liệu bài viết",
+          "why": "Đó là dữ liệu nghiệp vụ."
+        },
+        {
+          "id": "a",
+          "text": "ClaimsPrincipal",
+          "why": "Request có danh tính và claims đã xác thực."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Request có danh tính và claims đã xác thực."
+    },
+    {
+      "id": "q26-item-2",
+      "kind": "single",
+      "prompt": "Reader mở editor bị gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Forbid",
+          "why": "Đã xác thực nhưng sai role."
+        },
+        {
+          "id": "b",
+          "text": "Challenge vì chưa login",
+          "why": "Reader đã có danh tính."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Đã xác thực nhưng sai role."
+    },
+    {
+      "id": "q26-item-3",
+      "kind": "single",
+      "prompt": "Quyền Editor nằm ở đâu?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Bộ đếm session",
+          "why": "Session chỉ giữ lượt mở."
+        },
+        {
+          "id": "a",
+          "text": "Role claim",
+          "why": "Authorization đọc claim của principal."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Authorization đọc claim của principal."
+    },
+    {
+      "id": "q26-item-4",
+      "kind": "single",
+      "prompt": "Ẩn nút Edit có bảo vệ POST không?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Không",
+          "why": "Request vẫn có thể đến server nên server phải kiểm role."
+        },
+        {
+          "id": "b",
+          "text": "Có",
+          "why": "UI không quyết định authorization."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Request vẫn có thể đến server nên server phải kiểm role."
+    },
+    {
+      "id": "q26-item-5",
+      "kind": "single",
+      "prompt": "Khách chưa login tìm /articles/1 có cần đăng nhập?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Có với mọi URL",
+          "why": "Role giới hạn phần editor."
+        },
+        {
+          "id": "a",
+          "text": "Không, nếu bài public",
+          "why": "Route public cho phép đọc."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Route public cho phép đọc."
+    }
+  ]
+}

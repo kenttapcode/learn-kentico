@@ -1,0 +1,21 @@
+{
+  "id": "q35-item-5",
+  "kind": "single",
+  "prompt": "M05 bàn giao gì cho M06?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Seed, DTO và contract đọc",
+      "why": "Nền cho routing và feature."
+    },
+    {
+      "id": "b",
+      "text": "Cơ chế staging đã chạy",
+      "why": "Staging là ca riêng."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Nền cho routing và feature."
+}

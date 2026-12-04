@@ -1,0 +1,21 @@
+{
+  "id": "q47-item-4",
+  "kind": "single",
+  "prompt": "Hai template fixture chứng minh chọn template ở CMS?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Đã chạy vì có URL local",
+      "why": "URL local là fixture."
+    },
+    {
+      "id": "a",
+      "text": "Chưa",
+      "why": "Đăng ký và lưu thật cần sandbox."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Đăng ký và lưu thật cần sandbox."
+}

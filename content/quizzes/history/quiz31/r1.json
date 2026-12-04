@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz31",
+    "ownerDayId": "d31",
+    "scope": "lesson",
+    "title": "Tự kiểm · Field và form control",
+    "revision": 1,
+    "questionIds": [
+      "q31-item-1",
+      "q31-item-2",
+      "q31-item-3",
+      "q31-item-4",
+      "q31-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q31-item-1",
+      "kind": "single",
+      "prompt": "CategoryCode là field hay control?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Field",
+          "why": "Nó lưu giá trị."
+        },
+        {
+          "id": "b",
+          "text": "Control",
+          "why": "Drop-down là cách nhập field."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Nó lưu giá trị."
+    },
+    {
+      "id": "q31-item-2",
+      "kind": "single",
+      "prompt": "SEO title có thể bỏ trống?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Không",
+          "why": "Bài có title bắt buộc làm fallback."
+        },
+        {
+          "id": "a",
+          "text": "Có",
+          "why": "Mapper dùng title khi thiếu."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Mapper dùng title khi thiếu."
+    },
+    {
+      "id": "q31-item-3",
+      "kind": "single",
+      "prompt": "Rank nên dùng kiểu gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Integer",
+          "why": "Sort trên giá trị số."
+        },
+        {
+          "id": "b",
+          "text": "Text",
+          "why": "Thứ tự từ điển có thể sai."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Sort trên giá trị số."
+    },
+    {
+      "id": "q31-item-4",
+      "kind": "single",
+      "prompt": "Tên code field dùng ở đâu?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Chỉ nhãn editor",
+          "why": "Nhãn có thể khác code."
+        },
+        {
+          "id": "a",
+          "text": "Adapter và generated class",
+          "why": "Đây là định danh máy đọc."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Đây là định danh máy đọc."
+    },
+    {
+      "id": "q31-item-5",
+      "kind": "single",
+      "prompt": "Ai quản lý trạng thái publish?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Workflow/CMS",
+          "why": "Trạng thái đến từ vòng đời trang."
+        },
+        {
+          "id": "b",
+          "text": "Một text field Title",
+          "why": "Title không kiểm trạng thái."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Trạng thái đến từ vòng đời trang."
+    }
+  ]
+}

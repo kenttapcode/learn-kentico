@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz46",
+    "ownerDayId": "d46",
+    "scope": "lesson",
+    "title": "Tự kiểm · Section hai cột",
+    "revision": 1,
+    "questionIds": [
+      "q46-item-1",
+      "q46-item-2",
+      "q46-item-3",
+      "q46-item-4",
+      "q46-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q46-item-1",
+      "kind": "single",
+      "prompt": "Một section có thể có mấy zone?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Chỉ một",
+          "why": "Hai cột thường có hai zone."
+        },
+        {
+          "id": "a",
+          "text": "Một hoặc nhiều",
+          "why": "Section quyết định bố cục."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Section quyết định bố cục."
+    },
+    {
+      "id": "q46-item-2",
+      "kind": "single",
+      "prompt": "Thứ tự đọc trên mobile theo đâu?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "DOM",
+          "why": "CSS chỉ nên điều chỉnh bố cục."
+        },
+        {
+          "id": "b",
+          "text": "Tên zone alphabet",
+          "why": "Tên không quyết định thứ tự."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "CSS chỉ nên điều chỉnh bố cục."
+    },
+    {
+      "id": "q46-item-3",
+      "kind": "single",
+      "prompt": "Ai quyết định Alt?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Tên file",
+          "why": "Tên file có thể không mô tả ảnh."
+        },
+        {
+          "id": "a",
+          "text": "Property của widget",
+          "why": "Đặt theo nội dung và ngữ cảnh."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Đặt theo nội dung và ngữ cảnh."
+    },
+    {
+      "id": "q46-item-4",
+      "kind": "single",
+      "prompt": "Đổi section type cần kiểm gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Vị trí widget sau khi chuyển",
+          "why": "Platform phối hợp các zones."
+        },
+        {
+          "id": "b",
+          "text": "Màu console",
+          "why": "Không liên quan."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Platform phối hợp các zones."
+    },
+    {
+      "id": "q46-item-5",
+      "kind": "single",
+      "prompt": "Alternate trong fixture cho thấy gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Editor đã kéo thả và lưu CMS",
+          "why": "Cần sandbox."
+        },
+        {
+          "id": "a",
+          "text": "Hai thứ tự cấu hình đầu vào",
+          "why": "Có thể so HTML và DOM."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Có thể so HTML và DOM."
+    }
+  ]
+}

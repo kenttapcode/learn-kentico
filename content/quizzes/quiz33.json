@@ -1,0 +1,14 @@
+{
+  "id": "quiz33",
+  "ownerDayId": "d33",
+  "scope": "lesson",
+  "title": "Tự kiểm · Adapter truy xuất trang",
+  "revision": 1,
+  "questionIds": [
+    "q33-item-1",
+    "q33-item-2",
+    "q33-item-3",
+    "q33-item-4",
+    "q33-item-5"
+  ]
+}

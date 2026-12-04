@@ -1,0 +1,6 @@
+@model ComponentViewModel<HeroProperties>
+<h2>@Model.Properties.Title</h2>
+@if (WidgetRules.LocalTarget(Model.Properties.Image) is { } path)
+{
+    <img src="@path" alt="@Model.Properties.Alt" />
+}

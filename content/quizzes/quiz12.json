@@ -1,0 +1,14 @@
+{
+  "id": "quiz12",
+  "ownerDayId": "d12",
+  "scope": "lesson",
+  "title": "Tự kiểm · Lắp ArticleService từ dependency",
+  "revision": 1,
+  "questionIds": [
+    "q12-first",
+    "q12-second",
+    "q12-third",
+    "q12-fourth",
+    "q12-fifth"
+  ]
+}

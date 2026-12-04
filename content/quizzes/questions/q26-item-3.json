@@ -1,0 +1,21 @@
+{
+  "id": "q26-item-3",
+  "kind": "single",
+  "prompt": "Quyền Editor nằm ở đâu?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Bộ đếm session",
+      "why": "Session chỉ giữ lượt mở."
+    },
+    {
+      "id": "a",
+      "text": "Role claim",
+      "why": "Authorization đọc claim của principal."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Authorization đọc claim của principal."
+}

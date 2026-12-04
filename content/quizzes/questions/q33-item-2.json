@@ -1,0 +1,21 @@
+{
+  "id": "q33-item-2",
+  "kind": "single",
+  "prompt": "IPageRetriever thêm gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "CSS của page",
+      "why": "CSS không ảnh hưởng truy vấn."
+    },
+    {
+      "id": "a",
+      "text": "Site, culture và version theo request",
+      "why": "Service dựa ngữ cảnh tích hợp."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Service dựa ngữ cảnh tích hợp."
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="@(ViewContext.RouteData.Values["culture"] ?? "vi-VN")">
+<head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width" />
+    <title>@ViewData["Title"]</title>
+    @if (ViewData["Description"] is string description) { <meta name="description" content="@description" /> }
+</head>
+<body>
+    @{
+        var culture = ViewContext.RouteData.Values["culture"]?.ToString() ?? "vi-VN";
+        var action = ViewContext.RouteData.Values["action"]?.ToString();
+        var vietnamese = culture == "vi-VN";
+    }
+    <header>
+        <nav aria-label="@(vietnamese ? "Điều hướng chính" : "Primary navigation")">
+            <a asp-action="Home" asp-route-culture="@culture" aria-current="@(action == "Home" ? "page" : null)">@(vietnamese ? "Trang chủ" : "Home")</a>
+            <a asp-action="About" asp-route-culture="@culture" aria-current="@(action == "About" ? "page" : null)">@(vietnamese ? "Giới thiệu" : "About")</a>
+            <a asp-action="Index" asp-route-culture="@culture" aria-current="@(action == "Index" ? "page" : action == "Detail" ? "location" : null)">@(vietnamese ? "Bài viết" : "Articles")</a>
+        </nav>
+        <nav aria-label="@(vietnamese ? "Ngôn ngữ" : "Languages")"><a href="/vi-VN" lang="vi">Tiếng Việt</a> <a href="/en-US" lang="en">English</a></nav>
+    </header>
+    <main>@RenderBody()</main>
+</body>
+</html>

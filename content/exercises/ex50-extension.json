@@ -1,0 +1,19 @@
+{
+  "id": "ex50-extension",
+  "lessonId": "d50",
+  "title": "Chọn nơi thêm dữ liệu cho widget",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Chỉ điểm extension trong fixture và CMS.",
+  "input": "Thuộc tính category mới.",
+  "expected": "Fixture Part giải quyết ở config/service, Kentico ở properties/component.",
+  "acceptance": [
+    "Không sửa class sinh."
+  ],
+  "hint": "Đọc ArticlesProperties, ArticlesWidget và CategoryArticles.",
+  "solution": "Giữ DTO ListingItem, đưa category qua model và đọc từ implementation widget.",
+  "explanation": "Thay dữ liệu xuyên ranh giới đúng chỗ.",
+  "commonMistakes": [
+    "Thêm SQL trực tiếp trong partial."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q45-item-2",
+  "kind": "single",
+  "prompt": "FAQ theo thứ tự nào?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Alphabet",
+      "why": "Có thể thay đổi trình tự mong đợi."
+    },
+    {
+      "id": "a",
+      "text": "Thứ tự properties",
+      "why": "Đây là thứ tự editor chọn."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Đây là thứ tự editor chọn."
+}

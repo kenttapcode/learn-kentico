@@ -1,0 +1,19 @@
+{
+  "id": "ex47-limit",
+  "lessonId": "d47",
+  "title": "Kiểm limit và published",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Chạy 1, 2 và 99 trên cùng seed vi-VN.",
+  "input": "ID 2 draft, 7 rank cao.",
+  "expected": "Limit 1 trả 7; limit 2 trả 7,1; 99 được clamp.",
+  "acceptance": [
+    "Không trả ID 2."
+  ],
+  "hint": "Dùng scope Published và TakeLimit.",
+  "solution": "var cards = await service.PageAsync(\"\", 1, WidgetRules.TakeLimit(settings.Limit), token);",
+  "explanation": "Điều kiện public thuộc nguồn và service.",
+  "commonMistakes": [
+    "Map tất cả Node thành public."
+  ]
+}

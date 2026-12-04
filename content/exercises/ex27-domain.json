@@ -1,0 +1,19 @@
+{
+  "id": "ex27-domain",
+  "lessonId": "d27",
+  "title": "Khóa hành vi Title trong unit test",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Assert exception cho title toàn khoảng trắng rồi kiểm state.",
+  "input": "Article ID 1 Razor.",
+  "expected": "Ném ArgumentException, ID và title giữ.",
+  "acceptance": [
+    "Unit test không cần DB."
+  ],
+  "hint": "Assert.ThrowsExactly để kiểm đúng loại.",
+  "solution": "Assert.ThrowsExactly<ArgumentException>(() => article.Rename(\"  \"));\nAssert.AreEqual(\"Razor\", article.Title);",
+  "explanation": "Quy tắc đi cùng Article ngoài MVC.",
+  "commonMistakes": [
+    "Chỉ kiểm exception và quên trạng thái còn lại."
+  ]
+}

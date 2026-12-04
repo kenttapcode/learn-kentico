@@ -1,0 +1,21 @@
+{
+  "id": "q29-item-3",
+  "kind": "single",
+  "prompt": "File nào cho biết target của live site trên đĩa?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Csproj",
+      "why": "TargetFramework công bố TFM."
+    },
+    {
+      "id": "b",
+      "text": "dotnet --version",
+      "why": "Lệnh này cho SDK được chọn."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "TargetFramework công bố TFM."
+}

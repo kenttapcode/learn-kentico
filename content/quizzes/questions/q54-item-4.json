@@ -1,0 +1,21 @@
+{
+  "id": "q54-item-4",
+  "kind": "single",
+  "prompt": "Rollback code đủ trong mọi ca?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Chỉ khi phù hợp schema/dữ liệu",
+      "why": "Cần điều kiện được kiểm."
+    },
+    {
+      "id": "b",
+      "text": "Có kể cả schema không tương thích",
+      "why": "Có thể khiến app lỗi."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Cần điều kiện được kiểm."
+}

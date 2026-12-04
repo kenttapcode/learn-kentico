@@ -1,0 +1,21 @@
+{
+  "id": "q16-item-1",
+  "kind": "single",
+  "prompt": "View(cards) tạo object nào?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Article[]",
+      "why": "Dãy là model, không phải action result."
+    },
+    {
+      "id": "a",
+      "text": "ViewResult",
+      "why": "MVC sẽ thực thi để render."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "MVC sẽ thực thi để render."
+}

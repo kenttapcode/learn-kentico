@@ -1,0 +1,14 @@
+{
+  "id": "quiz02",
+  "ownerDayId": "d02",
+  "scope": "lesson",
+  "title": "Tự kiểm · Đọc input có thể thiếu",
+  "revision": 1,
+  "questionIds": [
+    "q02-first",
+    "q02-second",
+    "q02-third",
+    "q02-fourth",
+    "q02-fifth"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q21-item-2",
+  "kind": "single",
+  "prompt": "Nơi kiểm binding trước ghi là đâu?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Layout",
+      "why": "Layout không xử lý POST."
+    },
+    {
+      "id": "a",
+      "text": "ModelState trong POST",
+      "why": "Controller quyết định trả form lỗi."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Controller quyết định trả form lỗi."
+}

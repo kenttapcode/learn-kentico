@@ -1,0 +1,25 @@
+{
+  "id": "demo-d41",
+  "path": "samples/m06/solution/Checks/ContentTests.cs",
+  "region": "cache-test",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "dotnet test m06/solution/Checks",
+  "expected": "Public Razor · preview bản nháp · sau invalidation Razor đã phát hành · en-US vẫn Razor guide.",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Adding preview mode support",
+      "url": "https://docs.kentico.com/13/developing-websites/retrieving-content/adding-preview-mode-support",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

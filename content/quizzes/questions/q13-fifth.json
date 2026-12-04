@@ -1,0 +1,27 @@
+{
+  "id": "q13-fifth",
+  "kind": "multi",
+  "prompt": "Chọn hai dòng bằng chứng giúp debug lỗi thứ tự.",
+  "choices": [
+    {
+      "id": "c",
+      "text": "Output sau khi string.Join duyệt kết quả",
+      "why": "Lúc này có thể đối chiếu vị trí thực tế của hai ID."
+    },
+    {
+      "id": "a",
+      "text": "Seed có hai ID cùng Rank theo thứ tự giảm",
+      "why": "Ca này để lộ thiếu khóa phụ."
+    },
+    {
+      "id": "b",
+      "text": "Chỉ có một bài, bộ kiểm vẫn chứng minh thứ tự toàn phần",
+      "why": "Một phần tử không tạo tình huống hòa."
+    }
+  ],
+  "correctIds": [
+    "a",
+    "c"
+  ],
+  "explanation": "Ca này để lộ thiếu khóa phụ. Lúc này có thể đối chiếu vị trí thực tế của hai ID."
+}

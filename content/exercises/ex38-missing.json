@@ -1,0 +1,19 @@
+{
+  "id": "ex38-missing",
+  "lessonId": "d38",
+  "title": "Xử lý thiếu dữ liệu",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Thử slug không có trong snapshot.",
+  "input": "/vi-VN/articles/missing.",
+  "expected": "404.",
+  "acceptance": [
+    "Controller không gọi Razor Detail khi thiếu article."
+  ],
+  "hint": "Đặt breakpoint trước return trong Detail.",
+  "solution": "if (detail is null) return NotFound();",
+  "explanation": "HTTP status phản ánh thiếu resource.",
+  "commonMistakes": [
+    "Chấp nhận 200 và h1 trống."
+  ]
+}

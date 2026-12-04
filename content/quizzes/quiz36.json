@@ -1,0 +1,14 @@
+{
+  "id": "quiz36",
+  "ownerDayId": "d36",
+  "scope": "lesson",
+  "title": "Tự kiểm · Đi đường từ URL đến page",
+  "revision": 1,
+  "questionIds": [
+    "q36-item-1",
+    "q36-item-2",
+    "q36-item-3",
+    "q36-item-4",
+    "q36-item-5"
+  ]
+}

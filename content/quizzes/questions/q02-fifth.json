@@ -1,0 +1,21 @@
+{
+  "id": "q02-fifth",
+  "kind": "bug",
+  "prompt": "Gọi date.Value khi date là null sẽ thế nào?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Ném exception",
+      "why": "Value đòi một giá trị hiện diện."
+    },
+    {
+      "id": "b",
+      "text": "Trả ngày hôm nay",
+      "why": "Nullable không tự gán ngày."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Value đòi một giá trị hiện diện."
+}

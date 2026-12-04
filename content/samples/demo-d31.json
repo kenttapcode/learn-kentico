@@ -1,0 +1,25 @@
+{
+  "id": "demo-d31",
+  "path": "samples/m05/solution/Content/PageTypes.cs",
+  "region": "article-fields",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "dotnet run --project m05/solution/Trace -- model",
+  "expected": "Title, Summary, Body, CategoryCode bắt buộc. Rank, media và SEO tùy chọn.",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Modeling content",
+      "url": "https://docs.kentico.com/13tutorial/developer-tutorial/asp-net-core-development-tutorial/modeling-content",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

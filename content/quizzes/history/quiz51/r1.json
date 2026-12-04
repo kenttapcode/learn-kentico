@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz51",
+    "ownerDayId": "d51",
+    "scope": "lesson",
+    "title": "Tự kiểm · Category cho widget",
+    "revision": 1,
+    "questionIds": [
+      "q51-item-1",
+      "q51-item-2",
+      "q51-item-3",
+      "q51-item-4",
+      "q51-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q51-item-1",
+      "kind": "single",
+      "prompt": "Category rỗng nên trả gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Danh sách mặc định",
+          "why": "Bỏ điều kiện category."
+        },
+        {
+          "id": "b",
+          "text": "List luôn rỗng",
+          "why": "Trống là chưa chọn."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Bỏ điều kiện category."
+    },
+    {
+      "id": "q51-item-2",
+      "kind": "single",
+      "prompt": "CMS ở vi-VN có ID gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "2",
+          "why": "Draft không thuộc scope."
+        },
+        {
+          "id": "a",
+          "text": "8",
+          "why": "ID 2 là draft."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "ID 2 là draft."
+    },
+    {
+      "id": "q51-item-3",
+      "kind": "single",
+      "prompt": "M08 dùng query từ đâu?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ContentFeatures M06",
+          "why": "Tái sử dụng filter và page."
+        },
+        {
+          "id": "b",
+          "text": "Razor",
+          "why": "View nhận DTO."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Tái sử dụng filter và page."
+    },
+    {
+      "id": "q51-item-4",
+      "kind": "single",
+      "prompt": "Đổi category có đổi API view không?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Luôn phải thêm DbContext",
+          "why": "Tạo coupling thừa."
+        },
+        {
+          "id": "a",
+          "text": "Không",
+          "why": "ListingItem vẫn giữ contract."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "ListingItem vẫn giữ contract."
+    },
+    {
+      "id": "q51-item-5",
+      "kind": "single",
+      "prompt": "Category save/reload cần ca nào?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "PB-04",
+          "why": "Thực hiện bằng editor sandbox."
+        },
+        {
+          "id": "b",
+          "text": "Chỉ HTTP fixture",
+          "why": "Fixture mô phỏng config."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Thực hiện bằng editor sandbox."
+    }
+  ]
+}

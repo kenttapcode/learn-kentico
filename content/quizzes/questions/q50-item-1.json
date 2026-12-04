@@ -1,0 +1,21 @@
+{
+  "id": "q50-item-1",
+  "kind": "single",
+  "prompt": "DI của M08 chọn implementation nào?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "RecentArticles cố định",
+      "why": "M07 dùng baseline."
+    },
+    {
+      "id": "a",
+      "text": "CategoryArticles",
+      "why": "Đăng ký của host M08 chọn lớp này."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Đăng ký của host M08 chọn lớp này."
+}

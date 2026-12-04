@@ -1,0 +1,19 @@
+{
+  "id": "ex29-choose",
+  "lessonId": "d29",
+  "title": "Chọn nhánh thực hành",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Xác định ca nào có thể test khi chưa vào admin.",
+  "input": "SDK có, không có phiên editor.",
+  "expected": "Chạy Trace và giữ publish/preview thực ở trạng thái not-run.",
+  "acceptance": [
+    "Ghi điều kiện cụ thể để mở lại."
+  ],
+  "hint": "Tìm các ca KX-P7-01..06 trong note.",
+  "solution": "Chọn fixture cho mapping và retrieval contract. Mở lại kiểm instance khi có URL hoạt động, bản hotfix khớp, license và quyền phù hợp.",
+  "explanation": "Fixture giúp xác minh code C# độc lập.",
+  "commonMistakes": [
+    "Dùng tên database để kết luận đã đăng nhập được."
+  ]
+}

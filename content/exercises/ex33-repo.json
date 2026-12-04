@@ -1,0 +1,19 @@
+{
+  "id": "ex33-repo",
+  "lessonId": "d33",
+  "title": "Chạy contract ArticleService cho nguồn mới",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Dùng fixture repo rồi lấy page đầu.",
+  "input": "Seed có draft và rank hòa.",
+  "expected": "ID 7,1.",
+  "acceptance": [
+    "ArticleService vẫn từ M02."
+  ],
+  "hint": "Truyền repo và scope Published vào constructor.",
+  "solution": "var service = new ArticleService(new FixtureArticleRepository(source, scope));\nvar cards = await service.PageAsync(\"\", 1, 2, token);",
+  "explanation": "Repo map dữ liệu, service giữ lọc/sort.",
+  "commonMistakes": [
+    "Map nhầm draft thành bình thường trong snapshot public."
+  ]
+}

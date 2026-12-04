@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz22",
+    "ownerDayId": "d22",
+    "scope": "lesson",
+    "title": "Tự kiểm · JOIN và COUNT",
+    "revision": 1,
+    "questionIds": [
+      "q22-item-1",
+      "q22-item-2",
+      "q22-item-3",
+      "q22-item-4",
+      "q22-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q22-item-1",
+      "kind": "single",
+      "prompt": "JOIN nào giữ News khi không có article?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "INNER JOIN",
+          "why": "Không có cặp khớp sẽ mất hàng."
+        },
+        {
+          "id": "a",
+          "text": "LEFT JOIN từ Category",
+          "why": "Category nằm ở bảng giữ mọi hàng."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Category nằm ở bảng giữ mọi hàng."
+    },
+    {
+      "id": "q22-item-2",
+      "kind": "single",
+      "prompt": "COUNT(a.Id) làm gì với NULL?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bỏ qua",
+          "why": "Không tăng số đếm."
+        },
+        {
+          "id": "b",
+          "text": "Tính thành 1",
+          "why": "COUNT(*) mới đếm hàng ghép rỗng."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Không tăng số đếm."
+    },
+    {
+      "id": "q22-item-3",
+      "kind": "single",
+      "prompt": "CMS chỉ có draft. Đếm public mong đợi?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "1",
+          "why": "Đó là kết quả đếm toàn bộ."
+        },
+        {
+          "id": "a",
+          "text": "0",
+          "why": "Draft không khớp ON."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Draft không khớp ON."
+    },
+    {
+      "id": "q22-item-4",
+      "kind": "single",
+      "prompt": "Để giữ nhóm rỗng, đặt a.Published=1 ở đâu?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ON",
+          "why": "Điều kiện chọn cặp trước khi bổ sung NULL."
+        },
+        {
+          "id": "b",
+          "text": "WHERE sau JOIN",
+          "why": "WHERE loại hàng NULL."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Điều kiện chọn cặp trước khi bổ sung NULL."
+    },
+    {
+      "id": "q22-item-5",
+      "kind": "single",
+      "prompt": "Foreign key CategoryId bảo vệ gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Mỗi category có đúng một bài",
+          "why": "Nhiều hàng có thể trỏ cùng khóa."
+        },
+        {
+          "id": "a",
+          "text": "Category tham chiếu phải tồn tại",
+          "why": "DB kiểm khóa trỏ tới Categories."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "DB kiểm khóa trỏ tới Categories."
+    }
+  ]
+}

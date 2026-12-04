@@ -1,0 +1,19 @@
+{
+  "id": "ex54-classify",
+  "lessonId": "d54",
+  "title": "Phân ba thay đổi vào release plan",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Xếp _Articles.cshtml, Article field và bài đã publish.",
+  "input": "Ba thay đổi trong ticket.",
+  "expected": "Code, CI object và Content staging phù hợp.",
+  "acceptance": [
+    "Ghi nguồn, đích và lý do."
+  ],
+  "hint": "Đọc bảng phân loại trong RUNBOOK.",
+  "solution": "Razor → artifact live site. Field được hỗ trợ → CIRepository. Bài publish → staging task theo culture.",
+  "explanation": "Mỗi kênh có mục đích và evidence khác nhau.",
+  "commonMistakes": [
+    "Đồng bộ cùng object hai lần bằng cả CI lẫn staging."
+  ]
+}

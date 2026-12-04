@@ -1,0 +1,14 @@
+{
+  "id": "quiz08",
+  "ownerDayId": "d08",
+  "scope": "lesson",
+  "title": "Tự kiểm · Truyền điều kiện lọc qua delegate",
+  "revision": 1,
+  "questionIds": [
+    "q08-first",
+    "q08-second",
+    "q08-third",
+    "q08-fourth",
+    "q08-fifth"
+  ]
+}

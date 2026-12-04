@@ -1,0 +1,14 @@
+{
+  "id": "quiz39",
+  "ownerDayId": "d39",
+  "scope": "lesson",
+  "title": "Tự kiểm · Menu và breadcrumb",
+  "revision": 1,
+  "questionIds": [
+    "q39-item-1",
+    "q39-item-2",
+    "q39-item-3",
+    "q39-item-4",
+    "q39-item-5"
+  ]
+}

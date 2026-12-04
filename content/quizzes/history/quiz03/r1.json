@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz03",
+    "ownerDayId": "d03",
+    "scope": "lesson",
+    "title": "Tự kiểm · Điều phối lệnh và phục hồi sau lỗi",
+    "revision": 1,
+    "questionIds": [
+      "q03-first",
+      "q03-second",
+      "q03-third",
+      "q03-fourth",
+      "q03-fifth"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q03-first",
+      "kind": "single",
+      "prompt": "return trong Dispatch trả quyền điều khiển về đâu?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Thoát toàn tiến trình",
+          "why": "Entry point vẫn đang chạy."
+        },
+        {
+          "id": "a",
+          "text": "Caller của Dispatch",
+          "why": "Stack quay về vị trí gọi method."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Stack quay về vị trí gọi method."
+    },
+    {
+      "id": "q03-second",
+      "kind": "output",
+      "prompt": "Với false && Read(), Read có chạy?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Không",
+          "why": "Toán tử && dừng ở vế false."
+        },
+        {
+          "id": "b",
+          "text": "Có",
+          "why": "Vế phải có thể bị bỏ qua."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Toán tử && dừng ở vế false."
+    },
+    {
+      "id": "q03-third",
+      "kind": "single",
+      "prompt": "Cần bỏ qua lệnh sai và nhận lệnh tiếp theo trong vòng lặp. Chọn gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "break",
+          "why": "break kết thúc vòng lặp."
+        },
+        {
+          "id": "a",
+          "text": "continue",
+          "why": "Lệnh chuyển sang lượt kế tiếp."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Lệnh chuyển sang lượt kế tiếp."
+    },
+    {
+      "id": "q03-fourth",
+      "kind": "single",
+      "prompt": "Khi nào nên catch KeyNotFoundException?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Khi caller có phản hồi cho ID thiếu",
+          "why": "Caller có thể hiển thị MISSING rồi tiếp tục."
+        },
+        {
+          "id": "b",
+          "text": "Cho mọi lỗi parse",
+          "why": "Lỗi parse có kiểu khác."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Caller có thể hiển thị MISSING rồi tiếp tục."
+    },
+    {
+      "id": "q03-fifth",
+      "kind": "single",
+      "prompt": "Method trả string còn một nhánh rơi đến cuối sẽ ra sao?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Tự trả chuỗi rỗng",
+          "why": "C# không tự cung cấp chuỗi mặc định."
+        },
+        {
+          "id": "a",
+          "text": "Compiler báo thiếu return",
+          "why": "Mọi đường đi hoàn tất phải trả giá trị."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Mọi đường đi hoàn tất phải trả giá trị."
+    }
+  ]
+}

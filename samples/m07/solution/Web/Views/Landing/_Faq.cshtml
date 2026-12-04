@@ -1,0 +1,8 @@
+@model Faq
+<section aria-label="FAQ">
+    <h2>FAQ</h2>
+    @foreach (var item in Model.Items)
+    {
+        <details><summary>@item.Question</summary><p>@item.Answer</p></details>
+    }
+</section>

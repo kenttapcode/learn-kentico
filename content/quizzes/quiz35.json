@@ -1,0 +1,14 @@
+{
+  "id": "quiz35",
+  "ownerDayId": "d35",
+  "scope": "week",
+  "title": "Tự kiểm · Nghiệm thu M05",
+  "revision": 1,
+  "questionIds": [
+    "q35-item-1",
+    "q35-item-2",
+    "q35-item-3",
+    "q35-item-4",
+    "q35-item-5"
+  ]
+}

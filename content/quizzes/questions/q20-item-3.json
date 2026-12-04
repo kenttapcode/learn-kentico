@@ -1,0 +1,21 @@
+{
+  "id": "q20-item-3",
+  "kind": "single",
+  "prompt": "Ai kiểm Required ở server?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Chỉ browser",
+      "why": "Server vẫn kiểm ngay cả client bỏ UI."
+    },
+    {
+      "id": "a",
+      "text": "MVC validation",
+      "why": "Attribute làm ModelState invalid."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Attribute làm ModelState invalid."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q43-item-5",
+  "kind": "single",
+  "prompt": "Công việc nào cần identifier ổn định?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Giữ liên kết với cấu hình đã lưu",
+      "why": "Tên chức năng tránh đổi tùy ý."
+    },
+    {
+      "id": "b",
+      "text": "Chỉ đổi màu CSS",
+      "why": "CSS không tác động định danh."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Tên chức năng tránh đổi tùy ý."
+}

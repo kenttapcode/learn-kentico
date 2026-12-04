@@ -1,0 +1,48 @@
+{
+  "id": "m01",
+  "weekId": "w01",
+  "title": "Console Article Manager",
+  "requirements": [
+    "Thực hiện add, edit, find và list trong cùng phiên.",
+    "Từ chối input sai, giữ ID, số lượng và tiêu đề cũ sau lỗi."
+  ],
+  "stories": [
+    "Editor tạo và sửa bài theo ID rồi kiểm nội dung mới ngay từ CLI.",
+    "Reviewer đọc transcript và nhận diện ID thiếu hoặc trùng."
+  ],
+  "tasks": [
+    "Đọc Article, ArticleStore và vòng lặp Program.",
+    "Hoàn thiện dispatch và parser cho tên nhiều từ.",
+    "Chạy chuỗi thao tác trên seed ba bản ghi và lưu transcript."
+  ],
+  "starter": "samples/m01/starter",
+  "guide": [
+    "Chạy `dotnet run --project starter`. Gõ list, find 99 và quit. Ghi lại hai khác biệt so với README.",
+    "Trong EditorCommands.Execute, chia dòng thành tối đa ba phần để giữ cả title. Kiểm ID bằng TryParse, từ chối title trống trước khi ghi. Dùng Find và Add của ArticleStore. Đổi title bằng Article.Rename.",
+    "Khi list, duyệt các ID tăng dần. Nếu chưa quen LINQ, chép key vào List<int>, gọi Sort rồi tìm bài theo key. Dùng lại một format cho find và list.",
+    "Chạy lại từ terminal mới. Tạo hai bài, sửa một bài, thử input sai và ghi số dòng cuối. Đặt breakpoint ở TryParse để giải thích vì sao không có bài mới sau lỗi."
+  ],
+  "checklist": [
+    {
+      "id": "add",
+      "criterion": "Thêm ID 4 và 5, từ chối ID trùng và input chữ."
+    },
+    {
+      "id": "edit",
+      "criterion": "Sửa title của ID 4 giữ nguyên ID. Title trống bị từ chối và tên cũ còn nguyên."
+    },
+    {
+      "id": "lookup",
+      "criterion": "Tìm 99 trả MISSING và phiên tiếp tục xử lý lệnh đúng."
+    },
+    {
+      "id": "list",
+      "criterion": "List cuối có năm dòng vì seed có ba bài và hai lần tạo thành công."
+    }
+  ],
+  "referenceSolution": "samples/m01/solution",
+  "evidence": [
+    "Nộp transcript gồm input, output và Count trước/sau lần add trùng.",
+    "Viết hai câu giải thích lựa chọn Dictionary và cách bảo vệ title."
+  ]
+}

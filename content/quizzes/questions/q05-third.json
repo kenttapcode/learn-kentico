@@ -1,0 +1,21 @@
+{
+  "id": "q05-third",
+  "kind": "single",
+  "prompt": "Ai quyết định implementation được gọi?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Tên biến",
+      "why": "Đổi tên biến không đổi hành vi."
+    },
+    {
+      "id": "a",
+      "text": "Instance của formatter",
+      "why": "Runtime dispatch qua interface."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Runtime dispatch qua interface."
+}

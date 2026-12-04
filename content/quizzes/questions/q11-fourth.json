@@ -1,0 +1,21 @@
+{
+  "id": "q11-fourth",
+  "kind": "single",
+  "prompt": "CancellationToken đã hủy có dùng lại cho request mới?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Nên tạo source mới",
+      "why": "Trạng thái hủy không tự trở lại bình thường."
+    },
+    {
+      "id": "b",
+      "text": "Chờ một giây rồi tái sử dụng",
+      "why": "Thời gian không reset token."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Trạng thái hủy không tự trở lại bình thường."
+}

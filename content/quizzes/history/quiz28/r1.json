@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz28",
+    "ownerDayId": "d28",
+    "scope": "week",
+    "title": "Tự kiểm · Nghiệm thu M04",
+    "revision": 1,
+    "questionIds": [
+      "q28-item-1",
+      "q28-item-2",
+      "q28-item-3",
+      "q28-item-4",
+      "q28-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q28-item-1",
+      "kind": "single",
+      "prompt": "D22 chạy schema ở đâu?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "CorporateMvcLab",
+          "why": "DB thứ hai nhận migration EF."
+        },
+        {
+          "id": "a",
+          "text": "CorporateSqlLab",
+          "why": "Đây là lab T-SQL."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Đây là lab T-SQL."
+    },
+    {
+      "id": "q28-item-2",
+      "kind": "single",
+      "prompt": "Dòng nào đánh dấu SQL chạy ở adapter?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ToArrayAsync",
+          "why": "Provider truy xuất SQL và nạp kết quả."
+        },
+        {
+          "id": "b",
+          "text": "Khai báo DbSet",
+          "why": "Nguồn chưa được duyệt."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Provider truy xuất SQL và nạp kết quả."
+    },
+    {
+      "id": "q28-item-3",
+      "kind": "single",
+      "prompt": "Đo được bền vững bằng cách nào?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Giữ tab chưa reload",
+          "why": "Nội dung cũ có thể ở DOM."
+        },
+        {
+          "id": "a",
+          "text": "Restart web và đọc cùng draft",
+          "why": "Process mới nhìn dữ liệu DB đã lưu."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Process mới nhìn dữ liệu DB đã lưu."
+    },
+    {
+      "id": "q28-item-4",
+      "kind": "single",
+      "prompt": "Guest và reader có ghi được không?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Cả hai bị chặn theo cơ chế khác nhau",
+          "why": "Challenge và forbid tách biệt."
+        },
+        {
+          "id": "b",
+          "text": "Reader ghi được vì có cookie",
+          "why": "Role Reader không đủ quyền."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Challenge và forbid tách biệt."
+    },
+    {
+      "id": "q28-item-5",
+      "kind": "single",
+      "prompt": "Khi xóa draft thử, kiểm gì thêm?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Chỉ coi status 302 là đủ",
+          "why": "Redirect chưa kiểm dữ liệu còn lại."
+        },
+        {
+          "id": "a",
+          "text": "Bài seed vẫn còn",
+          "why": "Chứng minh phạm vi xóa đúng ID."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Chứng minh phạm vi xóa đúng ID."
+    }
+  ]
+}

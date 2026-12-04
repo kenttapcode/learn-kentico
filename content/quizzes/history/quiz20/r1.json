@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz20",
+    "ownerDayId": "d20",
+    "scope": "lesson",
+    "title": "Tự kiểm · Validation và PRG",
+    "revision": 1,
+    "questionIds": [
+      "q20-item-1",
+      "q20-item-2",
+      "q20-item-3",
+      "q20-item-4",
+      "q20-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q20-item-1",
+      "kind": "single",
+      "prompt": "Input sai nên trả gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Redirect rồi đọc lỗi cũ",
+          "why": "ModelState thuộc request đã xong."
+        },
+        {
+          "id": "a",
+          "text": "View có ModelState",
+          "why": "Thông báo xuất hiện cùng attempted value."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Thông báo xuất hiện cùng attempted value."
+    },
+    {
+      "id": "q20-item-2",
+      "kind": "single",
+      "prompt": "POST thành công trả gì trong lab?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "302 rồi GET detail",
+          "why": "Đó là Post/Redirect/Get."
+        },
+        {
+          "id": "b",
+          "text": "Render luôn view tại POST",
+          "why": "Refresh có thể lặp POST."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Đó là Post/Redirect/Get."
+    },
+    {
+      "id": "q20-item-3",
+      "kind": "single",
+      "prompt": "Ai kiểm Required ở server?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Chỉ browser",
+          "why": "Server vẫn kiểm ngay cả client bỏ UI."
+        },
+        {
+          "id": "a",
+          "text": "MVC validation",
+          "why": "Attribute làm ModelState invalid."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Attribute làm ModelState invalid."
+    },
+    {
+      "id": "q20-item-4",
+      "kind": "single",
+      "prompt": "GET edit nên thay đổi title không?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Không",
+          "why": "GET dựng form, POST mới xử lý ghi."
+        },
+        {
+          "id": "b",
+          "text": "Có",
+          "why": "GET cần an toàn cho việc tải lại."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "GET dựng form, POST mới xử lý ghi."
+    },
+    {
+      "id": "q20-item-5",
+      "kind": "single",
+      "prompt": "Token form và cookie cùng phiên quyết định gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Title có hợp lệ hay không",
+          "why": "Title là trách nhiệm validation khác."
+        },
+        {
+          "id": "a",
+          "text": "POST có token hợp lệ",
+          "why": "Global filter kiểm trước action."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Global filter kiểm trước action."
+    }
+  ]
+}

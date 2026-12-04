@@ -1,0 +1,21 @@
+{
+  "id": "q47-item-1",
+  "kind": "single",
+  "prompt": "Template sở hữu điều gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Bố cục toàn trang",
+      "why": "Widget cung cấp vùng nội dung cụ thể."
+    },
+    {
+      "id": "b",
+      "text": "SQL filters",
+      "why": "Query nằm service."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Widget cung cấp vùng nội dung cụ thể."
+}

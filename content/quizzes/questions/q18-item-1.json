@@ -1,0 +1,21 @@
+{
+  "id": "q18-item-1",
+  "kind": "single",
+  "prompt": "q và page đến từ đâu?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "CSS selector",
+      "why": "Selector không liên quan HTTP binding."
+    },
+    {
+      "id": "a",
+      "text": "Query string",
+      "why": "FromQuery chỉ rõ nguồn."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "FromQuery chỉ rõ nguồn."
+}

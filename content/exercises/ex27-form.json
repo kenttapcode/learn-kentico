@@ -1,0 +1,19 @@
+{
+  "id": "ex27-form",
+  "lessonId": "d27",
+  "title": "Kiểm ba response thường gặp",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Ghi HTTP khi token thiếu, khi title dài và khi backend lỗi trong môi trường test.",
+  "input": "POST thiếu token, POST có token với title sai, response lỗi.",
+  "expected": "400, 200 form lỗi, 500 thông báo chung.",
+  "acceptance": [
+    "Không đổi dữ liệu sau cả hai POST lỗi."
+  ],
+  "hint": "Lấy token mới từ cùng phiên đang đăng nhập.",
+  "solution": "So status và body trước rồi GET lại title. Với lỗi Production, chỉ kiểm thông báo thân thiện và status 500.",
+  "explanation": "Các lớp antiforgery, validation và exception handler có mục tiêu riêng.",
+  "commonMistakes": [
+    "Đọc stack trace trong body như tiêu chí debug Production."
+  ]
+}

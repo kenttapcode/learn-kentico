@@ -1,0 +1,21 @@
+{
+  "id": "q34-item-5",
+  "kind": "single",
+  "prompt": "Fixture media test xác nhận gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Upload CMS đã thành công",
+      "why": "Chưa kiểm thao tác thật."
+    },
+    {
+      "id": "a",
+      "text": "Mapper và trạng thái mô hình",
+      "why": "Logic được kiểm trên seed."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Logic được kiểm trên seed."
+}

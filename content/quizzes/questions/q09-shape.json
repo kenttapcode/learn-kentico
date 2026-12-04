@@ -1,0 +1,27 @@
+{
+  "id": "q09-shape",
+  "kind": "multi",
+  "prompt": "Chọn tất cả nhận định đúng khi chiếu Article thành ArticleCard trong LINQ to Objects.",
+  "choices": [
+    {
+      "id": "opt-0",
+      "text": "Select có thể thay kiểu phần tử.",
+      "why": "Selector trả về ArticleCard thay cho Article."
+    },
+    {
+      "id": "opt-1",
+      "text": "Select tự loại phần tử trùng.",
+      "why": "Loại trùng cần một phép toán hoặc quy tắc riêng."
+    },
+    {
+      "id": "opt-2",
+      "text": "Select tạo một kết quả cho mỗi phần tử được duyệt.",
+      "why": "Mỗi phần tử đầu vào được ánh xạ một lần trong một lượt duyệt."
+    }
+  ],
+  "correctIds": [
+    "opt-0",
+    "opt-2"
+  ],
+  "explanation": "Selector trả về ArticleCard thay cho Article."
+}

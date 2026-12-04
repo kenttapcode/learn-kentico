@@ -1,0 +1,19 @@
+{
+  "id": "ex24-tag",
+  "lessonId": "d24",
+  "title": "Sinh link và action form",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Dùng route name cho card và asp-action cho POST editor.",
+  "input": "Card ID 1, editor tương ứng.",
+  "expected": "Link đúng và hidden token có mặt trong form.",
+  "acceptance": [
+    "Xem HTML response thay vì chỉ source cshtml."
+  ],
+  "hint": "Kiểm Tag Helpers đã được import.",
+  "solution": "<a asp-route=\"article-detail\" asp-route-id=\"@Model.Id\">@Model.Title</a>",
+  "explanation": "Route sinh URL từ mẫu có tên.",
+  "commonMistakes": [
+    "Ghép chuỗi URL trong view."
+  ]
+}

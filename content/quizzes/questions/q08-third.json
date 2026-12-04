@@ -1,0 +1,21 @@
+{
+  "id": "q08-third",
+  "kind": "single",
+  "prompt": "Tham số đầu của extension kiểu cổ điển có từ khóa gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "this",
+      "why": "Nó là đối tượng đứng trước dấu chấm."
+    },
+    {
+      "id": "b",
+      "text": "out",
+      "why": "out dành cho tham số xuất."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Nó là đối tượng đứng trước dấu chấm."
+}

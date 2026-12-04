@@ -1,0 +1,21 @@
+{
+  "id": "q27-item-3",
+  "kind": "single",
+  "prompt": "Dữ liệu form dài hơn 120 kiểm ở đâu?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "ModelState",
+      "why": "Validation dùng StringLength."
+    },
+    {
+      "id": "b",
+      "text": "Auth cookie",
+      "why": "Cookie mang danh tính."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Validation dùng StringLength."
+}

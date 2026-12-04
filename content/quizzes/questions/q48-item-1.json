@@ -1,0 +1,21 @@
+{
+  "id": "q48-item-1",
+  "kind": "single",
+  "prompt": "BindableProperty phục vụ phần nào?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Route detail",
+      "why": "Không liên quan routing."
+    },
+    {
+      "id": "a",
+      "text": "Nhận giá trị bound của component",
+      "why": "Nối input của view với model."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Nối input của view với model."
+}

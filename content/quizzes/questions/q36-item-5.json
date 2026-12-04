@@ -1,0 +1,21 @@
+{
+  "id": "q36-item-5",
+  "kind": "single",
+  "prompt": "Fixture thiếu fr-FR cho kết quả nào?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Từ đó biết CMS sẽ fallback hay không",
+      "why": "CMS cần đối chiếu settings."
+    },
+    {
+      "id": "a",
+      "text": "404",
+      "why": "App demo khóa culture hỗ trợ."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "App demo khóa culture hỗ trợ."
+}

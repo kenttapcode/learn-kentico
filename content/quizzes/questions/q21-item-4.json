@@ -1,0 +1,21 @@
+{
+  "id": "q21-item-4",
+  "kind": "single",
+  "prompt": "GET filter không có bài trả status nào?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "404",
+      "why": "URL listing vẫn tồn tại."
+    },
+    {
+      "id": "a",
+      "text": "200",
+      "why": "Listing và trạng thái rỗng là hợp lệ."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Listing và trạng thái rỗng là hợp lệ."
+}

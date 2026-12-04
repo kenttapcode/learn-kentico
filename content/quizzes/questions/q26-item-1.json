@@ -1,0 +1,21 @@
+{
+  "id": "q26-item-1",
+  "kind": "single",
+  "prompt": "Authentication tạo gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Dữ liệu bài viết",
+      "why": "Đó là dữ liệu nghiệp vụ."
+    },
+    {
+      "id": "a",
+      "text": "ClaimsPrincipal",
+      "why": "Request có danh tính và claims đã xác thực."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Request có danh tính và claims đã xác thực."
+}

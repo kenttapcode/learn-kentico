@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz24",
+    "ownerDayId": "d24",
+    "scope": "lesson",
+    "title": "Tự kiểm · View Component",
+    "revision": 1,
+    "questionIds": [
+      "q24-item-1",
+      "q24-item-2",
+      "q24-item-3",
+      "q24-item-4",
+      "q24-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q24-item-1",
+      "kind": "single",
+      "prompt": "Khi vùng Razor cần đọc dữ liệu riêng, chọn gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Partial gọi DB trực tiếp",
+          "why": "Partial hợp với model đã chuẩn bị."
+        },
+        {
+          "id": "a",
+          "text": "View Component có DI",
+          "why": "Nó chuẩn bị model trước render."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Nó chuẩn bị model trước render."
+    },
+    {
+      "id": "q24-item-2",
+      "kind": "single",
+      "prompt": "Default.cshtml của component nhận gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "CategoryCount[]",
+          "why": "View đọc danh sách và số đếm."
+        },
+        {
+          "id": "b",
+          "text": "DbContext",
+          "why": "DbContext thuộc lớp đọc dữ liệu."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "View đọc danh sách và số đếm."
+    },
+    {
+      "id": "q24-item-3",
+      "kind": "single",
+      "prompt": "Chuyên mục rỗng hiện số nào?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Không có category",
+          "why": "Truy vấn bắt đầu từ Categories."
+        },
+        {
+          "id": "a",
+          "text": "0",
+          "why": "Projection đếm article thỏa điều kiện."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Projection đếm article thỏa điều kiện."
+    },
+    {
+      "id": "q24-item-4",
+      "kind": "single",
+      "prompt": "View Component trả gì cho browser?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "HTML trong response",
+          "why": "MVC render cả trang ở server."
+        },
+        {
+          "id": "b",
+          "text": "Một endpoint JSON riêng",
+          "why": "Component không phải action public."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "MVC render cả trang ở server."
+    },
+    {
+      "id": "q24-item-5",
+      "kind": "single",
+      "prompt": "Tag Helper giúp sinh gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Role của cookie",
+          "why": "Role do xác thực và cấp quyền."
+        },
+        {
+          "id": "a",
+          "text": "Href/action và token phù hợp",
+          "why": "Dựa route và cấu hình form."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Dựa route và cấu hình form."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ex24-counts",
+  "lessonId": "d24",
+  "title": "Hiển thị số lượng của từng category",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Tạo category component luôn trả nhóm rỗng.",
+  "input": "Seed có một draft CMS.",
+  "expected": "2,0,0.",
+  "acceptance": [
+    "Listing có aside nhãn Chuyên mục."
+  ],
+  "hint": "Khởi tạo truy vấn từ Categories, project Count theo matching ID và Published.",
+  "solution": "new CategoryCount(c.Name, db.Articles.Count(a => a.CategoryId == c.Id && a.Published))",
+  "explanation": "Mỗi category giữ một item ngay khi Count bằng 0.",
+  "commonMistakes": [
+    "Duyệt Articles để tạo group sẽ mất News."
+  ]
+}

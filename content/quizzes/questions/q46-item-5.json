@@ -1,0 +1,21 @@
+{
+  "id": "q46-item-5",
+  "kind": "single",
+  "prompt": "Alternate trong fixture cho thấy gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Editor đã kéo thả và lưu CMS",
+      "why": "Cần sandbox."
+    },
+    {
+      "id": "a",
+      "text": "Hai thứ tự cấu hình đầu vào",
+      "why": "Có thể so HTML và DOM."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Có thể so HTML và DOM."
+}

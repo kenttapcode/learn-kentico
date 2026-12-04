@@ -1,0 +1,25 @@
+{
+  "id": "demo-d53",
+  "path": "samples/m08/solution/Bench/Program.cs",
+  "region": "measure",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "dotnet run --project m08/solution/Bench",
+  "expected": "M07 cold=2 warm=1, M08 cold=1 warm=0, cùng ids=7,1.",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Xperience cache dependencies",
+      "url": "https://docs.kentico.com/13/configuring-xperience/configuring-caching/setting-cache-dependencies",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

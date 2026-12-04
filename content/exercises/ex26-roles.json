@@ -1,0 +1,19 @@
+{
+  "id": "ex26-roles",
+  "lessonId": "d26",
+  "title": "Kiểm ba vai trò",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Ghi kết quả mở editor và sửa title của draft.",
+  "input": "Guest, reader và editor.",
+  "expected": "Login, denied, form tương ứng.",
+  "acceptance": [
+    "Chỉ editor lưu thành công."
+  ],
+  "hint": "Dùng một container cookie riêng cho từng người.",
+  "solution": "[Authorize(Roles = \"Editor\")]",
+  "explanation": "Policy thực thi ở server cho toàn bộ action trong controller.",
+  "commonMistakes": [
+    "Chỉ ẩn link Edit."
+  ]
+}

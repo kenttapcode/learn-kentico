@@ -1,0 +1,21 @@
+{
+  "id": "q04-fourth",
+  "kind": "bug",
+  "prompt": "Khi nào cần kiểm title?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Sau khi xóa tên cũ",
+      "why": "Exception có thể để lại object sai."
+    },
+    {
+      "id": "a",
+      "text": "Trước khi gán trạng thái mới",
+      "why": "Nếu kiểm thất bại, tên hiện tại còn nguyên."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Nếu kiểm thất bại, tên hiện tại còn nguyên."
+}

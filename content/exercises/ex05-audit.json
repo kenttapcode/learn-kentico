@@ -1,0 +1,20 @@
+{
+  "id": "ex05-audit",
+  "lessonId": "d05",
+  "title": "Định dạng dòng kiểm tra",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Thực hiện IFormatter để trả ID, một dấu cách và title. Sửa phần audit trong Practice.cs.",
+  "input": "Article(3, \"Routing\")",
+  "expected": "3 Routing",
+  "acceptance": [
+    "Formatter đọc chính ID và title của từng article.",
+    "Chạy dotnet run -- audit và nhận PASS."
+  ],
+  "hint": "Nội suy hai property vào cùng chuỗi.",
+  "solution": "public sealed class AuditFormatter : IFormatter\n{\n    public string Format(Article article) => $\"{article.Id} {article.Title}\";\n}",
+  "explanation": "Formatter quyết định hình dạng đầu ra tại một điểm.",
+  "commonMistakes": [
+    "Dùng ToString của record tạo output khác contract."
+  ]
+}

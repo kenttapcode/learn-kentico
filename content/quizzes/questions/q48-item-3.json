@@ -1,0 +1,21 @@
+{
+  "id": "q48-item-3",
+  "kind": "single",
+  "prompt": "POST sai có lưu không?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Có và xóa ngay",
+      "why": "Không tạo record từ đầu."
+    },
+    {
+      "id": "a",
+      "text": "Không",
+      "why": "ModelState được kiểm trước Add."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "ModelState được kiểm trước Add."
+}

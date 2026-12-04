@@ -1,0 +1,19 @@
+{
+  "id": "ex48-receipt",
+  "lessonId": "d48",
+  "title": "Tạo đúng một receipt",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Gửi dữ liệu hợp lệ rồi reload URL kết quả.",
+  "input": "learner@example.test, General, lời nhắn giả.",
+  "expected": "302 rồi GET receipt 1; refresh vẫn 1.",
+  "acceptance": [
+    "Không phát sinh lần POST thứ hai khi refresh."
+  ],
+  "hint": "Lưu rồi RedirectToRoute.",
+  "solution": "int receipt = inbox.Add(input);\nreturn RedirectToRoute(\"fixture-receipt\", new { culture, template, receipt });",
+  "explanation": "Browser đứng ở một GET sau ghi.",
+  "commonMistakes": [
+    "Render receipt tại chính POST."
+  ]
+}

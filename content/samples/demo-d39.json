@@ -1,0 +1,25 @@
+{
+  "id": "demo-d39",
+  "path": "samples/m06/solution/Core/ContentFeatures.cs",
+  "region": "breadcrumb",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "dotnet test m06/solution/Checks",
+  "expected": "Breadcrumb của ID 1: 10 → 11 → 1. Menu root: 12,11.",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Building website navigation",
+      "url": "https://docs.kentico.com/13/developing-websites/building-website-navigation",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

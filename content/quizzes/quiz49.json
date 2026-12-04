@@ -1,0 +1,14 @@
+{
+  "id": "quiz49",
+  "ownerDayId": "d49",
+  "scope": "week",
+  "title": "Tự kiểm · Nghiệm thu M07",
+  "revision": 1,
+  "questionIds": [
+    "q49-item-1",
+    "q49-item-2",
+    "q49-item-3",
+    "q49-item-4",
+    "q49-item-5"
+  ]
+}

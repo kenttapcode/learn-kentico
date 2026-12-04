@@ -1,0 +1,21 @@
+{
+  "id": "q38-item-3",
+  "kind": "single",
+  "prompt": "Razor nhận gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "IPageRetriever bắt buộc",
+      "why": "Query ở adapter."
+    },
+    {
+      "id": "a",
+      "text": "DetailPage",
+      "why": "DTO model đã chuẩn bị."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "DTO model đã chuẩn bị."
+}

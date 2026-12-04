@@ -1,0 +1,14 @@
+{
+  "id": "quiz31",
+  "ownerDayId": "d31",
+  "scope": "lesson",
+  "title": "Tự kiểm · Field và form control",
+  "revision": 1,
+  "questionIds": [
+    "q31-item-1",
+    "q31-item-2",
+    "q31-item-3",
+    "q31-item-4",
+    "q31-item-5"
+  ]
+}

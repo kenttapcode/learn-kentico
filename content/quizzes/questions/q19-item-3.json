@@ -1,0 +1,21 @@
+{
+  "id": "q19-item-3",
+  "kind": "single",
+  "prompt": "H1 Articles đặt ở đâu?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Ngoài nhánh có kết quả",
+      "why": "H1 vẫn hiện ở trạng thái rỗng."
+    },
+    {
+      "id": "b",
+      "text": "Bên trong foreach",
+      "why": "Nhiều kết quả sẽ tạo nhiều heading."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "H1 vẫn hiện ở trạng thái rỗng."
+}

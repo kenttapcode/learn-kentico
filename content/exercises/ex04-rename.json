@@ -1,0 +1,20 @@
+{
+  "id": "ex04-rename",
+  "lessonId": "d04",
+  "title": "Bảo vệ thao tác đổi tên",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Dùng Titles.Clean của bài đầu cả khi tạo và khi sửa. Chặn ID không dương trong constructor. Sửa phần rename trong Practice.cs.",
+  "input": "ID 3, title Routing. Sửa lần lượt \"  \", \" URL \".",
+  "expected": "Sau lỗi còn Routing. Sau lần hợp lệ title là URL và ID vẫn bằng 3.",
+  "acceptance": [
+    "Giữ nguyên object khi validation thất bại.",
+    "Chạy dotnet run -- rename và nhận PASS."
+  ],
+  "hint": "Vế phải của phép gán chạy trước setter.",
+  "solution": "public sealed class Article\n{\n    public int Id { get; }\n    public string Title { get; private set; }\n    public Article(int id, string title)\n    {\n        if (id <= 0) throw new ArgumentOutOfRangeException(nameof(id));\n        Id = id;\n        Title = Titles.Clean(title);\n    }\n    public void Rename(string title) => Title = Titles.Clean(title);\n}",
+  "explanation": "Cùng một quy tắc chuẩn hóa ở cả hai điểm thay đổi tránh sai khác.",
+  "commonMistakes": [
+    "Đặt Title thành rỗng trước validation làm mất giá trị cũ."
+  ]
+}

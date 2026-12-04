@@ -1,0 +1,21 @@
+{
+  "id": "q52-item-2",
+  "kind": "single",
+  "prompt": "Dùng gì để loại bài?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "ID",
+      "why": "ID phân biệt hai title trùng."
+    },
+    {
+      "id": "b",
+      "text": "Title",
+      "why": "Sẽ bỏ nhầm bài khác."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "ID phân biệt hai title trùng."
+}

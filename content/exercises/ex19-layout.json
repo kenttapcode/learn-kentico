@@ -1,0 +1,19 @@
+{
+  "id": "ex19-layout",
+  "lessonId": "d19",
+  "title": "Tách khung điều hướng",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Tạo _Layout và dùng cho Home, About.",
+  "input": "Hai URL.",
+  "expected": "Cùng nav, heading khác.",
+  "acceptance": [
+    "Đổi nav một nơi hiện trên cả hai trang."
+  ],
+  "hint": "Dùng _ViewStart để chọn layout.",
+  "solution": "@{ Layout = \"_Layout\"; }",
+  "explanation": "ViewStart áp dụng layout trên folder Views.",
+  "commonMistakes": [
+    "Nhân bản cả html và body ở từng view."
+  ]
+}

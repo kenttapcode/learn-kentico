@@ -1,0 +1,21 @@
+{
+  "id": "q28-item-1",
+  "kind": "single",
+  "prompt": "D22 chạy schema ở đâu?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "CorporateMvcLab",
+      "why": "DB thứ hai nhận migration EF."
+    },
+    {
+      "id": "a",
+      "text": "CorporateSqlLab",
+      "why": "Đây là lab T-SQL."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Đây là lab T-SQL."
+}

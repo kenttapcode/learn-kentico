@@ -1,0 +1,21 @@
+{
+  "id": "q33-item-3",
+  "kind": "single",
+  "prompt": "PublishedVersion nghĩa là gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Chọn dữ liệu bản publish",
+      "why": "Tách với lọc trang hiện đang public."
+    },
+    {
+      "id": "b",
+      "text": "Chỉ kiểm title có giá trị",
+      "why": "Title không quyết định version."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Tách với lọc trang hiện đang public."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ex46-zones",
+  "lessonId": "d46",
+  "title": "Đặt hai zones ổn định",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Tạo primary và secondary rồi thử thu hẹp.",
+  "input": "Section hai cột với hai widget.",
+  "expected": "Hai zone xếp dọc theo đúng thứ tự khi hẹp.",
+  "acceptance": [
+    "Tên zone giữ nguyên qua hai kích cỡ."
+  ],
+  "hint": "Dùng grid auto-fit và DOM order.",
+  "solution": "<div><widget-zone zone-name=\"primary\" /></div>\n<div><widget-zone zone-name=\"secondary\" /></div>",
+  "explanation": "Zone identity tách khỏi cách CSS trình bày.",
+  "commonMistakes": [
+    "Đảo CSS order để chữa dữ liệu thứ tự sai."
+  ]
+}

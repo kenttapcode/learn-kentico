@@ -1,0 +1,21 @@
+{
+  "id": "q52-item-5",
+  "kind": "single",
+  "prompt": "API Razor cần đổi không?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Có để truyền Repository",
+      "why": "View không cần repository."
+    },
+    {
+      "id": "a",
+      "text": "Không",
+      "why": "ListingItem giữ nguyên."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "ListingItem giữ nguyên."
+}

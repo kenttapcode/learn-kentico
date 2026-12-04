@@ -1,0 +1,21 @@
+{
+  "id": "q10-third",
+  "kind": "single",
+  "prompt": "Provider của List.AsQueryable có chứng minh SQL dịch đúng?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Chưa",
+      "why": "Provider trong bộ nhớ không phát SQL."
+    },
+    {
+      "id": "b",
+      "text": "Có vì có IQueryable",
+      "why": "Interface không quyết định backend."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Provider trong bộ nhớ không phát SQL."
+}

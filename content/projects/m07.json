@@ -1,0 +1,29 @@
+{
+  "id": "m07",
+  "weekId": "w07",
+  "previousId": "m06",
+  "title": "Page Builder và Contact Form",
+  "requirements": [
+    "Ráp landing page bằng năm widget và chọn template."
+  ],
+  "stories": [
+    "Editor dùng area, section, zone để bố trí widget. Visitor xem và gửi form giả."
+  ],
+  "tasks": [
+    "Bật Page Builder, triển khai Hero, FAQ, CTA, Image and Text, Article Listing và custom topic."
+  ],
+  "starter": "samples/m07/starter",
+  "guide": [
+    "Chạy fixture M07 và build BuilderBridge. Tách checklist editor khỏi HTTP."
+  ],
+  "checklist": [
+    {
+      "id": "acceptance",
+      "criterion": "Kiểm five widget, alt, CTA, draft/limit, template, validation và đúng một receipt."
+    }
+  ],
+  "referenceSolution": "samples/m07/solution",
+  "evidence": [
+    "D49 fixture HTTP, build WebApp 13.0.219, PB-01–04 và FB-01 cần sandbox."
+  ]
+}

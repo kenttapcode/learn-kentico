@@ -1,0 +1,21 @@
+{
+  "id": "q34-item-2",
+  "kind": "single",
+  "prompt": "Không có ảnh nên render gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Fallback với title còn nguyên",
+      "why": "Ảnh tùy chọn."
+    },
+    {
+      "id": "b",
+      "text": "Img src rỗng",
+      "why": "Không có URL hợp lệ."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Ảnh tùy chọn."
+}

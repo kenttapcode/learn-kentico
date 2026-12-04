@@ -1,0 +1,21 @@
+{
+  "id": "q19-item-4",
+  "kind": "single",
+  "prompt": "Muốn bố cục dùng chung bắt đầu ở file nào?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Connection string",
+      "why": "Chuỗi kết nối không tác động layout."
+    },
+    {
+      "id": "a",
+      "text": "_ViewStart.cshtml",
+      "why": "Nơi set Layout cho Views."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Nơi set Layout cho Views."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q29-item-1",
+  "kind": "single",
+  "prompt": "Ai quản lý page type?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Administration",
+      "why": "Đây là ứng dụng editor."
+    },
+    {
+      "id": "b",
+      "text": "Browser visitor",
+      "why": "Visitor đọc nội dung của live site."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Đây là ứng dụng editor."
+}

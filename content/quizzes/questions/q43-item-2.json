@@ -1,0 +1,21 @@
+{
+  "id": "q43-item-2",
+  "kind": "single",
+  "prompt": "Area đặt ở đâu?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Trong từng widget",
+      "why": "Widget nằm thấp hơn area."
+    },
+    {
+      "id": "a",
+      "text": "Trong view của template/page",
+      "why": "Nó là điểm gắn editable."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Nó là điểm gắn editable."
+}

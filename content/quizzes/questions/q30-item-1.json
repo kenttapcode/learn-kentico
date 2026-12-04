@@ -1,0 +1,21 @@
+{
+  "id": "q30-item-1",
+  "kind": "single",
+  "prompt": "Parent của Article 1 trong fixture là gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "10",
+      "why": "10 là root."
+    },
+    {
+      "id": "a",
+      "text": "11",
+      "why": "Articles mang ID 11."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Articles mang ID 11."
+}

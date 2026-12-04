@@ -1,0 +1,21 @@
+{
+  "id": "q17-item-3",
+  "kind": "single",
+  "prompt": "Tham số id đến từ đâu trong /articles/3?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Route segment",
+      "why": "Template có placeholder id."
+    },
+    {
+      "id": "b",
+      "text": "Form body",
+      "why": "Đây là GET với route value."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Template có placeholder id."
+}

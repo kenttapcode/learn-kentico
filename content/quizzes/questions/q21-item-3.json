@@ -1,0 +1,21 @@
+{
+  "id": "q21-item-3",
+  "kind": "single",
+  "prompt": "Khi đổi repo, phần nào có thể giữ?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Contract, service và ViewModel",
+      "why": "Controller/view dựa vào đầu ra đã định."
+    },
+    {
+      "id": "b",
+      "text": "DbContext trong view",
+      "why": "View không cần biết adapter."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Controller/view dựa vào đầu ra đã định."
+}

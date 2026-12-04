@@ -1,0 +1,21 @@
+{
+  "id": "q11-third",
+  "kind": "bug",
+  "prompt": "Bỏ token trong Task.Delay có tác dụng gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Delay tự biết token của caller",
+      "why": "Token phải được truyền rõ."
+    },
+    {
+      "id": "a",
+      "text": "Delay có thể chờ hết hạn",
+      "why": "Delay chưa đăng ký hủy."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Delay chưa đăng ký hủy."
+}

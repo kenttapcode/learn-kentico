@@ -1,0 +1,19 @@
+{
+  "id": "ex44-independent",
+  "lessonId": "d44",
+  "title": "Sửa một Hero mà giữ Hero còn lại",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Đổi title hero-a.",
+  "input": "hero-a Corporate Website; hero-b Corporate Lab.",
+  "expected": "Chỉ hero-a đổi.",
+  "acceptance": [
+    "Hai data-widget giữ ID cũ."
+  ],
+  "hint": "Tạo hai record riêng.",
+  "solution": "new Hero(\"hero-a\", \"Trang chính\", null, null);",
+  "explanation": "Model truyền riêng vào từng partial.",
+  "commonMistakes": [
+    "Gán title chung ngoài vòng lặp."
+  ]
+}

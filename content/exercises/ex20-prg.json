@@ -1,0 +1,19 @@
+{
+  "id": "ex20-prg",
+  "lessonId": "d20",
+  "title": "Redirect sau đổi tên",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Sau Rename thành công, trả redirect theo route name.",
+  "input": "Razor mới.",
+  "expected": "POST 302, GET /articles/1 200.",
+  "acceptance": [
+    "Refresh không phát sinh thêm POST."
+  ],
+  "hint": "RedirectToRoute nhận route values.",
+  "solution": "return RedirectToRoute(\"article-detail\", new { id });",
+  "explanation": "Browser đi tiếp bằng GET.",
+  "commonMistakes": [
+    "Return View cho trường hợp thành công giữ request POST trong lịch sử."
+  ]
+}

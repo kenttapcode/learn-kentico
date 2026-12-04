@@ -1,0 +1,14 @@
+{
+  "id": "quiz47",
+  "ownerDayId": "d47",
+  "scope": "lesson",
+  "title": "Tự kiểm · Template và bài public",
+  "revision": 1,
+  "questionIds": [
+    "q47-item-1",
+    "q47-item-2",
+    "q47-item-3",
+    "q47-item-4",
+    "q47-item-5"
+  ]
+}

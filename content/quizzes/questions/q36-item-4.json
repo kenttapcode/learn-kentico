@@ -1,0 +1,21 @@
+{
+  "id": "q36-item-4",
+  "kind": "single",
+  "prompt": "Ai đọc page context?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "IPageDataContextRetriever",
+      "why": "Service đọc trang gắn request."
+    },
+    {
+      "id": "b",
+      "text": "Query string luôn đủ",
+      "why": "Path có thể do routing sinh."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Service đọc trang gắn request."
+}

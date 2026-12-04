@@ -1,0 +1,20 @@
+{
+  "id": "ex08-policy",
+  "lessonId": "d08",
+  "title": "Tạo predicate theo chế độ editor",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Trả Func<Article,bool>. Khi includeDraft đúng thì giữ mọi bài. Khi sai chỉ giữ bài Published. Sửa phần policy trong Practice.cs.",
+  "input": "ID 2 draft, ID 3 public",
+  "expected": "Chế độ visitor loại 2, chế độ editor giữ 2.",
+  "acceptance": [
+    "Một policy kiểm đúng cả public lẫn draft.",
+    "Chạy dotnet run -- policy và nhận PASS."
+  ],
+  "hint": "Lambda có thể đọc parameter includeDraft từ phạm vi bao ngoài.",
+  "solution": "public static class Policy\n{\n    public static Func<Article,bool> Visible(bool includeDraft) => a => includeDraft || a.Published;\n}",
+  "explanation": "Closure mang theo lựa chọn editor của caller.",
+  "commonMistakes": [
+    "Luôn trả Published làm mất chế độ editor."
+  ]
+}

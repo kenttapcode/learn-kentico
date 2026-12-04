@@ -1,0 +1,20 @@
+{
+  "id": "ex05-render",
+  "lessonId": "d05",
+  "title": "In qua hợp đồng chung",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Chuyển Article và IFormatter vào Render.Line. Dùng cả hai formatter của lab mà không viết nhánh kiểm kiểu. Sửa phần render trong Practice.cs.",
+  "input": "Cùng bài Razor, hai formatter",
+  "expected": "Razor rồi 1 Razor",
+  "acceptance": [
+    "Một method hỗ trợ cả hai implementation.",
+    "Chạy dotnet run -- render và nhận PASS."
+  ],
+  "hint": "Gọi Format trên parameter kiểu interface.",
+  "solution": "public static class Render\n{\n    public static string Line(Article article, IFormatter formatter) => formatter.Format(article);\n}",
+  "explanation": "Dispatch theo instance cho phép thêm một formatter mới mà không sửa Render.",
+  "commonMistakes": [
+    "Nhánh if theo tên class bỏ sót implementation mới."
+  ]
+}

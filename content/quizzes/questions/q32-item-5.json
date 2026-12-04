@@ -1,0 +1,21 @@
+{
+  "id": "q32-item-5",
+  "kind": "single",
+  "prompt": "ID nên đổi khi rename title?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Có",
+      "why": "Title không phải khóa."
+    },
+    {
+      "id": "a",
+      "text": "Không",
+      "why": "ID định danh ổn định."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "ID định danh ổn định."
+}

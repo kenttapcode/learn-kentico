@@ -1,0 +1,19 @@
+{
+  "id": "ex15-one-card",
+  "lessonId": "d15",
+  "title": "Đổi số bài nổi bật",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Giới hạn Home còn một bài. Dùng lại quy tắc lọc và sắp xếp đang có.",
+  "input": "Seed 3 Routing, 2 Preview draft, 1 Razor.",
+  "expected": "Home chỉ có ID 1, status 200.",
+  "acceptance": [
+    "Mã controller gọi PageAsync đúng page và size."
+  ],
+  "hint": "Đổi tham số size ở HomeController.",
+  "solution": "var cards = await articles.PageAsync(\"\", 1, 1, token);\nreturn View(cards);",
+  "explanation": "Service thực thi lọc public và sắp xếp rồi mới lấy một card.",
+  "commonMistakes": [
+    "Cắt từ seed trước khi lấy qua service có thể đưa bài draft hoặc sai thứ tự."
+  ]
+}

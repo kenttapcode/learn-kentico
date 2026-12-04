@@ -1,0 +1,26 @@
+{
+  "id": "q09-debug",
+  "kind": "bug",
+  "prompt": "Một draft luôn đứng đầu listing sau khi sắp theo rank. Nên kiểm tra điều gì trước?",
+  "choices": [
+    {
+      "id": "opt-2",
+      "text": "Giá trị mặc định của ThenBy.",
+      "why": "Khóa phụ chỉ phân thứ tự trong một nhóm đồng hạng."
+    },
+    {
+      "id": "opt-1",
+      "text": "Kiểu trả về của ToArray.",
+      "why": "Đổi mảng thành list không thay đổi điều kiện chọn bài."
+    },
+    {
+      "id": "opt-0",
+      "text": "Điều kiện Published trước bước sắp xếp.",
+      "why": "Sắp xếp không loại draft. Seed cố tình cho draft rank cao để phát hiện lỗi lọc."
+    }
+  ],
+  "correctIds": [
+    "opt-0"
+  ],
+  "explanation": "Sắp xếp không loại draft. Seed cố tình cho draft rank cao để phát hiện lỗi lọc."
+}

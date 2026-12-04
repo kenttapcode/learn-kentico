@@ -1,0 +1,19 @@
+{
+  "id": "ex30-parents",
+  "lessonId": "d30",
+  "title": "Ghi parent và thứ tự",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Dựng bảng ID, parent, order và site cho About, Articles, Razor.",
+  "input": "Seed vi-VN trong Trace.",
+  "expected": "12→10, 11→10, 1→11.",
+  "acceptance": [
+    "Cả ba thuộc corporate."
+  ],
+  "hint": "Chạy tree rồi đối chiếu fixture.",
+  "solution": "10 có parent rỗng. 12 và 11 là con cấp một; 1 nằm dưới 11.",
+  "explanation": "Danh sách nuôi breadcrumb theo ParentId.",
+  "commonMistakes": [
+    "Suy parent từ slug razor."
+  ]
+}

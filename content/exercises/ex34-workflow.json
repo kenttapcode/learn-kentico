@@ -1,0 +1,19 @@
+{
+  "id": "ex34-workflow",
+  "lessonId": "d34",
+  "title": "Tách kết quả editor và visitor",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "So hai scope trên seed.",
+  "input": "ID 1 có draft mới, ID 2 draft-only.",
+  "expected": "ID 1 giữ title Razor public, ID 2 vắng public.",
+  "acceptance": [
+    "Ghi hai snapshot và lý do cần sandbox cho publish."
+  ],
+  "hint": "Dùng cùng site/culture, chỉ đổi Mode.",
+  "solution": "var editor = await source.ReadAsync(scope with { Mode = Visibility.Preview }, token);",
+  "explanation": "Chỉ chế độ đọc thay đổi, đối chiếu cùng dữ liệu.",
+  "commonMistakes": [
+    "Bật preview bằng query parameter public."
+  ]
+}

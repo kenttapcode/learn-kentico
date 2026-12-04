@@ -1,0 +1,21 @@
+{
+  "id": "q45-item-5",
+  "kind": "single",
+  "prompt": "EditingComponent điều khiển gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Control nhập liệu",
+      "why": "Property type vẫn mô tả giá trị."
+    },
+    {
+      "id": "b",
+      "text": "HTTP route",
+      "why": "Route thuộc app host."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Property type vẫn mô tả giá trị."
+}

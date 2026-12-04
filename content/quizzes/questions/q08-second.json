@@ -1,0 +1,21 @@
+{
+  "id": "q08-second",
+  "kind": "output",
+  "prompt": "a => a.Id == 3 áp dụng lên ID 2 trả gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "2",
+      "why": "Lambda trả bool."
+    },
+    {
+      "id": "a",
+      "text": "false",
+      "why": "So sánh 2 với 3 sai."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "So sánh 2 với 3 sai."
+}

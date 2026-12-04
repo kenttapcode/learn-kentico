@@ -1,0 +1,21 @@
+{
+  "id": "q44-item-4",
+  "kind": "single",
+  "prompt": "Dùng cùng partial có làm title giống nhau?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Không",
+      "why": "Mỗi lần render có một model khác."
+    },
+    {
+      "id": "b",
+      "text": "Có",
+      "why": "Partial không dùng chung model."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Mỗi lần render có một model khác."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "q01-fifth",
+  "kind": "multi",
+  "prompt": "Chọn hai vị trí kiểm khi chạy một project mới trên máy khác.",
+  "choices": [
+    {
+      "id": "c",
+      "text": "TargetFramework và runtime đã cài",
+      "why": "Hai thông tin này giúp xác định runtime có nạp được DLL."
+    },
+    {
+      "id": "a",
+      "text": "global.json và SDK được chọn",
+      "why": "Lệnh build cần SDK tương thích với thiết lập của repo."
+    },
+    {
+      "id": "b",
+      "text": "Đuôi .cs của file",
+      "why": "Đuôi file chưa xác định framework cần để chạy."
+    }
+  ],
+  "correctIds": [
+    "a",
+    "c"
+  ],
+  "explanation": "Lệnh build cần SDK tương thích với thiết lập của repo. Hai thông tin này giúp xác định runtime có nạp được DLL."
+}

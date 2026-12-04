@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz14",
+    "ownerDayId": "d14",
+    "scope": "week",
+    "title": "Đánh giá tuần 2 · ArticleService và repository",
+    "revision": 1,
+    "questionIds": [
+      "q14-case-1",
+      "q14-case-2",
+      "q14-case-3",
+      "q14-case-4",
+      "q14-case-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q14-case-1",
+      "kind": "single",
+      "prompt": "Draft rank cao xuất hiện trong top hai. Bước nào cần nằm trước Take?",
+      "choices": [
+        {
+          "id": "yes",
+          "text": "Where theo Published",
+          "why": "Chỉ bài hợp lệ mới được tranh vị trí trong trang."
+        },
+        {
+          "id": "no",
+          "text": "Format title",
+          "why": "Format không thay trạng thái publish."
+        }
+      ],
+      "correctIds": [
+        "yes"
+      ],
+      "explanation": "Chỉ bài hợp lệ mới được tranh vị trí trong trang."
+    },
+    {
+      "id": "q14-case-2",
+      "kind": "single",
+      "prompt": "Đổi thứ tự input làm hai ID hòa rank đổi chỗ. Thiếu gì?",
+      "choices": [
+        {
+          "id": "no",
+          "text": "Một OrderBy thứ hai theo title",
+          "why": "Có thể thay ưu tiên rank và title vẫn trùng."
+        },
+        {
+          "id": "yes",
+          "text": "Khóa phụ duy nhất",
+          "why": "ThenBy Id phá hòa xác định."
+        }
+      ],
+      "correctIds": [
+        "yes"
+      ],
+      "explanation": "ThenBy Id phá hòa xác định."
+    },
+    {
+      "id": "q14-case-3",
+      "kind": "single",
+      "prompt": "CLI báo CANCELED sau khi await đã chờ đủ lâu. Test nào phát hiện token bị mất?",
+      "choices": [
+        {
+          "id": "yes",
+          "text": "Fake so token nhận được với token caller",
+          "why": "Phân biệt hủy thật ở thao tác chờ với kiểm muộn ở service."
+        },
+        {
+          "id": "no",
+          "text": "Chỉ so chuỗi in cuối",
+          "why": "Cả hai trường hợp có thể cùng in CANCELED."
+        }
+      ],
+      "correctIds": [
+        "yes"
+      ],
+      "explanation": "Phân biệt hủy thật ở thao tác chờ với kiểm muộn ở service."
+    },
+    {
+      "id": "q14-case-4",
+      "kind": "single",
+      "prompt": "Để thử nguồn rỗng, cần sửa gì?",
+      "choices": [
+        {
+          "id": "no",
+          "text": "Xóa toàn bộ seed dùng chung",
+          "why": "Điều đó làm các ca còn lại phụ thuộc thứ tự."
+        },
+        {
+          "id": "yes",
+          "text": "Truyền repo fake rỗng vào constructor",
+          "why": "Service tái dùng contract."
+        }
+      ],
+      "correctIds": [
+        "yes"
+      ],
+      "explanation": "Service tái dùng contract."
+    },
+    {
+      "id": "q14-case-5",
+      "kind": "single",
+      "prompt": "Chọn điểm chốt kết quả listing trong PageAsync.",
+      "choices": [
+        {
+          "id": "yes",
+          "text": "ToArray sau Select",
+          "why": "Tại đây dãy đã lọc, sắp và cắt trang được duyệt."
+        },
+        {
+          "id": "no",
+          "text": "Khai báo biến rows ở đầu method",
+          "why": "Tạo biến không thực thi toàn bộ chuỗi toán tử."
+        }
+      ],
+      "correctIds": [
+        "yes"
+      ],
+      "explanation": "Tại đây dãy đã lọc, sắp và cắt trang được duyệt."
+    }
+  ]
+}

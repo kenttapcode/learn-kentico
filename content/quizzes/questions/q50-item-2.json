@@ -1,0 +1,21 @@
+{
+  "id": "q50-item-2",
+  "kind": "single",
+  "prompt": "View nhận model nào để render row?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "ListingItem",
+      "why": "DTO có ID title path."
+    },
+    {
+      "id": "b",
+      "text": "DbContext",
+      "why": "View không truy vấn."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "DTO có ID title path."
+}

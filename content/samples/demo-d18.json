@@ -1,0 +1,32 @@
+{
+  "id": "demo-d18",
+  "path": "samples/m03/solution/Web/Controllers/ArticlesController.cs",
+  "region": "listing-binding",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "curl.exe -i \"http://localhost:5165/articles?q=raz&page=1\"",
+  "expected": "200 · Razor. page=abc trả 400.",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    },
+    {
+      "kind": "build",
+      "status": "pass",
+      "date": "2026-12-04",
+      "target": ".NET SDK 10.0.401 · ASP.NET Core 10.0.12",
+      "detail": "Đã chạy ví dụ trong lab đã đóng gói và kiểm kết quả."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Model binding",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/mvc/models/model-binding?view=aspnetcore-10.0",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

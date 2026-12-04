@@ -1,0 +1,21 @@
+{
+  "id": "q-week08-3",
+  "kind": "single",
+  "prompt": "Cold và warm nên giữ giống gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Seed, culture, filter và kết quả",
+      "why": "Chỉ khác trạng thái cache đã nạp."
+    },
+    {
+      "id": "b",
+      "text": "Mỗi lần đổi dữ liệu seed",
+      "why": "Không còn phép so sánh có kiểm soát."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Chỉ khác trạng thái cache đã nạp."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q16-item-2",
+  "kind": "single",
+  "prompt": "Status đúng khi ID thiếu?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "404",
+      "why": "Resource hiện không tồn tại trong public site."
+    },
+    {
+      "id": "b",
+      "text": "200",
+      "why": "Trang detail không có dữ liệu để render."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Resource hiện không tồn tại trong public site."
+}

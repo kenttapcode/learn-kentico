@@ -1,0 +1,21 @@
+{
+  "id": "q54-item-1",
+  "kind": "single",
+  "prompt": "Razor đưa qua đâu?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Content staging mặc định",
+      "why": "Staging không triển khai binary."
+    },
+    {
+      "id": "a",
+      "text": "Deploy artifact code",
+      "why": "Razor thuộc build."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Razor thuộc build."
+}

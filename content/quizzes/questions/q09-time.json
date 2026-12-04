@@ -1,0 +1,27 @@
+{
+  "id": "q09-time",
+  "kind": "output",
+  "prompt": "Dự đoán output của đoạn code trên List<int>.",
+  "code": "var ids = new List<int> { 1, 2 };\nvar even = ids.Where(n => n % 2 == 0);\nids.Add(4);\nConsole.WriteLine(string.Join(\",\", even));",
+  "choices": [
+    {
+      "id": "opt-1",
+      "text": "2",
+      "why": "Muốn giữ riêng số 2, cần materialize trước Add."
+    },
+    {
+      "id": "opt-0",
+      "text": "2,4",
+      "why": "Where được duyệt bên trong Join sau khi 4 đã được thêm."
+    },
+    {
+      "id": "opt-2",
+      "text": "4",
+      "why": "Số 2 ban đầu vẫn còn trong List."
+    }
+  ],
+  "correctIds": [
+    "opt-0"
+  ],
+  "explanation": "Where được duyệt bên trong Join sau khi 4 đã được thêm."
+}

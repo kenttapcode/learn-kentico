@@ -1,0 +1,19 @@
+{
+  "id": "w06",
+  "number": 6,
+  "title": "Truy xuất và hiển thị nội dung động",
+  "outcomes": [
+    "Khoanh vùng lỗi từ routing, query hoặc cache."
+  ],
+  "dayIds": [
+    "d36",
+    "d37",
+    "d38",
+    "d39",
+    "d40",
+    "d41",
+    "d42"
+  ],
+  "assessmentId": "d42",
+  "milestoneId": "m06"
+}

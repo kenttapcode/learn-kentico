@@ -1,0 +1,21 @@
+{
+  "id": "q25-item-1",
+  "kind": "single",
+  "prompt": "Env ConnectionStrings__Corporate ánh xạ tới đâu?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "ConnectionStrings:Corporate",
+      "why": "Dấu gạch dưới kép là phân cách khóa phân cấp."
+    },
+    {
+      "id": "b",
+      "text": "Tên file CSS",
+      "why": "Configuration không liên quan CSS."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Dấu gạch dưới kép là phân cách khóa phân cấp."
+}

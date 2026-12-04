@@ -1,0 +1,21 @@
+{
+  "id": "q15-item-3",
+  "kind": "single",
+  "prompt": "Dòng nào dùng cùng logic M02?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "PageAsync(\"\", 1, 2, token)",
+      "why": "Service thực hiện lọc, sắp và chiếu card."
+    },
+    {
+      "id": "b",
+      "text": "foreach trong view",
+      "why": "Vòng lặp chỉ in model."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Service thực hiện lọc, sắp và chiếu card."
+}

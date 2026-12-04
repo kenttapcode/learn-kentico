@@ -1,0 +1,21 @@
+{
+  "id": "q20-item-4",
+  "kind": "single",
+  "prompt": "GET edit nên thay đổi title không?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Không",
+      "why": "GET dựng form, POST mới xử lý ghi."
+    },
+    {
+      "id": "b",
+      "text": "Có",
+      "why": "GET cần an toàn cho việc tải lại."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "GET dựng form, POST mới xử lý ghi."
+}

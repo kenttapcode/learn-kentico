@@ -1,0 +1,21 @@
+{
+  "id": "q-week08-2",
+  "kind": "single",
+  "prompt": "Related loại bản ghi nào?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Mọi bài có cùng tiêu đề",
+      "why": "Sẽ làm mất bài liên quan khác."
+    },
+    {
+      "id": "a",
+      "text": "ID hiện tại",
+      "why": "Tiêu đề có thể trùng."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Tiêu đề có thể trùng."
+}

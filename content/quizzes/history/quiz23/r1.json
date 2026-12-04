@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz23",
+    "ownerDayId": "d23",
+    "scope": "lesson",
+    "title": "Tự kiểm · EF Core và CRUD",
+    "revision": 1,
+    "questionIds": [
+      "q23-item-1",
+      "q23-item-2",
+      "q23-item-3",
+      "q23-item-4",
+      "q23-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q23-item-1",
+      "kind": "single",
+      "prompt": "Migration làm gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Đưa schema tới phiên bản mục tiêu",
+          "why": "EF theo dõi migration đã áp dụng."
+        },
+        {
+          "id": "b",
+          "text": "Tự chạy mọi request",
+          "why": "Lab gọi --migrate rõ ràng."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "EF theo dõi migration đã áp dụng."
+    },
+    {
+      "id": "q23-item-2",
+      "kind": "single",
+      "prompt": "Bước nào cuối adapter materialize kết quả?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Khai báo db.Articles",
+          "why": "DbSet mới là nguồn query."
+        },
+        {
+          "id": "a",
+          "text": "ToArrayAsync",
+          "why": "Provider gửi câu SQL và đọc hàng."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Provider gửi câu SQL và đọc hàng."
+    },
+    {
+      "id": "q23-item-3",
+      "kind": "single",
+      "prompt": "Filter ArticleService M02 trong mẫu chạy ở đâu?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "RAM sau adapter",
+          "why": "Adapter đã trả IReadOnlyList."
+        },
+        {
+          "id": "b",
+          "text": "Toàn bộ ở SQL",
+          "why": "Service nhận collection đã materialize."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Adapter đã trả IReadOnlyList."
+    },
+    {
+      "id": "q23-item-4",
+      "kind": "single",
+      "prompt": "Sau rename trong DbContext, khi nào hàng được ghi?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Ngay khi gán Title",
+          "why": "Chỉ object đang đổi."
+        },
+        {
+          "id": "a",
+          "text": "SaveChangesAsync",
+          "why": "EF phát UPDATE cho tracked entity."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "EF phát UPDATE cho tracked entity."
+    },
+    {
+      "id": "q23-item-5",
+      "kind": "single",
+      "prompt": "Chọn nơi tạo schema viết tay D22?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "CorporateSqlLab",
+          "why": "CorporateMvcLab dành cho migration EF."
+        },
+        {
+          "id": "b",
+          "text": "CorporateMvcLab",
+          "why": "Tránh lẫn hai cách tạo schema."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "CorporateMvcLab dành cho migration EF."
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz54",
+    "ownerDayId": "d54",
+    "scope": "lesson",
+    "title": "Tự kiểm · Ba kênh phát hành",
+    "revision": 1,
+    "questionIds": [
+      "q54-item-1",
+      "q54-item-2",
+      "q54-item-3",
+      "q54-item-4",
+      "q54-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q54-item-1",
+      "kind": "single",
+      "prompt": "Razor đưa qua đâu?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Content staging mặc định",
+          "why": "Staging không triển khai binary."
+        },
+        {
+          "id": "a",
+          "text": "Deploy artifact code",
+          "why": "Razor thuộc build."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Razor thuộc build."
+    },
+    {
+      "id": "q54-item-2",
+      "kind": "single",
+      "prompt": "CIRepository chứa gì theo mục đích?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "File serialize object được hỗ trợ",
+          "why": "Review diff và restore theo quy trình."
+        },
+        {
+          "id": "b",
+          "text": "Một database backup đầy đủ",
+          "why": "Backup là việc riêng."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Review diff và restore theo quy trình."
+    },
+    {
+      "id": "q54-item-3",
+      "kind": "single",
+      "prompt": "Staging cần xác minh gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Chỉ tên CSS",
+          "why": "Không đủ."
+        },
+        {
+          "id": "a",
+          "text": "Nguồn/đích, version, permission và dependency",
+          "why": "Đồng bộ có tác động dữ liệu."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Đồng bộ có tác động dữ liệu."
+    },
+    {
+      "id": "q54-item-4",
+      "kind": "single",
+      "prompt": "Rollback code đủ trong mọi ca?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Chỉ khi phù hợp schema/dữ liệu",
+          "why": "Cần điều kiện được kiểm."
+        },
+        {
+          "id": "b",
+          "text": "Có kể cả schema không tương thích",
+          "why": "Có thể khiến app lỗi."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Cần điều kiện được kiểm."
+    },
+    {
+      "id": "q54-item-5",
+      "kind": "single",
+      "prompt": "Publish fixture chứng minh gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Staging CMS đã chạy",
+          "why": "Cần hai sandbox."
+        },
+        {
+          "id": "a",
+          "text": "Gói local build và phục vụ được",
+          "why": "Chạy trên loopback."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Chạy trên loopback."
+    }
+  ]
+}

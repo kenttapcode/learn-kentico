@@ -1,0 +1,21 @@
+{
+  "id": "q51-item-3",
+  "kind": "single",
+  "prompt": "M08 dùng query từ đâu?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "ContentFeatures M06",
+      "why": "Tái sử dụng filter và page."
+    },
+    {
+      "id": "b",
+      "text": "Razor",
+      "why": "View nhận DTO."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Tái sử dụng filter và page."
+}

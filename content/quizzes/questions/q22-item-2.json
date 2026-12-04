@@ -1,0 +1,21 @@
+{
+  "id": "q22-item-2",
+  "kind": "single",
+  "prompt": "COUNT(a.Id) làm gì với NULL?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Bỏ qua",
+      "why": "Không tăng số đếm."
+    },
+    {
+      "id": "b",
+      "text": "Tính thành 1",
+      "why": "COUNT(*) mới đếm hàng ghép rỗng."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Không tăng số đếm."
+}

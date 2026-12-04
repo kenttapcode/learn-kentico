@@ -1,0 +1,14 @@
+{
+  "id": "quiz05",
+  "ownerDayId": "d05",
+  "scope": "lesson",
+  "title": "Tự kiểm · Chọn cách trình bày qua interface",
+  "revision": 1,
+  "questionIds": [
+    "q05-first",
+    "q05-second",
+    "q05-third",
+    "q05-fourth",
+    "q05-fifth"
+  ]
+}

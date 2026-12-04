@@ -1,0 +1,21 @@
+{
+  "id": "q22-item-5",
+  "kind": "single",
+  "prompt": "Foreign key CategoryId bảo vệ gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Mỗi category có đúng một bài",
+      "why": "Nhiều hàng có thể trỏ cùng khóa."
+    },
+    {
+      "id": "a",
+      "text": "Category tham chiếu phải tồn tại",
+      "why": "DB kiểm khóa trỏ tới Categories."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "DB kiểm khóa trỏ tới Categories."
+}

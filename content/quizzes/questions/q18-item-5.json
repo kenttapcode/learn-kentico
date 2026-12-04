@@ -1,0 +1,21 @@
+{
+  "id": "q18-item-5",
+  "kind": "single",
+  "prompt": "page mặc định trong lab là bao nhiêu?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "0",
+      "why": "Theo quy ước paging bắt đầu từ 1."
+    },
+    {
+      "id": "a",
+      "text": "1",
+      "why": "Property khởi tạo giá trị 1."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Property khởi tạo giá trị 1."
+}

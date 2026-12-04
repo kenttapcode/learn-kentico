@@ -1,0 +1,21 @@
+{
+  "id": "q12-third",
+  "kind": "single",
+  "prompt": "Ai nên chọn SeedRepo?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Composition root",
+      "why": "Nơi này biết cấu hình và implementation."
+    },
+    {
+      "id": "b",
+      "text": "ArticleService.Count",
+      "why": "Tạo repo tại đây làm khó thay fake."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Nơi này biết cấu hình và implementation."
+}

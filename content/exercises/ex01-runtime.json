@@ -1,0 +1,20 @@
+{
+  "id": "ex01-runtime",
+  "lessonId": "d01",
+  "title": "Báo phiên bản runtime đang thực thi",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Trong RuntimeInfo, đọc major version của runtime đang chạy và ghép nhãn .NET. Ghi riêng output dotnet --version để so sánh. Sửa phần runtime trong Practice.cs.",
+  "input": "Lab đang chạy trên .NET 10.",
+  "expected": ".NET 10",
+  "acceptance": [
+    "Nhãn lấy major version từ tiến trình và transcript ghi riêng SDK.",
+    "Chạy dotnet run -- runtime và nhận PASS."
+  ],
+  "hint": "Environment.Version có property Major kiểu int.",
+  "solution": "public static class RuntimeInfo\n{\n    public static string Label() => $\".NET {Environment.Version.Major}\";\n}",
+  "explanation": "Giá trị đến từ runtime đang thực thi method, nên phản ánh đúng tiến trình.",
+  "commonMistakes": [
+    "In hằng 10 che khuất khác biệt khi chuyển target."
+  ]
+}

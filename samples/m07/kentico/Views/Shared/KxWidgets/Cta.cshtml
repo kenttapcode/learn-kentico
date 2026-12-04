@@ -1,0 +1,5 @@
+@model ComponentViewModel<CtaProperties>
+@if (WidgetRules.LocalTarget(Model.Properties.Target) is { } url && !string.IsNullOrWhiteSpace(Model.Properties.Label))
+{
+    <a href="@url">@Model.Properties.Label</a>
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q05-fifth",
+  "kind": "bug",
+  "prompt": "Class có method đúng chữ ký nhưng chưa khai báo IFormatter sẽ ra sao khi truyền vào Line?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Compiler tự coi là IFormatter",
+      "why": "Suy luận theo hình dạng không áp dụng ở đây."
+    },
+    {
+      "id": "a",
+      "text": "Compiler báo không tương thích",
+      "why": "C# yêu cầu khai báo quan hệ kiểu."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "C# yêu cầu khai báo quan hệ kiểu."
+}

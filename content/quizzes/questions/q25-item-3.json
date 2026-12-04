@@ -1,0 +1,21 @@
+{
+  "id": "q25-item-3",
+  "kind": "single",
+  "prompt": "Log request end đọc status lúc nào?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Sau await next",
+      "why": "Pipeline trong đã đặt status."
+    },
+    {
+      "id": "b",
+      "text": "Trước await next",
+      "why": "Chưa chắc là status cuối."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Pipeline trong đã đặt status."
+}

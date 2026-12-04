@@ -1,0 +1,20 @@
+{
+  "id": "ex02-parse",
+  "lessonId": "d02",
+  "title": "Chấp nhận ID nguyên dương",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Trả ID đã parse hoặc null để caller hiển thị thông báo “ID không hợp lệ”. Sửa phần parse trong Practice.cs.",
+  "input": "null, \"\", \"abc\", \"0\", \"-2\", \"007\"",
+  "expected": "Chỉ \"007\" trả 7.",
+  "acceptance": [
+    "Tất cả ca sai đều trả null và caller có thể nhận lệnh kế.",
+    "Chạy dotnet run -- parse và nhận PASS."
+  ],
+  "hint": "Kết hợp kết quả TryParse với điều kiện lớn hơn 0.",
+  "solution": "public static class ArticleInput\n{\n    public static int? ReadId(string? raw) => int.TryParse(raw, out int id) && id > 0 ? id : null;\n}",
+  "explanation": "null giữ trạng thái input sai tách biệt khỏi ID hợp lệ.",
+  "commonMistakes": [
+    "int.Parse ném exception cho chuỗi abc."
+  ]
+}

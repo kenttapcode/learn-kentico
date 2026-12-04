@@ -1,0 +1,21 @@
+{
+  "id": "q37-item-2",
+  "kind": "single",
+  "prompt": "Cột nào không cần cho card giản lược?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Title",
+      "why": "Title là dữ liệu hiển thị."
+    },
+    {
+      "id": "a",
+      "text": "Body",
+      "why": "Card chỉ cần trường nhận dạng và title."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Card chỉ cần trường nhận dạng và title."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "q12-second",
+  "kind": "single",
+  "prompt": "Hai scope cùng resolve một singleton thì sao?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Khác instance",
+      "why": "Tách scope chỉ tách đối tượng scoped."
+    },
+    {
+      "id": "a",
+      "text": "Cùng instance",
+      "why": "Singleton thuộc root container."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Singleton thuộc root container."
+}

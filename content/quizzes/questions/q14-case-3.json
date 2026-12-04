@@ -1,0 +1,21 @@
+{
+  "id": "q14-case-3",
+  "kind": "single",
+  "prompt": "CLI báo CANCELED sau khi await đã chờ đủ lâu. Test nào phát hiện token bị mất?",
+  "choices": [
+    {
+      "id": "yes",
+      "text": "Fake so token nhận được với token caller",
+      "why": "Phân biệt hủy thật ở thao tác chờ với kiểm muộn ở service."
+    },
+    {
+      "id": "no",
+      "text": "Chỉ so chuỗi in cuối",
+      "why": "Cả hai trường hợp có thể cùng in CANCELED."
+    }
+  ],
+  "correctIds": [
+    "yes"
+  ],
+  "explanation": "Phân biệt hủy thật ở thao tác chờ với kiểm muộn ở service."
+}

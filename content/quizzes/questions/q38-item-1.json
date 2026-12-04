@@ -1,0 +1,21 @@
+{
+  "id": "q38-item-1",
+  "kind": "single",
+  "prompt": "SeoTitle trắng lấy từ gì?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Slug",
+      "why": "Slug dùng cho URL."
+    },
+    {
+      "id": "a",
+      "text": "Title",
+      "why": "Title là fallback."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Title là fallback."
+}

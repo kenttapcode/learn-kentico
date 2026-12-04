@@ -1,0 +1,21 @@
+{
+  "id": "q01-fourth",
+  "kind": "single",
+  "prompt": "Xperience 13 administration dùng runtime nào?",
+  "choices": [
+    {
+      "id": "a",
+      "text": ".NET Framework",
+      "why": "Web Forms thuộc ứng dụng administration."
+    },
+    {
+      "id": "b",
+      "text": ".NET 10 của console lab",
+      "why": "Lab console là ứng dụng riêng."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Web Forms thuộc ứng dụng administration."
+}

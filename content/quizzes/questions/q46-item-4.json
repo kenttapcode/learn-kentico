@@ -1,0 +1,21 @@
+{
+  "id": "q46-item-4",
+  "kind": "single",
+  "prompt": "Đổi section type cần kiểm gì?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Vị trí widget sau khi chuyển",
+      "why": "Platform phối hợp các zones."
+    },
+    {
+      "id": "b",
+      "text": "Màu console",
+      "why": "Không liên quan."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Platform phối hợp các zones."
+}

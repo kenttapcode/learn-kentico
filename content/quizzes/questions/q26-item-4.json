@@ -1,0 +1,21 @@
+{
+  "id": "q26-item-4",
+  "kind": "single",
+  "prompt": "Ẩn nút Edit có bảo vệ POST không?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Không",
+      "why": "Request vẫn có thể đến server nên server phải kiểm role."
+    },
+    {
+      "id": "b",
+      "text": "Có",
+      "why": "UI không quyết định authorization."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Request vẫn có thể đến server nên server phải kiểm role."
+}

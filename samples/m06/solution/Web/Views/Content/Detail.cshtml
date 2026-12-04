@@ -1,0 +1,35 @@
+@model DetailPage
+@{ ViewData["Title"] = Model.Article.SeoTitle; ViewData["Description"] = Model.Article.SeoDescription; var vietnamese = Model.Article.Path.StartsWith("/vi-VN/"); }
+<nav aria-label="Breadcrumb">
+    <ol>
+    @foreach (var parent in Model.Breadcrumbs)
+    {
+        <li>
+        @if (parent.Id == Model.Article.Id) { <span aria-current="page">@Model.Article.Title</span> }
+        else { <a href="@parent.Path">@parent.Title</a> }
+        </li>
+    }
+    </ol>
+</nav>
+<article>
+    <h1>@Model.Article.Title</h1>
+    <p>@Model.Article.Summary</p>
+    <p>@Model.Article.Body</p>
+    @if (Model.Article.MediaUrl is { } image)
+    {
+        <img src="@image" alt="@Model.Article.Alt" />
+    }
+    else
+    {
+        <p>@(vietnamese ? "Chưa có ảnh minh họa." : "No illustration.")</p>
+    }
+</article>
+<section aria-label="@(vietnamese ? "Bài liên quan" : "Related articles")">
+    <h2>@(vietnamese ? "Bài liên quan" : "Related articles")</h2>
+    <ul>
+    @foreach (var item in Model.Related)
+    {
+        <li data-id="@item.Id"><a href="@item.Path">@item.Title</a></li>
+    }
+    </ul>
+</section>

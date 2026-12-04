@@ -1,0 +1,20 @@
+{
+  "id": "ex12-scopes",
+  "lessonId": "d12",
+  "title": "Đăng ký repository và service theo scope",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Trong Wiring.Add, đăng ký IRepo → SeedRepo và ArticleService. Resolve qua hai scope để quan sát identity. Sửa phần scopes trong Practice.cs.",
+  "input": "Hai lần resolve trong scope A, một lần ở B.",
+  "expected": "A1 == A2, A1 != B1",
+  "acceptance": [
+    "Hai scope chứa repository khác nhau và service resolve thành công.",
+    "Chạy dotnet run -- scopes và nhận PASS."
+  ],
+  "hint": "Dùng AddScoped cho cả hai đăng ký.",
+  "solution": "public static class Wiring\n{\n    public static void Add(IServiceCollection services)\n    {\n        services.AddScoped<IRepo,SeedRepo>();\n        services.AddScoped<ArticleService>();\n    }\n}",
+  "explanation": "Container giữ cache scoped theo scope đang resolve.",
+  "commonMistakes": [
+    "Resolve từ root khiến dependency sống sai vòng đời."
+  ]
+}

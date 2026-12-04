@@ -1,0 +1,19 @@
+{
+  "id": "ex22-empty-group",
+  "lessonId": "d22",
+  "title": "Đếm cả nhóm chưa có bài",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Viết truy vấn từ Category và chỉ đếm bài public.",
+  "input": "Ba category trong seed.",
+  "expected": "Web 2, CMS 0, News 0.",
+  "acceptance": [
+    "Giữ đủ ba dòng."
+  ],
+  "hint": "Đưa Published vào ON và đếm a.Id.",
+  "solution": "SELECT c.Name, COUNT(a.Id) FROM dbo.Categories c\nLEFT JOIN dbo.Articles a ON a.CategoryId = c.Id AND a.Published = 1\nGROUP BY c.Id,c.Name ORDER BY c.Id;",
+  "explanation": "Hàng category có cột a.Id NULL vẫn tồn tại khi group.",
+  "commonMistakes": [
+    "Đặt Published ở WHERE khiến mất nhóm."
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "quiz": {
+    "id": "quiz09",
+    "ownerDayId": "d09",
+    "scope": "lesson",
+    "title": "Kiểm tra kiến thức LINQ",
+    "revision": 1,
+    "questionIds": [
+      "q09-filter",
+      "q09-shape",
+      "q09-order",
+      "q09-time",
+      "q09-empty",
+      "q09-debug"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q09-filter",
+      "kind": "single",
+      "prompt": "Với seed gồm ID 3 public, 2 draft, 1 public, chỉ gọi Where(a => a.Published) rồi duyệt. Thứ tự ID là gì?",
+      "choices": [
+        {
+          "id": "opt-1",
+          "text": "1, 3",
+          "why": "Chỉ có kết quả này sau khi sắp theo ID."
+        },
+        {
+          "id": "opt-0",
+          "text": "3, 1",
+          "why": "Where giữ thứ tự duyệt của các phần tử đạt điều kiện."
+        },
+        {
+          "id": "opt-2",
+          "text": "3, 2, 1",
+          "why": "ID 2 không thỏa predicate."
+        }
+      ],
+      "correctIds": [
+        "opt-0"
+      ],
+      "explanation": "Where giữ thứ tự duyệt của các phần tử đạt điều kiện."
+    },
+    {
+      "id": "q09-shape",
+      "kind": "multi",
+      "prompt": "Chọn tất cả nhận định đúng khi chiếu Article thành ArticleCard trong LINQ to Objects.",
+      "choices": [
+        {
+          "id": "opt-0",
+          "text": "Select có thể thay kiểu phần tử.",
+          "why": "Selector trả về ArticleCard thay cho Article."
+        },
+        {
+          "id": "opt-1",
+          "text": "Select tự loại phần tử trùng.",
+          "why": "Loại trùng cần một phép toán hoặc quy tắc riêng."
+        },
+        {
+          "id": "opt-2",
+          "text": "Select tạo một kết quả cho mỗi phần tử được duyệt.",
+          "why": "Mỗi phần tử đầu vào được ánh xạ một lần trong một lượt duyệt."
+        }
+      ],
+      "correctIds": [
+        "opt-0",
+        "opt-2"
+      ],
+      "explanation": "Selector trả về ArticleCard thay cho Article."
+    },
+    {
+      "id": "q09-order",
+      "kind": "best",
+      "prompt": "Listing cần rank giảm dần, cùng rank thì ID tăng dần. Chọn chuỗi đúng.",
+      "choices": [
+        {
+          "id": "opt-1",
+          "text": "OrderByDescending(a => a.Rank).OrderBy(a => a.Id)",
+          "why": "OrderBy thứ hai đặt ID làm khóa chính mới."
+        },
+        {
+          "id": "opt-2",
+          "text": "OrderBy(a => a.Id).ThenBy(a => a.Rank)",
+          "why": "Chuỗi này ưu tiên ID trước rank."
+        },
+        {
+          "id": "opt-0",
+          "text": "OrderByDescending(a => a.Rank).ThenBy(a => a.Id)",
+          "why": "ThenBy thêm khóa phụ trong từng nhóm rank."
+        }
+      ],
+      "correctIds": [
+        "opt-0"
+      ],
+      "explanation": "ThenBy thêm khóa phụ trong từng nhóm rank."
+    },
+    {
+      "id": "q09-time",
+      "kind": "output",
+      "prompt": "Dự đoán output của đoạn code trên List<int>.",
+      "code": "var ids = new List<int> { 1, 2 };\nvar even = ids.Where(n => n % 2 == 0);\nids.Add(4);\nConsole.WriteLine(string.Join(\",\", even));",
+      "choices": [
+        {
+          "id": "opt-1",
+          "text": "2",
+          "why": "Muốn giữ riêng số 2, cần materialize trước Add."
+        },
+        {
+          "id": "opt-0",
+          "text": "2,4",
+          "why": "Where được duyệt bên trong Join sau khi 4 đã được thêm."
+        },
+        {
+          "id": "opt-2",
+          "text": "4",
+          "why": "Số 2 ban đầu vẫn còn trong List."
+        }
+      ],
+      "correctIds": [
+        "opt-0"
+      ],
+      "explanation": "Where được duyệt bên trong Join sau khi 4 đã được thêm."
+    },
+    {
+      "id": "q09-empty",
+      "kind": "boolean",
+      "prompt": "Với nguồn rỗng (khác null), Where(...).Select(...).ToArray() trả về mảng rỗng.",
+      "choices": [
+        {
+          "id": "opt-0",
+          "text": "Đúng",
+          "why": "Không có phần tử để lọc hoặc chiếu, nên mảng có độ dài 0."
+        },
+        {
+          "id": "opt-1",
+          "text": "Sai",
+          "why": "Các toán tử này không yêu cầu nguồn phải có phần tử đầu tiên."
+        }
+      ],
+      "correctIds": [
+        "opt-0"
+      ],
+      "explanation": "Không có phần tử để lọc hoặc chiếu, nên mảng có độ dài 0."
+    },
+    {
+      "id": "q09-debug",
+      "kind": "bug",
+      "prompt": "Một draft luôn đứng đầu listing sau khi sắp theo rank. Nên kiểm tra điều gì trước?",
+      "choices": [
+        {
+          "id": "opt-2",
+          "text": "Giá trị mặc định của ThenBy.",
+          "why": "Khóa phụ chỉ phân thứ tự trong một nhóm đồng hạng."
+        },
+        {
+          "id": "opt-1",
+          "text": "Kiểu trả về của ToArray.",
+          "why": "Đổi mảng thành list không thay đổi điều kiện chọn bài."
+        },
+        {
+          "id": "opt-0",
+          "text": "Điều kiện Published trước bước sắp xếp.",
+          "why": "Sắp xếp không loại draft. Seed cố tình cho draft rank cao để phát hiện lỗi lọc."
+        }
+      ],
+      "correctIds": [
+        "opt-0"
+      ],
+      "explanation": "Sắp xếp không loại draft. Seed cố tình cho draft rank cao để phát hiện lỗi lọc."
+    }
+  ]
+}

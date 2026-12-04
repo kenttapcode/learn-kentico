@@ -1,0 +1,25 @@
+{
+  "id": "demo-d51",
+  "path": "samples/m08/solution/Features/CategoryArticles.cs",
+  "region": "category-filter",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "GET /vi-VN/landing?category=cms",
+  "expected": "ID 8. Khi trống, 7,1. en-US/cms không có bài.",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Working with pages in the API",
+      "url": "https://docs.kentico.com/13/custom-development/working-with-pages-in-the-api",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

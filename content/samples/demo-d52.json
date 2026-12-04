@@ -1,0 +1,25 @@
+{
+  "id": "demo-d52",
+  "path": "samples/m06/solution/Core/ContentFeatures.cs",
+  "region": "related-filter",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "dotnet test m06/solution/Checks --filter ListingHasStablePagesRelatedAndEmptyResults",
+  "expected": "Bản lỗi 7,1; bản sửa 7,3.",
+  "checks": [
+    {
+      "kind": "docs",
+      "status": "pass",
+      "date": "2026-12-04",
+      "detail": "Đối chiếu cơ chế với nguồn chính thức."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ASP.NET Core integration testing",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

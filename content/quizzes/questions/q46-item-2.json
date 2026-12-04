@@ -1,0 +1,21 @@
+{
+  "id": "q46-item-2",
+  "kind": "single",
+  "prompt": "Thứ tự đọc trên mobile theo đâu?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "DOM",
+      "why": "CSS chỉ nên điều chỉnh bố cục."
+    },
+    {
+      "id": "b",
+      "text": "Tên zone alphabet",
+      "why": "Tên không quyết định thứ tự."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "CSS chỉ nên điều chỉnh bố cục."
+}

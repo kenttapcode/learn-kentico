@@ -1,0 +1,14 @@
+@model ArticleCard[]
+@inject ILogger<CorporateMvc.Controllers.HomeController> Logger
+@{
+    ViewData["Title"] = "Home";
+    Logger.LogInformation("MVC {TraceId} 3 Razor Index", Context.TraceIdentifier);
+}
+<h1>Corporate Website</h1>
+<h2>Bài nổi bật</h2>
+<ul>
+@foreach (var card in Model)
+{
+    <partial name="_ArticleCard" model="card" />
+}
+</ul>

@@ -1,0 +1,21 @@
+{
+  "id": "q45-item-4",
+  "kind": "single",
+  "prompt": "Chọn/lưu/reload selector kiểm ở đâu?",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Build Razor",
+      "why": "Compile không thao tác UI."
+    },
+    {
+      "id": "a",
+      "text": "Sandbox editor",
+      "why": "Cần tích hợp KX thật."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Cần tích hợp KX thật."
+}

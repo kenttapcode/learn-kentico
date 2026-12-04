@@ -1,0 +1,11 @@
+@model StaticPage
+@{ ViewData["Title"] = Model.Title; }
+<h1>@Model.Title</h1>
+<nav aria-label="Chương mục">
+    <ul>
+    @foreach (var node in Model.Menu)
+    {
+        <li><a href="@node.Path">@node.Title</a></li>
+    }
+    </ul>
+</nav>

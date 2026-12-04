@@ -1,0 +1,31 @@
+{
+  "id": "public-titles",
+  "path": "samples/m02/day-09/shared/Program.cs",
+  "region": "public-titles",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "dotnet run --project starter",
+  "expected": "Routing, Razor",
+  "checks": [
+    {
+      "kind": "build",
+      "status": "pass",
+      "date": "2026-12-04",
+      "target": ".NET SDK 10.0.401",
+      "detail": "Đã build và chạy console với seed 3, 2, 1."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Introduction to LINQ queries",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/linq/get-started/introduction-to-linq-queries",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "title": "Enumerable.ThenBy",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.thenby?view=net-10.0",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}

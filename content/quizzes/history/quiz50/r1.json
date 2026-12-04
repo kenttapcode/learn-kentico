@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz50",
+    "ownerDayId": "d50",
+    "scope": "lesson",
+    "title": "Tự kiểm · Trace từ URL tới Razor",
+    "revision": 1,
+    "questionIds": [
+      "q50-item-1",
+      "q50-item-2",
+      "q50-item-3",
+      "q50-item-4",
+      "q50-item-5"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q50-item-1",
+      "kind": "single",
+      "prompt": "DI của M08 chọn implementation nào?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "RecentArticles cố định",
+          "why": "M07 dùng baseline."
+        },
+        {
+          "id": "a",
+          "text": "CategoryArticles",
+          "why": "Đăng ký của host M08 chọn lớp này."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Đăng ký của host M08 chọn lớp này."
+    },
+    {
+      "id": "q50-item-2",
+      "kind": "single",
+      "prompt": "View nhận model nào để render row?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ListingItem",
+          "why": "DTO có ID title path."
+        },
+        {
+          "id": "b",
+          "text": "DbContext",
+          "why": "View không truy vấn."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "DTO có ID title path."
+    },
+    {
+      "id": "q50-item-3",
+      "kind": "single",
+      "prompt": "Xem cạnh project ở đâu?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Class CSS",
+          "why": "CSS không khai báo build graph."
+        },
+        {
+          "id": "a",
+          "text": "ProjectReference",
+          "why": "Cho biết hướng phụ thuộc."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Cho biết hướng phụ thuộc."
+    },
+    {
+      "id": "q50-item-4",
+      "kind": "single",
+      "prompt": "Generated code nên thay thế bằng cách nào khi schema đổi?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tái sinh từ schema",
+          "why": "Giữ code tự viết ở mapper."
+        },
+        {
+          "id": "b",
+          "text": "Sửa file sinh giữ mã khác",
+          "why": "Lần sinh tiếp có thể ghi đè."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Giữ code tự viết ở mapper."
+    },
+    {
+      "id": "q50-item-5",
+      "kind": "single",
+      "prompt": "Culture lấy ở đâu trong URL này?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Alt của ảnh",
+          "why": "Không liên quan."
+        },
+        {
+          "id": "a",
+          "text": "Route",
+          "why": "Controller tạo scope cho truy vấn."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Controller tạo scope cho truy vấn."
+    }
+  ]
+}

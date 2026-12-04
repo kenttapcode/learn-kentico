@@ -1,0 +1,27 @@
+{
+  "id": "q12-fifth",
+  "kind": "multi",
+  "prompt": "Chọn hai quan sát kiểm được với DI lab.",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Hai scope luôn nhận cùng SeedRepo khi dùng AddScoped",
+      "why": "Kho scoped tách identity theo scope."
+    },
+    {
+      "id": "a",
+      "text": "Hai lần resolve scoped trong A nhận cùng instance",
+      "why": "Container nhớ instance từ lần đầu trong scope A."
+    },
+    {
+      "id": "c",
+      "text": "Có thể truyền EmptyRepo trực tiếp qua constructor",
+      "why": "Bản thân service nhận contract dù caller tự new hoặc dùng container."
+    }
+  ],
+  "correctIds": [
+    "a",
+    "c"
+  ],
+  "explanation": "Container nhớ instance từ lần đầu trong scope A. Bản thân service nhận contract dù caller tự new hoặc dùng container."
+}

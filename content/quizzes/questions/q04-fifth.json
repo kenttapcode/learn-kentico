@@ -1,0 +1,27 @@
+{
+  "id": "q04-fifth",
+  "kind": "multi",
+  "prompt": "Chọn hai quy tắc bảo vệ trạng thái Article.",
+  "choices": [
+    {
+      "id": "b",
+      "text": "Cho caller gán Title công khai tùy ý",
+      "why": "Setter tự do bỏ qua bước kiểm title."
+    },
+    {
+      "id": "a",
+      "text": "Khởi tạo ID qua constructor rồi cho đọc",
+      "why": "Caller giữ định danh ổn định."
+    },
+    {
+      "id": "c",
+      "text": "Kiểm title trước khi ghi",
+      "why": "Thất bại vẫn giữ giá trị trước đó."
+    }
+  ],
+  "correctIds": [
+    "a",
+    "c"
+  ],
+  "explanation": "Caller giữ định danh ổn định. Thất bại vẫn giữ giá trị trước đó."
+}

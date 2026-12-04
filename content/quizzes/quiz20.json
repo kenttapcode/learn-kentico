@@ -1,0 +1,14 @@
+{
+  "id": "quiz20",
+  "ownerDayId": "d20",
+  "scope": "lesson",
+  "title": "Tự kiểm · Validation và PRG",
+  "revision": 1,
+  "questionIds": [
+    "q20-item-1",
+    "q20-item-2",
+    "q20-item-3",
+    "q20-item-4",
+    "q20-item-5"
+  ]
+}

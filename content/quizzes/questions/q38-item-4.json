@@ -1,0 +1,21 @@
+{
+  "id": "q38-item-4",
+  "kind": "single",
+  "prompt": "HTTP 404 chọn ở đâu?",
+  "choices": [
+    {
+      "id": "a",
+      "text": "Controller",
+      "why": "Action quyết định kết quả."
+    },
+    {
+      "id": "b",
+      "text": "Trong CSS",
+      "why": "CSS không đặt status."
+    }
+  ],
+  "correctIds": [
+    "a"
+  ],
+  "explanation": "Action quyết định kết quả."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ex45-cta-target",
+  "lessonId": "d45",
+  "title": "Kiểm URL trống và URL ngoài policy",
+  "level": "intermediate",
+  "optional": false,
+  "prompt": "Thử null, /vi-VN/landing#contact và //example.invalid.",
+  "input": "Ba giá trị Target.",
+  "expected": "Chỉ local path sinh href.",
+  "acceptance": [
+    "Không có link rỗng hoặc link // trong HTML."
+  ],
+  "hint": "LocalTarget trả null với giá trị không hợp lệ.",
+  "solution": "@if (WidgetRules.LocalTarget(Model.Target) is { } href) { <a href=\"@href\">@Model.Label</a> }",
+  "explanation": "Policy vẫn hợp lệ khi cấu hình chưa hoàn thiện.",
+  "commonMistakes": [
+    "Dùng href=\"#\" thay mọi URL vắng."
+  ]
+}
