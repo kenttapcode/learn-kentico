@@ -201,7 +201,7 @@ Lệnh tái kiểm và bố cục nguồn nằm trong [README](../README.md).
 |---|---|---|---|---|---|---|
 | QA-01 | PROJ-01,KB-02 | P0 | DONE | Chạy hồi quy sản phẩm | tests/e2e/, tests/a11y/ | Ma trận desktop/mobile, keyboard, hai theme và import/export có kết quả. |
 | QA-02 | PROJ-01,KB-02 | P0 | DONE | Audit trọn giáo trình | tests/content/, samples/, content/ | 48 bài chính, 7 review và final, source/giới hạn runtime được đối chiếu. |
-| REL-01 | QA-01,QA-02 | P0 | REVIEW | Kiểm tra gói static | README.md, .github/workflows/ | Build sạch, chỉ upload dist, smoke test root/subpath và ghi hướng dẫn chuyển thiết bị. |
+| REL-01 | QA-01,QA-02 | P0 | DONE | Kiểm tra gói static | README.md, .github/workflows/ | Build sạch, chỉ upload dist, smoke test root/subpath và ghi hướng dẫn chuyển thiết bị. |
 
 ### Bằng chứng QA-01 · 05/12/2026
 
@@ -218,4 +218,5 @@ Lệnh tái kiểm và bố cục nguồn nằm trong [README](../README.md).
 
 - Node 22.23.2, npm 10.9.8. Cài sạch, kiểm corpus và 29 test Vitest, rồi build `dist/`. Nâng Vitest lên 5.1.2 để xử lý cảnh báo đã gặp ở P9. `npm audit` trả 0 cảnh báo.
 - `npm run release:check` duyệt 693 tệp, gồm 56 ZIP với 2.213 mục. JSON và ZIP khớp dữ liệu từ compiler. Bộ kiểm chặn tệp thêm ngoài phạm vi và kiểm định dạng khóa/credential phổ biến. Ca Playwright tại root và `/kentico-learning/` mở được deep link D09 sau reload, tải dữ liệu tìm kiếm và ZIP, không ghi nhận yêu cầu ra ngoài origin.
-- Workflow **Release checks** đã qua actionlint 1.7.12. Job web cấu hình upload duy nhất `dist/` và job lab lấy lại artifact đó để kiểm. Lần chạy trên runner GitHub vẫn `not-run`. [Workflow](../.github/workflows/release-checks.yml) · [Hướng dẫn phát hành và chuyển thiết bị](../README.md#kiểm-gói-phát-hành-tĩnh)
+- Workflow **Release checks** đã qua actionlint 1.7.12. Cả hai job trên GitHub Actions đều đạt với commit `2eaed02`. Job web upload một artifact `kentico-learning-dist`. Job lab tải artifact đó, đạt 20 ca và bỏ qua D28 vì runner chưa có `P6_SQL_SERVER`. D28 đã đạt trên SQL Server 2022 Developer local theo bằng chứng QA-02. [Lượt chạy GitHub Actions](https://github.com/kenttapcode/learn-kentico/actions/runs/47490805899)
+- Tải artifact từ GitHub, đối chiếu SHA-256 do GitHub ghi và xác nhận cả 693 tệp khớp từng byte với bản local. Bản tải về qua smoke test ở root và `/kentico-learning/`. [Artifact](https://github.com/kenttapcode/learn-kentico/actions/runs/47490805899/artifacts/15920417589) · [Hướng dẫn phát hành và chuyển thiết bị](../README.md#kiểm-gói-phát-hành-tĩnh)
