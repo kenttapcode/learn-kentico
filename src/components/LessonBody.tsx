@@ -33,7 +33,7 @@ function Code({ block, filename }: { block: Block; filename?: string }) {
         <span>{filename ?? block.language}</span>
         <button onClick={copy}>Sao chép</button>
       </div>
-      <pre>
+      <pre tabIndex={0}>
         <code ref={ref}>
           {block.lines.map((line, i) => (
             <span key={i}>
@@ -104,7 +104,7 @@ export function ExerciseCard({ item }: { item: Exercise }) {
       </details>
       <details>
         <summary>Lời giải và giải thích</summary>
-        <pre>
+        <pre tabIndex={0}>
           <code>{item.solution}</code>
         </pre>
         <p>{item.explanation}</p>

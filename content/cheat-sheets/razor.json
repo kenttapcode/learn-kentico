@@ -1,0 +1,26 @@
+{
+  "id": "razor",
+  "title": "Razor",
+  "body": "Dựng HTML từ ViewModel trong ASP.NET Core MVC.",
+  "sourceUrl": "https://learn.microsoft.com/en-us/aspnet/core/mvc/views/razor?view=aspnetcore-10.0",
+  "checkedOn": "2026-12-05",
+  "lessonLinks": [
+    {
+      "lessonId": "d19",
+      "sectionId": "examples",
+      "label": "D19 · Layout và partial ArticleCard"
+    },
+    {
+      "lessonId": "d24",
+      "sectionId": "examples",
+      "label": "D24 · Tag Helpers và View Component"
+    }
+  ],
+  "points": [
+    "@model khai báo kiểu đầu vào. @Model.Title đọc title, còn @foreach lặp qua các card đã chuẩn bị.",
+    "_Layout.cshtml giữ khung chung. Partial nhận model rõ ràng để chia sẻ markup giữa các view.",
+    "Tag Helpers asp-controller, asp-action và asp-route-id chuyển route values thành URL theo cấu hình của app.",
+    "Chọn View Component khi phần giao diện cần tự lấy dữ liệu qua service. Razor encode chuỗi khi render qua @."
+  ],
+  "sampleId": "demo-d19"
+}

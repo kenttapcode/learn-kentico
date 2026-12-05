@@ -44,7 +44,7 @@ export function QuizPreview({
             <span className="number">{i + 1}.</span> {q.prompt}
           </legend>
           {q.code && (
-            <pre>
+            <pre tabIndex={0}>
               <code>{q.code}</code>
             </pre>
           )}

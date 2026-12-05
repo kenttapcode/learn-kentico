@@ -100,6 +100,73 @@
   margin: 0.4rem 0;
   color: var(--muted);
 }
+.reference-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.25rem 0;
+}
+.reference-nav a {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem;
+}
+.reference-nav a[aria-current='page'] {
+  background: var(--wash);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.reference-content code {
+  overflow-wrap: anywhere;
+}
+.reference-panel,
+.project-checklist {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 1.5rem 0;
+  padding: 0.85rem 1rem;
+}
+.reference-panel summary,
+.project-checklist legend {
+  font-weight: 700;
+}
+.project-check {
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--line);
+}
+.project-check label {
+  display: flex;
+  gap: 0.65rem;
+  align-items: baseline;
+}
+.project-check input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+.project-check a,
+.project-check code {
+  display: block;
+  margin-inline-start: 1.5rem;
+}
+.reference-table table {
+  min-width: 42rem;
+  border-collapse: collapse;
+}
+.reference-table td,
+.reference-table th {
+  border: 1px solid var(--line);
+  padding: 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+.reference-table th {
+  background: var(--paper);
+}
+.reference-table p:first-child {
+  margin-top: 0;
+}
 .history-question {
   border-top: 1px solid var(--line);
   margin-top: 1.2rem;
@@ -128,6 +195,15 @@
 }
 .site-header nav small {
   font-variant-numeric: tabular-nums;
+}
+@media (768px <= width <= 1024px) {
+  .header-inner,
+  .site-header nav {
+    gap: 0.85rem;
+  }
+  .theme span {
+    display: none;
+  }
 }
 @media (max-width: 767px) {
   .site-header .desktop-nav {

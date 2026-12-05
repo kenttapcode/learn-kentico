@@ -1,0 +1,14 @@
+{
+  "id": "cache-dependency",
+  "title": "Cache dependency",
+  "body": "Điều kiện để dữ liệu cache hết hiệu lực khi nguồn thay đổi. Trong lab D41, thử làm ấm cache tiếng Việt và tiếng Anh, cập nhật bài tiếng Việt rồi kiểm đúng dữ liệu bị nạp lại.",
+  "sourceUrl": "https://docs.kentico.com/13/configuring-xperience/configuring-caching/setting-cache-dependencies",
+  "checkedOn": "2026-12-05",
+  "lessonLinks": [
+    {
+      "lessonId": "d41",
+      "sectionId": "examples",
+      "label": "D41 · Ma trận preview, culture và cache"
+    }
+  ]
+}

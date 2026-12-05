@@ -1,0 +1,14 @@
+{
+  "id": "deferred-execution",
+  "title": "Deferred execution",
+  "body": "Với nhiều toán tử trên IEnumerable, tạo query chỉ mô tả cách duyệt. Kết quả được tính khi foreach hoặc gọi ToList. Đổi collection trước thời điểm duyệt có thể đổi kết quả. ToList giữ một danh sách kết quả tại thời điểm gọi.",
+  "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/standard/linq/deferred-execution-lazy-evaluation",
+  "checkedOn": "2026-12-05",
+  "lessonLinks": [
+    {
+      "lessonId": "d10",
+      "sectionId": "examples",
+      "label": "D10 · Quan sát trước và sau ToList"
+    }
+  ]
+}

@@ -34,6 +34,14 @@ Chạy `npm run build` rồi `npm run test:kentico`. Bộ kiểm giải nén D35
 
 Chạy `npm run build:release` rồi `npm run test:builder`. Suite giải nén D49/D56, build Kentico BuilderBridge, kiểm năm widget, asset và HTTP form fixture. Test tạo một lỗi related trong thư mục tạm để quan sát test đỏ và kiểm xanh sau khi phục hồi predicate. Bench ghi lượt gọi nguồn fixture trên cùng seed. Artifact Release được phục vụ trên loopback để chạy smoke test, còn checklist editor, CI, staging và rollback CMS có mã ca riêng. [Ma trận sandbox P8](../samples/lab-notes/KX13-P8.md)
 
+## Kiểm thử tài sản dùng chung P9
+
+Chạy `npm run content:check -- --release` và `npm test` để kiểm heading, snippet dùng chung, các đường dẫn trong ZIP và chỉ mục. Sau `npm run build:release`, chạy `npm run test:e2e`. Kịch bản P9 lần lượt tải tám ZIP, tìm thư mục lời giải, kiểm checklist đã lưu sau reload, mở URL độc lập của từng mục tra cứu và kiểm focus tại heading đích sau khi đi từ Search qua glossary.
+
+## Kiểm phát hành P10
+
+Sau khi cài sạch và build release, chạy `npm run release:check` để kiểm tệp phát sinh ngoài phạm vi, JSON cũ và ZIP khác allowlist. Playwright chạy Axe trên các màn hình chính với theme sáng/tối và kiểm điều hướng, quiz, clipboard, backup bằng bàn phím. Chạy lại ca `tests/e2e/release.pw.ts` với `PW_SERVE_ROOT=1` để kiểm cùng artifact tại root. Workflow GitHub Actions dùng hai job cho website và lab đã đóng gói. Ca SQL tích hợp cần `P6_SQL_SERVER`, còn Kentico runtime tiếp tục theo các ma trận sandbox.
+
 ## Bộ test phân biệt được lỗi
 
 | ID | Thiết lập và thao tác | Kỳ vọng quan sát |

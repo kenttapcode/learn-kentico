@@ -1,0 +1,14 @@
+{
+  "id": "viewmodel",
+  "title": "ViewModel",
+  "body": "Kiểu dữ liệu chuẩn bị cho một view, chẳng hạn ArticleCard có title, URL và summary. Controller hoặc mapper tạo ViewModel để Razor nhận đúng dữ liệu cần hiển thị. Input từ query/form có thể dùng một kiểu riêng để biểu diễn những trường được phép nhận.",
+  "sourceUrl": "https://learn.microsoft.com/en-us/aspnet/core/mvc/overview?view=aspnetcore-10.0",
+  "checkedOn": "2026-12-05",
+  "lessonLinks": [
+    {
+      "lessonId": "d18",
+      "sectionId": "theory",
+      "label": "D18 · Model, ViewModel và DTO"
+    }
+  ]
+}

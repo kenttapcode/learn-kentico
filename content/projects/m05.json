@@ -26,15 +26,21 @@
   "checklist": [
     {
       "id": "tree",
-      "criterion": "Đúng parent, thứ tự và site với dữ liệu seed."
+      "criterion": "Đúng parent, thứ tự và site với dữ liệu seed.",
+      "lessonId": "d30",
+      "source": "samples/m05/solution/Trace/Program.cs"
     },
     {
       "id": "map",
-      "criterion": "Đổi title map đúng, fallback ảnh và metadata."
+      "criterion": "Đổi title map đúng, fallback ảnh và metadata.",
+      "lessonId": "d32",
+      "source": "samples/m05/solution/Content/Models.cs"
     },
     {
       "id": "versions",
-      "criterion": "So published và preview fixture, phân biệt ca CMS not-run."
+      "criterion": "So published và preview fixture, phân biệt ca CMS not-run.",
+      "lessonId": "d34",
+      "source": "samples/m05/solution/Content/FixtureSource.cs"
     }
   ],
   "referenceSolution": "samples/m05/solution",

@@ -182,14 +182,40 @@ Lệnh tái kiểm và bố cục nguồn nằm trong [README](../README.md).
 
 | ID | Phụ thuộc | Ưu tiên | Trạng thái | Công việc | Tệp/phạm vi | Tiêu chí nghiệm thu |
 |---|---|---|---|---|---|---|
-| KB-01 | W08-QA | P1 | TODO | Biên soạn Knowledge Base | content/glossary/, content/cheat-sheets/ | Tra được năm cheat sheet kỹ thuật, glossary, common errors và bảng version. |
-| PROJ-01 | W08-QA | P0 | TODO | Nối tám milestone | src/pages/projects/, content/projects/, samples/ | Mở được starter, hướng dẫn, lời giải và checklist từng milestone; trạng thái checklist còn sau reload. |
-| KB-02 | KB-01,SEARCH-01 | P1 | TODO | Nối Knowledge Base và search | src/pages/knowledge/, tests/search/ | Từ kết quả glossary quay lại bài ở đúng heading; mọi trang KB đọc được độc lập. |
+| KB-01 | W08-QA | P1 | DONE | Biên soạn Knowledge Base | content/glossary/, content/cheat-sheets/, content/common-errors/, content/version-guides/ | Tra được năm cheat sheet kỹ thuật, glossary, common errors và bảng version. |
+| PROJ-01 | W08-QA | P0 | DONE | Nối tám milestone | src/pages/projects/, content/projects/, samples/ | Mở được starter, hướng dẫn, lời giải và checklist từng milestone; trạng thái checklist còn sau reload. |
+| KB-02 | KB-01,SEARCH-01 | P1 | DONE | Nối Knowledge Base và search | src/pages/knowledge/, tests/search/ | Từ kết quả glossary quay lại bài ở đúng heading; mọi trang KB đọc được độc lập. |
+
+### Bằng chứng nghiệm thu P9 · 05/12/2026
+
+- **Kiểm lại P8.** `npm run test:builder` đạt hai ca trên .NET SDK 10.0.401. D49 build BuilderBridge với WebApp 13.0.219 và kiểm widget/form qua HTTP fixture. D56 lặp test đỏ/xanh cho related, đo lượt đọc nguồn và smoke artifact local. Các ca Kentico, staging và rollback CMS giữ trạng thái `not-run` theo checklist sandbox. [Ma trận P8](../samples/lab-notes/KX13-P8.md)
+- **KB-01.** Kho kiến thức có 8 thuật ngữ, 5 cheat sheet, 4 lỗi thường gặp và một hướng dẫn tương thích bốn track dùng dữ liệu hiện có. Năm cheat sheet dùng snippet từ các bài học. Test xác nhận code LINQ trên trang tra cứu khớp code ở D09.
+- **PROJ-01.** Chrome mở lần lượt M01–M08, tải đủ tám ZIP và đối chiếu thư mục lời giải. Checklist M01 còn sau reload và sau khi quay lại từ M08. Compiler kiểm bài sở hữu, đường dẫn starter, lời giải và tệp tham chiếu theo allowlist gói đánh giá.
+- **KB-02.** Mở độc lập cả 18 URL tra cứu dưới `/kentico-learning/`. Tìm `IPageRetriever` rồi mở D33 đúng heading `examples` và đúng focus. Đã kiểm giao diện hẹp 320 px, chiều rộng 768 px và theme tối. Fixture compiler báo lỗi đúng tệp và ID khi heading đích không tồn tại.
+- **Tái kiểm.** Node 22.23.2, npm 10.9.8, contentVersion 0.6.0. `npm run content:check -- --release`, `npm test` (28 test), `npm run build:release` và `npm run test:e2e` (8 kịch bản Chrome) đều đạt. `npm audit` ghi ba cảnh báo trong nhóm dependency phát triển, gồm `vitest`, `tinypool` và `@vitest/mocker`. `npm audit --omit=dev` trả về 0 cảnh báo.
+- **Task tiếp.** QA-01 và QA-02 đã đủ dependency để bắt đầu. Các thao tác instance và phép đo thời lượng với người mới .NET vẫn cần môi trường tương ứng.
 
 ## P10 · Kiểm thử và bàn giao phát hành
 
 | ID | Phụ thuộc | Ưu tiên | Trạng thái | Công việc | Tệp/phạm vi | Tiêu chí nghiệm thu |
 |---|---|---|---|---|---|---|
-| QA-01 | PROJ-01,KB-02 | P0 | TODO | Chạy hồi quy sản phẩm | tests/e2e/, tests/a11y/ | Ma trận desktop/mobile, keyboard, hai theme và import/export có kết quả. |
-| QA-02 | PROJ-01,KB-02 | P0 | TODO | Audit trọn giáo trình | tests/content/, samples/, content/ | 48 bài chính, 7 review và final, source/giới hạn runtime được đối chiếu. |
-| REL-01 | QA-01,QA-02 | P0 | TODO | Kiểm tra gói static | README.md, .github/workflows/ | Build sạch, chỉ upload dist, smoke test root/subpath và ghi hướng dẫn chuyển thiết bị. |
+| QA-01 | PROJ-01,KB-02 | P0 | DONE | Chạy hồi quy sản phẩm | tests/e2e/, tests/a11y/ | Ma trận desktop/mobile, keyboard, hai theme và import/export có kết quả. |
+| QA-02 | PROJ-01,KB-02 | P0 | DONE | Audit trọn giáo trình | tests/content/, samples/, content/ | 48 bài chính, 7 review và final, source/giới hạn runtime được đối chiếu. |
+| REL-01 | QA-01,QA-02 | P0 | REVIEW | Kiểm tra gói static | README.md, .github/workflows/ | Build sạch, chỉ upload dist, smoke test root/subpath và ghi hướng dẫn chuyển thiết bị. |
+
+### Bằng chứng QA-01 · 05/12/2026
+
+- Playwright Chromium kiểm 13 kịch bản dưới prefix. Axe kiểm 9 màn hình trên desktop 1440 px theme sáng và mobile 320 px theme tối. Đã sửa nhãn logo, khả năng focus khối code cuộn và thứ tự focus khi đóng menu. Tái kiểm 18 lượt quét WCAG không còn vi phạm được axe báo.
+- Ở chiều rộng 640 px, bàn phím mở và đóng menu, dùng skip link, mở gợi ý, chuyển focus đến câu quiz chưa trả lời và xuất backup. Đã thử copy khi clipboard bị từ chối và khôi phục JSON trên browser context mới. Ở zoom thực 200% trong Chromium, D09 không tràn ngang và heading nhận focus bên dưới header, kể cả khi chọn lại cùng mục. Lượt nghe bằng screen reader vẫn `not-run`.
+
+### Bằng chứng QA-02 · 05/12/2026
+
+- Compiler release và các test corpus kiểm đủ 48 bài × 120 phút, 7 buổi ôn × 90 phút, một final × 120 phút, tám milestone, 57 quiz và bản đề đã lưu. Kiểm riêng quiz bài và quiz tuần ở D55. 61 URL nguồn duy nhất từ bài, sample, tài liệu tương thích và Knowledge Base đều trả HTTP 200.
+- SDK .NET 10.0.401 chạy 14 ca tuần 1–2, 3 ca MVC/SQL, 2 ca Kentico fixture và 2 ca Builder/Release. D28 chạy trên SQL Server 2022 Developer tạm và kiểm số lượng seed, migration, quyền guest/reader/editor, validation, dữ liệu sau khi khởi động lại và xóa đúng draft. M05/M07 build package WebApp 13.0.219.
+- Các thao tác editor, Kentico CI, staging, rollback CMS và đo SQL của Kentico vẫn `not-run`. Điều kiện mở lại gồm instance được cấp quyền, đúng hotfix và môi trường lab riêng. Thời lượng thực tế còn cần một lượt học thử với người mới .NET. [Ma trận P7](../samples/lab-notes/KX13.md) · [Ma trận P8](../samples/lab-notes/KX13-P8.md)
+
+### Bằng chứng REL-01 · 05/12/2026
+
+- Node 22.23.2, npm 10.9.8. Cài sạch, kiểm corpus và 29 test Vitest, rồi build `dist/`. Nâng Vitest lên 5.1.2 để xử lý cảnh báo đã gặp ở P9. `npm audit` trả 0 cảnh báo.
+- `npm run release:check` duyệt 693 tệp, gồm 56 ZIP với 2.213 mục. JSON và ZIP khớp dữ liệu từ compiler. Bộ kiểm chặn tệp thêm ngoài phạm vi và kiểm định dạng khóa/credential phổ biến. Ca Playwright tại root và `/kentico-learning/` mở được deep link D09 sau reload, tải dữ liệu tìm kiếm và ZIP, không ghi nhận yêu cầu ra ngoài origin.
+- Workflow **Release checks** đã qua actionlint 1.7.12. Job web cấu hình upload duy nhất `dist/` và job lab lấy lại artifact đó để kiểm. Lần chạy trên runner GitHub vẫn `not-run`. [Workflow](../.github/workflows/release-checks.yml) · [Hướng dẫn phát hành và chuyển thiết bị](../README.md#kiểm-gói-phát-hành-tĩnh)

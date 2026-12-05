@@ -1,4 +1,5 @@
 import { useLayoutEffect, useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import type { Heading } from '../content/lesson'
 import { useStore } from './context'
 import { trackActive } from '../timer/active'
@@ -9,6 +10,7 @@ export function useReading(
   explicit: string | null,
 ) {
   const store = useStore()
+  const { key } = useLocation()
   const [active, mark] = useState(headings[0]?.id)
   useLayoutEffect(() => {
     const saved = store.get().data.current
@@ -74,7 +76,7 @@ export function useReading(
       window.removeEventListener('focus', focusedPosition)
       store.flush()
     }
-  }, [store, id, headings, explicit])
+  }, [store, id, headings, explicit, key])
   useEffect(
     () =>
       trackActive((s) =>

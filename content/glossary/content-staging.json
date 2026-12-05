@@ -1,0 +1,14 @@
+{
+  "id": "content-staging",
+  "title": "Content staging",
+  "body": "Cơ chế chuyển thay đổi page hoặc object được hỗ trợ giữa hai instance Xperience 13. Khi diễn tập, kiểm version nguồn và đích, task đang chờ, thứ tự phụ thuộc và kết quả smoke test.",
+  "sourceUrl": "https://docs.kentico.com/13/deploying-websites/content-staging",
+  "checkedOn": "2026-12-05",
+  "lessonLinks": [
+    {
+      "lessonId": "d54",
+      "sectionId": "theory",
+      "label": "D54 · Luồng chuyển code, cấu hình và nội dung"
+    }
+  ]
+}

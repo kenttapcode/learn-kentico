@@ -126,7 +126,7 @@ test('D09: run learner code, complete, retry, resume, export and restore on a fr
         ),
       )
   expect(await position()).toBe(21)
-  await page.getByRole('link', { name: 'Kentico Lab · Tổng quan' }).click()
+  await page.getByRole('link', { name: /Kentico\s*Lab/ }).click()
   await expect(page.getByText('1 / 48')).toBeVisible()
   await expect(page.getByText('100%', { exact: true })).toBeVisible()
   await page.getByRole('link', { name: 'Học tiếp ngày 9' }).click()

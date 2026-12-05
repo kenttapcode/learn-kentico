@@ -25,19 +25,27 @@
   "checklist": [
     {
       "id": "home",
-      "criterion": "GET / render 1 Razor và 3 Routing, không có draft."
+      "criterion": "GET / render 1 Razor và 3 Routing, không có draft.",
+      "lessonId": "d15",
+      "source": "samples/m03/solution/Web/Controllers/HomeController.cs"
     },
     {
       "id": "routes",
-      "criterion": "GET About, Listing, Detail hiện 200. ID sai dạng, thiếu hoặc draft trả 404."
+      "criterion": "GET About, Listing, Detail hiện 200. ID sai dạng, thiếu hoặc draft trả 404.",
+      "lessonId": "d17",
+      "source": "samples/m03/solution/Web/Controllers/ArticlesController.cs"
     },
     {
       "id": "render",
-      "criterion": "Layout dùng lại và listing rỗng giữ heading."
+      "criterion": "Layout dùng lại và listing rỗng giữ heading.",
+      "lessonId": "d19",
+      "source": "samples/m03/solution/Web/Views/Shared/_ArticleCard.cshtml"
     },
     {
       "id": "form",
-      "criterion": "POST sai giữ input và title cũ, POST đúng redirect tới GET."
+      "criterion": "POST sai giữ input và title cũ, POST đúng redirect tới GET.",
+      "lessonId": "d20",
+      "source": "samples/m03/solution/Web/Controllers/ArticlesController.cs"
     }
   ],
   "evidence": [

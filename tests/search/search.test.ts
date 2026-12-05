@@ -11,6 +11,28 @@ it('indexes actual lesson sections, code, exercises and identifiers at navigable
   expect(search(records, 'ipageretriever')[0].route).toBe(
     '#/knowledge?id=ipageretriever',
   )
+  const entry = JSON.parse(assets.get('content/knowledge/ipageretriever.json')!)
+  expect(entry.lessonLinks).toContainEqual(
+    expect.objectContaining({ lessonId: 'd33', sectionId: 'examples' }),
+  )
+  expect(search(records, 'Skip/Take').map((r) => r.route)).toContain(
+    '#/knowledge?id=linq',
+  )
+  expect(search(records, '13.0.197').map((r) => r.route)).toContain(
+    '#/knowledge?id=kentico-versions',
+  )
+  const sheet = JSON.parse(assets.get('content/knowledge/linq.json')!)
+  const sample = JSON.parse(
+    assets.get('content/samples/' + sheet.sampleId + '.json')!,
+  )
+  const lesson = JSON.parse(assets.get('content/lessons/d09.json')!)
+  expect(lesson.nodes).toContainEqual(
+    expect.objectContaining({
+      type: 'sample',
+      id: sheet.sampleId,
+      block: expect.objectContaining({ code: sample.code }),
+    }),
+  )
   expect(
     search(records, '.Where(article').some((r) =>
       r.route.includes('?section=examples'),

@@ -58,8 +58,7 @@ export function Sidebar({
 }
 export function Shell({ m }: { m: Manifest }) {
   const location = useLocation(),
-    dialog = useRef<HTMLDialogElement>(null),
-    toggle = useRef<HTMLButtonElement>(null)
+    dialog = useRef<HTMLDialogElement>(null)
   const store = useStore(),
     snapshot = useProgress()
   const { theme, sidebarCollapsed } = snapshot.data.preferences
@@ -108,7 +107,7 @@ export function Shell({ m }: { m: Manifest }) {
       </a>
       <header className="site-header">
         <div className="header-inner">
-          <Link className="brand" to="/" aria-label="Kentico Lab · Tổng quan">
+          <Link className="brand" to="/">
             <span className="mark" aria-hidden="true">
               K
             </span>
@@ -126,6 +125,12 @@ export function Shell({ m }: { m: Manifest }) {
             </NavLink>
             <NavLink className="desktop-nav" to="/quizzes">
               Quiz
+            </NavLink>
+            <NavLink className="desktop-nav" to="/projects">
+              Dự án
+            </NavLink>
+            <NavLink className="desktop-nav" to="/knowledge">
+              Tra cứu
             </NavLink>
             <NavLink to="/search" aria-keyshortcuts="/">
               Tìm kiếm
@@ -145,8 +150,11 @@ export function Shell({ m }: { m: Manifest }) {
           </label>
           <button
             className="menu-button"
-            ref={toggle}
-            onClick={() => dialog.current?.showModal()}
+            aria-haspopup="dialog"
+            onClick={(event) => {
+              event.currentTarget.focus()
+              dialog.current?.showModal()
+            }}
           >
             Mục lục khóa
           </button>
@@ -158,11 +166,7 @@ export function Shell({ m }: { m: Manifest }) {
           <Link to="/backup">xuất backup của phiên này</Link>.
         </p>
       )}
-      <dialog
-        ref={dialog}
-        aria-label="Chương trình học"
-        onClose={() => toggle.current?.focus()}
-      >
+      <dialog ref={dialog} aria-label="Chương trình học">
         <div className="dialog-bar">
           <b>Chương trình học</b>
           <button onClick={close}>Đóng</button>
@@ -172,6 +176,8 @@ export function Shell({ m }: { m: Manifest }) {
             ['/', 'Tổng quan'],
             ['/exercises', 'Bài tập'],
             ['/quizzes', 'Quiz'],
+            ['/projects', 'Dự án'],
+            ['/knowledge', 'Tra cứu'],
             ['/backup', 'Sao lưu'],
           ].map(([to, label]) => (
             <Link key={to} to={to} onClick={close}>

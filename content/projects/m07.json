@@ -14,16 +14,51 @@
   ],
   "starter": "samples/m07/starter",
   "guide": [
-    "Chạy fixture M07 và build BuilderBridge. Tách checklist editor khỏi HTTP."
+    "Mở m07/starter/README.md. Chạy Site của M06 để xác định phần nội dung editor sẽ chỉnh trên landing page.",
+    "Trên bản sao làm việc, thêm area và section trước. Đối chiếu component Hero, FAQ, CTA, Image and Text và Article Listing lần lượt theo D43–D47.",
+    "Chạy Site và BuilderBridge theo m07/README.md, thử POST sai rồi đúng và so receipt. Ghi kết quả fixture trước khi thử checklist editor trên sandbox."
   ],
   "checklist": [
     {
       "id": "acceptance",
-      "criterion": "Kiểm five widget, alt, CTA, draft/limit, template, validation và đúng một receipt."
+      "criterion": "Kiểm five widget, alt, CTA, draft/limit, template, validation và đúng một receipt.",
+      "lessonId": "d49",
+      "source": "samples/m07/README.md"
+    },
+    {
+      "id": "hero",
+      "criterion": "Hai Hero hiển thị title riêng và render được khi thiếu ảnh tùy chọn.",
+      "lessonId": "d44",
+      "source": "samples/m07/solution/Web/Views/Landing/_Hero.cshtml"
+    },
+    {
+      "id": "faq-cta",
+      "criterion": "FAQ giữ thứ tự. CTA thiếu đích không tạo link.",
+      "lessonId": "d45",
+      "source": "samples/m07/solution/Builder/LandingPlans.cs"
+    },
+    {
+      "id": "section-image",
+      "criterion": "Section một/hai cột giữ thứ tự đọc trên mobile. Ảnh đi cùng alt.",
+      "lessonId": "d46",
+      "source": "samples/m07/solution/Web/Views/Landing/Index.cshtml"
+    },
+    {
+      "id": "listing-template",
+      "criterion": "Template Landing và Content dùng cấu hình riêng. Listing giữ limit và chỉ lấy bài public.",
+      "lessonId": "d47",
+      "source": "samples/m07/solution/Builder/LandingArticles.cs"
+    },
+    {
+      "id": "contact",
+      "criterion": "Form lỗi hiển thị validation. Form hợp lệ tạo một receipt và redirect về GET.",
+      "lessonId": "d48",
+      "source": "samples/m07/solution/Web/LandingController.cs"
     }
   ],
   "referenceSolution": "samples/m07/solution",
   "evidence": [
-    "D49 fixture HTTP, build WebApp 13.0.219, PB-01–04 và FB-01 cần sandbox."
+    "Fixture HTTP D49 và build BuilderBridge trên net10.0, WebApp 13.0.219.",
+    "Chưa chạy PB-01–04 và FB-01. Cần sandbox đúng hotfix, page type dùng Page Builder, editor có quyền và form thử dùng dữ liệu giả."
   ]
 }

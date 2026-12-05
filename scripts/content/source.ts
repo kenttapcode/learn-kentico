@@ -97,7 +97,7 @@ export async function readCorpus(root: string) {
     schema.milestoneSchema,
   )
   const knowledge = await collect(
-    /^(?:glossary|cheat-sheets)\/[^/]+\.json$/,
+    /^(?:glossary|cheat-sheets|common-errors|version-guides)\/[^/]+\.json$/,
     schema.knowledgeSchema,
   )
   const history = new Map<string, z.infer<typeof schema.historySchema>>()

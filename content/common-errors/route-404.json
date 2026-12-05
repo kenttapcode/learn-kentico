@@ -1,0 +1,18 @@
+{
+  "id": "route-404",
+  "title": "URL bài viết trả 404",
+  "body": "Một 404 có thể xuất hiện khi routing không chọn action hoặc khi action không tìm thấy bài.",
+  "sourceUrl": "https://learn.microsoft.com/en-us/aspnet/core/mvc/controllers/routing?view=aspnetcore-10.0",
+  "checkedOn": "2026-12-05",
+  "lessonLinks": [
+    {
+      "lessonId": "d17",
+      "sectionId": "debug",
+      "label": "D17 · Phân biệt 404 ở routing và controller"
+    }
+  ],
+  "points": [
+    "Thử một ID chữ và một ID số chưa có trong seed, đặt breakpoint ở đầu action.",
+    "Nếu breakpoint không chạy, kiểm template và route constraint. Nếu action chạy, kiểm lookup theo ID và trạng thái publish."
+  ]
+}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useCallback } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { AsyncView } from '../../components/AsyncView'
 import { read } from '../../services/content/lesson'
@@ -11,6 +11,8 @@ const labels: Record<string, string> = {
   exercise: 'Bài tập',
   glossary: 'Thuật ngữ',
   'cheat-sheet': 'Cheat sheet',
+  'common-error': 'Lỗi thường gặp',
+  'version-guide': 'Tương thích phiên bản',
 }
 export function Search() {
   usePageTitle('Tìm kiếm')
@@ -81,40 +83,6 @@ export function Search() {
           )
         }}
       </AsyncView>
-    </div>
-  )
-}
-export function KnowledgeEntry({ known }: { known: string[] }) {
-  const [params] = useSearchParams(),
-    id = params.get('id') ?? ''
-  usePageTitle('Tra thuật ngữ')
-  const load = useCallback(
-    (s: AbortSignal) =>
-      read<{ title: string; body: string; sourceUrl?: string }>(
-        'knowledge/' + id,
-        s,
-      ),
-    [id],
-  )
-  return (
-    <div className="container workbench">
-      <h1 tabIndex={-1}>Tra thuật ngữ</h1>
-      {known.includes(id) ? (
-        <AsyncView key={id} load={load}>
-          {(entry) => (
-            <article>
-              <h2>{entry.title}</h2>
-              <p>{entry.body}</p>
-              {entry.sourceUrl && (
-                <a href={entry.sourceUrl}>Tài liệu chính thức</a>
-              )}
-            </article>
-          )}
-        </AsyncView>
-      ) : (
-        <p>Chọn một thuật ngữ từ kết quả tìm kiếm.</p>
-      )}
-      <Link to={'/search?q=' + encodeURIComponent(id)}>Về tìm kiếm</Link>
     </div>
   )
 }

@@ -84,16 +84,20 @@ test('D21 solution routes, binds, validates and redirects', async () => {
 })
 
 const server = process.env.P6_SQL_SERVER
+const sqlUser = process.env.P6_SQL_USER
+const connectionValue = (value) => '"' + value.replaceAll('"', '""') + '"'
 test(
   'D28 checks SQL, EF migration, auth, validation, restart and targeted delete',
   { skip: !server && 'Set P6_SQL_SERVER to the dedicated SQL lab instance' },
   async () => {
+    const sqlPassword = process.env.SQLCMDPASSWORD
+    if (sqlUser) assert.ok(sqlPassword, 'Set SQLCMDPASSWORD for P6_SQL_USER')
     await withZip('d28', async (root) => {
       const sql = (database, ...args) =>
         command(root, 'sqlcmd', [
           '-S',
           server,
-          '-E',
+          ...(sqlUser ? ['-U', sqlUser] : ['-E']),
           '-C',
           '-b',
           '-h',
@@ -115,10 +119,18 @@ test(
         sql('CorporateSqlLab', '-i', 'm04/sql/02-counts.sql'),
         /Web 2\s+CMS 0\s+News 0/,
       )
+      const authentication = sqlUser
+        ? 'User ID=' +
+          connectionValue(sqlUser) +
+          ';Password=' +
+          connectionValue(sqlPassword)
+        : 'Integrated Security=True'
       const connection =
         'Server=' +
-        server +
-        ';Database=CorporateMvcLab;Integrated Security=True;TrustServerCertificate=True'
+        connectionValue(server) +
+        ';Database=CorporateMvcLab;' +
+        authentication +
+        ';TrustServerCertificate=True'
       const editorSecret = randomBytes(20).toString('hex')
       const readerSecret = randomBytes(20).toString('hex')
       const env = {

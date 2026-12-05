@@ -64,6 +64,17 @@ describe('content compiler', () => {
     )
     expect(assets.has('content/lessons/d10.json')).toBe(true)
   })
+  it('rejects a knowledge entry that links to a missing lesson heading', async () => {
+    await put(f.root, 'content/glossary/broken.json', {
+      id: 'broken',
+      title: 'Broken entry',
+      body: 'Glossary text',
+      lessonLinks: [{ lessonId: 'd09', sectionId: 'missing', label: 'D09' }],
+    })
+    await expect(compileContent(f.root)).rejects.toThrow(
+      /glossary\/broken\.json.*lessonLinks.*d09#missing/,
+    )
+  })
   it.each([
     [
       'cycle',

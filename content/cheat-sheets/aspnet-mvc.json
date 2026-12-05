@@ -1,0 +1,31 @@
+{
+  "id": "aspnet-mvc",
+  "title": "ASP.NET Core MVC",
+  "body": "Lần theo request từ URL đến status và HTML trong capstone net10.0.",
+  "sourceUrl": "https://learn.microsoft.com/en-us/aspnet/core/mvc/overview?view=aspnetcore-10.0",
+  "checkedOn": "2026-12-05",
+  "lessonLinks": [
+    {
+      "lessonId": "d15",
+      "sectionId": "examples",
+      "label": "D15 · Trace một request"
+    },
+    {
+      "lessonId": "d16",
+      "sectionId": "examples",
+      "label": "D16 · Action trả View hoặc NotFound"
+    },
+    {
+      "lessonId": "d20",
+      "sectionId": "examples",
+      "label": "D20 · Kiểm ModelState và redirect"
+    }
+  ],
+  "points": [
+    "Routing chọn endpoint từ URL, method và constraint. Với {id:int}, giá trị chữ bị loại trước khi vào action.",
+    "Model binding tạo input từ route, query hoặc form. Kiểm ModelState trước khi cập nhật dữ liệu.",
+    "Action nhận dependency qua constructor, gọi service rồi trả View(viewModel), NotFound() hoặc redirect theo kết quả.",
+    "Sau POST hợp lệ, redirect về GET để refresh không gửi lại form. Khi dữ liệu sai, render lại form cùng lỗi và input."
+  ],
+  "sampleId": "demo-d16"
+}

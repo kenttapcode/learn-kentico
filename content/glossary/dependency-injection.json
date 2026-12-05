@@ -1,0 +1,14 @@
+{
+  "id": "dependency-injection",
+  "title": "Dependency Injection",
+  "body": "Container tạo và truyền dependency qua constructor. Scoped chia sẻ instance trong một scope, transient tạo mới khi resolve, singleton dùng chung một instance trong container. Service nhận interface repository nên test có thể cấp một fake repository.",
+  "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/service-lifetimes",
+  "checkedOn": "2026-12-05",
+  "lessonLinks": [
+    {
+      "lessonId": "d12",
+      "sectionId": "examples",
+      "label": "D12 · So sánh lifetime qua hai scope"
+    }
+  ]
+}
