@@ -1,0 +1,31 @@
+{
+  "id": "csharp",
+  "title": "C#",
+  "body": "Tra nhanh từ input console đến service .NET.",
+  "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/nullable-value-types",
+  "checkedOn": "2026-12-05",
+  "lessonLinks": [
+    {
+      "lessonId": "d02",
+      "sectionId": "examples",
+      "label": "D02 · Kiểu nullable và TryParse"
+    },
+    {
+      "lessonId": "d05",
+      "sectionId": "examples",
+      "label": "D05 · Interface và đa hình"
+    },
+    {
+      "lessonId": "d11",
+      "sectionId": "examples",
+      "label": "D11 · Truyền CancellationToken"
+    }
+  ],
+  "points": [
+    "int.TryParse(raw, out var id) cho biết chuỗi có chuyển được sang int. Kiểm boolean và miền giá trị trước khi tra ID.",
+    "int? biểu diễn giá trị có thể vắng. Dùng pattern matching hoặc ?? khi đã xác định được giá trị mặc định có nghĩa.",
+    "Dùng constructor để giữ quy tắc domain như title bắt buộc. Dùng interface khi hai implementation có cùng contract cần được thay thế.",
+    "Với phương thức bất đồng bộ có hỗ trợ hủy, chuyển CancellationToken xuống tầng I/O và xử lý hủy tại ranh giới gọi."
+  ],
+  "sampleId": "demo-d02"
+}

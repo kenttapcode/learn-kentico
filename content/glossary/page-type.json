@@ -1,0 +1,19 @@
+{
+  "id": "page-type",
+  "title": "Page type",
+  "body": "Trong Xperience 13, page type định nghĩa schema và trường biên tập của một nhóm trang. Article và Category có các trường riêng. Generated class ánh xạ dữ liệu từ schema vào C#, còn mapper định hình ViewModel.",
+  "sourceUrl": "https://docs.kentico.com/13tutorial/developer-tutorial/asp-net-core-development-tutorial/modeling-content",
+  "checkedOn": "2026-12-05",
+  "lessonLinks": [
+    {
+      "lessonId": "d31",
+      "sectionId": "theory",
+      "label": "D31 · Schema Article và Category"
+    },
+    {
+      "lessonId": "d32",
+      "sectionId": "examples",
+      "label": "D32 · Ánh xạ generated class"
+    }
+  ]
+}

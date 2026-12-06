@@ -1,0 +1,76 @@
+name: Release checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+
+jobs:
+  web:
+    name: Static build and browser checks
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.23.2'
+          cache: npm
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run content:check -- --release
+      - run: npm test
+      - run: npm run build:release
+      - run: npm run release:check
+      - run: npx playwright install chromium
+      - name: Browser regression under the repository prefix
+        run: npm run test:e2e
+      - name: Smoke test at the host root
+        env:
+          PW_SERVE_ROOT: '1'
+        run: npm run test:e2e -- tests/e2e/release.pw.ts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kentico-learning-dist
+          path: dist/
+          if-no-files-found: error
+
+  labs:
+    name: Packaged .NET labs and fixture checks
+    needs: web
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.23.2'
+          cache: npm
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: kentico-learning-dist
+          path: dist/
+      - run: npm ci
+      - run: npm run test:lab
+      - run: npm run test:mvc
+      - run: npm run test:kentico
+      - run: npm run test:builder

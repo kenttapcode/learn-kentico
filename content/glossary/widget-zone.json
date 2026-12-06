@@ -1,0 +1,19 @@
+{
+  "id": "widget-zone",
+  "title": "Widget zone",
+  "body": "Vùng trong một section để editor đặt widget. Trang mở template chứa editable area, area chứa section, section chứa zone. Hai Hero trong cùng một area vẫn nhận cấu hình riêng theo từng instance.",
+  "sourceUrl": "https://docs.kentico.com/13/developing-websites/page-builder-development",
+  "checkedOn": "2026-12-05",
+  "lessonLinks": [
+    {
+      "lessonId": "d43",
+      "sectionId": "theory",
+      "label": "D43 · Cây thành phần Page Builder"
+    },
+    {
+      "lessonId": "d46",
+      "sectionId": "examples",
+      "label": "D46 · Vùng của section hai cột"
+    }
+  ]
+}

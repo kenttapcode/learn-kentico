@@ -1,0 +1,23 @@
+{
+  "id": "invalid-form",
+  "title": "POST sửa bài trả 400 hoặc không lưu",
+  "body": "Đọc HTTP status và lỗi form trước khi chỉnh controller.",
+  "sourceUrl": "https://learn.microsoft.com/en-us/aspnet/core/mvc/models/validation?view=aspnetcore-10.0",
+  "checkedOn": "2026-12-05",
+  "lessonLinks": [
+    {
+      "lessonId": "d20",
+      "sectionId": "debug",
+      "label": "D20 · Kiểm lỗi form và redirect"
+    },
+    {
+      "lessonId": "d27",
+      "sectionId": "examples",
+      "label": "D27 · Kiểm antiforgery và validation"
+    }
+  ],
+  "points": [
+    "Với 400 trước action, kiểm token antiforgery và cookie trên request. Với action đã chạy, xem ModelState và tên input.",
+    "Lặp một input hợp lệ, một title trống và một request thiếu token. Đối chiếu dữ liệu trước/sau và kiểm lần refresh sau redirect."
+  ]
+}

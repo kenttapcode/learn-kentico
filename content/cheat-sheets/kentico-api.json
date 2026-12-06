@@ -1,0 +1,36 @@
+{
+  "id": "kentico-api",
+  "title": "Kentico API",
+  "body": "Các điểm tra nhanh cho Xperience 13 dùng ASP.NET Core, net10.0 và WebApp 13.0.219 trong lab.",
+  "sourceUrl": "https://docs.kentico.com/13/custom-development/working-with-pages-in-the-api",
+  "checkedOn": "2026-12-05",
+  "lessonLinks": [
+    {
+      "lessonId": "d32",
+      "sectionId": "examples",
+      "label": "D32 · Generated classes và mapper"
+    },
+    {
+      "lessonId": "d33",
+      "sectionId": "examples",
+      "label": "D33 · IPageRetriever và DocumentQuery"
+    },
+    {
+      "lessonId": "d41",
+      "sectionId": "examples",
+      "label": "D41 · Preview và cache theo culture"
+    },
+    {
+      "lessonId": "d44",
+      "sectionId": "examples",
+      "label": "D44 · Đăng ký Hero widget"
+    }
+  ],
+  "points": [
+    "Generated classes ánh xạ field của page type. Chuyển sang ViewModel qua mapper để Razor có contract riêng.",
+    "IPageRetriever kết hợp truy vấn trang với ngữ cảnh hiện hành. Trong repository, nêu rõ path, kiểu trang và các điều kiện lọc.",
+    "Khi thử preview, so cùng site, path và culture với request public. Kiểm cache key và dependency sau publish.",
+    "Page Builder dùng ID đăng ký component và properties của từng instance. Kiểm code bridge và thao tác editor theo ma trận version."
+  ],
+  "sampleId": "demo-d33"
+}

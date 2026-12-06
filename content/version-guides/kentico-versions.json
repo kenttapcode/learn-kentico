@@ -1,0 +1,38 @@
+{
+  "id": "kentico-versions",
+  "title": "Version Compatibility Guide",
+  "body": "Tra cứu bốn track theo runtime, gói tích hợp và cách truy xuất nội dung. Xperience 13 kết thúc hỗ trợ ngày 31/12/2026. Với .NET 10, Kentico yêu cầu tối thiểu Refresh 14 (13.0.197). Bridge của khóa học pin WebApp 13.0.219.",
+  "sourceUrl": "https://docs.kentico.com/13/release-notes-xperience-13",
+  "checkedOn": "2026-12-05",
+  "lessonLinks": [
+    {
+      "lessonId": "d29",
+      "sectionId": "application",
+      "label": "D29 · Kiểm phiên bản admin và live site"
+    },
+    {
+      "lessonId": "d33",
+      "sectionId": "examples",
+      "label": "D33 · Page retrieval theo track"
+    },
+    {
+      "lessonId": "d36",
+      "sectionId": "application",
+      "label": "D36 · Routing theo track"
+    },
+    {
+      "lessonId": "d41",
+      "sectionId": "application",
+      "label": "D41 · Preview theo track"
+    }
+  ],
+  "points": [
+    "Đọc TargetFramework và PackageReference của live site, sau đó đối chiếu hotfix admin và database trước khi chọn ví dụ.",
+    "Trong bảng, trạng thái mô tả phạm vi thao tác của từng record. Mốc hỗ trợ sản phẩm và bằng chứng chạy instance nằm ở các dòng riêng."
+  ],
+  "compatibilityIds": [
+    "kx13-runtime",
+    "page-retrieval",
+    "page-routing-preview"
+  ]
+}

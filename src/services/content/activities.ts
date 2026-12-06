@@ -2,7 +2,6 @@ import { read, asset, type Exercise, type Quiz, type Question } from './lesson'
 export interface Activities {
   exercises: Pick<Exercise, 'id' | 'title' | 'lessonId' | 'level'>[]
   quizzes: Pick<Quiz, 'id' | 'ownerDayId' | 'scope' | 'title'>[]
-  knowledgeIds: string[]
 }
 export const loadActivities = (signal: AbortSignal) =>
   read<Activities>('activities', signal)

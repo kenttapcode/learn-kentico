@@ -14,16 +14,45 @@
   ],
   "starter": "samples/m08/starter",
   "guide": [
-    "Mở starter, test trên seed cố định, theo runbook. Ghi các thao tác CMS chưa có môi trường."
+    "Mở m08/starter/ASSESSMENT.md. Chạy baseline M07 để ghi listing hiện tại, rồi thêm category theo D51.",
+    "Lặp ca related trên cùng seed, ghi test thất bại, áp dụng sửa và chạy lại. Chạy Bench trước/sau để ghi số lượt đọc nguồn.",
+    "Dùng m08/RUNBOOK.md để publish fixture, smoke hai culture và thử quay lại baseline. Dùng rubric D56 để tự chấm patch, test và kế hoạch phát hành."
   ],
   "checklist": [
     {
       "id": "acceptance",
-      "criterion": "Có patch, log đỏ/xanh, hai quiz đúng scope, hai culture, runbook và rubric D56."
+      "criterion": "Có patch, log đỏ/xanh, hai quiz đúng scope, hai culture, runbook và rubric D56.",
+      "lessonId": "d56",
+      "source": "samples/m08/starter/ASSESSMENT.md"
+    },
+    {
+      "id": "category",
+      "criterion": "Category cms trả đúng bài theo culture. Category trống giữ listing mặc định.",
+      "lessonId": "d51",
+      "source": "samples/m08/solution/Features/CategoryArticles.cs"
+    },
+    {
+      "id": "regression",
+      "criterion": "Test related thất bại trước khi sửa và đạt khi loại ID bài đang xem.",
+      "lessonId": "d52",
+      "source": "samples/m08/solution/Checks/FeatureTests.cs"
+    },
+    {
+      "id": "measure",
+      "criterion": "So lượt đọc nguồn trước và sau trên cùng seed, culture và danh sách ID.",
+      "lessonId": "d53",
+      "source": "samples/m08/solution/Bench/Program.cs"
+    },
+    {
+      "id": "release",
+      "criterion": "Runbook có artifact, backup, baseline rollback, luồng CIRepository và content staging.",
+      "lessonId": "d54",
+      "source": "samples/m08/RUNBOOK.md"
     }
   ],
   "referenceSolution": "samples/m08/solution",
   "evidence": [
-    "D56 HTTP/MSTest và artifact publish loopback. OPS-01–03, PERF-01 cần sandbox."
+    "D56 HTTP/MSTest, phép đo lượt đọc fixture và artifact publish qua loopback.",
+    "Chưa chạy OPS-01–03 và PERF-01. Cần hai sandbox cùng hotfix, quyền CI/staging và backup/restore, cùng quyền quan sát truy vấn trên SQL Server lab."
   ]
 }

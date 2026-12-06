@@ -25,25 +25,33 @@
   "checklist": [
     {
       "id": "seed",
-      "criterion": "Web 2, CMS 0 và News 0 trong báo cáo public."
+      "criterion": "Web 2, CMS 0 và News 0 trong báo cáo public.",
+      "lessonId": "d22",
+      "source": "samples/m04/sql/01-schema-seed.sql"
     },
     {
       "id": "persistence",
-      "criterion": "Dữ liệu draft sau restart chính xác và bài seed còn sau xóa."
+      "criterion": "Dữ liệu draft sau restart chính xác và bài seed còn sau xóa.",
+      "lessonId": "d23",
+      "source": "samples/m04/solution/Web/Data/EditorStore.cs"
     },
     {
       "id": "access",
-      "criterion": "Guest và reader bị chặn, editor đi qua auth và ghi được."
+      "criterion": "Guest và reader bị chặn, editor đi qua auth và ghi được.",
+      "lessonId": "d26",
+      "source": "samples/m04/solution/Web/Controllers/EditorController.cs"
     },
     {
       "id": "validation",
-      "criterion": "Form sai giữ dữ liệu; production trả 500 với trang lỗi chung."
+      "criterion": "Form sai giữ dữ liệu; production trả 500 với trang lỗi chung.",
+      "lessonId": "d27",
+      "source": "samples/m04/solution/Checks/DomainTests.cs"
     }
   ],
   "evidence": [
     "Lịch sử migration, SQL output, unit test và transcript HTTP.",
     "Dùng LocalDB lab riêng, kiểm role với tài khoản tổng hợp."
   ],
-  "starter": "samples/m03/solution/Web",
+  "starter": "samples/m04/starter",
   "referenceSolution": "samples/m04/solution"
 }

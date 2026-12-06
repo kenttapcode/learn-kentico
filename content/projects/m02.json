@@ -26,19 +26,27 @@
   "checklist": [
     {
       "id": "filter",
-      "criterion": "Draft ID 2 bị loại ngay cả khi rank của nó cao nhất. Từ khóa RAZ khớp Razor."
+      "criterion": "Draft ID 2 bị loại ngay cả khi rank của nó cao nhất. Từ khóa RAZ khớp Razor.",
+      "lessonId": "d09",
+      "source": "samples/m02/solution/Services/ArticleService.cs"
     },
     {
       "id": "paging",
-      "criterion": "Với seed thật và size 1, trang 1 là ID 1, trang 2 là ID 3. Với fake thêm ID 7 rank 20, trang đầu size 2 là 7,1."
+      "criterion": "Với seed thật và size 1, trang 1 là ID 1, trang 2 là ID 3. Với fake thêm ID 7 rank 20, trang đầu size 2 là 7,1.",
+      "lessonId": "d10",
+      "source": "samples/m02/solution/Checks/ListingTests.cs"
     },
     {
       "id": "cancel",
-      "criterion": "Fake nhận đúng token và task đang đợi kết thúc sau Cancel."
+      "criterion": "Fake nhận đúng token và task đang đợi kết thúc sau Cancel.",
+      "lessonId": "d11",
+      "source": "samples/m02/solution/Checks/ListingTests.cs"
     },
     {
       "id": "layers",
-      "criterion": "Thay implementation bằng constructor trong test, giữ nguyên lệnh tạo/sửa/tìm của M01."
+      "criterion": "Thay implementation bằng constructor trong test, giữ nguyên lệnh tạo/sửa/tìm của M01.",
+      "lessonId": "d12",
+      "source": "samples/m02/solution/Services/IArticleRepository.cs"
     }
   ],
   "referenceSolution": "samples/m02/solution",

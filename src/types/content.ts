@@ -138,7 +138,16 @@ export const milestoneSchema = z.strictObject({
   tasks: strings,
   starter: text,
   guide: strings,
-  checklist: z.array(z.strictObject({ id, criterion: text })).min(1),
+  checklist: z
+    .array(
+      z.strictObject({
+        id,
+        criterion: text,
+        lessonId: id.optional(),
+        source: text.optional(),
+      }),
+    )
+    .min(1),
   referenceSolution: text,
   evidence: strings,
 })
@@ -198,6 +207,20 @@ export const knowledgeSchema = z.strictObject({
   title: text,
   body: text,
   sourceUrl: z.url({ protocol: /^https$/ }).optional(),
+  checkedOn: z.iso.date().optional(),
+  points: strings.optional(),
+  lessonLinks: z
+    .array(
+      z.strictObject({
+        lessonId: id,
+        sectionId: id,
+        label: text,
+      }),
+    )
+    .min(1)
+    .optional(),
+  sampleId: id.optional(),
+  compatibilityIds: ids.optional(),
 })
 export const historySchema = z.strictObject({
   quiz: quizSchema,
@@ -243,6 +266,21 @@ export const progressSchema = z.strictObject({
 })
 export type Lesson = z.infer<typeof lessonSchema>
 export type Sample = z.infer<typeof sampleSchema>
+export type Milestone = z.infer<typeof milestoneSchema>
+export type Knowledge = z.infer<typeof knowledgeSchema>
+export type Compatibility = z.infer<typeof compatibilitySchema>
+export type KnowledgeKind =
+  | 'glossary'
+  | 'cheat-sheet'
+  | 'common-error'
+  | 'version-guide'
+export type KnowledgeSummary = Pick<Knowledge, 'id' | 'title'> & {
+  kind: KnowledgeKind
+}
+export type ProjectSummary = Pick<Milestone, 'id' | 'title'> & {
+  assessmentId: string
+  labDirectory?: string
+}
 export type Course = z.infer<typeof courseSchema>
 export type Week = z.infer<typeof weekSchema>
 export type UserProgress = z.infer<typeof progressSchema>

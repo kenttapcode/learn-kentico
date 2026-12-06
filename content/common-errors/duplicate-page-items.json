@@ -1,0 +1,23 @@
+{
+  "id": "duplicate-page-items",
+  "title": "Phân trang lặp bài",
+  "body": "Triệu chứng thường thấy khi hai bài cùng ngày đăng hoặc phân trang trước khi sắp xếp.",
+  "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/csharp/linq/standard-query-operators/",
+  "checkedOn": "2026-12-05",
+  "lessonLinks": [
+    {
+      "lessonId": "d10",
+      "sectionId": "debug",
+      "label": "D10 · Kiểm thứ tự và thời điểm duyệt"
+    },
+    {
+      "lessonId": "d40",
+      "sectionId": "debug",
+      "label": "D40 · So danh sách ID hai trang"
+    }
+  ],
+  "points": [
+    "Lặp trên cùng seed và ghi ID ở trang 1, trang 2. Đặt hai bài có cùng ngày đăng ở ranh giới trang.",
+    "Sắp xếp theo ngày rồi theo ID trước Skip/Take, áp dụng cùng filter cho count và rows."
+  ]
+}

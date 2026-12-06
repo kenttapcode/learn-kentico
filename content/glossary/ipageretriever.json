@@ -1,6 +1,19 @@
 {
   "id": "ipageretriever",
   "title": "IPageRetriever",
+  "body": "Service truy xuất trang trong live site Xperience 13. Truy vấn kết hợp điều kiện do ứng dụng đặt với site, culture và phiên bản nội dung của request. Kiểm cùng một bài ở public và preview trước khi đưa kết quả vào cache dùng chung.",
   "sourceUrl": "https://docs.kentico.com/13/custom-development/working-with-pages-in-the-api",
-  "body": "Trong Kentico Xperience 13, IPageRetriever là service truy xuất trang trong ngữ cảnh live site. Service dùng DocumentQuery hoặc MultiDocumentQuery và áp dụng site, culture cùng phiên bản nội dung theo request. Khi làm lab D09, nguồn là collection trong bộ nhớ. Truy xuất qua CMS sẽ được thực hành ở D33."
+  "checkedOn": "2026-12-05",
+  "lessonLinks": [
+    {
+      "lessonId": "d33",
+      "sectionId": "examples",
+      "label": "D33 · Ví dụ truy xuất"
+    },
+    {
+      "lessonId": "d41",
+      "sectionId": "application",
+      "label": "D41 · Preview và cache"
+    }
+  ]
 }

@@ -26,15 +26,33 @@
   "checklist": [
     {
       "id": "list",
-      "criterion": "Hai trang size 2 có thứ tự 7,1 và 3, giữ filter."
+      "criterion": "Hai trang size 2 có thứ tự 7,1 và 3, giữ filter.",
+      "lessonId": "d40",
+      "source": "samples/m06/solution/Core/ContentFeatures.cs"
     },
     {
       "id": "detail",
-      "criterion": "Razor vi-VN, Razor guide en-US, thiếu page 404 và thiếu ảnh có fallback."
+      "criterion": "Razor vi-VN, Razor guide en-US, thiếu page 404 và thiếu ảnh có fallback.",
+      "lessonId": "d38",
+      "source": "samples/m06/solution/Web/Views/Content/Detail.cshtml"
     },
     {
       "id": "version",
-      "criterion": "Preview test không ghi cache public, publish fixture hiện cập nhật sau invalidation."
+      "criterion": "Preview test không ghi cache public, publish fixture hiện cập nhật sau invalidation.",
+      "lessonId": "d41",
+      "source": "samples/m06/solution/Core/PublicationCache.cs"
+    },
+    {
+      "id": "navigation",
+      "criterion": "Menu giữ thứ tự và ẩn node đã tắt. Breadcrumb trả chuỗi cha 10, 11, 1.",
+      "lessonId": "d39",
+      "source": "samples/m06/solution/Core/ContentFeatures.cs"
+    },
+    {
+      "id": "related",
+      "criterion": "Bài liên quan cùng category và loại bài đang xem, kể cả khi bài đó đứng đầu seed.",
+      "lessonId": "d40",
+      "source": "samples/m06/solution/Core/ContentFeatures.cs"
     }
   ],
   "referenceSolution": "samples/m06/solution",

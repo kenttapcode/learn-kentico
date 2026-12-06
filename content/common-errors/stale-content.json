@@ -1,0 +1,18 @@
+{
+  "id": "stale-content",
+  "title": "Bài public cũ sau khi publish",
+  "body": "Khoanh vùng trạng thái publish, culture và cache trước khi sửa truy vấn.",
+  "sourceUrl": "https://docs.kentico.com/13/configuring-xperience/configuring-caching/caching-on-mvc-sites",
+  "checkedOn": "2026-12-05",
+  "lessonLinks": [
+    {
+      "lessonId": "d41",
+      "sectionId": "debug",
+      "label": "D41 · Chẩn đoán bản nháp và cache"
+    }
+  ],
+  "points": [
+    "So giá trị từ nguồn và từ request public cùng culture khi cache lạnh và khi cache ấm.",
+    "Nếu nguồn đã đổi nhưng HTML vẫn cũ, kiểm dependency invalidation. Lặp ở culture còn lại để phát hiện key bị dùng chung."
+  ]
+}

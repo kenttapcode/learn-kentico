@@ -10,7 +10,9 @@ import { loadActivities } from './services/content/activities'
 import { ExerciseCenter } from './features/exercises/Center'
 import { QuizCenter } from './features/quiz/Center'
 import { Backup } from './features/backup/Backup'
-import { Search, KnowledgeEntry } from './features/search/Search'
+import { Search } from './features/search/Search'
+import { KnowledgePage } from './pages/knowledge/Knowledge'
+import { Workspace } from './pages/projects/Workspace'
 import './styles.css'
 import './study.css'
 
@@ -42,14 +44,8 @@ createRoot(document.getElementById('root')!).render(
               />
               <Route path="backup" element={<Backup m={m} />} />
               <Route path="search" element={<Search />} />
-              <Route
-                path="knowledge"
-                element={
-                  <AsyncView load={loadActivities}>
-                    {(a) => <KnowledgeEntry known={a.knowledgeIds} />}
-                  </AsyncView>
-                }
-              />
+              <Route path="knowledge" element={<KnowledgePage />} />
+              <Route path="projects/:id?" element={<Workspace m={m} />} />
               <Route path="*" element={<Missing />} />
             </Route>
           </Routes>

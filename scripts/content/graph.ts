@@ -45,10 +45,33 @@ export async function verifyGraph(
         new Set(p.checklist.map((item) => item.id)).size !== p.checklist.length
       )
         fail(project.file, 'checklist', 'duplicate ID')
-      for (const location of [p.starter, p.referenceSolution]) {
+      const lab = c.lessons.get(w.assessmentId)?.data.lab
+      const files = lab?.files.map((name) => lab.directory + '/' + name) ?? []
+      for (const key of ['starter', 'referenceSolution'] as const) {
+        const location = p[key]
         const target = await samplePath(c.root, location, project.file)
         if (!(await stat(target)).isDirectory())
           fail(project.file, p.id, 'expected directory ' + location)
+        if (lab && !files.some((name) => name.startsWith(location + '/')))
+          fail(
+            project.file,
+            key,
+            'directory is missing from the assessment ZIP: ' + location,
+          )
+      }
+      for (const item of p.checklist) {
+        if (item.lessonId && c.lessons.get(item.lessonId)?.data.weekId !== w.id)
+          fail(
+            project.file,
+            'checklist.' + item.id,
+            'lesson outside the milestone: ' + item.lessonId,
+          )
+        if (item.source && !files.includes(item.source))
+          fail(
+            project.file,
+            'checklist.' + item.id,
+            'source is missing from the assessment ZIP: ' + item.source,
+          )
       }
     }
     for (const [j, id] of w.dayIds.entries()) {

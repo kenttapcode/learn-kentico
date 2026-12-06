@@ -7,7 +7,19 @@ import {
 } from './markdown'
 import { readCorpus, fail } from './source'
 import type { SearchRecord } from '../../src/services/content/search'
+import type {
+  KnowledgeKind,
+  KnowledgeSummary,
+  ProjectSummary,
+} from '../../src/types/content'
 import { archiveLab } from './lab'
+
+const knowledgeKinds: Record<string, KnowledgeKind> = {
+  glossary: 'glossary',
+  'cheat-sheets': 'cheat-sheet',
+  'common-errors': 'common-error',
+  'version-guides': 'version-guide',
+}
 
 /** Validate the complete graph before giving any artifacts to Vite. */
 export async function compileContent(
@@ -69,15 +81,67 @@ export async function compileContent(
       ),
     })
   }
-  for (const { data, file } of c.knowledge.values())
+  const knowledge: KnowledgeSummary[] = []
+  for (const { data, file } of c.knowledge.values()) {
+    const kind = knowledgeKinds[file.split('/')[0]]
+    knowledge.push({ id: data.id, title: data.title, kind })
+    for (const { lessonId, sectionId } of data.lessonLinks ?? []) {
+      if (!anchors.get(lessonId)?.has(sectionId))
+        fail(
+          file,
+          data.id + '.lessonLinks',
+          'missing target ' + lessonId + '#' + sectionId,
+        )
+    }
+    const sampleId = data.sampleId
+    if (sampleId) {
+      c.samples.require(sampleId, file, data.id + '.sampleId')
+      if (
+        !data.lessonLinks?.some(({ lessonId }) =>
+          c.lessons.get(lessonId)?.data.sampleIds.includes(sampleId),
+        )
+      )
+        fail(
+          file,
+          data.id + '.sampleId',
+          'expected sample from a linked lesson',
+        )
+    }
+    const topics = (data.compatibilityIds ?? []).map((id) =>
+      c.compatibility.require(id, file, data.id + '.compatibilityIds'),
+    )
     search.push(
       indexRecord(
-        file.startsWith('glossary/') ? 'glossary' : 'cheat-sheet',
+        kind,
         data.title,
-        data.body,
+        [
+          data.body,
+          ...(data.points ?? []),
+          ...topics.flatMap(({ topic, variants }) => [
+            topic,
+            ...variants.map((v) =>
+              [v.track, v.runtime, v.package, v.versionRange]
+                .filter(Boolean)
+                .join(' '),
+            ),
+          ]),
+        ].join(' '),
         '#/knowledge?id=' + data.id,
       ),
     )
+  }
+  const projects: ProjectSummary[] = []
+  for (const week of manifest.weeks) {
+    const project = c.projects.get(week.milestoneId)?.data
+    if (!project) continue
+    const lab = c.lessons.get(week.assessmentId)?.data.lab
+    projects.push({
+      id: project.id,
+      title: project.title,
+      assessmentId: week.assessmentId,
+      labDirectory: lab?.directory,
+    })
+  }
   const registry = [
     ['exercises', c.exercises],
     ['quizzes', c.quizzes],
@@ -115,9 +179,10 @@ export async function compileContent(
         scope,
       }),
     ),
-    knowledgeIds: [...c.knowledge.keys()].sort(),
   })
   emit('manifest', manifest)
+  emit('knowledge-index', knowledge)
+  emit('project-index', projects)
   emit('catalog', catalog)
   emit('search', search)
   return assets

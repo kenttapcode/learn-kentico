@@ -56,7 +56,7 @@ function History({ a }: { a: Attempt }) {
                   return (
                     <section className="history-question" key={q.id}>
                       <h3>{q.prompt}</h3>
-                      {q.code && <pre>{q.code}</pre>}
+                        {q.code && <pre tabIndex={0}>{q.code}</pre>}
                       <p>
                         <b>{r.correct ? 'Đúng' : 'Chưa đúng'}</b> · Đã chọn{' '}
                         {q.choices

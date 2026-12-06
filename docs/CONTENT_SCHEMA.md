@@ -30,8 +30,11 @@ type QuizQuestion = { id: Id, kind: 'single'|'multi'|'boolean'|'output'|'bug'|'b
   correctIds: Id[], explanation: string }
 type ProjectMilestone = { id: Id, weekId: Id, previousId?: Id, title: string,
   requirements: string[], stories: string[], tasks: string[], starter: string,
-  guide: string[], checklist: {id: Id, criterion: string}[],
+  guide: string[], checklist: {id: Id, criterion: string, lessonId?: Id, source?: string}[],
   referenceSolution: string, evidence: string[] }
+type Knowledge = { id: Id, title: string, body: string, sourceUrl?: string,
+  checkedOn?: string, points?: string[], sampleId?: Id, compatibilityIds?: Id[],
+  lessonLinks?: {lessonId: Id, sectionId: Id, label: string}[] }
 type VersionCompatibility = { id: Id, topic: string, variants: {
   track: Track, runtime: string, package?: string, versionRange?: string,
   support: 'supported'|'deprecated'|'unavailable'|'unverified',
@@ -54,6 +57,10 @@ type UserProgress = { schemaVersion: 1, courseId: Id, contentVersion: string,
 Lesson là frontmatter. Phần body Markdown theo ngay sau frontmatter. Fenced code hoặc directive có khả năng tham chiếu sample. Registry sample gồm ID, path, region tùy chọn, ngôn ngữ, runtime/TFM, dependencies và version, lệnh chạy, expected output/hành vi và evidence. Ví dụ CMS phải có track, hotfix thực hoặc điều kiện tương thích đã chứng minh, nguồn và trạng thái runtime. Fixture có ID riêng, lưu ngoài corpus phát hành.
 
 Với bài có starter .NET tải được, `lab.directory` là thư mục dưới `samples/`, còn `files` là danh sách đường dẫn tương đối được phép đóng gói. Build xuất `content/labs/<lessonId>.zip` gồm các tệp này và global.json của dự án.
+
+Project Workspace lấy thứ tự milestone và bài đánh giá từ lịch tuần. Starter và reference solution dùng ZIP của ngày đánh giá. Trong checklist, `lessonId` trỏ tới bài đã biên soạn thuộc cùng milestone. `source` trỏ tới tệp tính từ gốc repo và phải có trong allowlist của ZIP.
+
+Kho kiến thức lấy nhóm từ thư mục `glossary`, `cheat-sheets`, `common-errors` hoặc `version-guides`. Mỗi `lessonLinks` trỏ đến heading đã tồn tại. `sampleId` dùng chung snippet với một bài được liên kết. `compatibilityIds` lấy bảng track và bằng chứng từ registry hiện có. URL theo ID giữ dạng `#/knowledge?id=<id>`.
 
 ## Ví dụ dữ liệu
 

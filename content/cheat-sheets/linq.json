@@ -1,0 +1,31 @@
+{
+  "id": "linq",
+  "title": "LINQ",
+  "body": "Lọc, sắp xếp và chiếu danh sách bài đã đăng trên cùng seed.",
+  "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/csharp/linq/standard-query-operators/",
+  "checkedOn": "2026-12-05",
+  "lessonLinks": [
+    {
+      "lessonId": "d09",
+      "sectionId": "examples",
+      "label": "D09 · Filter và projection"
+    },
+    {
+      "lessonId": "d10",
+      "sectionId": "examples",
+      "label": "D10 · Materialization và phân trang"
+    },
+    {
+      "lessonId": "d40",
+      "sectionId": "examples",
+      "label": "D40 · Filter, paging và related"
+    }
+  ],
+  "points": [
+    "Where giữ phần tử thỏa predicate. Select đổi hình dạng dữ liệu theo nhu cầu của view.",
+    "OrderBy rồi ThenBy theo ID tạo thứ tự ổn định khi khóa chính của phép sắp xếp bị trùng.",
+    "Dùng Skip/Take sau khi lọc và sắp xếp. So ID ở hai trang và thử bộ lọc rỗng.",
+    "ToList materialize kết quả. Với IQueryable, xem provider dịch phần nào và chỉ đưa dữ liệu cần thiết về bộ nhớ."
+  ],
+  "sampleId": "public-titles"
+}

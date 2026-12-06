@@ -25,19 +25,27 @@
   "checklist": [
     {
       "id": "add",
-      "criterion": "Thêm ID 4 và 5, từ chối ID trùng và input chữ."
+      "criterion": "Thêm ID 4 và 5, từ chối ID trùng và input chữ.",
+      "lessonId": "d02",
+      "source": "samples/m01/solution/EditorCommands.cs"
     },
     {
       "id": "edit",
-      "criterion": "Sửa title của ID 4 giữ nguyên ID. Title trống bị từ chối và tên cũ còn nguyên."
+      "criterion": "Sửa title của ID 4 giữ nguyên ID. Title trống bị từ chối và tên cũ còn nguyên.",
+      "lessonId": "d04",
+      "source": "samples/m01/solution/Article.cs"
     },
     {
       "id": "lookup",
-      "criterion": "Tìm 99 trả MISSING và phiên tiếp tục xử lý lệnh đúng."
+      "criterion": "Tìm 99 trả MISSING và phiên tiếp tục xử lý lệnh đúng.",
+      "lessonId": "d03",
+      "source": "samples/m01/solution/EditorCommands.cs"
     },
     {
       "id": "list",
-      "criterion": "List cuối có năm dòng vì seed có ba bài và hai lần tạo thành công."
+      "criterion": "List cuối có năm dòng vì seed có ba bài và hai lần tạo thành công.",
+      "lessonId": "d06",
+      "source": "samples/m01/solution/ArticleStore.cs"
     }
   ],
   "referenceSolution": "samples/m01/solution",

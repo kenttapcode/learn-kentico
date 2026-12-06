@@ -1,6 +1,6 @@
 # Kế hoạch triển khai và điều kiện chuyển phase
 
-**P1 đã được duyệt. P2–P8 đã triển khai.** Giáo trình D01–D56 và tám milestone đã qua kiểm thử theo phạm vi local, fixture và build API tương ứng. Các ca runtime CMS, staging và thời lượng thực tế có điều kiện nghiệm thu riêng. Xem [backlog](TASKS.md). Hai task đầu của P9 là KB-01 và PROJ-01. Tám tuần là lịch học của người dùng, không phải ước lượng thời gian phát triển. Bắt đầu đọc từ [yêu cầu](PROJECT_REQUIREMENTS.md), lấy task theo [backlog](TASKS.md). Thực hiện dọc một bài thật trước khi mở rộng số lượng nội dung.
+**P1 đã được duyệt. P2–P10 đã triển khai.** Giáo trình D01–D56, tám milestone và kho kiến thức đã qua kiểm thử theo phạm vi local, fixture và build API tương ứng. Hai job phát hành trên GitHub Actions đã đạt và gói tải về đã qua smoke test. Các ca runtime CMS, staging, screen reader và thời lượng thực tế có điều kiện kiểm chứng riêng. Tám tuần là lịch học của người dùng. [Yêu cầu](PROJECT_REQUIREMENTS.md) · [Backlog và bằng chứng](TASKS.md)
 
 ## P1 · Chốt kế hoạch
 
