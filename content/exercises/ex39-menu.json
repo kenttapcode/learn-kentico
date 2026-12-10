@@ -15,5 +15,10 @@
   "explanation": "Các node cùng cha được sắp theo ý editor.",
   "commonMistakes": [
     "Sắp bởi Title làm sai thứ tự editor."
-  ]
+  ],
+  "review": {
+    "topic": "Menu theo parent và thứ tự",
+    "lessonId": "d39",
+    "sectionId": "theory"
+  }
 }

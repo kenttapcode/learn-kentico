@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz02",
+    "ownerDayId": "d02",
+    "scope": "lesson",
+    "title": "Tự kiểm · Đọc input có thể thiếu",
+    "revision": 2,
+    "questionIds": [
+      "q02-first",
+      "q02-second",
+      "q02-third",
+      "q02-fourth",
+      "q02-fifth"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q02-first",
+      "kind": "output",
+      "prompt": "TryParse(\"abc\", out int id) cho cặp nào?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "false và 0",
+          "why": "Định dạng sai nên bool là false và out nhận mặc định."
+        },
+        {
+          "id": "b",
+          "text": "true và 0",
+          "why": "0 ở out chưa thể dùng để kết luận parse thành công."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Định dạng sai nên bool là false và out nhận mặc định."
+    },
+    {
+      "id": "q02-second",
+      "kind": "single",
+      "prompt": "Kiểm nào còn thiếu khi TryParse(\"0\") thành công?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "raw != null",
+          "why": "Chuỗi \"0\" đã có giá trị."
+        },
+        {
+          "id": "a",
+          "text": "id > 0",
+          "why": "Domain yêu cầu ID dương."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Domain yêu cầu ID dương."
+    },
+    {
+      "id": "q02-third",
+      "kind": "single",
+      "prompt": "Kiểu nào lưu ngày đăng chưa biết?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "DateTime?",
+          "why": "Nullable cho biết giá trị ngày có hiện diện hay chưa."
+        },
+        {
+          "id": "b",
+          "text": "DateTime.MinValue như một ngày thật",
+          "why": "Dùng sentinel khiến UI phải đoán trạng thái."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Nullable cho biết giá trị ngày có hiện diện hay chưa."
+    },
+    {
+      "id": "q02-fourth",
+      "kind": "single",
+      "prompt": "Đọc EOF từ Console.ReadLine nhận gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "\"0\"",
+          "why": "Số 0 chỉ xuất hiện khi người dùng nhập nó."
+        },
+        {
+          "id": "a",
+          "text": "null",
+          "why": "Luồng đầu vào đã kết thúc."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Luồng đầu vào đã kết thúc."
+    },
+    {
+      "id": "q02-fifth",
+      "kind": "bug",
+      "prompt": "Ngày xuất bản đang là null. Dòng nào cần chạy trước khi gọi Format(date.Value)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Kiểm date.HasValue và trả Draft khi thiếu.",
+          "why": "Trả về sớm giúp nhánh còn lại chỉ đọc Value của ngày đã có."
+        },
+        {
+          "id": "b",
+          "text": "Gọi Format trước rồi kiểm chuỗi kết quả.",
+          "why": "Việc đọc Value xảy ra trước khi Format được gọi và có thể ném lỗi."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Kiểm giá trị tùy chọn trước, định dạng ngày ở nhánh đã có giá trị."
+    }
+  ]
+}

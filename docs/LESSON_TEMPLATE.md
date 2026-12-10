@@ -38,6 +38,8 @@ Với bài bị ảnh hưởng bởi version, đặt `::compatibility{id="page-r
 
 Ví dụ bài đầu D09 là lọc draft, có record hoàn chỉnh trong CONTENT_SCHEMA. Bài thứ hai đổi listing sang projection, yêu cầu kiểm tra cả danh sách rỗng và dữ liệu đầu vào không đổi. Dùng `::exercise{id="ex09-filter"}`. Quyền mở hint/lời giải không thay đổi completion hoặc điểm quiz.
 
+Ghi kỹ năng cần dùng và liên kết tới mục đã dạy. Starter phải chỉ rõ file và phần được sửa. Kiểm từ đúng ZIP của ngày, với lời giải đóng. Nếu đề yêu cầu bảng, sơ đồ, transcript hay thay đổi nhiều file, đáp án phải cho đủ sản phẩm đó. Ngày ôn dùng dữ liệu khác ví dụ.
+
 ## 7. Quiz và phản hồi {#quiz}
 
 *5–10 câu mỗi bài chính, chọn dạng phù hợp với kiến thức.* Luân phiên single, multi, true/false, predict output, identify bug, best implementation. Với D09 có thể hỏi toán tử lọc, kết quả projection, thứ tự, input rỗng và cách giữ thứ tự ổn định. Mỗi lựa chọn phải có lý do đúng/sai cụ thể. Sau submit hiển thị điểm, giải thích, câu sai và quyền retry. Dùng `::quiz{id="quiz09"}`, giữ đáp án trong registry.

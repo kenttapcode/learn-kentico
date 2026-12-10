@@ -15,5 +15,10 @@
   "explanation": "Test bảo vệ chính sách dữ liệu cross-culture.",
   "commonMistakes": [
     "Test một culture rồi suy mọi culture."
-  ]
+  ],
+  "review": {
+    "topic": "Kiểm hồi quy theo culture",
+    "lessonId": "d55",
+    "sectionId": "theory"
+  }
 }

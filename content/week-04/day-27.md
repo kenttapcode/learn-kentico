@@ -129,6 +129,8 @@ M04 có test domain và test public/editor HTTP để lần đường request kh
 
 Ghi riêng ca kiểm token, ca ModelState và ca thành công. Vì các lớp kiểm khác nhau, cùng lỗi HTTP chưa đủ chứng minh nguyên nhân.
 
+Bắt đầu ở m04/solution/Checks cho quy tắc domain. Trong bài form, ghi riêng status của POST và giá trị lưu sau GET. Dùng cùng ID đối chứng khi kiểm input sai.
+
 ::exercise{id="ex27-domain"}
 
 ::exercise{id="ex27-form"}

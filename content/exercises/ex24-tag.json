@@ -15,5 +15,10 @@
   "explanation": "Route sinh URL từ mẫu có tên.",
   "commonMistakes": [
     "Ghép chuỗi URL trong view."
-  ]
+  ],
+  "review": {
+    "topic": "Tag Helper sinh URL",
+    "lessonId": "d24",
+    "sectionId": "theory"
+  }
 }

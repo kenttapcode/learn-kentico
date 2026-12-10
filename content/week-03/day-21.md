@@ -81,6 +81,8 @@ Bàn giao M03 cho M04. Giữ ArticleService và layout, thay repository. Ghi m�
 
 ## Thực hành {#exercises}
 
+Với kho RAM vừa khởi động, dùng ID 3 thay cho ID 1. Đổi title thành Bản thử MVC, refresh trang chi tiết và kiểm lại bài ID 1 vẫn giữ tên Razor.
+
 Trước khi mở reference, thử /articles/abc, /articles/99 và form Title 121 ký tự. Sửa nếu kết quả sai. Sau đó chạy solution với cùng seed. Nộp transcript status, URL redirect và title cuối.
 
 ## Kiểm tra kiến thức {#quiz}

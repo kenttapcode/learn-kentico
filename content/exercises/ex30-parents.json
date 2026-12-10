@@ -11,9 +11,46 @@
     "Cả ba thuộc corporate."
   ],
   "hint": "Chạy tree rồi đối chiếu fixture.",
-  "solution": "10 có parent rỗng. 12 và 11 là con cấp một; 1 nằm dưới 11.",
+  "solution": "Từ thư mục có global.json, chạy dotnet run --project m05/solution/Trace -- tree. Lấy các dòng có ID 12, 11 và 1 ở site corporate.",
   "explanation": "Danh sách nuôi breadcrumb theo ParentId.",
   "commonMistakes": [
     "Suy parent từ slug razor."
-  ]
+  ],
+  "review": {
+    "topic": "Node ID và ParentId",
+    "lessonId": "d30",
+    "sectionId": "examples"
+  },
+  "solutionTable": {
+    "columns": [
+      "Trang",
+      "ID",
+      "ParentId",
+      "Order",
+      "Site"
+    ],
+    "rows": [
+      [
+        "Giới thiệu",
+        "12",
+        "10",
+        "1",
+        "corporate"
+      ],
+      [
+        "Bài viết",
+        "11",
+        "10",
+        "2",
+        "corporate"
+      ],
+      [
+        "Razor",
+        "1",
+        "11",
+        "2",
+        "corporate"
+      ]
+    ]
+  }
 }

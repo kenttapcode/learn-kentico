@@ -15,5 +15,10 @@
   "explanation": "Constraint dùng ở bước routing.",
   "commonMistakes": [
     "Dùng query string thay cho segment mà không sửa template."
-  ]
+  ],
+  "review": {
+    "topic": "Constraint của route",
+    "lessonId": "d17",
+    "sectionId": "theory"
+  }
 }

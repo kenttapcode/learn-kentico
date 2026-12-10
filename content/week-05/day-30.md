@@ -90,6 +90,8 @@ M05 dùng quan hệ cha và thứ tự để M06 dựng navigation và breadcrum
 
 Làm trên vi-VN trước, sau đó đọc English() để xem cùng ID logic và đường dẫn có culture khác.
 
+Từ gốc ZIP, chạy dotnet run --project m05/solution/Trace -- tree. Mỗi dòng có site, ID, parent, order và path. Theo một hàng về cha trước khi so culture trong FixtureSource.cs.
+
 ::exercise{id="ex30-parents"}
 
 ::exercise{id="ex30-scope"}

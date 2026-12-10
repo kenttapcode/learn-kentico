@@ -4,16 +4,22 @@
   "title": "Đặt hai zones ổn định",
   "level": "basic",
   "optional": false,
-  "prompt": "Tạo primary và secondary rồi thử thu hẹp.",
+  "prompt": "Trong fixture, mở /vi-VN/landing, tìm data-section=\"hero\" và đọc data-zone từ trên xuống ở desktop rồi ở 320 px. Trong view Kentico TwoColumns.cshtml, xác định nơi khai báo primary và secondary. Khi có sandbox, thử đặt widget vào hai zone và lưu.",
   "input": "Section hai cột với hai widget.",
   "expected": "Hai zone xếp dọc theo đúng thứ tự khi hẹp.",
   "acceptance": [
-    "Tên zone giữ nguyên qua hai kích cỡ."
+    "Ghi lead → aside ở cả hai kích cỡ; kiểm thứ tự DOM bằng Tab trên các phần tử tương tác nếu có.",
+    "Chỉ ra primary → secondary trong view Kentico. Ghi trạng thái thực hành editor riêng."
   ],
   "hint": "Dùng grid auto-fit và DOM order.",
-  "solution": "<div><widget-zone zone-name=\"primary\" /></div>\n<div><widget-zone zone-name=\"secondary\" /></div>",
+  "solution": "Fixture · m07/solution/Builder/LandingPlans.cs đặt hai zone lead, aside. Views/Landing/Index.cshtml render theo thứ tự đó. Trong builder.css, .builder-section dùng CSS Grid auto-fit. Ở 320 px, lead nằm trên aside.\n\nView Kentico · m07/kentico/Views/Shared/KxWidgets/TwoColumns.cshtml\n<section style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem\">\n    <div><widget-zone zone-name=\"primary\" /></div>\n    <div><widget-zone zone-name=\"secondary\" /></div>\n</section>",
   "explanation": "Zone identity tách khỏi cách CSS trình bày.",
   "commonMistakes": [
     "Đảo CSS order để chữa dữ liệu thứ tự sai."
-  ]
+  ],
+  "review": {
+    "topic": "Zone identity và thứ tự DOM",
+    "lessonId": "d46",
+    "sectionId": "examples"
+  }
 }

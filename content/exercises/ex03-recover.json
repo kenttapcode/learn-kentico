@@ -4,17 +4,22 @@
   "title": "Khôi phục sau lookup thất bại",
   "level": "intermediate",
   "optional": false,
-  "prompt": "Callback đọc bài có thể ném KeyNotFoundException. Bắt lỗi này, trả MISSING, giữ nguyên kết quả của lần đọc thành công. Func<string> là một thao tác nhận 0 tham số, trả string. Sửa phần recover trong Practice.cs.",
-  "input": "Một callback ném lỗi và một callback trả Razor",
+  "prompt": "Trong thân Read, gọi FindTitle(id) đã viết sẵn. Nếu thao tác ném KeyNotFoundException, trả MISSING. Gọi tiếp với ID 1 phải nhận Razor.",
+  "input": "Đọc ID 99, rồi ID 1 trong cùng tiến trình.",
   "expected": "MISSING rồi Razor",
   "acceptance": [
     "Hai lần đọc kế tiếp đều trả đúng.",
     "Chạy dotnet run -- recover và nhận PASS."
   ],
-  "hint": "Gọi read() bên trong try.",
-  "solution": "public static class Lookup\n{\n    public static string Read(Func<string> read)\n    {\n        try { return read(); }\n        catch (KeyNotFoundException) { return \"MISSING\"; }\n    }\n}",
-  "explanation": "Caller nhận được trạng thái phục hồi cho đúng loại lỗi dự kiến.",
+  "hint": "Đặt lời gọi FindTitle(id) trong try. Catch đúng kiểu lỗi từ FindTitle.",
+  "solution": "try\n{\n    return FindTitle(id);\n}\ncatch (KeyNotFoundException)\n{\n    return \"MISSING\";\n}",
+  "explanation": "Nhánh try trả tiêu đề khi tìm thấy. Catch xử lý ID thiếu và trả quyền điều khiển cho nơi gọi.",
   "commonMistakes": [
     "Một catch rỗng khiến lỗi bị mất dấu."
-  ]
+  ],
+  "review": {
+    "topic": "Đường đi từ throw tới catch",
+    "lessonId": "d03",
+    "sectionId": "examples"
+  }
 }

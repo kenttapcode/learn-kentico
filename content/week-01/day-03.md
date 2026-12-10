@@ -67,7 +67,21 @@ switch và return quen thuộc trong event handler JavaScript. Với C#, chữ k
 
 ::sample{id="demo-d03"}
 
-Theo dấu hai lần lặp. Mỗi lần chỉ tính một chuỗi phản hồi. Thử thêm break sau Console.WriteLine rồi dự đoán phản hồi biến mất ở lượt nào.
+Theo dấu hai lệnh oops và list. Viết điều kiện bằng if trước khi rút gọn thành biểu thức. Ở bài thứ hai, hàm FindTitle có sẵn nhận một ID và trả tiêu đề. Khi ID thiếu, từ khóa throw chuyển điều khiển tới khối catch phù hợp. Hãy đọc từ trên xuống qua hai lần gọi trong ví dụ nhỏ này.
+
+```csharp
+try
+{
+    string title = FindTitle(1);
+    Console.WriteLine(title);
+}
+catch (KeyNotFoundException)
+{
+    Console.WriteLine("Không tìm thấy bài");
+}
+```
+
+Với 1, luồng chạy đến WriteLine trong try. Đổi thành 99, dòng in trong try được bỏ qua và catch in thông báo. Trong bài tập, thay thao tác in bằng return để nơi gọi nhận được kết quả.
 
 ## Áp dụng vào Article Manager {#application}
 
@@ -75,7 +89,7 @@ Theo dấu hai lần lặp. Mỗi lần chỉ tính một chuỗi phản hồi. 
 
 ## Viết và kiểm tra trong IDE {#exercises}
 
-Mở Practice.cs. Giữ Program.cs để đối chiếu đầu vào và kết quả. Với mỗi bài, thay toàn bộ phần giữa hai dòng chú thích mang tên bài. Chạy lệnh kiểm trong tiêu chí sau mỗi lần sửa. Phân bổ 20 phút cho bài đầu và 35 phút cho bài sau.
+Mở Practice.cs. Với mỗi bài, chỉ sửa các dòng bên trong cặp chú thích mang tên bài. Chữ ký hàm, lớp và chương trình kiểm tra đã có sẵn. Dành 20 phút cho `dispatch` rồi 35 phút cho `recover`. Sau mỗi lần sửa, chạy `dotnet run -- dispatch` hoặc `dotnet run -- recover` tương ứng.
 
 ::exercise{id="ex03-dispatch"}
 

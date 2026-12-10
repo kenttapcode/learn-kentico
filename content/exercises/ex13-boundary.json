@@ -12,9 +12,14 @@
     "Chạy dotnet run -- boundary và nhận PASS."
   ],
   "hint": "Dùng string.Join(Environment.NewLine, ...).",
-  "solution": "public static class ListingText\n{\n    public static string Format(IEnumerable<int> ids) => string.Join(Environment.NewLine,ids.Select(id=>$\"#{id}\"));\n}",
+  "solution": "return string.Join(Environment.NewLine, ids.Select(id => $\"#{id}\"));",
   "explanation": "Thay prefix độc lập với thứ tự do service quyết định.",
   "commonMistakes": [
     "Sắp tăng dần trong formatter che mất thứ tự rank."
-  ]
+  ],
+  "review": {
+    "topic": "Trách nhiệm của lớp trình bày",
+    "lessonId": "d13",
+    "sectionId": "theory"
+  }
 }

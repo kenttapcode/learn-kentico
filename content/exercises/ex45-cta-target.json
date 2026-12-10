@@ -15,5 +15,10 @@
   "explanation": "Policy vẫn hợp lệ khi cấu hình chưa hoàn thiện.",
   "commonMistakes": [
     "Dùng href=\"#\" thay mọi URL vắng."
-  ]
+  ],
+  "review": {
+    "topic": "Điều kiện render liên kết CTA",
+    "lessonId": "d45",
+    "sectionId": "theory"
+  }
 }

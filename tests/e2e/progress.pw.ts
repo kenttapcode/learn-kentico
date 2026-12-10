@@ -241,3 +241,37 @@ test('global search opens the matching lesson section and glossary entry', async
     page.getByRole('heading', { name: 'IPageRetriever' }),
   ).toBeVisible()
 })
+
+test('a pre-primer backup resumes the saved day and tracks primer completion separately', async ({ page }) => {
+  const backup = {
+    schemaVersion: 1, courseId: 'corporate-mvc', contentVersion: '0.6.0',
+    current: { lessonId: 'd02', sectionId: 'examples', offsetPx: 0 },
+    lessons: { d01: 'completed', d02: 'in-progress' }, exercises: {},
+    attempts: [], bookmarks: ['d01'], notes: { d02: 'Ôn nullable' },
+    activeSeconds: {}, milestoneChecks: {},
+    preferences: { theme: 'system', sidebarCollapsed: false },
+  }
+  await page.goto('./#/backup')
+  await page.getByLabel('Chọn backup JSON').setInputFiles({
+    name: 'cu.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)),
+  })
+  await page.getByRole('button', { name: 'Xác nhận thay thế' }).click()
+  await expect(page.getByText('Đã khôi phục tiến độ.')).toBeVisible()
+  await page.goto('./')
+  await page.getByRole('link', { name: 'Học tiếp ngày 2' }).click()
+  await expect(page.getByLabel('Ghi chú cá nhân')).toHaveValue('Ôn nullable')
+  await page.goto('./#/lesson/cs01')
+  await page.getByRole('button', { name: 'Đánh dấu hoàn thành' }).click()
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Mở lại bài đã hoàn thành' })).toBeVisible()
+  await page.goto('./')
+  await expect(page.getByText('Nhập môn C# · 1/4 buổi')).toBeVisible()
+  await expect(page.getByText('Đã hoàn thành 1/56 ngày')).toBeVisible()
+  await page.goto('./#/backup')
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Xuất tiến độ JSON' }).click()
+  const exported = JSON.parse(await readFile((await (await download).path())!, 'utf8'))
+  expect(exported.lessons).toEqual({ ...backup.lessons, cs01: 'completed' })
+  expect(exported.notes).toEqual(backup.notes)
+  expect(exported.bookmarks).toEqual(backup.bookmarks)
+})

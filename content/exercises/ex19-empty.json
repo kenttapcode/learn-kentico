@@ -11,9 +11,14 @@
     "Có 0 card khi rỗng và card có href khi lọc đúng."
   ],
   "hint": "Đặt h1 trước if.",
-  "solution": "<h1>Articles</h1>\n@if (Model.Cards.Count == 0) { <p>Không có bài phù hợp.</p> }",
+  "solution": "@* Views/Shared/_ArticleCard.cshtml *@\n@model ArticleCard\n<li data-id=\"@Model.Id\"><a asp-route=\"article-detail\" asp-route-id=\"@Model.Id\">@Model.Title</a></li>\n\n@* Views/Articles/Index.cshtml *@\n@model ListingViewModel\n@{ ViewData[\"Title\"] = \"Articles\"; }\n<h1>Articles</h1>\n<form method=\"get\" asp-action=\"Index\">\n    <label for=\"q\">Từ khóa</label>\n    <input id=\"q\" name=\"q\" value=\"@Model.Query\" />\n    <button type=\"submit\">Lọc</button>\n</form>\n@if (Model.Cards.Count == 0)\n{\n    <p>Không có bài phù hợp.</p>\n}\nelse\n{\n    <ul>\n    @foreach (var card in Model.Cards)\n    {\n        <partial name=\"_ArticleCard\" model=\"card\" />\n    }\n    </ul>\n}",
   "explanation": "Tiêu đề mô tả trang dù dữ liệu rỗng.",
   "commonMistakes": [
     "Đặt h1 bên trong foreach."
-  ]
+  ],
+  "review": {
+    "topic": "Vòng lặp card và trạng thái rỗng",
+    "lessonId": "d19",
+    "sectionId": "examples"
+  }
 }

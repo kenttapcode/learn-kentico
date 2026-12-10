@@ -1,6 +1,6 @@
 {
   "id": "corporate-mvc",
-  "contentVersion": "0.6.0",
+  "contentVersion": "0.7.0",
   "language": "vi",
   "title": "Kentico MVC · Corporate Website CMS",
   "defaultTrack": "kx13-core",
@@ -17,5 +17,11 @@
     "w06",
     "w07",
     "w08"
+  ],
+  "primerIds": [
+    "cs01",
+    "cs02",
+    "cs03",
+    "cs04"
   ]
 }

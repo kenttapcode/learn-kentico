@@ -15,5 +15,10 @@
   "explanation": "Session đếm lượt, claim giữ role.",
   "commonMistakes": [
     "Dùng số lượt mở để suy ra quyền."
-  ]
+  ],
+  "review": {
+    "topic": "Dữ liệu session và danh tính",
+    "lessonId": "d26",
+    "sectionId": "theory"
+  }
 }

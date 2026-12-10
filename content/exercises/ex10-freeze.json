@@ -12,9 +12,14 @@
     "Chạy dotnet run -- freeze và nhận PASS."
   ],
   "hint": "Select ID trước khi gọi ToArray.",
-  "solution": "public static class Snapshot\n{\n    public static int[] PublicIds(IEnumerable<Article> rows) => rows.Where(a=>a.Published).Select(a=>a.Id).ToArray();\n}",
+  "solution": "return rows.Where(article => article.Published)\n    .Select(article => article.Id)\n    .ToArray();",
   "explanation": "Mảng chứa các int đã lấy ở thời điểm gọi.",
   "commonMistakes": [
     "Trả toàn bộ ID trước khi lọc để lọt draft."
-  ]
+  ],
+  "review": {
+    "topic": "Thời điểm tạo snapshot",
+    "lessonId": "d10",
+    "sectionId": "theory"
+  }
 }

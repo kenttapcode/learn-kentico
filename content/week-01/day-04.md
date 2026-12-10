@@ -76,7 +76,9 @@ Lệnh edit chỉ cần đưa ID và tên mới vào Article Manager. Constructo
 
 ## Viết và kiểm tra trong IDE {#exercises}
 
-Mở Practice.cs. Giữ Program.cs để đối chiếu đầu vào và kết quả. Với mỗi bài, thay toàn bộ phần giữa hai dòng chú thích mang tên bài. Chạy lệnh kiểm trong tiêu chí sau mỗi lần sửa. Phân bổ 20 phút cho bài đầu và 35 phút cho bài sau.
+Mở Practice.cs. Với mỗi bài, chỉ sửa các dòng bên trong cặp chú thích mang tên bài. Chữ ký hàm, lớp và chương trình kiểm tra đã có sẵn. Dành 20 phút cho `title` rồi 35 phút cho `rename`. Sau mỗi lần sửa, chạy `dotnet run -- title` hoặc `dotnet run -- rename` tương ứng.
+
+Constructor trong DemoArticle.cs có cùng tên với lớp. Dòng new DemoArticle(3, "Routing") gán 3 vào Id và Routing vào Title. Sau editor.Title = "URL", hai biến vẫn cùng trỏ một object. Trong Practice.cs, constructor của Article đã gọi Titles.Clean. Thử Clean riêng trước khi dùng nó từ Rename.
 
 ::exercise{id="ex04-title"}
 

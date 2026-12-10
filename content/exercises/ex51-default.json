@@ -15,5 +15,10 @@
   "explanation": "Bài trống giữ tương thích.",
   "commonMistakes": [
     "Coi chuỗi rỗng là một category thật."
-  ]
+  ],
+  "review": {
+    "topic": "Đối chiếu hành vi mặc định",
+    "lessonId": "d51",
+    "sectionId": "theory"
+  }
 }

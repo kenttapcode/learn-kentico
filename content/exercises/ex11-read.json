@@ -12,9 +12,14 @@
     "Chạy dotnet run -- read và nhận PASS."
   ],
   "hint": "Truyền token vào overload của Task.Delay.",
-  "solution": "public static class Data\n{\n    public static async Task<int> ReadAsync(TimeSpan delay, CancellationToken token)\n    {\n        await Task.Delay(delay,token);\n        return 3;\n    }\n}",
+  "solution": "await Task.Delay(delay, token);\nreturn 3;",
   "explanation": "Task.Delay hoàn tất theo token nên caller không phải polling.",
   "commonMistakes": [
     "Thread.Sleep chặn thread và không nhận token."
-  ]
+  ],
+  "review": {
+    "topic": "Task.Delay với token",
+    "lessonId": "d11",
+    "sectionId": "theory"
+  }
 }

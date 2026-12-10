@@ -15,5 +15,10 @@
   "explanation": "Một biến thể có lỗi giúp khẳng định test có lực.",
   "commonMistakes": [
     "Tạo lỗi ở route rồi coi đó là test related."
-  ]
+  ],
+  "review": {
+    "topic": "Tái hiện lỗi với ID hiện tại",
+    "lessonId": "d52",
+    "sectionId": "theory"
+  }
 }

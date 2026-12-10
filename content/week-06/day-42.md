@@ -96,6 +96,8 @@ Bàn giao nền đọc nội dung cho P8. Ca staging và editor builder cần sa
 
 ## Thực hành {#exercises}
 
+Thử đường dẫn /en-US/articles/routing sau khi đã mở tiếng Việt. Dự đoán title, chuỗi ID tổ tiên và status. Đối chiếu lần lượt với seed và HTTP để tìm bước đầu tiên sai.
+
 Trước khi mở đáp án, thử sửa một nhánh: bỏ culture khỏi key trong bản làm việc hoặc đổi thứ tự Rank/ID. Chạy lại test để thấy vị trí lỗi, rồi phục hồi quy tắc.
 
 ## Kiểm tra kiến thức {#quiz}

@@ -15,5 +15,10 @@
   "explanation": "Sort toàn phần xử lý tie trước khi cắt trang.",
   "commonMistakes": [
     "Dùng Page(1, size) cho trang UI đầu."
-  ]
+  ],
+  "review": {
+    "topic": "Thứ tự ổn định trước khi phân trang",
+    "lessonId": "d37",
+    "sectionId": "theory"
+  }
 }

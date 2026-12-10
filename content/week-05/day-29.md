@@ -90,6 +90,8 @@ Tải ZIP rồi đọc lab-notes/KX13.md. Nhánh sandbox dùng Dancing Goat ASP.
 
 Ghi bảng kiểm từ máy bạn. Với một mục chưa xác minh, ghi rõ bằng chứng cần có và chọn nhánh fixture trong ZIP cho hôm nay.
 
+Mở lab-notes/KX13.md trong ZIP. Ghi ba cột: file đã đọc, phiên bản nhìn thấy và phần còn cần kiểm trên instance. Dữ liệu trong báo cáo là của môi trường được khảo sát.
+
 ::exercise{id="ex29-inventory"}
 
 ::exercise{id="ex29-choose"}

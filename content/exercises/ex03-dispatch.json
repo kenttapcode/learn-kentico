@@ -12,9 +12,14 @@
     "Chạy dotnet run -- dispatch và nhận PASS."
   ],
   "hint": "Trim rồi dùng ToLowerInvariant trước switch.",
-  "solution": "public static class Menu\n{\n    public static string Dispatch(string command) => command.Trim().ToLowerInvariant() switch\n    {\n        \"list\" => \"LIST\",\n        \"quit\" => \"QUIT\",\n        _ => \"UNKNOWN\"\n    };\n}",
+  "solution": "string normalized = command.Trim().ToLowerInvariant();\nif (normalized == \"list\") return \"LIST\";\nif (normalized == \"quit\") return \"QUIT\";\nreturn \"UNKNOWN\";",
   "explanation": "Mỗi lệnh tạo một phản hồi độc lập, nên dễ kiểm từ console lẫn test.",
   "commonMistakes": [
     "So sánh trước Trim làm sai lệnh nhập có dấu cách."
-  ]
+  ],
+  "review": {
+    "topic": "Parameter và kiểu trả về",
+    "lessonId": "d03",
+    "sectionId": "examples"
+  }
 }

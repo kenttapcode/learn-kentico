@@ -1,3 +1,4 @@
+import { readingOrder } from '../../services/content/manifest'
 import { Link } from 'react-router-dom'
 import type { Manifest, UserProgress } from '../../types/content'
 import { latestAttempts } from '../../features/quiz/score'
@@ -25,7 +26,7 @@ export function metrics(m: Manifest, p: UserProgress, a: Activities) {
       ...p.bookmarks,
     ]),
   ]
-    .map((id) => m.days.find((d) => d.id === id && d.payload))
+    .map((id) => readingOrder(m).find((d) => d.id === id && d.payload))
     .filter((d) => d !== undefined)
   return {
     completed: completed.length,
@@ -33,7 +34,7 @@ export function metrics(m: Manifest, p: UserProgress, a: Activities) {
     review,
     average,
     revise,
-    seconds: m.days.reduce((s, d) => s + (p.activeSeconds[d.id] ?? 0), 0),
+    seconds: readingOrder(m).reduce((s, d) => s + (p.activeSeconds[d.id] ?? 0), 0),
     weeks: m.weeks.map((w) => ({
       week: w.number,
       n: completed.filter((d) => d.weekId === w.id).length,
@@ -68,6 +69,7 @@ export function DashboardProgress({ m, a }: { m: Manifest; a: Activities }) {
           </div>
         ))}
       </div>
+      <p>Nhập môn C# · {m.primers.filter((d) => data.lessons[d.id] === 'completed').length}/{m.primers.length} buổi</p>
       <h3>Đã hoàn thành {v.completed}/56 ngày</h3>
       <div className="week-progress">
         {v.weeks.map((w) => (

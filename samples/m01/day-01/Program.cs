@@ -1,32 +1,10 @@
-if (args.Length == 0)
+// Nhánh này in runtime đang thực thi khi bạn chạy dotnet run -- runtime.
+if (args.Contains("runtime"))
 {
-    #region demo-d01
-    string site = "Corporate";
-    Console.WriteLine($"{site} CMS");
-    #endregion
-    return 0;
+    Console.WriteLine($".NET {Environment.Version}");
+    return;
 }
 
-switch (args[0])
-{
-    case "banner":
-    {
-        Check(Branding.Banner("Corporate") == "Corporate CMS" && Branding.Banner("News") == "News CMS", "Tên website");
-        break;
-    }
-    case "runtime":
-    {
-        Check(RuntimeInfo.Label() == $".NET {Environment.Version.Major}", "Major runtime");
-        break;
-    }
-    default:
-        Console.Error.WriteLine("Lệnh kiểm không hợp lệ.");
-        return 2;
-}
-Console.WriteLine("PASS");
-return 0;
-
-static void Check(bool condition, string message)
-{
-    if (!condition) throw new InvalidOperationException(message);
-}
+#region demo-d01
+Console.WriteLine("Corporate CMS");
+#endregion

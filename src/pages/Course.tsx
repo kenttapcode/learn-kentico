@@ -1,3 +1,4 @@
+import { lessonGroups, readingOrder } from '../services/content/manifest'
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import type { Manifest } from '../types/content'
@@ -17,8 +18,9 @@ export function usePageTitle(title: string) {
 export function CourseHome({ m }: { m: Manifest }) {
   usePageTitle('Tổng quan')
   const { data } = useProgress()
-  const saved = m.days.find((d) => d.payload && d.id === data.current?.lessonId)
-  const first = saved ?? m.days.find((d) => d.payload)
+  const days = readingOrder(m)
+  const saved = days.find((d) => d.payload && d.id === data.current?.lessonId)
+  const first = saved ?? days.find((d) => d.payload)
   return (
     <div className="container home">
       <section className="hero">
@@ -36,7 +38,7 @@ export function CourseHome({ m }: { m: Manifest }) {
           <div className="actions">
             {first && (
               <Link className="primary" to={'/lesson/' + first.id}>
-                {saved ? 'Học tiếp' : 'Bắt đầu'} ngày {first.day}{' '}
+                {saved ? 'Học tiếp' : 'Bắt đầu'} {first.weekId === 'intro' ? 'nhập môn · buổi' : 'ngày'} {first.day}{' '}
                 <span aria-hidden="true">↗</span>
               </Link>
             )}
@@ -113,19 +115,19 @@ export function Roadmap({ m }: { m: Manifest }) {
         mục tiêu và từng ngày học.
       </p>
       <div className="weeks">
-        {m.weeks.map((w) => (
+        {lessonGroups(m).map((w) => (
           <details
             key={w.id}
             open={
-              m.days.some((d) => d.weekId === w.id && d.payload) || undefined
+              w.days.some((d) => d.payload) || undefined
             }
           >
             <summary>
               <span className="week-number">
-                {String(w.number).padStart(2, '0')}
+                {w.number ? String(w.number).padStart(2, '0') : 'C#'}
               </span>
               <span>
-                <small>Tuần {w.number}</small>
+                <small>{w.label}</small>
                 <strong>{w.title}</strong>
               </span>
               <span className="plus" aria-hidden="true">
@@ -135,11 +137,10 @@ export function Roadmap({ m }: { m: Manifest }) {
             <div className="week-content">
               <p>{w.outcomes.join(' ')}</p>
               <ol>
-                {m.days
-                  .filter((d) => d.weekId === w.id)
+                {w.days
                   .map((d) => (
                     <li key={d.id}>
-                      <small>Ngày {d.day}</small>
+                      <small>{w.number ? 'Ngày' : 'Buổi'} {d.day}</small>
                       <div>
                         {d.payload ? (
                           <>
@@ -148,7 +149,7 @@ export function Roadmap({ m }: { m: Manifest }) {
                               {d.minutes} phút · Đầu vào:{' '}
                               {d.prereqIds
                                 .map(
-                                  (k) => m.days.find((v) => v.id === k)?.title,
+                                  (k) => readingOrder(m).find((v) => v.id === k)?.title,
                                 )
                                 .join(', ') || 'Bắt đầu khóa'}
                             </p>

@@ -11,9 +11,38 @@
     "Không trả ID 2."
   ],
   "hint": "Dùng scope Published và TakeLimit.",
-  "solution": "var cards = await service.PageAsync(\"\", 1, WidgetRules.TakeLimit(settings.Limit), token);",
+  "solution": "Trong bản làm việc LandingPlans.cs, lần lượt đặt Limit của widget latest thành 1, 2, 99. Build và mở lại /vi-VN/landing sau mỗi lần. Kiểm thứ tự theo ID thay vì title, vì hai bài cùng tên Razor.",
   "explanation": "Điều kiện public thuộc nguồn và service.",
   "commonMistakes": [
     "Map tất cả Node thành public."
-  ]
+  ],
+  "review": {
+    "topic": "Giới hạn số bài hiển thị",
+    "lessonId": "d47",
+    "sectionId": "theory"
+  },
+  "solutionTable": {
+    "columns": [
+      "Limit",
+      "Giới hạn sau TakeLimit",
+      "ID public trên seed vi-VN"
+    ],
+    "rows": [
+      [
+        "1",
+        "1",
+        "7"
+      ],
+      [
+        "2",
+        "2",
+        "7, 1"
+      ],
+      [
+        "99",
+        "6",
+        "7, 1, 3, 8"
+      ]
+    ]
+  }
 }

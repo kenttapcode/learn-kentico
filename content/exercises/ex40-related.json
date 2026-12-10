@@ -15,5 +15,10 @@
   "explanation": "ID xác định chính xác bản ghi.",
   "commonMistakes": [
     "Loại bản ghi cùng title làm mất ID 7."
-  ]
+  ],
+  "review": {
+    "topic": "Chọn các bài cùng category",
+    "lessonId": "d40",
+    "sectionId": "theory"
+  }
 }

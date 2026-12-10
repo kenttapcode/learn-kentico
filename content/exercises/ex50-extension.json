@@ -15,5 +15,10 @@
   "explanation": "Thay dữ liệu xuyên ranh giới đúng chỗ.",
   "commonMistakes": [
     "Thêm SQL trực tiếp trong partial."
-  ]
+  ],
+  "review": {
+    "topic": "Điểm mở rộng của feature",
+    "lessonId": "d50",
+    "sectionId": "theory"
+  }
 }

@@ -15,5 +15,10 @@
   "explanation": "Browser đi tiếp bằng GET.",
   "commonMistakes": [
     "Return View cho trường hợp thành công giữ request POST trong lịch sử."
-  ]
+  ],
+  "review": {
+    "topic": "Post/Redirect/Get",
+    "lessonId": "d20",
+    "sectionId": "examples"
+  }
 }

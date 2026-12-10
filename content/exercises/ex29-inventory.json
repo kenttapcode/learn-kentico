@@ -11,9 +11,38 @@
     "Ghi riêng baseline .NET 10 và mức bằng chứng."
   ],
   "hint": "Dùng mục Quan sát của CMS-01 để bắt đầu.",
-  "solution": "Admin → CMSApp.csproj + CMS.Base.dll. Live site → TargetFramework + PackageReference. Đối chiếu trang hệ thống của instance được cấp.",
+  "solution": "Đọc bảng Quan sát trong lab-notes/KX13.md. Ghi nguồn bên cạnh con số để có thể kiểm lại trên máy dự án.",
   "explanation": "Runtime, assembly và version instance là ba quan sát có nguồn khác nhau.",
   "commonMistakes": [
     "Suy ra live site target net10.0 từ SDK đã cài."
-  ]
+  ],
+  "review": {
+    "topic": "Admin, live site và package",
+    "lessonId": "d29",
+    "sectionId": "theory"
+  },
+  "solutionTable": {
+    "columns": [
+      "Thành phần",
+      "Dấu vết",
+      "Giá trị khảo sát"
+    ],
+    "rows": [
+      [
+        "Admin",
+        "CMSApp.csproj và CMS.Base.dll",
+        "v4.8 · 13.0.197"
+      ],
+      [
+        "Live site có sẵn",
+        "DancingGoatCore.csproj và PackageReference",
+        "net8.0 · WebApp 13.0.197"
+      ],
+      [
+        "Lab giáo trình",
+        "global.json và csproj của lab",
+        "SDK 10.0.401 · net10.0"
+      ]
+    ]
+  }
 }

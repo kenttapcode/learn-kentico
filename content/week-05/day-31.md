@@ -90,6 +90,8 @@ Các field này đi vào generated class ở D32. Adapter M05 sẽ đọc cùng 
 
 Viết bảng code, type, required, control. Với media để trống trong một bài nhằm kiểm fallback.
 
+Chạy dotnet run --project m05/solution/Trace -- model. Từ một dòng, xác định phần lưu trong database và phần editor thấy trên form. Dùng Title làm ví dụ rồi tự làm Rank và SeoTitle.
+
 ::exercise{id="ex31-fields"}
 
 ::exercise{id="ex31-category"}

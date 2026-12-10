@@ -12,9 +12,14 @@
     "Chạy dotnet run -- audit và nhận PASS."
   ],
   "hint": "Nội suy hai property vào cùng chuỗi.",
-  "solution": "public sealed class AuditFormatter : IFormatter\n{\n    public string Format(Article article) => $\"{article.Id} {article.Title}\";\n}",
+  "solution": "return $\"{article.Id} {article.Title}\";",
   "explanation": "Formatter quyết định hình dạng đầu ra tại một điểm.",
   "commonMistakes": [
     "Dùng ToString của record tạo output khác contract."
-  ]
+  ],
+  "review": {
+    "topic": "Thực hiện một interface",
+    "lessonId": "d05",
+    "sectionId": "theory"
+  }
 }

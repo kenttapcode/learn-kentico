@@ -220,3 +220,12 @@ Lệnh tái kiểm và bố cục nguồn nằm trong [README](../README.md).
 - `npm run release:check` duyệt 693 tệp, gồm 56 ZIP với 2.213 mục. JSON và ZIP khớp dữ liệu từ compiler. Bộ kiểm chặn tệp thêm ngoài phạm vi và kiểm định dạng khóa/credential phổ biến. Ca Playwright tại root và `/kentico-learning/` mở được deep link D09 sau reload, tải dữ liệu tìm kiếm và ZIP, không ghi nhận yêu cầu ra ngoài origin.
 - Workflow **Release checks** đã qua actionlint 1.7.12. Cả hai job trên GitHub Actions đều đạt với commit `2eaed02`. Job web upload một artifact `kentico-learning-dist`. Job lab tải artifact đó, đạt 20 ca và bỏ qua D28 vì runner chưa có `P6_SQL_SERVER`. D28 đã đạt trên SQL Server 2022 Developer local theo bằng chứng QA-02. [Lượt chạy GitHub Actions](https://github.com/kenttapcode/learn-kentico/actions/runs/47490805899)
 - Tải artifact từ GitHub, đối chiếu SHA-256 do GitHub ghi và xác nhận cả 693 tệp khớp từng byte với bản local. Bản tải về qua smoke test ở root và `/kentico-learning/`. [Artifact](https://github.com/kenttapcode/learn-kentico/actions/runs/47490805899/artifacts/15920417589) · [Hướng dẫn phát hành và chuyển thiết bị](../README.md#kiểm-gói-phát-hành-tĩnh)
+
+## Sau P10 · Học C# từ nền tảng JS/TS
+
+- LEARN-01 · DONE · Bốn buổi nhập môn và tiến độ riêng.
+- LEARN-02 · DONE · Bài học, starter, lời giải và nghiệm thu tám tuần.
+
+Giáo trình 0.7.0 giữ D01–D56, bổ sung cs01–cs04 và cập nhật 96 bài tập. Đề D02 và D03 có revision 2, bản r1 còn trong history. Đã kiểm content:check -- --release, build:release và release:check (60 ZIP); 29 test đơn vị, 15 kịch bản trình duyệt, 18 ca C#/CLI, 8 ca MVC/SQL, 2 ca Kentico fixture và 2 ca Builder/Release. D28 chạy riêng với SQL Server 2022 Developer tạm. D18 và D20 đã build project thực hành và gửi request sau khi áp dụng phần đáp án tương ứng.
+
+Còn cần đo thời lượng nhập môn và D01–D03 với học viên mới C#. Các bước CMS cần instance và quyền editor tiếp tục theo trạng thái trong ma trận P7/P8. Quy trình học thử ở TESTING_STRATEGY.md.

@@ -1,21 +1,21 @@
 {
   "id": "q02-fifth",
   "kind": "bug",
-  "prompt": "Gọi date.Value khi date là null sẽ thế nào?",
+  "prompt": "Ngày xuất bản đang là null. Dòng nào cần chạy trước khi gọi Format(date.Value)?",
   "choices": [
     {
       "id": "a",
-      "text": "Ném exception",
-      "why": "Value đòi một giá trị hiện diện."
+      "text": "Kiểm date.HasValue và trả Draft khi thiếu.",
+      "why": "Trả về sớm giúp nhánh còn lại chỉ đọc Value của ngày đã có."
     },
     {
       "id": "b",
-      "text": "Trả ngày hôm nay",
-      "why": "Nullable không tự gán ngày."
+      "text": "Gọi Format trước rồi kiểm chuỗi kết quả.",
+      "why": "Việc đọc Value xảy ra trước khi Format được gọi và có thể ném lỗi."
     }
   ],
   "correctIds": [
     "a"
   ],
-  "explanation": "Value đòi một giá trị hiện diện."
+  "explanation": "Kiểm giá trị tùy chọn trước, định dạng ngày ở nhánh đã có giá trị."
 }

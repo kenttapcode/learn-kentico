@@ -26,7 +26,7 @@ Base tương đối giúp phục vụ cùng bản dist ở root hoặc dưới p
 
 ## Dùng thử bài LINQ
 
-Chọn **Bắt đầu ngày 1** ở trang đầu. Để đi thẳng tới bài LINQ, mở `/#/lesson/d09?section=examples` trên server local. Tải ZIP ngay đầu bài, giải nén rồi chạy `dotnet run --project starter`. Xem [hướng dẫn lab và lệnh kiểm](samples/m02/day-09/README.md). SDK được chốt trong [global.json](global.json).
+Chọn **Bắt đầu nhập môn · buổi 1** ở trang đầu để học bốn buổi C# cho developer JS/TS. Mục Lộ trình cho phép mở trực tiếp D01–D56. Hai bộ đếm dùng chung cơ chế tự lưu trên trình duyệt. Để đi thẳng tới bài LINQ, mở `/#/lesson/d09?section=examples` trên server local. Tải ZIP ngay đầu bài, giải nén rồi chạy `dotnet run --project starter`. Xem [hướng dẫn lab và lệnh kiểm](samples/m02/day-09/README.md). SDK được chốt trong [global.json](global.json).
 
 Để tái kiểm từ gốc repo, chạy `npm run build`, `npm run test:lab` (cần .NET SDK), rồi `npm run test:e2e`. Playwright dùng Chromium, cài bằng `npx playwright install chromium`. Trên máy đã có Chrome, có thể đặt biến môi trường `PW_CHANNEL=chrome`. Các test trình duyệt tự mở bản build dưới prefix /kentico-learning/.
 

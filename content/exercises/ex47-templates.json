@@ -11,9 +11,33 @@
     "Template không sao chép mã query."
   ],
   "hint": "Mở LandingPlans.Create.",
-  "solution": "IReadOnlyList<Section> sections = template == \"content\" ? [listing] : [hero, information, listing];",
+  "solution": "Chạy Site M07. Với mỗi URL mở Elements, tìm main[data-template], sau đó đọc data-area và các data-section theo thứ tự. Hai template gọi cùng dịch vụ cho widget listing.",
   "explanation": "Bố cục được chọn trước khi tính dữ liệu.",
   "commonMistakes": [
     "Đặt query SQL vào từng layout."
-  ]
+  ],
+  "review": {
+    "topic": "Template chọn sections",
+    "lessonId": "d47",
+    "sectionId": "theory"
+  },
+  "solutionTable": {
+    "columns": [
+      "URL",
+      "Area",
+      "Sections từ trên xuống"
+    ],
+    "rows": [
+      [
+        "/vi-VN/landing",
+        "corporate-main",
+        "hero → information → listing"
+      ],
+      [
+        "/vi-VN/content",
+        "corporate-main",
+        "listing"
+      ]
+    ]
+  }
 }

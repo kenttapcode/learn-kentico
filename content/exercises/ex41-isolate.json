@@ -11,9 +11,48 @@
     "Preview không thay entry public."
   ],
   "hint": "Preview bypass PublicationCache.",
-  "solution": "if (scope.Mode == Visibility.Preview) return await source.ReadAsync(scope, token);",
+  "solution": "Theo dõi cùng ID 1 qua bốn lần đọc. Ở lượt preview, PublicationCache gọi thẳng nguồn; khi quay lại public, entry dành cho khách vẫn có thể được dùng.",
   "explanation": "Không tái sử dụng snapshot editor qua public.",
   "commonMistakes": [
     "Key chỉ có node ID hoặc slug."
-  ]
+  ],
+  "review": {
+    "topic": "Cache key theo culture và chế độ",
+    "lessonId": "d41",
+    "sectionId": "theory"
+  },
+  "solutionTable": {
+    "columns": [
+      "Lượt",
+      "Culture",
+      "Chế độ",
+      "Title"
+    ],
+    "rows": [
+      [
+        "1",
+        "vi-VN",
+        "Published",
+        "Razor"
+      ],
+      [
+        "2",
+        "en-US",
+        "Published",
+        "Razor guide"
+      ],
+      [
+        "3",
+        "vi-VN",
+        "Preview",
+        "Razor · bản nháp"
+      ],
+      [
+        "4",
+        "vi-VN",
+        "Published",
+        "Razor"
+      ]
+    ]
+  }
 }

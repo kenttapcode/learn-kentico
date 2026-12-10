@@ -11,9 +11,14 @@
     "Đối chiếu record và migration history trong SSMS."
   ],
   "hint": "Đặt env rồi chạy --migrate một lần, dùng cửa sổ editor để đọc draft.",
-  "solution": "dotnet run --project m04/solution/Web -- --migrate\n# Chạy lại web với cùng chuỗi kết nối sau khi tạo và sửa draft.",
+  "solution": "1. Cấu hình CorporateMvcLab và hai tài khoản lab theo m04/README.md. Chạy dotnet run --project m04/solution/Web -- --migrate.\n2. Khởi động Web theo README, đăng nhập editor, mở /editor/articles/new. Tạo ID 4001, category 1, title Học EF trên DB mới.\n3. Tại /editor/articles/4001/edit đổi title thành Học EF lần hai. Dừng và khởi động Web với cùng database.\n4. Đăng nhập lại nếu cần. Trang Edit hiển thị Học EF lần hai. Trong SSMS đối chiếu dbo.Articles theo ID và bảng __EFMigrationsHistory.",
   "explanation": "SQL lưu trạng thái độc lập với tiến trình web.",
   "commonMistakes": [
     "Chạy schema viết tay của D22 trong database EF."
-  ]
+  ],
+  "review": {
+    "topic": "Migration và dữ liệu sau restart",
+    "lessonId": "d23",
+    "sectionId": "theory"
+  }
 }

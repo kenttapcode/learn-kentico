@@ -1,7 +1,25 @@
-// dispatch
-public static class Menu { public static string Dispatch(string command) => ""; }
-// end dispatch
+public static class Menu
+{
+    public static string Dispatch(string command)
+    {
+        // dispatch
+        return "";
+        // end dispatch
+    }
+}
 
-// recover
-public static class Lookup { public static string Read(Func<string> read) => ""; }
-// end recover
+public static class Lookup
+{
+    private static string FindTitle(int id)
+    {
+        if (id == 1) return "Razor";
+        throw new KeyNotFoundException();
+    }
+
+    public static string Read(int id)
+    {
+        // recover
+        return "";
+        // end recover
+    }
+}

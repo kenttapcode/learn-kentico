@@ -1,3 +1,4 @@
+import { readingOrder } from '../../services/content/manifest'
 import { useCallback, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { read, type Exercise } from '../../services/content/lesson'
@@ -31,7 +32,7 @@ export function filterExercises(
   f: Filters,
 ) {
   return items.filter((e) => {
-    const d = m.days.find((x) => x.id === e.lessonId)
+    const d = readingOrder(m).find((x) => x.id === e.lessonId)
     return (
       d?.payload &&
       (!f.week || f.week === d.weekId) &&
@@ -54,8 +55,8 @@ export function ExerciseCenter({ m, a }: { m: Manifest; a: Activities }) {
   )
   const items = filterExercises(a.exercises, m, data.exercises, f)
   const options: Record<keyof Filters, [string, string][]> = {
-    week: m.weeks.map((w) => [w.id, 'Tuần ' + w.number]),
-    topic: [...new Set(m.days.flatMap((d) => (d.payload ? d.tags : [])))]
+    week: [['intro', 'Nhập môn C#'], ...m.weeks.map((w): [string, string] => [w.id, 'Tuần ' + w.number])],
+    topic: [...new Set(readingOrder(m).flatMap((d) => (d.payload ? d.tags : [])))]
       .sort()
       .map((v) => [v, v]),
     level: Object.entries(levels),
@@ -116,8 +117,8 @@ export function ExerciseCenter({ m, a }: { m: Manifest; a: Activities }) {
             <li key={e.id}>
               <div>
                 <small>
-                  {levels[e.level]} · Ngày{' '}
-                  {m.days.find((d) => d.id === e.lessonId)?.day}
+                  {levels[e.level]} · {m.primers.some((d) => d.id === e.lessonId) ? 'Buổi nhập môn' : 'Ngày'}{' '}
+                  {readingOrder(m).find((d) => d.id === e.lessonId)?.day}
                 </small>
                 <Link to={'/exercises?id=' + e.id}>{e.title}</Link>
               </div>

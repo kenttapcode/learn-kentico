@@ -11,9 +11,46 @@
     "Ghi control và giá trị fallback."
   ],
   "hint": "Title bắt buộc giúp SEO dùng title an toàn.",
-  "solution": "Title → Text(120), required. Rank → Integer, mặc định 0. SeoTitle → Text(120), tùy chọn và fallback Title.",
+  "solution": "Chạy dotnet run --project m05/solution/Trace -- model. Đọc ba dòng Title, Rank và SeoTitle trong bảng cấu hình Article.",
   "explanation": "Form control không đổi kiểu dữ liệu lưu.",
   "commonMistakes": [
     "Đặt SEO title required dù có fallback."
-  ]
+  ],
+  "review": {
+    "topic": "Kiểu field và control nhập liệu",
+    "lessonId": "d31",
+    "sectionId": "theory"
+  },
+  "solutionTable": {
+    "columns": [
+      "Field",
+      "Kiểu",
+      "Bắt buộc",
+      "Control",
+      "Khi trống"
+    ],
+    "rows": [
+      [
+        "Title",
+        "Text(120)",
+        "Có",
+        "Text input",
+        "Yêu cầu editor nhập"
+      ],
+      [
+        "Rank",
+        "Integer",
+        "Không",
+        "Number input",
+        "Dùng mặc định 0 trong lab"
+      ],
+      [
+        "SeoTitle",
+        "Text(120)",
+        "Không",
+        "Text input",
+        "Mapper dùng Title"
+      ]
+    ]
+  }
 }

@@ -15,5 +15,10 @@
   "explanation": "Repo map dữ liệu, service giữ lọc/sort.",
   "commonMistakes": [
     "Map nhầm draft thành bình thường trong snapshot public."
-  ]
+  ],
+  "review": {
+    "topic": "Contract của repository",
+    "lessonId": "d33",
+    "sectionId": "theory"
+  }
 }

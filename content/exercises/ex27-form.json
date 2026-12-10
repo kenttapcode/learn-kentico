@@ -15,5 +15,10 @@
   "explanation": "Các lớp antiforgery, validation và exception handler có mục tiêu riêng.",
   "commonMistakes": [
     "Đọc stack trace trong body như tiêu chí debug Production."
-  ]
+  ],
+  "review": {
+    "topic": "Kiểm form qua HTTP",
+    "lessonId": "d27",
+    "sectionId": "theory"
+  }
 }

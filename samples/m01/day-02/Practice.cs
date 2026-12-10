@@ -1,13 +1,24 @@
-// parse
 public static class ArticleInput
 {
-    public static int? ReadId(string? raw) => null;
+    public static int? ReadId(string? raw)
+    {
+        // parse
+        return null;
+        // end parse
+    }
 }
-// end parse
 
-// date
 public static class Publication
 {
-    public static string Label(DateTime? date) => "";
+    private static string Format(DateTime value)
+    {
+        return value.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    public static string Label(DateTime? date)
+    {
+        // date
+        return "";
+        // end date
+    }
 }
-// end date

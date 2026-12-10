@@ -113,6 +113,8 @@ Contract của M05 cho phép chuyển source. Giữ projection tại nguồn ở
 
 Khi so hiệu năng thật, ghi số query, số hàng và dữ liệu trả với và không có projection. Ca chưa có SQL CMS ghi not-run.
 
+Bắt đầu ở m05/kentico/KenticoArticleRepository.cs và m06/solution/Core/ContentFeatures.cs trong ZIP. Đánh dấu field dùng làm khóa, để sắp và để render. Thử page 1 rồi page 2 với cùng category.
+
 ::exercise{id="ex37-columns"}
 
 ::exercise{id="ex37-stable-page"}

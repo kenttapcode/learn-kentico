@@ -15,5 +15,10 @@
   "explanation": "Scope giới hạn snapshot trước khi tìm URL.",
   "commonMistakes": [
     "Ghép fallback sang một culture khác mà chưa có yêu cầu."
-  ]
+  ],
+  "review": {
+    "topic": "Route theo culture và slug",
+    "lessonId": "d36",
+    "sectionId": "theory"
+  }
 }

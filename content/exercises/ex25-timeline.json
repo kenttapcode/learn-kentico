@@ -15,5 +15,10 @@
   "explanation": "Code sau await chạy khi phần pipeline bên trong hoàn tất.",
   "commonMistakes": [
     "Ghi status trước await next và tưởng đó là kết quả cuối."
-  ]
+  ],
+  "review": {
+    "topic": "Thứ tự chạy middleware",
+    "lessonId": "d25",
+    "sectionId": "theory"
+  }
 }

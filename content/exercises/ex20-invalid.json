@@ -4,16 +4,21 @@
   "title": "Giữ attempted value",
   "level": "basic",
   "optional": false,
-  "prompt": "Thêm Required và max 120 vào EditTitle. Kiểm lỗi vào ModelState.",
+  "prompt": "Thêm [Required] và [StringLength(120)] cho Title trong EditTitle. Khi POST có lỗi, trả về cùng input trước khi gọi Rename. Thử title rỗng và title gồm 121 chữ A.",
   "input": "Chuỗi rỗng và chuỗi 121 ký tự.",
   "expected": "Form có lỗi, DB/RAM không đổi.",
   "acceptance": [
     "Chuỗi quá dài vẫn còn trong field."
   ],
-  "hint": "Cho asp-validation-for cùng tên với asp-for.",
-  "solution": "if (!ModelState.IsValid) return View(input);",
+  "hint": "Razor form có sẵn asp-validation-for=\"Title\". Nếu trình duyệt chặn submit do maxlength, dùng ca POST 121 ký tự của lab HTTP hoặc tạm bỏ giới hạn phía trình duyệt trong DevTools trên form localhost.",
+  "solution": "// Models.cs\npublic sealed class EditTitle\n{\n    [Required(ErrorMessage = \"Hãy nhập tiêu đề.\")]\n    [StringLength(120, ErrorMessage = \"Tiêu đề dài tối đa 120 ký tự.\")]\n    public string? Title { get; set; }\n}\n\n// Controllers/ArticlesController.cs, trước khi gọi store.Rename\nif (!ModelState.IsValid) return View(input);",
   "explanation": "Razor dựng lại form từ ModelState của POST.",
   "commonMistakes": [
     "Redirect khi input sai làm mất lỗi của request."
-  ]
+  ],
+  "review": {
+    "topic": "Validation khi nhận POST",
+    "lessonId": "d20",
+    "sectionId": "examples"
+  }
 }

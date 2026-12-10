@@ -15,5 +15,10 @@
   "explanation": "Hàng category có cột a.Id NULL vẫn tồn tại khi group.",
   "commonMistakes": [
     "Đặt Published ở WHERE khiến mất nhóm."
-  ]
+  ],
+  "review": {
+    "topic": "Đặt điều kiện published trong ON",
+    "lessonId": "d22",
+    "sectionId": "theory"
+  }
 }

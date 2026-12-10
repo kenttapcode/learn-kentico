@@ -1,0 +1,24 @@
+{
+  "id": "ex-cs01",
+  "lessonId": "cs01",
+  "title": "Đổi tên website",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Thay đúng chữ Corporate giữa hai dấu ngoặc kép trong Program.cs bằng News. Lưu file rồi chạy lại.",
+  "input": "Program.cs từ ZIP của buổi này.",
+  "expected": "News",
+  "acceptance": [
+    "Thử đổi tiếp thành News CMS. Chạy lại và đọc toàn bộ dòng. Nếu kết quả cũ còn hiện, kiểm tra đã lưu đúng Program.cs và terminal đang mở cạnh Lab.csproj."
+  ],
+  "hint": "Giữ nguyên dấu ngoặc kép để trình biên dịch nhận ra đây là văn bản.",
+  "solution": "Console.WriteLine(\"News\");",
+  "explanation": "Trong JavaScript, `console.log` in một dòng ra terminal.",
+  "commonMistakes": [
+    "Chạy terminal trong thư mục chứa ZIP khi chưa giải nén."
+  ],
+  "review": {
+    "topic": "In một dòng chữ",
+    "lessonId": "cs01",
+    "sectionId": "comparison"
+  }
+}

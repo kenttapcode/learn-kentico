@@ -1,3 +1,4 @@
+import { lessonGroups, readingOrder } from '../services/content/manifest'
 import { useEffect, useRef, useState } from 'react'
 import {
   Link,
@@ -19,19 +20,18 @@ export function Sidebar({
   current: string
   onSelect?: () => void
 }) {
-  const active = m.days.find((d) => d.id === current)
+  const active = readingOrder(m).find((d) => d.id === current)
   return (
     <nav aria-label="Danh sách bài học" className="course-list">
       <div className="kicker">Chương trình học</div>
-      {m.weeks.map((w) => (
+      {lessonGroups(m).map((w) => (
         <details key={w.id} open={w.id === active?.weekId || undefined}>
           <summary>
-            <small>Tuần {String(w.number).padStart(2, '0')}</small>
+            <small>{w.number ? 'Tuần ' + String(w.number).padStart(2, '0') : w.label}</small>
             <span>{w.title}</span>
           </summary>
           <ul>
-            {m.days
-              .filter((d) => d.weekId === w.id)
+            {w.days
               .map((d) => (
                 <li key={d.id}>
                   {d.payload ? (

@@ -661,6 +661,10 @@ th {
   font-weight: 650;
   color: var(--accent);
 }
+.exercise details pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .exercise details p {
   margin: 0.65rem 0;
 }

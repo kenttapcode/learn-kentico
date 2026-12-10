@@ -65,7 +65,15 @@
       "m03/solution/Web/Views/Articles/Index.cshtml",
       "m03/solution/Web/Views/Articles/Detail.cshtml",
       "m03/solution/Web/Views/Articles/Edit.cshtml"
-    ]
+    ],
+    "practice": {
+      "from": "m03/solution/Web",
+      "to": "m03/practice/Web",
+      "replacements": {
+        "Controllers/ArticlesController.cs": "m03/practice-source/d17/Controllers/ArticlesController.cs",
+        "Views/Shared/_ArticleCard.cshtml": "m03/practice-source/d17/Views/Shared/_ArticleCard.cshtml"
+      }
+    }
   }
 }
 ---
@@ -96,7 +104,9 @@ Thử /articles/abc, /articles/0, /articles/99 và /articles/1. Đặt breakpoin
 
 ## Thực hành {#exercises}
 
-Dùng cùng seed D16. Khi thử đổi prefix route trong bản làm việc, ghi lại cả link cũ và link sinh mới.
+Mở ZIP của đúng ngày. Từ thư mục có global.json, chạy `dotnet run --project m03/practice/Web -- --environment Development --urls http://localhost:5165`. Tất cả đường dẫn file dưới đây tính từ m03/practice/Web. Dừng bằng Ctrl+C rồi chạy lại sau khi sửa C#.
+
+Trong Controllers/ArticlesController.cs sửa template của Detail. Sau đó mở Views/Shared/_ArticleCard.cshtml, sửa thẻ a để sinh link theo tên route. Kiểm /articles/abc, /articles/0 và href khi mở /articles.
 
 ::exercise{id="ex17-constraint"}
 

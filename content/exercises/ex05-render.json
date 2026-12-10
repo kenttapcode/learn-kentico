@@ -12,9 +12,14 @@
     "Chạy dotnet run -- render và nhận PASS."
   ],
   "hint": "Gọi Format trên parameter kiểu interface.",
-  "solution": "public static class Render\n{\n    public static string Line(Article article, IFormatter formatter) => formatter.Format(article);\n}",
+  "solution": "return formatter.Format(article);",
   "explanation": "Dispatch theo instance cho phép thêm một formatter mới mà không sửa Render.",
   "commonMistakes": [
     "Nhánh if theo tên class bỏ sót implementation mới."
-  ]
+  ],
+  "review": {
+    "topic": "Gọi method qua interface",
+    "lessonId": "d05",
+    "sectionId": "theory"
+  }
 }

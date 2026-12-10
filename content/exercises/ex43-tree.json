@@ -15,5 +15,10 @@
   "explanation": "Zone chứa widget, còn area chứa section.",
   "commonMistakes": [
     "Đặt widget trực tiếp ngang cấp area."
-  ]
+  ],
+  "review": {
+    "topic": "Cây page, section, zone và widget",
+    "lessonId": "d43",
+    "sectionId": "theory"
+  }
 }

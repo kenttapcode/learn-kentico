@@ -146,6 +146,8 @@ Mẫu FAQ/CTA nối vào section actions. Widget không nên biến property l�
 
 Ghi mỗi property gồm type, control, default, cách resolve và điều kiện bỏ qua. Ca dialog/selector là PB-02.
 
+Mở LandingPlans.cs để đổi thứ tự hai câu FAQ. Theo widget qua _Faq.cshtml rồi _Cta.cshtml. Tại /vi-VN/landing, kiểm nội dung theo thứ tự DOM và kiểm href ở CTA có đích.
+
 ::exercise{id="ex45-faq-order"}
 
 ::exercise{id="ex45-cta-target"}

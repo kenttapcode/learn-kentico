@@ -146,6 +146,8 @@ Giữ một area có identifier corporate-main và tạo hai zone cho hero, mộ
 
 Thử Landing, Content và Landing với alternate=true. Đánh dấu ID ổn định và thứ tự đọc. Ca editor mở và lưu vùng thực tế dùng PB-01.
 
+Chạy Site M07 theo m07/README.md. Trong Elements tìm main[data-template], rồi lần qua data-area, data-section, data-zone, data-widget. Đổi landing sang content trên URL và vẽ lại cây.
+
 ::exercise{id="ex43-tree"}
 
 ::exercise{id="ex43-area"}

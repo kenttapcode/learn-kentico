@@ -15,5 +15,10 @@
   "explanation": "Link giữ trạng thái của filter trên URL.",
   "commonMistakes": [
     "Chỉ đổi page mà bỏ category."
-  ]
+  ],
+  "review": {
+    "topic": "Giữ filter khi đổi trang",
+    "lessonId": "d40",
+    "sectionId": "theory"
+  }
 }

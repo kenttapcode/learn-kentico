@@ -65,7 +65,16 @@
       "m03/solution/Web/Views/Articles/Index.cshtml",
       "m03/solution/Web/Views/Articles/Detail.cshtml",
       "m03/solution/Web/Views/Articles/Edit.cshtml"
-    ]
+    ],
+    "practice": {
+      "from": "m03/solution/Web",
+      "to": "m03/practice/Web",
+      "replacements": {
+        "Controllers/HomeController.cs": "m03/practice-source/d16/Controllers/HomeController.cs",
+        "Views/Home/About.cshtml": null,
+        "Controllers/ArticlesController.cs": "m03/practice-source/d16/Controllers/ArticlesController.cs"
+      }
+    }
   }
 }
 ---
@@ -96,7 +105,9 @@ Home gọi Service. Listing cũng gọi Service để giữ thứ tự M02. Deta
 
 ## Thực hành {#exercises}
 
-Thử từng route trước khi ghép layout. Làm bài trên bản làm việc từ D15 và dùng solution nếu cần đọc đầy đủ Views.
+Mở ZIP của đúng ngày. Từ thư mục có global.json, chạy `dotnet run --project m03/practice/Web -- --environment Development --urls http://localhost:5165`. Tất cả đường dẫn file dưới đây tính từ m03/practice/Web. Dừng bằng Ctrl+C rồi chạy lại sau khi sửa C#.
+
+Trong Controllers/HomeController.cs, thêm action About. Tạo Views/Home/About.cshtml. Sang Controllers/ArticlesController.cs, sửa phần trả về của Detail. Helper FindAsync, model và view Detail đã có. Kiểm /about, /articles/1, /articles/2 và /articles/99.
 
 ::exercise{id="ex16-about"}
 

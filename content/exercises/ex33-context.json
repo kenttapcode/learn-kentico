@@ -11,9 +11,42 @@
     "Bảng ghi rõ instance not-run nếu chưa vào được."
   ],
   "hint": "So tab public và editor, tránh dùng cùng trạng thái cache.",
-  "solution": "Ghi page type, alias parent, site, culture, title bản public và title bản draft. Build riêng lớp adapter.",
+  "solution": "Lập ca cho Learning.Article dưới /Articles. Trước khi chạy CMS, ghi not-run ở cột kết quả thực tế. Điền quan sát riêng sau khi thử bằng visitor và editor có quyền preview.",
   "explanation": "Compile kiểm API; hành vi version/culture cần request thật.",
   "commonMistakes": [
     "Nhìn build thành công rồi đánh dấu preview đạt."
-  ]
+  ],
+  "review": {
+    "topic": "Site, culture và phiên bản nội dung",
+    "lessonId": "d33",
+    "sectionId": "theory"
+  },
+  "solutionTable": {
+    "columns": [
+      "Site / culture",
+      "Ngữ cảnh",
+      "Mong đợi theo dữ liệu mẫu",
+      "CMS thực tế"
+    ],
+    "rows": [
+      [
+        "corporate / vi-VN",
+        "Public",
+        "ID 1 · Razor",
+        "not-run"
+      ],
+      [
+        "corporate / vi-VN",
+        "Preview",
+        "ID 1 · Razor · bản nháp",
+        "not-run"
+      ],
+      [
+        "corporate / en-US",
+        "Public",
+        "ID 1 · Razor guide",
+        "not-run"
+      ]
+    ]
+  }
 }

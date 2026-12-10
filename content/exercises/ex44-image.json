@@ -15,5 +15,10 @@
   "explanation": "Không sinh request tới nguồn rỗng.",
   "commonMistakes": [
     "Gán src mặc định rỗng."
-  ]
+  ],
+  "review": {
+    "topic": "Ảnh tùy chọn và alt",
+    "lessonId": "d44",
+    "sectionId": "theory"
+  }
 }

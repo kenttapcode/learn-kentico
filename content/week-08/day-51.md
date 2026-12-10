@@ -158,6 +158,8 @@ Feature đi từ config tới service, view tái dùng. Điều này cho phép P
 
 Ghi user story và ca acceptance cho trống, web, cms và culture không có bài. Cần PB-04 để xác minh thuộc tính lưu thật trong Kentico.
 
+Mở m08/solution/Features/CategoryArticles.cs và theo settings.Category vào ListAsync. Kiểm lần lượt category trống, web và cms trước khi đổi culture sang en-US.
+
 ::exercise{id="ex51-feature"}
 
 ::exercise{id="ex51-default"}

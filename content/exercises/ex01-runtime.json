@@ -1,20 +1,24 @@
 {
   "id": "ex01-runtime",
   "lessonId": "d01",
-  "title": "Báo phiên bản runtime đang thực thi",
+  "title": "Đọc ba thông tin phiên bản",
   "level": "intermediate",
   "optional": false,
-  "prompt": "Trong RuntimeInfo, đọc major version của runtime đang chạy và ghép nhãn .NET. Ghi riêng output dotnet --version để so sánh. Sửa phần runtime trong Practice.cs.",
-  "input": "Lab đang chạy trên .NET 10.",
-  "expected": ".NET 10",
+  "prompt": "Ở thư mục có global.json, chạy dotnet --version. Mở Lab.csproj, tìm TargetFramework. Chạy dotnet run -- runtime để chương trình có sẵn in phiên bản đang thực thi. Ghi ba kết quả trên ba dòng.",
+  "input": "Cùng thư mục lab, SDK theo global.json.",
+  "expected": "SDK thuộc dòng 10.0.4xx, target là net10.0 và runtime do tiến trình in ra là .NET 10.x.",
   "acceptance": [
-    "Nhãn lấy major version từ tiến trình và transcript ghi riêng SDK.",
-    "Chạy dotnet run -- runtime và nhận PASS."
+    "Ghi đủ phiên bản thực tế trên máy và giải thích nguồn của từng dòng."
   ],
-  "hint": "Environment.Version có property Major kiểu int.",
-  "solution": "public static class RuntimeInfo\n{\n    public static string Label() => $\".NET {Environment.Version.Major}\";\n}",
-  "explanation": "Giá trị đến từ runtime đang thực thi method, nên phản ánh đúng tiến trình.",
+  "hint": "dotnet --list-runtimes liệt kê các bản đã cài. Lệnh run của lab mới cho biết bản được chọn cho tiến trình này.",
+  "solution": "SDK → kết quả dotnet --version (ví dụ 10.0.401)\nTarget → net10.0 trong Lab.csproj\nRuntime → dòng .NET 10.x.y do dotnet run -- runtime in (chép cả số bản vá trên máy).",
+  "explanation": "SDK chọn công cụ build. Target mô tả tập API đích. Runtime thực thi DLL và có số phiên bản riêng.",
   "commonMistakes": [
-    "In hằng 10 che khuất khác biệt khi chuyển target."
-  ]
+    "Chép phiên bản SDK vào cả ba dòng."
+  ],
+  "review": {
+    "topic": "SDK, target framework và runtime",
+    "lessonId": "d01",
+    "sectionId": "theory"
+  }
 }

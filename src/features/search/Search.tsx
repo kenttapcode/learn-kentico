@@ -66,7 +66,7 @@ export function Search() {
                         <small>
                           {labels[r.type]}
                           {r.day
-                            ? ' · Tuần ' + r.week + ' · Ngày ' + r.day
+                            ? (r.week ? ' · Tuần ' + r.week + ' · Ngày ' : ' · Buổi nhập môn ') + r.day
                             : ''}
                         </small>
                         <Link to={r.route.slice(1)}>{r.title}</Link>

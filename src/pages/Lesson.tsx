@@ -1,3 +1,4 @@
+import { readingOrder } from '../services/content/manifest'
 import { useReading } from '../services/progress/reading'
 import { StudyNotes } from '../components/StudyNotes'
 import { useCallback, useEffect, useMemo, useState } from 'react'
@@ -15,7 +16,8 @@ import { Missing } from './Course'
 
 function Reader({ data, m }: { data: LessonData; m: Manifest }) {
   const l = data.lesson,
-    w = m.weeks.find((w) => w.id === l.weekId)!
+    intro = l.kind === 'primer',
+    w = m.weeks.find((w) => w.id === l.weekId)
   const [params] = useSearchParams(),
     section = params.get('section')
   const headings = useMemo(
@@ -24,7 +26,7 @@ function Reader({ data, m }: { data: LessonData; m: Manifest }) {
   )
   const active = useReading(l.id, headings, section)
   const [expanded, expand] = useState(false)
-  const available = m.days.filter((d) => d.payload),
+  const available = readingOrder(m).filter((d) => d.payload),
     i = available.findIndex((d) => d.id === l.id)
   useEffect(() => {
     document.title = l.title + ' · Kentico Lab'
@@ -43,11 +45,11 @@ function Reader({ data, m }: { data: LessonData; m: Manifest }) {
     <div className="reading-grid">
       <article className="reading">
         <p className="crumb">
-          <Link to="/roadmap">Lộ trình</Link> / Tuần {w.number} / Ngày {l.day}
+          <Link to="/roadmap">Lộ trình</Link> / {intro ? 'Nhập môn C#' : 'Tuần ' + w?.number} / {intro ? 'Buổi' : 'Ngày'} {l.day}
         </p>
         <div className="lesson-lead">
           <div className="kicker">
-            <i /> Ngày {String(l.day).padStart(2, '0')} · {l.tags[0]}
+            <i /> {intro ? 'Buổi' : 'Ngày'} {String(l.day).padStart(2, '0')} · {l.tags[0]}
           </div>
           <h1 tabIndex={-1}>{l.title}</h1>
           <p className="intro">{l.outcomes[0]}</p>
@@ -62,7 +64,7 @@ function Reader({ data, m }: { data: LessonData; m: Manifest }) {
                 }[l.level]
               }
             </span>
-            <span>{l.exerciseIds.length} bài tập</span>
+            {l.exerciseIds.length > 0 && <span>{l.exerciseIds.length} bài tập</span>}
           </div>
         </div>
         <div className="lab-actions">
@@ -78,7 +80,7 @@ function Reader({ data, m }: { data: LessonData; m: Manifest }) {
           <span>
             Đầu vào ·{' '}
             {l.prereqIds
-              .map((k) => m.days.find((d) => d.id === k)?.title)
+              .map((k) => readingOrder(m).find((d) => d.id === k)?.title)
               .join(', ') || 'Bắt đầu khóa'}
           </span>
         </div>
@@ -119,7 +121,7 @@ export function LessonPage({ m }: { m: Manifest }) {
     (signal: AbortSignal) => readLesson(id, signal),
     [id],
   )
-  if (!m.days.find((d) => d.id === id)?.payload) return <Missing />
+  if (!readingOrder(m).find((d) => d.id === id)?.payload) return <Missing />
   return (
     <AsyncView key={id} load={load}>
       {(data) => <Reader data={data} m={m} />}

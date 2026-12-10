@@ -1,0 +1,24 @@
+{
+  "id": "ex-cs04",
+  "lessonId": "cs04",
+  "title": "Viết Banner cho hai website",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Dưới ví dụ, tự viết hàm Banner nhận một string site và trả tên có hậu tố CMS. Thêm hai lệnh in kết quả gọi Banner với Corporate và News.",
+  "input": "Program.cs từ ZIP của buổi này.",
+  "expected": "Site Docs\nCorporate CMS\nNews CMS",
+  "acceptance": [
+    "Thử thêm lần gọi với Academy. Chỉ sửa ở chỗ gọi mà vẫn nhận Academy CMS là đạt. Sang D01 để xem SDK xây dựng và runtime chạy chương trình này như thế nào."
+  ],
+  "hint": "Giữ tên website trong tham số. Đặt dấu cách trước CMS trong chuỗi trả về.",
+  "solution": "string Banner(string site)\n{\n    return $\"{site} CMS\";\n}\nConsole.WriteLine(Banner(\"Corporate\"));\nConsole.WriteLine(Banner(\"News\"));",
+  "explanation": "Đọc `string Caption(string name)` từ trái sang phải.",
+  "commonMistakes": [
+    "Gọi Banner nhưng quên in kết quả trả về."
+  ],
+  "review": {
+    "topic": "Chữ ký của Caption",
+    "lessonId": "cs04",
+    "sectionId": "comparison"
+  }
+}

@@ -12,9 +12,14 @@
     "Chạy dotnet run -- forward và nhận PASS."
   ],
   "hint": "Có thể trả thẳng task của repository nếu không có xử lý sau await.",
-  "solution": "public static class Service\n{\n    public static Task<int> RunAsync(Func<CancellationToken,Task<int>> read,CancellationToken token) => read(token);\n}",
+  "solution": "return read(token);",
   "explanation": "Cùng token liên kết quyết định của caller với tác vụ đang chờ.",
   "commonMistakes": [
     "Truyền CancellationToken.None làm mất tín hiệu hủy."
-  ]
+  ],
+  "review": {
+    "topic": "Truyền cùng token qua lời gọi",
+    "lessonId": "d11",
+    "sectionId": "theory"
+  }
 }

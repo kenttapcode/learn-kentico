@@ -146,6 +146,8 @@ Hero là mẫu chung để viết FAQ, CTA, Image and Text và Article Listing. 
 
 Kiểm HTML giữa hai vùng và chụp lại instance ID. Với sandbox, lưu, reload và mở lại properties để kiểm PB-02.
 
+Mở m07/solution/Builder/LandingPlans.cs, tìm hero-a và hero-b. Sửa title của hero-a trong bản làm việc, chạy lại Site và xem HTML của cả hai instance. View của chúng là Views/Landing/_Hero.cshtml trong m07/solution/Web.
+
 ::exercise{id="ex44-independent"}
 
 ::exercise{id="ex44-image"}

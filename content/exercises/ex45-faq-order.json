@@ -15,5 +15,10 @@
   "explanation": "Danh sách cấu hình đã có order.",
   "commonMistakes": [
     "OrderBy theo Question."
-  ]
+  ],
+  "review": {
+    "topic": "Thứ tự các mục FAQ",
+    "lessonId": "d45",
+    "sectionId": "theory"
+  }
 }

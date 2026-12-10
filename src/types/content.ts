@@ -8,6 +8,8 @@ const ids = z.array(id).refine(unique, 'duplicate ID')
 const track = z.enum(['k12-mvc5', 'kx13-mvc5', 'kx13-core', 'xbyk'])
 const level = z.enum(['basic', 'intermediate', 'advanced'])
 const status = z.enum(['not-started', 'in-progress', 'completed'])
+const labFile = z.string().regex(/^(?:[\w-]+\/)*[\w-]+(?:\.[\w-]+)*\.(?:md|cs|csproj|slnx|json|sql|cshtml|css|png)$/)
+const labFolder = z.string().regex(/^[\w-]+(?:\/[\w-]+)*$/)
 const positive = z.number().int().positive()
 const natural = z.number().int().nonnegative()
 const source = z.strictObject({
@@ -31,6 +33,7 @@ export const courseSchema = z.strictObject({
   defaultTrack: track,
   outcomes: strings,
   weekIds: ids,
+  primerIds: ids.optional(),
 })
 export const weekSchema = z.strictObject({
   id,
@@ -62,19 +65,23 @@ export const lessonSchema = z.strictObject({
   lab: z
     .strictObject({
       directory: z.string().regex(/^samples(?:\/[\w-]+)*$/),
-      files: z
-        .array(
-          z
-            .string()
-            .regex(
-              /^(?:[\w-]+\/)*[\w-]+(?:\.[\w-]+)*\.(?:md|cs|csproj|slnx|json|sql|cshtml|css|png)$/,
-            ),
-        )
-        .min(1)
-        .refine(unique),
+      files: z.array(labFile).min(1).refine(unique),
+      practice: z.strictObject({
+        from: labFolder,
+        to: labFolder,
+        replacements: z.record(labFile, labFile.nullable()),
+      }).optional(),
     })
     .optional(),
 })
+export const primerSchema = lessonSchema.omit({ quizId: true, extraQuizIds: true }).extend({
+  kind: z.literal('primer'),
+  weekId: z.literal('intro'),
+})
+export type ReadingLesson = Lesson | z.infer<typeof primerSchema>
+export function lessonQuizzes(lesson: ReadingLesson): string[] {
+  return lesson.kind === 'primer' ? [] : [lesson.quizId, ...(lesson.extraQuizIds ?? [])]
+}
 export const exerciseSchema = z.strictObject({
   id,
   lessonId: id,
@@ -85,6 +92,9 @@ export const exerciseSchema = z.strictObject({
   input: text.optional(),
   expected: text.optional(),
   starterSampleId: id.optional(),
+  review: z.strictObject({ lessonId: id, sectionId: id, topic: text }).optional(),
+  solutionTable: z.strictObject({ columns: strings, rows: z.array(strings).min(1) })
+    .refine((t) => t.rows.every((row) => row.length === t.columns.length), 'unexpected table width').optional(),
   acceptance: strings,
   hint: text,
   solution: text,
@@ -289,12 +299,13 @@ export type DaySummary = DayIdentity &
   (
     | { payload: null }
     | ({ payload: string } & Pick<
-        Lesson,
+        ReadingLesson,
         'kind' | 'minutes' | 'level' | 'prereqIds' | 'outcomes' | 'tags'
       >)
   )
 export interface Manifest {
   course: Course
   weeks: Week[]
+  primers: DaySummary[]
   days: DaySummary[]
 }

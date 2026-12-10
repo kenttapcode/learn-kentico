@@ -11,9 +11,14 @@
     "Có test ID và người có thể lặp lại."
   ],
   "hint": "Dùng checklist KX13-P8.",
-  "solution": "Build bridge 13.0.219. Fixture test: pass cùng ID quan sát. PB-02: not-run; cần editor có quyền lưu và reload.",
+  "solution": "Mẫu phiếu, điền kết quả từ lần chạy của bạn:\n1. Từ ZIP D55, ghi phiên bản dotnet --version và lệnh dotnet test m08/solution/Checks. Chép tên test, input category/culture, expected và số test đạt hoặc lỗi.\n2. Build m07/kentico/BuilderBridge.csproj. Ghi phiên bản package 13.0.219 và exit code thực tế.\n3. PB-02 · not-run nếu chưa có sandbox. Người kiểm lại cần quyền editor, hai Hero đã đặt trên trang, thao tác lưu và tải lại. Ghi người phụ trách và nơi lưu bằng chứng.",
   "explanation": "Người nhận biết chính xác bước cần làm lại.",
   "commonMistakes": [
     "Ghi tất cả pass dù chỉ chạy fixture."
-  ]
+  ],
+  "review": {
+    "topic": "Bằng chứng bàn giao theo môi trường",
+    "lessonId": "d55",
+    "sectionId": "theory"
+  }
 }

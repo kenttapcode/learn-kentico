@@ -158,6 +158,8 @@ M08 ghi patch nhỏ và log đỏ/xanh. Cách sửa không đổi contract của
 
 Đừng chạy bản lỗi trên host đang chia sẻ. Tách bản sao và ghi tên test cùng input ID 1.
 
+Làm trên bản sao m06/solution/Core/ContentFeatures.cs. Chạy test ListingHasStablePagesRelatedAndEmptyResults trước khi sửa, sau khi tái hiện và sau khi sửa lại. Lưu bộ ID của cả ba lượt.
+
 ::exercise{id="ex52-red"}
 
 ::exercise{id="ex52-green"}

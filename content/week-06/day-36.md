@@ -113,6 +113,8 @@ M06 gắn Detail vào cùng seed M05. Hành vi 404 trong app fixture là chính 
 
 Ghi hai test 200 khác title, một test slug sai và một test culture ngoài phạm vi. Ghi chính sách ngôn ngữ áp dụng.
 
+Khởi động m06/solution/Web theo README. Thử /vi-VN/articles/razor, /en-US/articles/razor và /fr-FR/articles/razor. Ghi URL, title và status; sau đó đặt hai đường đi từ URL tới view cạnh nhau.
+
 ::exercise{id="ex36-route"}
 
 ::exercise{id="ex36-context"}

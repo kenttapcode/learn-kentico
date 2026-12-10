@@ -76,7 +76,9 @@ M02 dùng repository trong bộ nhớ với fixture nhỏ. Test tạo ArticleSer
 
 ## Viết và kiểm tra trong IDE {#exercises}
 
-Mở Practice.cs. Giữ Program.cs để đối chiếu đầu vào và kết quả. Với mỗi bài, thay toàn bộ phần giữa hai dòng chú thích mang tên bài. Chạy lệnh kiểm trong tiêu chí sau mỗi lần sửa. Phân bổ 20 phút cho bài đầu và 35 phút cho bài sau.
+Mở Practice.cs. Với mỗi bài, chỉ sửa các dòng bên trong cặp chú thích mang tên bài. Chữ ký hàm, lớp và chương trình kiểm tra đã có sẵn. Dành 20 phút cho `inject` rồi 35 phút cho `scopes`. Sau mỗi lần sửa, chạy `dotnet run -- inject` hoặc `dotnet run -- scopes` tương ứng.
+
+Ở constructor, this.repository là field trên object, repository bên phải là tham số được truyền vào. Thử Count với hai repository trước khi đăng ký DI. Sang bài scopes, ghi danh tính của lần resolve thứ nhất và thứ hai trong cùng scope.
 
 ::exercise{id="ex12-inject"}
 

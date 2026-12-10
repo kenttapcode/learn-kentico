@@ -7,4 +7,6 @@ Làm trên bản sao ZIP trong 120 phút. Rubric 100 điểm gồm trace 20, fea
 3. Chọn một ca chưa có ở câu trên, ví dụ category CMS trả đúng một dòng ở vi-VN hoặc không tìm thấy bài ở en-US. Viết test có thể chạy lại và ghi expected output.
 4. Lập kế hoạch đưa thay đổi Razor, cấu hình Page Type và bài vừa publish qua dev/staging. Có thứ tự, cùng hotfix, backup, smoke tests, rollback và người quyết định. Đánh dấu từng bước CMS chưa có sandbox.
 
+Trong bản sao seed, thêm một bài public cùng category web, rank 20 và ID 9. Tự dự đoán các ID của related khi mở ID 7 và limit bằng 2, rồi viết assertion trước khi chạy. Giữ bản seed gốc để chạy bộ hồi quy.
+
 Nộp bản đồ request, patch, hai log và runbook. Dành 20 phút trace, 40 phút sửa ticket và kiểm thử, 20 phút release plan, 20 phút quiz và 20 phút đối chiếu bằng chứng.

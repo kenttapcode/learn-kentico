@@ -4,16 +4,21 @@
   "title": "Map ViewModel cho listing",
   "level": "intermediate",
   "optional": false,
-  "prompt": "Trả query đã trim, page, cards. Razor giữ query trong input.",
+  "prompt": "Trong Index, chuẩn hóa q trước khi gọi PageAsync và truyền query, page, cards vào ListingViewModel. Trong view Listing, hiển thị lại q trong ô tìm kiếm.",
   "input": "q có dấu cách quanh RAZ.",
   "expected": "Filter đúng và input giữ RAZ.",
   "acceptance": [
     "Index.cshtml không tham chiếu repo."
   ],
   "hint": "Dùng new ListingViewModel(query, input.Page, cards).",
-  "solution": "return View(new ListingViewModel(query, input.Page, cards));",
+  "solution": "[HttpGet(\"\")]\npublic async Task<IActionResult> Index([FromQuery] ListingInput input, CancellationToken token)\n{\n    if (!ModelState.IsValid) return BadRequest(\"Bộ lọc không hợp lệ.\");\n    string query = input.Q?.Trim() ?? \"\";\n    var cards = await articles.PageAsync(query, input.Page, 2, token);\n    return View(new ListingViewModel(query, input.Page, cards));\n}\n\n@* Views/Articles/Index.cshtml, trong form có sẵn *@\n<input id=\"q\" name=\"q\" value=\"@Model.Query\" />",
   "explanation": "View nhận đúng dữ liệu đã chuẩn bị để hiển thị.",
   "commonMistakes": [
     "Dùng Article domain làm input model."
-  ]
+  ],
+  "review": {
+    "topic": "Dữ liệu dành riêng cho view",
+    "lessonId": "d18",
+    "sectionId": "examples"
+  }
 }

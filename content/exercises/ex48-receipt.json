@@ -11,9 +11,14 @@
     "Không phát sinh lần POST thứ hai khi refresh."
   ],
   "hint": "Lưu rồi RedirectToRoute.",
-  "solution": "int receipt = inbox.Add(input);\nreturn RedirectToRoute(\"fixture-receipt\", new { culture, template, receipt });",
+  "solution": "Ở /vi-VN/landing, dùng một email giả có định dạng hợp lệ, chọn General và nhập tin nhắn ít nhất 5 ký tự. Submit một lần. Trong Network thấy POST trả 302 tới /vi-VN/landing/receipt/N rồi GET trang phiếu trả 200. Ghi số N. Refresh và xác nhận cùng URL, cùng số N, chỉ có GET. N do inbox của tiến trình cấp.",
   "explanation": "Browser đứng ở một GET sau ghi.",
   "commonMistakes": [
     "Render receipt tại chính POST."
-  ]
+  ],
+  "review": {
+    "topic": "Redirect sang phiếu xác nhận",
+    "lessonId": "d48",
+    "sectionId": "theory"
+  }
 }

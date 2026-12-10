@@ -146,6 +146,8 @@ Section hai cột dùng lại được trên template Landing. PB-03 dành cho p
 
 Ghi một đường đọc theo DOM và một kết quả desktop/mobile. Dùng alt mô tả nội dung ảnh có ích trong ngữ cảnh.
 
+Trong fixture đọc .builder-section tại m07/solution/Web/wwwroot/builder.css và data-zone tại Views/Landing/Index.cshtml. Với view Kentico, mở m07/kentico/Views/Shared/KxWidgets/TwoColumns.cshtml để tìm tên hai zone đăng ký.
+
 ::exercise{id="ex46-zones"}
 
 ::exercise{id="ex46-alt"}

@@ -109,6 +109,8 @@ M06 bàn giao tính năng tìm/lọc cho visitor. Dữ liệu nhìn thấy vẫn
 
 Ghi bộ ID theo từng URL. So Title giống nhưng ID và Path khác để đảm bảo dùng đúng khóa.
 
+Chạy Web M06. Mở /vi-VN/articles?category=web&page=1, đi bằng link trang sau và ghi lại URL. Với slug razor, so từng ID gợi ý với ID của trang hiện tại.
+
 ::exercise{id="ex40-filter"}
 
 ::exercise{id="ex40-related"}

@@ -12,9 +12,14 @@
     "Chạy dotnet run -- order và nhận PASS."
   ],
   "hint": "ThenBy bổ sung khóa phụ.",
-  "solution": "public static class StableOrder\n{\n    public static int[] SortIds(IEnumerable<Article> rows) => rows.OrderByDescending(a=>a.Rank).ThenBy(a=>a.Id).Select(a=>a.Id).ToArray();\n}",
+  "solution": "return rows.OrderByDescending(article => article.Rank)\n    .ThenBy(article => article.Id)\n    .Select(article => article.Id).ToArray();",
   "explanation": "ID duy nhất tạo thứ tự toàn phần khi hòa Rank.",
   "commonMistakes": [
     "Gọi OrderBy thứ hai thay thế thứ tự chính."
-  ]
+  ],
+  "review": {
+    "topic": "Khóa sắp xếp của service",
+    "lessonId": "d13",
+    "sectionId": "theory"
+  }
 }

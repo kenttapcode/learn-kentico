@@ -15,5 +15,10 @@
   "explanation": "Service thực thi lọc public và sắp xếp rồi mới lấy một card.",
   "commonMistakes": [
     "Cắt từ seed trước khi lấy qua service có thể đưa bài draft hoặc sai thứ tự."
-  ]
+  ],
+  "review": {
+    "topic": "Tham số page và size của ArticleService",
+    "lessonId": "d15",
+    "sectionId": "theory"
+  }
 }

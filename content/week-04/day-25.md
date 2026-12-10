@@ -129,6 +129,8 @@ Trong M04, thứ tự UseRouting, session, authentication, authorization và Map
 
 Ghi timeline một GET Home và một URL không có endpoint. So log hai trace theo ID, đối chiếu với tab Network.
 
+Trong m04/solution/Web, theo dõi Program.cs trước và sau await next(context), sau đó ActionTraceFilter.cs quanh action. Ghi TraceIdentifier của từng GET để tránh trộn hai request.
+
 ::exercise{id="ex25-timeline"}
 
 ::exercise{id="ex25-filter"}

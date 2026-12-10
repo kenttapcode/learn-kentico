@@ -1,7 +1,19 @@
-// freeze
-public static class Snapshot { public static int[] PublicIds(IEnumerable<Article> rows) => []; }
-// end freeze
+public static class Snapshot
+{
+    public static int[] PublicIds(IEnumerable<Article> rows)
+    {
+        // freeze
+        return Array.Empty<int>();
+        // end freeze
+    }
+}
 
-// page
-public static class Pages { public static int[] Read(IQueryable<Article> rows,int page,int size) => []; }
-// end page
+public static class Pages
+{
+    public static int[] Read(IQueryable<Article> rows, int page, int size)
+    {
+        // page
+        return Array.Empty<int>();
+        // end page
+    }
+}

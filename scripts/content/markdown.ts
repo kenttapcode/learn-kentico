@@ -9,7 +9,7 @@ import type { RootContent } from 'mdast'
 import { codeToTokens, type BundledLanguage } from 'shiki'
 import { fail, samplePath, type Corpus } from './source'
 import { fold, type SearchRecord } from '../../src/services/content/search'
-import type { Lesson, Sample } from '../../src/types/content'
+import { lessonQuizzes, type ReadingLesson, type Sample } from '../../src/types/content'
 
 export const requiredSections = [
   'overview',
@@ -80,7 +80,7 @@ export interface LinkCheck {
 }
 export async function compileMarkdown(
   c: Corpus,
-  l: Lesson,
+  l: ReadingLesson,
   snippets: Map<string, string>,
   links: LinkCheck[],
 ) {
@@ -91,7 +91,7 @@ export async function compileMarkdown(
   const expected: Record<string, string[]> = {
     sample: l.sampleIds,
     exercise: l.exerciseIds,
-    quiz: [l.quizId, ...(l.extraQuizIds ?? [])],
+    quiz: lessonQuizzes(l),
     compatibility: l.compatibilityIds,
   }
   const seen = new Set<string>()

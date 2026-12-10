@@ -10,10 +10,15 @@
   "acceptance": [
     "Ba GET có status như yêu cầu."
   ],
-  "hint": "Lọc Published trước khi map title.",
-  "solution": "var article = rows.FirstOrDefault(a => a.Id == id && a.Published);\nreturn article is null ? NotFound() : View(new ArticleViewModel(article.Id, article.Title));",
+  "hint": "FindAsync đã lọc Published và trả null khi thiếu. Dùng kết quả này trong Detail.",
+  "solution": "var article = await FindAsync(id, token);\nif (article is null) return NotFound();\nreturn View(new ArticleViewModel(article.Id, article.Title));",
   "explanation": "Controller có nhánh cho dữ liệu vắng trước khi render.",
   "commonMistakes": [
     "Trả view rỗng cho ID thiếu."
-  ]
+  ],
+  "review": {
+    "topic": "View hoặc NotFound theo kết quả lookup",
+    "lessonId": "d16",
+    "sectionId": "theory"
+  }
 }
