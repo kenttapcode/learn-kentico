@@ -15,5 +15,10 @@
   "explanation": "Lookup phạm vi trước khi dùng ID.",
   "commonMistakes": [
     "Gộp toàn bộ site vào một danh sách theo ID."
-  ]
+  ],
+  "review": {
+    "topic": "Site và culture của snapshot",
+    "lessonId": "d30",
+    "sectionId": "examples"
+  }
 }

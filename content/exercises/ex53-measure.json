@@ -11,9 +11,36 @@
     "Bảng ghi seed, culture, category trống, limit 2."
   ],
   "hint": "CountedSource tăng Reads mỗi lần ReadAsync.",
-  "solution": "int coldReads = source.Reads;\nint warmReads = source.Reads - coldReads;",
+  "solution": "Từ gốc ZIP, chạy dotnet run --project m08/solution/Bench hai lần. Chép timing-ms mà máy in trong mỗi lượt. Bảng mẫu so số lần đọc của fixture cho vi-VN, Published, category rỗng và limit 2.",
   "explanation": "So delta làm rõ lượt warm.",
   "commonMistakes": [
     "Dùng một số milliseconds duy nhất để kết luận tốc độ."
-  ]
+  ],
+  "review": {
+    "topic": "Đo số lượt đọc với cùng input",
+    "lessonId": "d53",
+    "sectionId": "examples"
+  },
+  "solutionTable": {
+    "columns": [
+      "Phiên bản",
+      "Cold · lượt đọc",
+      "Warm · lượt đọc",
+      "Các ID"
+    ],
+    "rows": [
+      [
+        "M07",
+        "2",
+        "1",
+        "7, 1"
+      ],
+      [
+        "M08",
+        "1",
+        "0",
+        "7, 1"
+      ]
+    ]
+  }
 }

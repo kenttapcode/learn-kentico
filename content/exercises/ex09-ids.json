@@ -17,5 +17,10 @@
   "commonMistakes": [
     "In luôn ID theo thứ tự seed.",
     "Dùng Array.Sort trên mảng đầu vào, làm đổi thứ tự dữ liệu gốc."
-  ]
+  ],
+  "review": {
+    "topic": "Lọc rồi lấy ID",
+    "lessonId": "d09",
+    "sectionId": "examples"
+  }
 }

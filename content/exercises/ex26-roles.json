@@ -11,9 +11,38 @@
     "Chỉ editor lưu thành công."
   ],
   "hint": "Dùng một container cookie riêng cho từng người.",
-  "solution": "[Authorize(Roles = \"Editor\")]",
+  "solution": "Mở ba phiên trình duyệt riêng. Mỗi phiên mở /editor/articles/4001/edit sau khi editor đã tạo draft 4001, ghi màn hình cuối và thử lưu bằng editor.",
   "explanation": "Policy thực thi ở server cho toàn bộ action trong controller.",
   "commonMistakes": [
     "Chỉ ẩn link Edit."
-  ]
+  ],
+  "review": {
+    "topic": "Phân quyền theo role",
+    "lessonId": "d26",
+    "sectionId": "theory"
+  },
+  "solutionTable": {
+    "columns": [
+      "Người dùng",
+      "Mở trang sửa",
+      "Kết quả"
+    ],
+    "rows": [
+      [
+        "Chưa đăng nhập",
+        "Chuyển tới đăng nhập",
+        "Chưa ghi"
+      ],
+      [
+        "reader",
+        "Trang từ chối quyền",
+        "Chưa ghi"
+      ],
+      [
+        "editor",
+        "Hiện form",
+        "Lưu được, mở lại thấy tên mới"
+      ]
+    ]
+  }
 }

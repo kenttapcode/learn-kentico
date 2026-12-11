@@ -12,9 +12,14 @@
     "Chạy dotnet run -- policy và nhận PASS."
   ],
   "hint": "Lambda có thể đọc parameter includeDraft từ phạm vi bao ngoài.",
-  "solution": "public static class Policy\n{\n    public static Func<Article,bool> Visible(bool includeDraft) => a => includeDraft || a.Published;\n}",
+  "solution": "return article => includeDraft || article.Published;",
   "explanation": "Closure mang theo lựa chọn editor của caller.",
   "commonMistakes": [
     "Luôn trả Published làm mất chế độ editor."
-  ]
+  ],
+  "review": {
+    "topic": "Lambda nhận Article và trả bool",
+    "lessonId": "d08",
+    "sectionId": "theory"
+  }
 }

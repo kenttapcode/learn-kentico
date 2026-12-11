@@ -15,5 +15,10 @@
   "explanation": "Routing sinh URL từ template và giá trị.",
   "commonMistakes": [
     "Nhầm asp-route với tên controller."
-  ]
+  ],
+  "review": {
+    "topic": "Route name và route value",
+    "lessonId": "d17",
+    "sectionId": "theory"
+  }
 }

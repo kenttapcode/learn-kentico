@@ -11,9 +11,33 @@
     "Ghi hai snapshot và lý do cần sandbox cho publish."
   ],
   "hint": "Dùng cùng site/culture, chỉ đổi Mode.",
-  "solution": "var editor = await source.ReadAsync(scope with { Mode = Visibility.Preview }, token);",
+  "solution": "Chạy dotnet run --project m05/solution/Trace -- media để quan sát title của ID 1. Mở FixtureSource.ReadAsync, theo nhánh Visibility.Preview cho ID 2. Giữ site corporate, culture vi-VN.",
   "explanation": "Chỉ chế độ đọc thay đổi, đối chiếu cùng dữ liệu.",
   "commonMistakes": [
     "Bật preview bằng query parameter public."
-  ]
+  ],
+  "review": {
+    "topic": "Public và preview trên cùng dữ liệu",
+    "lessonId": "d34",
+    "sectionId": "theory"
+  },
+  "solutionTable": {
+    "columns": [
+      "ID",
+      "Public",
+      "Preview fixture"
+    ],
+    "rows": [
+      [
+        "1",
+        "Razor",
+        "Razor · bản nháp"
+      ],
+      [
+        "2",
+        "Vắng",
+        "Preview"
+      ]
+    ]
+  }
 }

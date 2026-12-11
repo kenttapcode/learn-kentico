@@ -77,6 +77,8 @@ Article và Category ở D22 độc lập với schema do EF migration tạo. C�
 
 Chạy truy vấn thực hành ở cửa sổ mới trên CorporateSqlLab. Giữ 02-counts.sql làm mốc và ghi output trước/sau.
 
+Mở SSMS trên CorporateSqlLab mới, tạo dữ liệu theo m04/README.md. Đọc ba hàng của dbo.Articles trước khi viết JOIN. Với seed gốc, bảng đếm public là Web 2, CMS 0, News 0. Khi tính cả draft, chỉ CMS đổi thành 1.
+
 ::exercise{id="ex22-empty-group"}
 
 ::exercise{id="ex22-all-articles"}

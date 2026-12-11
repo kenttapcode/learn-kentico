@@ -48,3 +48,5 @@ Trên màn hình từ 1200px dùng ba cột, từ 768–1199px đưa TOC vào n�
 - Callout Note, Tip, Warning, Important và Real-world Application có nhãn bằng chữ, icon mang tính bổ trợ. Trạng thái đúng/sai luôn kèm diễn giải. Copy thành công báo qua vùng live polite; nếu clipboard lỗi cho chọn code thủ công.
 - Note lưu tự động sau khi ngừng nhập và khi rời mục. Hiển thị “Đã lưu”, “Đang lưu” hoặc “Chưa lưu trên thiết bị”. Thông báo quota không che mất nút export. Tránh animation trang trí, tôn trọng reduced motion.
 - Nghiệm thu với mouse, bàn phím và ít nhất một lượt đọc screen reader qua navigation, quiz và kết quả. Kiểm trên cả theme, độ rộng hẹp và desktop theo [ma trận test](TESTING_STRATEGY.md).
+
+Nhập môn C# xuất hiện trước tuần 1 trong lộ trình và mục lục. Trang đầu mở nhập môn khi chưa có vị trí học, hoặc mở lại đúng bài và mục đang học. Dashboard tính số buổi nhập môn riêng trên 4 và ngày chuyên môn trên 56.

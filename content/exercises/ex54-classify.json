@@ -11,9 +11,38 @@
     "Ghi nguồn, đích và lý do."
   ],
   "hint": "Đọc bảng phân loại trong RUNBOOK.",
-  "solution": "Razor → artifact live site. Field được hỗ trợ → CIRepository. Bài publish → staging task theo culture.",
+  "solution": "Từ m08/RUNBOOK.md, ghi nơi xuất phát, nơi nhận và bước kiểm cho từng thay đổi trong ticket.",
   "explanation": "Mỗi kênh có mục đích và evidence khác nhau.",
   "commonMistakes": [
     "Đồng bộ cùng object hai lần bằng cả CI lẫn staging."
-  ]
+  ],
+  "review": {
+    "topic": "Kênh phát hành cho từng thay đổi",
+    "lessonId": "d54",
+    "sectionId": "theory"
+  },
+  "solutionTable": {
+    "columns": [
+      "Thay đổi",
+      "Nguồn → đích",
+      "Lý do và bước kiểm"
+    ],
+    "rows": [
+      [
+        "_Articles.cshtml",
+        "Build live site → host live site",
+        "View nằm trong artifact. Mở Listing sau publish."
+      ],
+      [
+        "Article field được hỗ trợ CI",
+        "CI repository → DB lab tương thích",
+        "Định nghĩa field là cấu hình. Kiểm code name sau restore."
+      ],
+      [
+        "Bài đã publish",
+        "Content staging nguồn → instance đích",
+        "Chuyển nội dung đúng culture. Kiểm URL công khai sau đồng bộ."
+      ]
+    ]
+  }
 }

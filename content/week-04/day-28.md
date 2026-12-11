@@ -116,6 +116,8 @@ M04 bàn giao ArticleService, ViewModel, seed và súc tích nơi adapter đọc
 
 ## Thực hành {#exercises}
 
+Trên database lab, chọn một ID trống khác 4001 và đặt title riêng. Ghi kết quả trước sửa, sau restart và sau khi xóa draft; kiểm lại ID seed 1 trong cùng database.
+
 Chạy lại bảng ba vai trò, form thiếu token, form sai và GET public. Nộp transcript lệnh, URL, status, số ID và output category.
 
 ## Kiểm tra kiến thức {#quiz}

@@ -1,5 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFile, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { randomBytes, randomInt } from 'node:crypto'
 import { browser, command, start, withZip } from './web-helpers.mjs'
 
@@ -82,6 +84,54 @@ test('D21 solution routes, binds, validates and redirects', async () => {
     }
   })
 })
+
+for (const day of ['d16', 'd17', 'd18', 'd19', 'd20']) {
+  test(day + ' practice ZIP builds before edits', async () => {
+    await withZip(day, async (root) => {
+      const project = 'm03/practice/Web'
+      command(root, 'dotnet', ['build', project, '--nologo'])
+      if (day !== 'd18' && day !== 'd20') return
+      const file = (name) => join(root, project, name)
+      const models = file('Models.cs')
+      const controller = file('Controllers/ArticlesController.cs')
+      const exercise = async (id) => JSON.parse(await readFile('dist/content/exercises/' + id + '.json', 'utf8'))
+      let code = await readFile(controller, 'utf8')
+      if (day === 'd18') {
+        const { solution } = await exercise('ex18-bind')
+        const [model, action] = solution.split('// Controllers/ArticlesController.cs')
+        await writeFile(models, await readFile(models, 'utf8') + '\n' + model)
+        code = code.replace(/(#region listing-binding)[\s\S]*?(#endregion)/, (_, a, b) => a + '\n' + action + '\n' + b)
+      } else {
+        const { solution } = await exercise('ex20-invalid')
+        const [model, check] = solution.split('// Controllers/ArticlesController.cs, trước khi gọi store.Rename')
+        const modelSource = await readFile(models, 'utf8')
+        await writeFile(models, modelSource.slice(0, modelSource.indexOf('public sealed class EditTitle')) + model)
+        code = code.replace('// Kiểm ModelState trước khi ghi.', check.trim())
+      }
+      await writeFile(controller, code)
+      command(root, 'dotnet', ['build', project, '--nologo'])
+      const app = await start(root, project)
+      try {
+        const web = browser(app.url)
+        if (day === 'd18') {
+          assert.equal((await web.request('/articles?page=abc')).status, 400)
+          const valid = await web.request('/articles?q=raz&page=1')
+          assert.equal(valid.status, 200)
+          assert.match(valid.body, /data-id="1"/)
+          assert.doesNotMatch(valid.body, /data-id="3"/)
+        } else {
+          const invalid = await web.submit('/articles/1/edit', { Title: 'A'.repeat(121) })
+          assert.equal(invalid.status, 200)
+          assert.match(invalid.body, /120/)
+          assert.ok(invalid.body.includes('A'.repeat(121)))
+          assert.match((await web.request('/articles/1')).body, /<h1>Razor<\/h1>/)
+        }
+      } finally {
+        await app.stop()
+      }
+    })
+  })
+}
 
 const server = process.env.P6_SQL_SERVER
 const sqlUser = process.env.P6_SQL_USER

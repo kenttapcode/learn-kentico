@@ -109,6 +109,8 @@ Navigation và breadcrumb giúp visitor chuyển giữa trang, listing và detai
 
 In bảng ID, ParentId, Order, InMenu và Path. Với sandbox, bật tính năng Navigation item rồi đổi Show in menu của một page và so response.
 
+Trong FixtureSource.cs, lấy các dòng có ParentId 10. Chỉ giữ InMenu và sắp theo Order. Với breadcrumb ID 1, lần theo cha tới root rồi đảo thứ tự để ghi từ root xuống trang hiện tại.
+
 ::exercise{id="ex39-menu"}
 
 ::exercise{id="ex39-crumb"}

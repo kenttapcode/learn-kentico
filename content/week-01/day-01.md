@@ -10,8 +10,8 @@
   "prereqIds": [],
   "outcomes": [
     "Từ terminal mới, build và chạy tên website, xác định SDK và runtime đang dùng.",
-    "Hai tên đầu vào tạo hai banner tương ứng.",
-    "Nhãn lấy major version từ tiến trình và transcript ghi riêng SDK."
+    "Đổi tên trong lời chào và quan sát kết quả trước và sau khi build.",
+    "Ghi riêng phiên bản SDK, target framework và runtime của tiến trình."
   ],
   "tags": [
     ".NET CLI",
@@ -43,7 +43,6 @@
     "directory": "samples/m01/day-01",
     "files": [
       "Lab.csproj",
-      "Practice.cs",
       "Program.cs"
     ]
   }
@@ -54,7 +53,7 @@
 
 Editor muốn mở công cụ quản lý và nhìn thấy tên website trước khi nhập lệnh. Hôm nay bạn chạy ứng dụng console đầu tiên và xác định phần nào của máy chịu trách nhiệm build, phần nào thực thi nó.
 
-Bạn đã biết đọc một hàm JavaScript và chạy lệnh trong terminal. Dành 10 phút đầu để tải ZIP, giải nén vào thư mục riêng, mở terminal cạnh global.json và chạy `dotnet run`. Các lab dùng SDK 10.0.401, target net10.0.
+Nếu mới chuyển từ JS/TS sang C#, hãy học [bốn buổi nhập môn, bắt đầu từ cách chạy chương trình](#/lesson/cs01). Bạn cũng có thể làm trực tiếp bài hôm nay bằng chuỗi có sẵn. Dành 10 phút đầu để tải ZIP, giải nén vào thư mục riêng, mở terminal cạnh global.json và chạy `dotnet run`. Các lab dùng SDK 10.0.401, target net10.0.
 
 ## Từ project đến ứng dụng chạy được {#theory}
 
@@ -70,7 +69,7 @@ Bạn từng chạy npm build rồi dùng Node để chạy JavaScript. Ở đâ
 
 ::sample{id="demo-d01"}
 
-Đổi Corporate thành tên khác, lưu Program.cs rồi chạy lại. Để tự tạo một CLI, mở một thư mục trống bên cạnh thư mục lab, chạy `dotnet new console -f net10.0` rồi `dotnet run`. Xem csproj và Program.cs được sinh, rồi thử đổi lời chào. Trong Practice.cs, Banner là method nhận một chuỗi tên site và trả về một chuỗi. Dấu `=>` bắt đầu biểu thức trả về. `$"..."` cho phép chèn giá trị của biến giữa dấu ngoặc nhọn. Thử đổi text sau khi build và gọi thẳng DLL cũ. Lệnh gọi DLL tiếp tục in tên cũ cho tới lần build tiếp theo.
+Chạy ví dụ rồi chỉ vào phần chữ nằm trong ngoặc kép. Đổi Corporate thành tên khác ở bản thử và chạy lại. Muốn tạo project tương tự, mở một thư mục trống, chạy `dotnet new console -f net10.0` rồi `dotnet run`. Nhánh in phiên bản trong ZIP đã được viết sẵn. [Ôn cách chạy dòng C# đầu tiên](#/lesson/cs01).
 
 ## Áp dụng vào Article Manager {#application}
 
@@ -78,7 +77,7 @@ CLI và live site ASP.NET Core của track chính chạy trên .NET hiện đạ
 
 ## Viết và kiểm tra trong IDE {#exercises}
 
-Mở Practice.cs. Giữ Program.cs để đối chiếu đầu vào và kết quả. Với mỗi bài, thay toàn bộ phần giữa hai dòng chú thích mang tên bài. Chạy lệnh kiểm trong tiêu chí sau mỗi lần sửa. Phân bổ 20 phút cho bài đầu và 35 phút cho bài sau.
+Bắt đầu với ZIP mới. Dành 20 phút so bản build và 35 phút xác định ba thông tin phiên bản, lặp lại từ một terminal mới. Chỉ bài đầu cần sửa một chuỗi trong Program.cs.
 
 ::exercise{id="ex01-banner"}
 

@@ -15,5 +15,10 @@
   "explanation": "Rollback code khác phục hồi dữ liệu.",
   "commonMistakes": [
     "Copy đè artifact baseline, mất đường quay lại."
-  ]
+  ],
+  "review": {
+    "topic": "Điều kiện rollback và smoke test",
+    "lessonId": "d54",
+    "sectionId": "theory"
+  }
 }

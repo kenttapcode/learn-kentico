@@ -11,9 +11,14 @@
     "Không dùng draft cho public."
   ],
   "hint": "Đọc PreviewBypassesCacheAndPublishInvalidatesOnlyOneCulture.",
-  "solution": "cache.Invalidate(scope.Site, scope.Culture);",
+  "solution": "Chạy dotnet test m06/solution/Checks. Trong ContentTests.cs tìm ca gọi SimulatePublish và Invalidate. Với corporate / vi-VN, đọc lại ID 1 sau invalidation để thấy title mới. Đọc tiếp corporate / en-US, title vẫn là Razor guide. Ghi target và test đã chạy. Phép đo SQL thật hoặc cập nhật qua editor cần instance và bằng chứng PERF-01.",
   "explanation": "Fixture chỉ làm mới phạm vi được chọn.",
   "commonMistakes": [
     "Xem count fixture như số SQL đã đo."
-  ]
+  ],
+  "review": {
+    "topic": "Invalidation theo culture",
+    "lessonId": "d53",
+    "sectionId": "examples"
+  }
 }

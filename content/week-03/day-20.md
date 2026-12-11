@@ -65,7 +65,15 @@
       "m03/solution/Web/Views/Articles/Index.cshtml",
       "m03/solution/Web/Views/Articles/Detail.cshtml",
       "m03/solution/Web/Views/Articles/Edit.cshtml"
-    ]
+    ],
+    "practice": {
+      "from": "m03/solution/Web",
+      "to": "m03/practice/Web",
+      "replacements": {
+        "Models.cs": "m03/practice-source/d20/Models.cs",
+        "Controllers/ArticlesController.cs": "m03/practice-source/d20/Controllers/ArticlesController.cs"
+      }
+    }
   }
 }
 ---
@@ -96,7 +104,9 @@ Bài này dùng kho RAM và flow editor cục bộ. D26 thêm quyền Editor khi
 
 ## Thực hành {#exercises}
 
-Trước khi thử, lưu tên hiện tại. Sau khi kiểm, đổi lại tên hoặc khởi động lại milestone M03 để seed trở về ban đầu.
+Mở ZIP của đúng ngày. Từ thư mục có global.json, chạy `dotnet run --project m03/practice/Web -- --environment Development --urls http://localhost:5165`. Tất cả đường dẫn file dưới đây tính từ m03/practice/Web. Dừng bằng Ctrl+C rồi chạy lại sau khi sửa C#.
+
+Trong Models.cs thêm ràng buộc cho EditTitle.Title. Trong Controllers/ArticlesController.cs sửa action Edit có HttpPost. Form Views/Articles/Edit.cshtml đã có token và vùng lỗi. Mở /articles/1/edit, thử rỗng, 121 ký tự và tên hợp lệ.
 
 ::exercise{id="ex20-invalid"}
 

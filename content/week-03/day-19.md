@@ -65,7 +65,17 @@
       "m03/solution/Web/Views/Articles/Index.cshtml",
       "m03/solution/Web/Views/Articles/Detail.cshtml",
       "m03/solution/Web/Views/Articles/Edit.cshtml"
-    ]
+    ],
+    "practice": {
+      "from": "m03/solution/Web",
+      "to": "m03/practice/Web",
+      "replacements": {
+        "Views/Shared/_Layout.cshtml": null,
+        "Views/_ViewStart.cshtml": "m03/practice-source/d19/Views/_ViewStart.cshtml",
+        "Views/Shared/_ArticleCard.cshtml": null,
+        "Views/Articles/Index.cshtml": "m03/practice-source/d19/Views/Articles/Index.cshtml"
+      }
+    }
   }
 }
 ---
@@ -96,7 +106,9 @@ View của M03 thống nhất layout với site công ty. D24 thêm category com
 
 ## Thực hành {#exercises}
 
-Đổi tên nhãn điều hướng trong bản làm việc và trả lại sau khi so Home/About. Mở View Source hoặc Network Response.
+Mở ZIP của đúng ngày. Từ thư mục có global.json, chạy `dotnet run --project m03/practice/Web -- --environment Development --urls http://localhost:5165`. Tất cả đường dẫn file dưới đây tính từ m03/practice/Web. Dừng bằng Ctrl+C rồi chạy lại sau khi sửa C#.
+
+Tạo Views/Shared/_Layout.cshtml và đổi Views/_ViewStart.cshtml để Home và About nhận cùng thanh điều hướng. Với listing, tạo Views/Shared/_ArticleCard.cshtml và sửa Views/Articles/Index.cshtml. Kiểm /, /about, /articles và /articles?q=xxy.
 
 ::exercise{id="ex19-layout"}
 

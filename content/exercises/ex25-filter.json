@@ -15,5 +15,10 @@
   "explanation": "Filter chỉ được MVC gọi khi thực thi action.",
   "commonMistakes": [
     "Mong filter chạy cho mọi 404."
-  ]
+  ],
+  "review": {
+    "topic": "Phạm vi của action filter",
+    "lessonId": "d25",
+    "sectionId": "theory"
+  }
 }

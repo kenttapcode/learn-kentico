@@ -15,5 +15,10 @@
   "explanation": "Projection giúp giảm lượng field.",
   "commonMistakes": [
     "Bỏ ID rồi phải tìm lại từng bài để sinh link."
-  ]
+  ],
+  "review": {
+    "topic": "Chọn cột cho listing",
+    "lessonId": "d37",
+    "sectionId": "theory"
+  }
 }

@@ -11,9 +11,14 @@
     "Đổi nav một nơi hiện trên cả hai trang."
   ],
   "hint": "Dùng _ViewStart để chọn layout.",
-  "solution": "@{ Layout = \"_Layout\"; }",
+  "solution": "@* Views/_ViewStart.cshtml *@\n@{ Layout = \"_Layout\"; }\n\n@* Views/Shared/_Layout.cshtml *@\n<!doctype html>\n<html lang=\"vi\">\n<head><meta charset=\"utf-8\" /><meta name=\"viewport\" content=\"width=device-width\" /><title>@ViewData[\"Title\"] · Corporate Website</title></head>\n<body>\n    <header>\n        <nav aria-label=\"Điều hướng chính\">\n            <a asp-controller=\"Home\" asp-action=\"Index\">Home</a>\n            <a asp-controller=\"Home\" asp-action=\"About\">About</a>\n            <a asp-controller=\"Articles\" asp-action=\"Index\">Articles</a>\n        </nav>\n    </header>\n    <main>@RenderBody()</main>\n</body>\n</html>",
   "explanation": "ViewStart áp dụng layout trên folder Views.",
   "commonMistakes": [
     "Nhân bản cả html và body ở từng view."
-  ]
+  ],
+  "review": {
+    "topic": "Layout và RenderBody",
+    "lessonId": "d19",
+    "sectionId": "examples"
+  }
 }

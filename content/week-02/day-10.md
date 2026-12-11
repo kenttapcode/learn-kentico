@@ -76,7 +76,9 @@ Sắp Rank giảm dần rồi Id tăng dần trước khi phân trang. Nếu ch�
 
 ## Viết và kiểm tra trong IDE {#exercises}
 
-Mở Practice.cs. Giữ Program.cs để đối chiếu đầu vào và kết quả. Với mỗi bài, thay toàn bộ phần giữa hai dòng chú thích mang tên bài. Chạy lệnh kiểm trong tiêu chí sau mỗi lần sửa. Phân bổ 20 phút cho bài đầu và 35 phút cho bài sau.
+Mở Practice.cs. Với mỗi bài, chỉ sửa các dòng bên trong cặp chú thích mang tên bài. Chữ ký hàm, lớp và chương trình kiểm tra đã có sẵn. Dành 20 phút cho `freeze` rồi 35 phút cho `page`. Sau mỗi lần sửa, chạy `dotnet run -- freeze` hoặc `dotnet run -- page` tương ứng.
+
+Đánh số phần tử sau bước sort. Trang 1 với size 2 bỏ qua 0 phần tử và lấy 2. Trang 2 bỏ qua 2. Khi rank bằng nhau, xếp ID tăng để cùng một phần tử luôn nằm ở cùng vị trí.
 
 ::exercise{id="ex10-freeze"}
 

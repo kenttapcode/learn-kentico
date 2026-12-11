@@ -11,9 +11,14 @@
     "Mở URL ở tab mới và thấy đúng heading."
   ],
   "hint": "Đặt Views/Home/About.cshtml tương ứng HomeController.",
-  "solution": "[HttpGet(\"/about\")]\npublic IActionResult About() => View();",
+  "solution": "// Controllers/HomeController.cs, trong lớp HomeController\n[HttpGet(\"/about\")]\npublic IActionResult About() => View();\n\n@* Views/Home/About.cshtml *@\n@{ ViewData[\"Title\"] = \"About\"; }\n<h1>About</h1>\n<p>Website công ty dùng trong khóa học MVC.</p>",
   "explanation": "MVC dùng tên action suy ra tên view.",
   "commonMistakes": [
     "Đặt view sai thư mục."
-  ]
+  ],
+  "review": {
+    "topic": "Tên action và vị trí view",
+    "lessonId": "d16",
+    "sectionId": "theory"
+  }
 }

@@ -10,7 +10,7 @@ Website cá nhân phục vụ đọc, luyện tập và theo dõi tiến độ. 
 
 | ID | Nhu cầu | Dấu hiệu đạt | Tài liệu sở hữu | Task chịu trách nhiệm |
 |---|---|---|---|---|
-| R01 | Người học và chương trình | Developer biết JS/TS/React, mới với C#/.NET/Kentico. Tự học 48 buổi chính, 8 buổi đánh giá, tự do mở ngày bất kỳ. | [CURRICULUM](CURRICULUM.md) | PLAN-03, QA-02 |
+| R01 | Người học và chương trình | Developer biết JS/TS/React, mới với C#/.NET/Kentico. Bốn buổi nhập môn C# trước D01 có tiến độ riêng. Tự học 48 buổi chính, 8 buổi đánh giá, tự do mở ngày bất kỳ. | [CURRICULUM](CURRICULUM.md) | PLAN-03, QA-02 |
 | R02 | Mục tiêu đầu ra | Đọc C#, vận dụng OOP/generics/LINQ/async/DI, trace MVC, viết Razor và SQL, làm việc với nội dung, delivery, Page Builder, localization, caching, debug, test và phát hành. Có bài thực hành và phép kiểm tra cho từng nhóm. | [CURRICULUM](CURRICULUM.md) | W02-QA, W04-QA, W06-QA, W08-QA |
 | R03 | Website tĩnh | Chạy qua HTTP local và static host, không cần backend, DB, tài khoản, API AI trả phí. Tải lại trực tiếp một bài dưới prefix của repository thành công. | [TECHNICAL_ARCHITECTURE](TECHNICAL_ARCHITECTURE.md) | APP-01, REL-01 |
 | R04 | Vận hành nội dung | Markdown từng ngày, structured data cho hoạt động. Build phát hiện tham chiếu hỏng, thêm ngày qua lịch tuần và tệp nội dung, rồi build lại manifest mà không sửa application logic. | [CONTENT_SCHEMA](CONTENT_SCHEMA.md) | CONTENT-01, CONTENT-02 |

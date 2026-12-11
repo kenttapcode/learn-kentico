@@ -129,6 +129,8 @@ M04 dùng nguyên service của M02 trong Home và Listing. Adapter SQL là đi�
 
 Dùng một ID chưa có, ví dụ 4001. Không sửa seed để có thể so kết quả ngẫu nhiên qua nhiều lần học.
 
+Chọn CorporateMvcLab trong SSMS. Sau migration có các ID 1, 2, 3. Ghi title của ID 1 làm đối chứng. Với draft mới 4001, ghi title sau create, sau edit, sau restart, rồi kiểm xóa. Lệnh khởi động và biến môi trường ở m04/README.md.
+
 ::exercise{id="ex23-persist"}
 
 ::exercise{id="ex23-target"}

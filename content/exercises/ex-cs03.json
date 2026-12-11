@@ -1,0 +1,24 @@
+{
+  "id": "ex-cs03",
+  "lessonId": "cs03",
+  "title": "Hiển thị trạng thái và các tiêu đề",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Cho published bằng true rồi thêm Search vào cuối mảng. Tự viết lại vòng foreach để in từng phần tử. Dự đoán bốn dòng trước khi chạy.",
+  "input": "Program.cs từ ZIP của buổi này.",
+  "expected": "Published\nRazor\nRouting\nSearch",
+  "acceptance": [
+    "Lần lượt thử mảng có một và không có phần tử. Dòng trạng thái vẫn xuất hiện đúng một lần."
+  ],
+  "hint": "Sửa biến và mảng trước. Vòng lặp dùng tên biến số ít title để lấy một phần tử.",
+  "solution": "bool published = true;\nif (published)\n{\n    Console.WriteLine(\"Published\");\n}\nelse\n{\n    Console.WriteLine(\"Draft\");\n}\nstring[] titles = { \"Razor\", \"Routing\", \"Search\" };\nforeach (string title in titles)\n{\n    Console.WriteLine(title);\n}",
+  "explanation": "`if` nhận một điều kiện kiểu `bool`.",
+  "commonMistakes": [
+    "In cả mảng trong vòng lặp thay vì in title."
+  ],
+  "review": {
+    "topic": "Điều kiện và foreach",
+    "lessonId": "cs03",
+    "sectionId": "comparison"
+  }
+}

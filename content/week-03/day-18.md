@@ -65,7 +65,16 @@
       "m03/solution/Web/Views/Articles/Index.cshtml",
       "m03/solution/Web/Views/Articles/Detail.cshtml",
       "m03/solution/Web/Views/Articles/Edit.cshtml"
-    ]
+    ],
+    "practice": {
+      "from": "m03/solution/Web",
+      "to": "m03/practice/Web",
+      "replacements": {
+        "Models.cs": "m03/practice-source/d18/Models.cs",
+        "Controllers/ArticlesController.cs": "m03/practice-source/d18/Controllers/ArticlesController.cs",
+        "Views/Articles/Index.cshtml": "m03/practice-source/d18/Views/Articles/Index.cshtml"
+      }
+    }
   }
 }
 ---
@@ -96,7 +105,9 @@ Filter ở tuần 3 vẫn chạy trong Service M02 trên collection. D23 đưa n
 
 ## Thực hành {#exercises}
 
-Thử từng input trong Network hoặc curl; ghi page thực tế controller nhận.
+Mở ZIP của đúng ngày. Từ thư mục có global.json, chạy `dotnet run --project m03/practice/Web -- --environment Development --urls http://localhost:5165`. Tất cả đường dẫn file dưới đây tính từ m03/practice/Web. Dừng bằng Ctrl+C rồi chạy lại sau khi sửa C#.
+
+Models.cs có các kiểu xuất ra view. Thêm ListingInput cạnh chúng. Trong Controllers/ArticlesController.cs thay chữ ký và thân Index. Trong Views/Articles/Index.cshtml gắn lại giá trị ô q. Kiểm /articles?q=raz&page=1 và /articles?page=abc.
 
 ::exercise{id="ex18-bind"}
 

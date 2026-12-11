@@ -15,5 +15,10 @@
   "explanation": "HTTP status phản ánh thiếu resource.",
   "commonMistakes": [
     "Chấp nhận 200 và h1 trống."
-  ]
+  ],
+  "review": {
+    "topic": "Xử lý slug thiếu",
+    "lessonId": "d38",
+    "sectionId": "theory"
+  }
 }

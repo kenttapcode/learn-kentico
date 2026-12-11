@@ -4,16 +4,21 @@
   "title": "Bind q và page",
   "level": "basic",
   "optional": false,
-  "prompt": "Định nghĩa lớp ListingInput và dùng FromQuery.",
+  "prompt": "Tạo ListingInput trong Models.cs với Q tùy chọn (tối đa 120 ký tự) và Page từ 1 tới 100, mặc định 1. Gắn [FromQuery] ở action Index rồi kiểm ModelState trước lời gọi service.",
   "input": "/articles?q=raz&page=1 và ?page=abc.",
   "expected": "Có Razor, sau đó HTTP 400.",
   "acceptance": [
     "Page sai không chạm service."
   ],
   "hint": "Kiểm ModelState.IsValid rồi mới gọi PageAsync.",
-  "solution": "if (!ModelState.IsValid) return BadRequest(\"Bộ lọc không hợp lệ.\");",
+  "solution": "// Models.cs · đã có using System.ComponentModel.DataAnnotations\npublic sealed class ListingInput\n{\n    [StringLength(120)]\n    public string? Q { get; set; }\n\n    [Range(1, 100)]\n    public int Page { get; set; } = 1;\n}\n\n// Controllers/ArticlesController.cs\n[HttpGet(\"\")]\npublic async Task<IActionResult> Index([FromQuery] ListingInput input, CancellationToken token)\n{\n    if (!ModelState.IsValid) return BadRequest(\"Bộ lọc không hợp lệ.\");\n    string query = input.Q ?? \"\";\n    var cards = await articles.PageAsync(query, input.Page, 2, token);\n    return View(new ListingViewModel(query, input.Page, cards));\n}",
   "explanation": "Kiểm lỗi chuyển kiểu và validation ở action.",
   "commonMistakes": [
     "Cho page sai xuống bộ phân trang."
-  ]
+  ],
+  "review": {
+    "topic": "Binding q và page vào ListingInput",
+    "lessonId": "d18",
+    "sectionId": "examples"
+  }
 }

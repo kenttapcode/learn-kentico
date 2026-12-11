@@ -15,5 +15,10 @@
   "explanation": "Giữ cấu trúc quan hệ độc lập biểu diễn URL.",
   "commonMistakes": [
     "Cắt URL bằng Split để tự đoán cha."
-  ]
+  ],
+  "review": {
+    "topic": "Đi ngược ParentId để dựng breadcrumb",
+    "lessonId": "d39",
+    "sectionId": "theory"
+  }
 }

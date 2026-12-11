@@ -1,0 +1,24 @@
+{
+  "id": "ex-cs02",
+  "lessonId": "cs02",
+  "title": "Khai báo dữ liệu cho News",
+  "level": "basic",
+  "optional": false,
+  "prompt": "Viết lại ba khai báo từ trí nhớ cho website News có 3 bài, đã xuất bản. Giữ hai dòng WriteLine để kiểm.",
+  "input": "Program.cs từ ZIP của buổi này.",
+  "expected": "News có 3 bài\nTrue",
+  "acceptance": [
+    "Đổi riêng biến articles thành 0 rồi chạy. Dòng đầu phải đổi thành News có 0 bài, dòng sau vẫn là True."
+  ],
+  "hint": "Số nguyên và giá trị bool được viết trực tiếp. Chỉ đặt tên website trong dấu ngoặc kép.",
+  "solution": "string site = \"News\";\nint articles = 3;\nbool published = true;\nConsole.WriteLine($\"{site} có {articles} bài\");\nConsole.WriteLine(published);",
+  "explanation": "TypeScript đặt kiểu sau tên biến.",
+  "commonMistakes": [
+    "Đặt tên biến trong dấu ngoặc kép khi muốn in giá trị."
+  ],
+  "review": {
+    "topic": "Kiểu và phép gán",
+    "lessonId": "cs02",
+    "sectionId": "comparison"
+  }
+}

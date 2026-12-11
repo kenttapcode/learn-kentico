@@ -75,7 +75,9 @@ ArticleService sẽ chuyển token vào repository M02. Ở môi trường web, 
 
 ## Viết và kiểm tra trong IDE {#exercises}
 
-Mở Practice.cs. Giữ Program.cs để đối chiếu đầu vào và kết quả. Với mỗi bài, thay toàn bộ phần giữa hai dòng chú thích mang tên bài. Chạy lệnh kiểm trong tiêu chí sau mỗi lần sửa. Phân bổ 20 phút cho bài đầu và 35 phút cho bài sau.
+Mở Practice.cs. Với mỗi bài, chỉ sửa các dòng bên trong cặp chú thích mang tên bài. Chữ ký hàm, lớp và chương trình kiểm tra đã có sẵn. Dành 20 phút cho `read` rồi 35 phút cho `forward`. Sau mỗi lần sửa, chạy `dotnet run -- read` hoặc `dotnet run -- forward` tương ứng.
+
+Bắt đầu với lần gọi ReadAsync chưa hủy. Đọc lần lượt caller → service → Task.Delay rồi theo chiều ngược khi await kết thúc. Ở lượt thứ hai chỉ thay token. Quan sát kết quả giữa lúc đang chờ.
 
 ::exercise{id="ex11-read"}
 

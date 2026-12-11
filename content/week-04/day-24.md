@@ -129,6 +129,8 @@ Category sidebar độc lập với Listing nhưng dùng cùng dữ liệu publi
 
 Chạy trên seed trước khi đổi dữ liệu. Kiểm cả nhóm 0 và link có ký tự được encode.
 
+Mở ViewComponents/CategoriesViewComponent.cs trong m04/solution/Web rồi theo tên Categories tới Views/Shared/Components/Categories/Default.cshtml. Sau đó xem thuộc tính href đã render trong thẻ a của card.
+
 ::exercise{id="ex24-counts"}
 
 ::exercise{id="ex24-tag"}

@@ -146,6 +146,8 @@ M07 bàn giao validation và luồng submission. PB-01 và FB-01 là điều ki�
 
 Dùng dữ liệu giả và kiểm ca trống, email sai, topic lạ và hợp lệ. Nếu cần, dùng test harness để đảm bảo POST vượt qua token hợp lệ trước khi vào validation.
 
+Từ /vi-VN/landing, gửi Contact Form bằng dữ liệu lab. Ghi URL và số phiếu khi dữ liệu hợp lệ; khi sai, ghi trường có lỗi. Kiểm refresh chỉ tải lại trang phiếu.
+
 ::exercise{id="ex48-invalid"}
 
 ::exercise{id="ex48-receipt"}

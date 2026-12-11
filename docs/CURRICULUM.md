@@ -1,14 +1,18 @@
 # Chương trình 56 ngày
 
-Dành cho developer đã biết JS/TS và React. Học sáu bài chính mỗi tuần, sau đó ôn trên chính Corporate Website CMS. Tổng 48 × 120 phút = 96 giờ chính. Dự trù 90 phút mỗi buổi ôn tuần 1–7 và 120 phút cho đánh giá cuối. Nếu học cả tám buổi đánh giá, tổng dự kiến là 108 giờ 30 phút. Mọi ngày đều mở tự do. Cột đầu vào là kiến thức nên có, không phải điều kiện khóa giao diện.
+Dành cho developer đã biết JS/TS và React. Bắt đầu với bốn buổi nhập môn bên dưới nếu chưa từng viết C#. Học sáu bài chính mỗi tuần, sau đó ôn trên chính Corporate Website CMS. Tổng 48 × 120 phút = 96 giờ chính. Dự trù 90 phút mỗi buổi ôn tuần 1–7 và 120 phút cho đánh giá cuối. Nếu học cả tám buổi đánh giá, tổng dự kiến là 108 giờ 30 phút. Mọi ngày đều mở tự do. Cột đầu vào là kiến thức nên có, không phải điều kiện khóa giao diện.
 
 Một ngày chính gồm 10 phút ôn, 30 phút đọc và phân tích ví dụ, 55 phút viết/chạy code, 15 phút quiz và 10 phút sửa lỗi. Hai bài tập bắt buộc nằm trong 55 phút, bài mở rộng làm sau. Nếu cài công cụ lâu, tải trước theo checklist. Khi thiếu CMS, làm phần dữ liệu mẫu và giữ thao tác editor trong danh sách chờ thực hành. Xem [tám milestone và rubric](CAPSTONE_PROJECT.md) và [cấu trúc bài](LESSON_TEMPLATE.md).
+
+## Nhập môn trước D01
+
+Bốn buổi 45 phút dành cho developer đã biết JS/TS/React và mới học C#. Lần lượt chạy console và sửa lời chào, khai báo biến và in chuỗi, viết if/else và foreach, rồi viết hàm Banner có tham số và return. Mỗi buổi có ZIP độc lập, một bài tự làm và kết quả để đối chiếu. Ba giờ nhập môn có tiến độ riêng. Cả nhập môn và 56 ngày chuyên môn đều mở tự do. Tổng dự kiến khi học cả nhập môn và tám buổi đánh giá là 111 giờ 30 phút.
 
 ## Tuần 1 · C# và Console Article Manager
 
 | Ngày | Chủ đề | Đầu vào | Phút | Sau buổi học có thể | Thực hành trong M01 | Cách đánh giá |
 |---|---|---|---|---|---|---|
-| D01 | SDK, runtime, .NET và .NET Framework | Kinh nghiệm JS/TS | 120 | Phân loại đúng console, live site và admin theo runtime. | Kiểm tra SDK, tạo và chạy CLI in tên website. Quan sát project file và target framework. | Chạy lại từ terminal mới, chỉ ra SDK dùng để build và runtime dùng để chạy. |
+| D01 | SDK, runtime, .NET và .NET Framework | Kinh nghiệm JS/TS | 120 | Phân loại đúng console, live site và admin theo runtime. | Kiểm tra SDK, đổi lời chào, so bản DLL cũ với dotnet run và đọc runtime của tiến trình. Quan sát project file và target framework. | Chạy lại từ terminal mới, chỉ ra SDK dùng để build và runtime dùng để chạy. |
 | D02 | Kiểu dữ liệu, nullable và chuyển kiểu | D01 | 120 | Chọn kiểu cho ID, tiêu đề, ngày đăng tùy chọn. | Đọc ID từ input bằng TryParse, phân biệt giá trị trống với số 0. | ID rỗng và chữ trả thông báo, ID hợp lệ được giữ nguyên. |
 | D03 | Operator, control flow, method, parameter và exception | D02 | 120 | Tách lệnh CLI thành method có đầu vào và kết quả rõ. | Viết method nhận ID qua parameter, dùng toán tử so sánh để kiểm ID và phân biệt input sai với exception. | Nhập lệnh lạ rồi nhập lệnh đúng, chương trình vẫn tiếp tục. |
 | D04 | Class, constructor, property và access modifier | D03 | 120 | Bảo vệ quy tắc tiêu đề bắt buộc bên trong Article. | Tạo Article có ID chỉ đọc, cho đổi tiêu đề qua method kiểm tra dữ liệu. | Tiêu đề chỉ chứa khoảng trắng bị từ chối, lần sửa hợp lệ giữ nguyên ID. |

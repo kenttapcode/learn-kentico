@@ -158,6 +158,8 @@ Giữ cold/warm ở cùng môi trường đủ để đối chiếu patch. Khi p
 
 Ghi bảng marker cold, warm, ids và timing từng lượt. Đánh dấu PERF-01 not-run nếu chưa có nguồn SQL CMS.
 
+Từ gốc ZIP chạy dotnet run --project m08/solution/Bench. Đọc từng dòng từ nhãn M07 hoặc M08 tới cold, warm, ids rồi timing-ms. Giữ nguyên scope giữa hai lần đo.
+
 ::exercise{id="ex53-measure"}
 
 ::exercise{id="ex53-culture"}

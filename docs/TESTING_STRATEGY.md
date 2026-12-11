@@ -83,3 +83,9 @@ Mỗi bài được đọc thử từ đầu vào của ngày tương ứng. Rev
 Ví dụ ghi nhận hợp lệ cho KX01 trước khi có sandbox là “docs: pass theo tài liệu page retrieval, instance: not-run do chưa có quyền editor, cần hai culture và một trang có draft để thử”. Không dùng output biên soạn trước làm log. Với fail, ghi cách tái kiểm sau sửa. Với not-run, nêu dependency, owner task và điều kiện mở lại. Báo cáo release liệt kê riêng các ca này.
 
 **Kiểm P1.** So inventory chính xác 11 Markdown với [yêu cầu](PROJECT_REQUIREMENTS.md). Đếm ngày, phân loại review/final, cộng thời lượng chính và kiểm có thực hành/AC mỗi dòng. Kiểm ID task duy nhất, dependency tồn tại/không vòng, trace requirement→task, link nội bộ và đủ tám milestone. Chỉ P2 sau khi duyệt tài liệu.
+
+## Kiểm lộ trình nhập môn và bài thực hành
+
+Chạy test:lab trên artifact release để đối chiếu bốn ZIP nhập môn, ca D01 quan sát bản build và runtime, cùng vùng sửa trong thân hàm ở D02–D13. test:mvc build project thực hành riêng trong từng ZIP D16–D20 và áp dụng đáp án binding/validation trước khi gửi request. test:e2e kiểm nhập backup 0.6.0, resume bài cũ, đánh dấu nhập môn, tải lại và xuất backup. Mẫu SQL D28 cần một SQL Server lab riêng.
+
+Lượt học thử có người tham gia cần một developer biết JS/TS/React, mới với C#. Người học tự thao tác từ nhập môn 1 tới D03, đóng lời giải trước lần tự làm đầu tiên. Ghi số phút thực tế mỗi buổi, câu hướng dẫn phải đọc lại, dòng đầu tiên cần gợi ý, và kết quả dự đoán so với kết quả chạy. Giữ nhãn thời lượng dự kiến cho đến khi đã có số liệu.

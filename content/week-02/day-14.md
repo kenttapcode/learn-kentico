@@ -66,6 +66,8 @@ Dành 10 phút tái hiện, 40 phút sửa và test, 15 phút ghi bằng chứng
 
 ## Tái hiện và sửa {#exercises}
 
+Tự thêm một bài public có cùng Rank nhưng ID mới trong bản sao dữ liệu. Dự đoán vị trí ở biên hai trang, chạy kiểm rồi ghi token mà repository nhận trong lượt bị hủy.
+
 1. Chạy `dotnet run --project starter`. Gõ page 1 1, page 2 1 và cancel 1 2. Dù CLI cuối cùng có thể in CANCELED, cần kiểm token mà repository thật sự nhận.
 2. Chạy `dotnet test starter-tests/Checks.csproj`. Đọc assertion của ListingFiltersBeforeStablePaging và CancelsPendingRepositoryRead. Đặt breakpoint trong PageAsync ở lời gọi ReadAsync và bước sắp xếp.
 3. Trong starter/ArticleService.cs, truyền token của caller và bổ sung khóa phụ theo Id. Chạy lại bộ test rồi thử page 1 3 RAZ, page 0 1 và edit 3 Routing mới.

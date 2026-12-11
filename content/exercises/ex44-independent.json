@@ -15,5 +15,10 @@
   "explanation": "Model truyền riêng vào từng partial.",
   "commonMistakes": [
     "Gán title chung ngoài vòng lặp."
-  ]
+  ],
+  "review": {
+    "topic": "Cấu hình của từng Hero",
+    "lessonId": "d44",
+    "sectionId": "theory"
+  }
 }

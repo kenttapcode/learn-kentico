@@ -94,6 +94,8 @@ Chạy dotnet run --project m05/solution/Trace -- retrieve. Breakpoint trong Art
 
 Chia bằng chứng theo docs, build API và instance. Ghi riêng site, culture và chế độ preview trước khi so output.
 
+Chạy dotnet run --project m05/solution/Trace -- retrieve. Theo dõi scope từ Program.cs vào FixtureArticleRepository. Ghi hai ID trả về trước khi đối chiếu cùng điều kiện trong adapter Kentico.
+
 ::exercise{id="ex33-repo"}
 
 ::exercise{id="ex33-context"}

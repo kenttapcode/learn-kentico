@@ -15,5 +15,10 @@
   "explanation": "Fixture giúp xác minh code C# độc lập.",
   "commonMistakes": [
     "Dùng tên database để kết luận đã đăng nhập được."
-  ]
+  ],
+  "review": {
+    "topic": "Bằng chứng từ máy và từ instance",
+    "lessonId": "d29",
+    "sectionId": "theory"
+  }
 }

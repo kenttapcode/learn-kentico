@@ -158,6 +158,8 @@ Nhánh M08 giao artifacts tách code, CIRepository và content. Ghi backup ID, s
 
 Phân loại ba thay đổi và ghi một lý do chọn kênh. Với thao tác thật, dùng OPS-01..03 trong checklist.
 
+Mở m08/RUNBOOK.md. Chọn từng thay đổi theo thứ tự code, cấu hình object, nội dung. Ghi đường trở lại bản chạy trước và một URL để xác nhận sau rollback.
+
 ::exercise{id="ex54-classify"}
 
 ::exercise{id="ex54-rollback"}

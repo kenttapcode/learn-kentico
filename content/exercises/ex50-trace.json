@@ -15,5 +15,10 @@
   "explanation": "DI quyết định implementation gọi thật.",
   "commonMistakes": [
     "Bắt đầu bằng sửa Razor mà chưa xem input."
-  ]
+  ],
+  "review": {
+    "topic": "Theo dấu một request của widget",
+    "lessonId": "d50",
+    "sectionId": "theory"
+  }
 }

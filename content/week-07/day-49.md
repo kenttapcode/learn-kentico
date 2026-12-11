@@ -133,6 +133,8 @@ Bàn giao M07 cho M08 để tiếp nhận ticket category và hồi quy related.
 
 ## Thực hành {#exercises}
 
+Trong bản sao LandingPlans, đổi thứ tự FAQ và CTA ở zone actions. Dự đoán thứ tự DOM trên Landing và các section trên Content, rồi mới mở hai URL để kiểm.
+
 Nộp cây, ma trận widget/fixture/sandbox và kết quả form. Chạy quiz tuần sau khi tự so template và section.
 
 ## Kiểm tra kiến thức {#quiz}

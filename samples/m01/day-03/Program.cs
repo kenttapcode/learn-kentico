@@ -3,8 +3,10 @@ if (args.Length == 0)
     #region demo-d03
     foreach (string command in new[] { "oops", "list" })
     {
-        string result = command == "list" ? "Danh sách" : "Lệnh lạ";
-        Console.WriteLine(result);
+        if (command == "list")
+            Console.WriteLine("Danh sách");
+        else
+            Console.WriteLine("Lệnh lạ");
     }
     #endregion
     return 0;
@@ -19,8 +21,8 @@ switch (args[0])
     }
     case "recover":
     {
-        Check(Lookup.Read(() => throw new KeyNotFoundException()) == "MISSING", "ID thiếu");
-        Check(Lookup.Read(() => "Razor") == "Razor", "Lần đọc kế");
+        Check(Lookup.Read(99) == "MISSING", "ID thiếu");
+        Check(Lookup.Read(1) == "Razor", "Lần đọc kế");
         break;
     }
     default:

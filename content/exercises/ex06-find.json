@@ -12,9 +12,14 @@
     "Chạy dotnet run -- find và nhận PASS."
   ],
   "hint": "TryGetValue cấp cả cờ tìm thấy và giá trị.",
-  "solution": "public static class Search\n{\n    public static string Title(IReadOnlyDictionary<int,string> rows, int id) =>\n        rows.TryGetValue(id, out var title) ? title : \"MISSING\";\n}",
+  "solution": "if (rows.TryGetValue(id, out var title)) return title;\nreturn \"MISSING\";",
   "explanation": "Interface chỉ đọc giữ phần tìm kiếm tách khỏi phần sửa.",
   "commonMistakes": [
     "Đọc rows[id] trước khi kiểm có thể ném lỗi."
-  ]
+  ],
+  "review": {
+    "topic": "Tra cứu một khóa có thể thiếu",
+    "lessonId": "d06",
+    "sectionId": "theory"
+  }
 }

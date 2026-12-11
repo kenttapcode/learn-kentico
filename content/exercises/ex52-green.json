@@ -15,5 +15,10 @@
   "explanation": "Khóa ID phân biệt hai bài trùng tên.",
   "commonMistakes": [
     "So Title và bỏ nhầm ID 7."
-  ]
+  ],
+  "review": {
+    "topic": "Loại ID trước khi Take",
+    "lessonId": "d52",
+    "sectionId": "theory"
+  }
 }

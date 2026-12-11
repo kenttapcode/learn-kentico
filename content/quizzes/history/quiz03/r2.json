@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz03",
+    "ownerDayId": "d03",
+    "scope": "lesson",
+    "title": "Tự kiểm · Điều phối lệnh và phục hồi sau lỗi",
+    "revision": 2,
+    "questionIds": [
+      "q03-first",
+      "q03-second",
+      "q03-third",
+      "q03-fourth",
+      "q03-fifth"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q03-first",
+      "kind": "single",
+      "prompt": "return trong Dispatch trả quyền điều khiển về đâu?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Thoát toàn tiến trình",
+          "why": "Entry point vẫn đang chạy."
+        },
+        {
+          "id": "a",
+          "text": "Caller của Dispatch",
+          "why": "Stack quay về vị trí gọi method."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Stack quay về vị trí gọi method."
+    },
+    {
+      "id": "q03-second",
+      "kind": "output",
+      "prompt": "Với false && Read(), Read có chạy?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Không",
+          "why": "Toán tử && dừng ở vế false."
+        },
+        {
+          "id": "b",
+          "text": "Có",
+          "why": "Vế phải có thể bị bỏ qua."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Toán tử && dừng ở vế false."
+    },
+    {
+      "id": "q03-third",
+      "kind": "single",
+      "prompt": "Cần bỏ qua lệnh sai và nhận lệnh tiếp theo trong vòng lặp. Chọn gì?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "break",
+          "why": "break kết thúc vòng lặp."
+        },
+        {
+          "id": "a",
+          "text": "continue",
+          "why": "Lệnh chuyển sang lượt kế tiếp."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Lệnh chuyển sang lượt kế tiếp."
+    },
+    {
+      "id": "q03-fourth",
+      "kind": "single",
+      "prompt": "Gọi Read(99) rồi Read(1) trong lab. Sau khi catch xử lý ID thiếu, hai lần gọi trả gì?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "MISSING rồi Razor",
+          "why": "Catch trả kết quả cho lần gọi thứ nhất. Lần thứ hai tìm được tiêu đề."
+        },
+        {
+          "id": "b",
+          "text": "MISSING rồi MISSING",
+          "why": "Mỗi lần gọi nhận một ID riêng và đi qua try riêng."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Catch xử lý lỗi của lần gọi hiện tại. Hàm vẫn nhận lần gọi kế tiếp."
+    },
+    {
+      "id": "q03-fifth",
+      "kind": "single",
+      "prompt": "Method trả string còn một nhánh rơi đến cuối sẽ ra sao?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Tự trả chuỗi rỗng",
+          "why": "C# không tự cung cấp chuỗi mặc định."
+        },
+        {
+          "id": "a",
+          "text": "Compiler báo thiếu return",
+          "why": "Mọi đường đi hoàn tất phải trả giá trị."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Mọi đường đi hoàn tất phải trả giá trị."
+    }
+  ]
+}

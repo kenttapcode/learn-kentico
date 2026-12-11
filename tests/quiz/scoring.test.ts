@@ -30,13 +30,15 @@ it('uses only the latest known quizzes for the mean, retains complete attempt hi
   expect(
     latestAttempts(progress.attempts).find((a) => a.quizId === 'a')?.earned,
   ).toBe(4)
-  const m = {
+  const m: Manifest = {
     days: [
-      { id: 'd09', payload: 'd09', weekId: 'w02' },
-      { id: 'd14', payload: null, weekId: 'w02' },
+      { id: 'd09', payload: 'd09', weekId: 'w02', day: 9, title: 'LINQ', kind: 'lesson', minutes: 120, level: 'basic', prereqIds: [], outcomes: [], tags: [] },
+      { id: 'd14', payload: null, weekId: 'w02', day: 14, title: 'Ôn tập' },
     ],
-    weeks: [{ assessmentId: 'd14', number: 2, id: 'w02' }],
-  } as Manifest
+    course: { id: 'test', title: 'Test', language: 'vi', defaultTrack: 'kx13-core', contentVersion: '1', outcomes: [], weekIds: [] },
+    primers: [],
+    weeks: [{ assessmentId: 'd14', number: 2, id: 'w02', title: 'LINQ', dayIds: ['d09', 'd14'], outcomes: [], milestoneId: 'm02' }],
+  }
   const a = {
     quizzes: ['a', 'b'].map((id) => ({ id, ownerDayId: 'd09' })),
   } as Activities

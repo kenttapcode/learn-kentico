@@ -1,21 +1,21 @@
 {
   "id": "q03-fourth",
   "kind": "single",
-  "prompt": "Khi nào nên catch KeyNotFoundException?",
+  "prompt": "Gọi Read(99) rồi Read(1) trong lab. Sau khi catch xử lý ID thiếu, hai lần gọi trả gì?",
   "choices": [
     {
       "id": "a",
-      "text": "Khi caller có phản hồi cho ID thiếu",
-      "why": "Caller có thể hiển thị MISSING rồi tiếp tục."
+      "text": "MISSING rồi Razor",
+      "why": "Catch trả kết quả cho lần gọi thứ nhất. Lần thứ hai tìm được tiêu đề."
     },
     {
       "id": "b",
-      "text": "Cho mọi lỗi parse",
-      "why": "Lỗi parse có kiểu khác."
+      "text": "MISSING rồi MISSING",
+      "why": "Mỗi lần gọi nhận một ID riêng và đi qua try riêng."
     }
   ],
   "correctIds": [
     "a"
   ],
-  "explanation": "Caller có thể hiển thị MISSING rồi tiếp tục."
+  "explanation": "Catch xử lý lỗi của lần gọi hiện tại. Hàm vẫn nhận lần gọi kế tiếp."
 }

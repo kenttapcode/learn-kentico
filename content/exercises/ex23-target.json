@@ -11,9 +11,14 @@
     "Controller gọi store với ID đúng và store xóa tối đa một hàng."
   ],
   "hint": "Kiểm Where trước ExecuteDeleteAsync.",
-  "solution": "await db.Articles.Where(row => row.Id == id).ExecuteDeleteAsync(token);",
+  "solution": "Đăng nhập editor, mở /editor/articles/4001/edit và gửi form Delete. Dùng cùng database CorporateMvcLab trong SSMS:\nSELECT Id, Title FROM dbo.Articles WHERE Id IN (1, 4001) ORDER BY Id;\nSau khi xóa chỉ còn 1 | Razor. Trong Data/EditorStore.cs, Find/Delete chỉ tác động lên ID của form.",
   "explanation": "Predicate theo khóa chính giới hạn thao tác.",
   "commonMistakes": [
     "Bỏ predicate ID."
-  ]
+  ],
+  "review": {
+    "topic": "Xóa theo khóa và kiểm tra ID đối chứng",
+    "lessonId": "d23",
+    "sectionId": "theory"
+  }
 }

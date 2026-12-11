@@ -9,6 +9,12 @@ it('accounts for all teaching time, assessments and source evidence in the publi
   const reviews = days.filter((day) => day.kind === 'review')
   const finals = days.filter((day) => day.kind === 'final')
 
+  const primers = days.filter((day) => day.kind === 'primer')
+  expect(primers.map((p) => p.id)).toEqual(['cs01', 'cs02', 'cs03', 'cs04'])
+  expect(primers.every((p) => p.minutes === 45)).toBe(true)
+  for (const { data: exercise } of corpus.exercises.values()) {
+    expect(exercise.review?.topic, exercise.id).toBeTruthy()
+  }
   expect(lessons).toHaveLength(48)
   expect(reviews).toHaveLength(7)
   expect(finals).toHaveLength(1)

@@ -146,6 +146,8 @@ Giữ filter ở service. Contact Form tiếp tục nằm cuối landing fixture
 
 Lập test giới hạn mặc định 2, giới hạn nhỏ 1 và scope khác culture. Ghi PB-04 cho runtime CMS.
 
+Mở /vi-VN/landing và /vi-VN/content. Đếm data-section cho từng trang trước, sau đó sửa Limit của Articles trong LandingPlans.cs và đếm widget cards. Ghi số bài hiện có trong seed khi thử giới hạn 99.
+
 ::exercise{id="ex47-templates"}
 
 ::exercise{id="ex47-limit"}

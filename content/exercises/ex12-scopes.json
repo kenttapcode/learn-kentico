@@ -12,9 +12,14 @@
     "Chạy dotnet run -- scopes và nhận PASS."
   ],
   "hint": "Dùng AddScoped cho cả hai đăng ký.",
-  "solution": "public static class Wiring\n{\n    public static void Add(IServiceCollection services)\n    {\n        services.AddScoped<IRepo,SeedRepo>();\n        services.AddScoped<ArticleService>();\n    }\n}",
+  "solution": "services.AddScoped<IRepo, SeedRepo>();\nservices.AddScoped<ArticleService>();",
   "explanation": "Container giữ cache scoped theo scope đang resolve.",
   "commonMistakes": [
     "Resolve từ root khiến dependency sống sai vòng đời."
-  ]
+  ],
+  "review": {
+    "topic": "Đăng ký scoped và so hai scope",
+    "lessonId": "d12",
+    "sectionId": "theory"
+  }
 }

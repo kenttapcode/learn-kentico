@@ -11,9 +11,14 @@
     "So hai field riêng trong DTO."
   ],
   "hint": "Fallback chỉ chạy cho null hoặc whitespace.",
-  "solution": "var mapped = ArticleMapper.ToDetail(row, node.Path);\n// Assert mapped.Title và mapped.SeoTitle theo input.",
+  "solution": "// Trong nhánh map của m05/solution/Trace/Program.cs, dùng snapshot data đã đọc.\nvar row = data.Articles.Single(item => item.Id == 3);\nvar node = data.Nodes.Single(item => item.Id == 3);\nvar mapped = ArticleMapper.ToDetail(row, node.Path);\nConsole.WriteLine(mapped.Title);    // Routing\nConsole.WriteLine(mapped.SeoTitle); // Routing và MVC",
   "explanation": "Title hiển thị và title metadata có trách nhiệm riêng.",
   "commonMistakes": [
     "Ghi đè SEO title bằng title mọi lần."
-  ]
+  ],
+  "review": {
+    "topic": "SEO nhập riêng và fallback",
+    "lessonId": "d32",
+    "sectionId": "theory"
+  }
 }

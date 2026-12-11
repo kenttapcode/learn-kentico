@@ -145,6 +145,8 @@ Bàn giao patch, lệnh build/test, ma trận release và checklist những thao
 
 ## Thực hành {#exercises}
 
+Trong bản sao seed, thêm một bài public cùng category web, rank 20 và ID 9. Tự dự đoán các ID của related khi mở ID 7 và limit bằng 2, rồi viết assertion trước khi chạy. Giữ bản seed gốc để chạy bộ hồi quy.
+
 Rubric 100 điểm gồm trace 20, feature/sửa lỗi 25, test ca biên 20, public/preview/culture và version 15, runbook/rollback 10 và quiz cuối 10. Mốc tự đánh giá là 75/100. Ghi điểm quiz cuối riêng với hai quiz D55.
 
 ## Kiểm tra kiến thức {#quiz}

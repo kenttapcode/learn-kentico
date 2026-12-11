@@ -43,7 +43,38 @@ function dotnet(root, args, { input, status = 0 } = {}) {
   return { output, errors: result.stderr }
 }
 
-for (const n of [1, 2, 3, 4, 5, 6, 8, 10, 11, 12, 13]) {
+for (const id of ['cs01', 'cs02', 'cs03', 'cs04']) {
+  test(id + ' runs the starter and the learner edit from its ZIP', async () => {
+    const { lesson } = await json('lessons/' + id)
+    const sample = await json('samples/' + lesson.sampleIds[0])
+    const exercise = await json('exercises/' + lesson.exerciseIds[0])
+    await withLab(id, async (root) => {
+      assert.equal(dotnet(root, ['run']).output, sample.expected)
+      const file = resolve(root, 'Program.cs')
+      const code = id === 'cs04' ? await readFile(file, 'utf8') + '\n' + exercise.solution : exercise.solution
+      await writeFile(file, code)
+      assert.equal(dotnet(root, ['run']).output, exercise.expected)
+    })
+  })
+}
+
+test('D01 compares saved source, built DLL, SDK and running runtime', async () => {
+  await withLab('d01', async (root) => {
+    assert.match(dotnet(root, ['--version']).output, /^10\.0\.4\d\d$/)
+    assert.match(dotnet(root, ['--list-runtimes']).output, /Microsoft\.NETCore\.App 10\./)
+    dotnet(root, ['build'])
+    const dll = ['bin/Debug/net10.0/Lab.dll']
+    assert.equal(dotnet(root, dll).output, 'Corporate CMS')
+    const file = resolve(root, 'Program.cs')
+    const source = await readFile(file, 'utf8')
+    await writeFile(file, source.replace('Corporate CMS', 'News CMS'))
+    assert.equal(dotnet(root, dll).output, 'Corporate CMS')
+    assert.equal(dotnet(root, ['run']).output, 'News CMS')
+    assert.match(dotnet(root, ['run', '--', 'runtime']).output, /^\.NET 10\.\d+\.\d+$/)
+  })
+})
+
+for (const n of [2, 3, 4, 5, 6, 8, 10, 11, 12, 13]) {
   const day = 'd' + String(n).padStart(2, '0')
   test(
     day +
@@ -54,13 +85,6 @@ for (const n of [1, 2, 3, 4, 5, 6, 8, 10, 11, 12, 13]) {
       await withLab(day, async (root) => {
         const project = n === 13 ? 'Corporate.slnx' : 'Lab.csproj'
         dotnet(root, ['build', project, '--nologo'])
-        if (n === 1) {
-          assert.match(dotnet(root, ['--version']).output, /^10\.0\.4\d\d$/)
-          assert.match(
-            dotnet(root, ['--list-runtimes']).output,
-            /Microsoft\.NETCore\.App 10\./,
-          )
-        }
         const run = (...flags) => [
           'run',
           '--no-build',
@@ -75,7 +99,7 @@ for (const n of [1, 2, 3, 4, 5, 6, 8, 10, 11, 12, 13]) {
           const exercise = await json('exercises/' + id)
           const command = id.split('-').at(-1)
           const marker = new RegExp(
-            '// ' + command + '\\n[\\s\\S]*?\\n// end ' + command,
+            '// ' + command + '\\n[\\s\\S]*?\\n[ \t]*// end ' + command,
           )
           assert.match(source, marker)
           const fail = dotnet(root, run('--', command), { status: 'nonzero' })

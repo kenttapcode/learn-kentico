@@ -18,5 +18,10 @@
   "commonMistakes": [
     "OrderBy thứ hai khiến ID trở thành khóa chính.",
     "Chiếu title quá sớm nên mất rank và ID cần để sắp."
-  ]
+  ],
+  "review": {
+    "topic": "Xếp hạng và phá hòa trước khi chiếu",
+    "lessonId": "d09",
+    "sectionId": "examples"
+  }
 }

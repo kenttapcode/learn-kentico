@@ -12,9 +12,14 @@
     "Chạy dotnet run -- keep và nhận PASS."
   ],
   "hint": "Gọi test(a) bên trong foreach.",
-  "solution": "public static class Filters\n{\n    public static List<int> Keep(this IEnumerable<Article> rows, Func<Article,bool> test)\n    {\n        var ids = new List<int>();\n        foreach (var a in rows)\n            if (test(a)) ids.Add(a.Id);\n        return ids;\n    }\n}",
+  "solution": "var ids = new List<int>();\nforeach (var article in rows)\n{\n    if (test(article)) ids.Add(article.Id);\n}\nreturn ids;",
   "explanation": "Method chịu trách nhiệm duyệt, caller chịu trách nhiệm chọn điều kiện.",
   "commonMistakes": [
     "Dùng thuộc tính Published trực tiếp trong Keep sẽ bỏ qua predicate thứ hai."
-  ]
+  ],
+  "review": {
+    "topic": "Vòng foreach nhận predicate",
+    "lessonId": "d08",
+    "sectionId": "theory"
+  }
 }

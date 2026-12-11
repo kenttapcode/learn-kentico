@@ -15,5 +15,10 @@
   "explanation": "Code ổn định giúp quan hệ tồn tại qua đổi nhãn.",
   "commonMistakes": [
     "Lưu toàn bộ nhãn có thể thay đổi vào giá trị filter."
-  ]
+  ],
+  "review": {
+    "topic": "Mã category dùng chung",
+    "lessonId": "d31",
+    "sectionId": "theory"
+  }
 }

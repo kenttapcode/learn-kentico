@@ -77,6 +77,8 @@ Bàn giao domain và seed cho M06. Không ghi thao tác CMS thành công chỉ v
 
 ## Thực hành {#exercises}
 
+Trong bản sao fixture, đổi SEO title của ID 7, giữ Title. Ghi heading và metadata mong đợi rồi kiểm qua mapper. Ghi site và culture của snapshot đã dùng.
+
 Nộp bảng đầu ra từng lệnh, 2 ảnh hoặc đoạn log khi có quyền sandbox, và checklist KX-P7-01..05 với bằng chứng riêng.
 
 ## Kiểm tra kiến thức {#quiz}

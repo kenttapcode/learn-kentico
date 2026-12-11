@@ -56,6 +56,8 @@ Dành 10 phút tái hiện, 40 phút sửa và test, 15 phút ghi bằng chứng
 
 ## Tái hiện và sửa {#exercises}
 
+Tự tạo ID 17 với tên Tin mới, thử tạo trùng, đổi thành Tin tháng sáu và tìm ID 17. Ghi lại một dòng chứng minh kho vẫn chỉ có một bản ghi mang ID này.
+
 1. Chạy `dotnet run --project starter`. Gõ list, find 99 và quit. Ghi lại hai khác biệt so với README.
 2. Trong EditorCommands.Execute, chia dòng thành tối đa ba phần để giữ cả title. Kiểm ID bằng TryParse, từ chối title trống trước khi ghi. Dùng Find và Add của ArticleStore. Đổi title bằng Article.Rename.
 3. Khi list, duyệt các ID tăng dần. Nếu chưa quen LINQ, chép key vào `List<int>`, gọi Sort rồi tìm bài theo key. Dùng lại một format cho find và list.

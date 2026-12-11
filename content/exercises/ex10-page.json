@@ -12,9 +12,14 @@
     "Chạy dotnet run -- page và nhận PASS."
   ],
   "hint": "Dùng ThenBy để giữ khóa sắp chính.",
-  "solution": "public static class Pages\n{\n    public static int[] Read(IQueryable<Article> rows,int page,int size)\n    {\n        ArgumentOutOfRangeException.ThrowIfLessThan(page,1);\n        ArgumentOutOfRangeException.ThrowIfLessThan(size,1);\n        return rows.Where(a=>a.Published).OrderByDescending(a=>a.Rank).ThenBy(a=>a.Id)\n            .Skip(checked((page-1)*size)).Take(size).Select(a=>a.Id).ToArray();\n    }\n}",
+  "solution": "ArgumentOutOfRangeException.ThrowIfLessThan(page, 1);\nArgumentOutOfRangeException.ThrowIfLessThan(size, 1);\nreturn rows.Where(article => article.Published)\n    .OrderByDescending(article => article.Rank)\n    .ThenBy(article => article.Id)\n    .Skip(checked((page - 1) * size)).Take(size)\n    .Select(article => article.Id).ToArray();",
   "explanation": "AsQueryable ở ca này cho phép kiểm logic với provider trong bộ nhớ.",
   "commonMistakes": [
     "OrderBy lần hai làm mất ưu tiên của Rank."
-  ]
+  ],
+  "review": {
+    "topic": "Thứ tự ổn định trước khi phân trang",
+    "lessonId": "d10",
+    "sectionId": "theory"
+  }
 }

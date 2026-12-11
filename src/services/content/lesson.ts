@@ -1,6 +1,7 @@
+import { lessonQuizzes } from '../../types/content'
 import type { z } from 'zod'
 import type {
-  Lesson,
+  ReadingLesson,
   Sample,
   exerciseSchema,
   quizSchema,
@@ -59,7 +60,7 @@ export async function group<T>(name: string, ids: string[], signal: AbortSignal)
   return Object.fromEntries(entries) as Record<string, T>
 }
 export async function readLesson(id: string, signal: AbortSignal) {
-  const { lesson, nodes } = await read<{ lesson: Lesson; nodes: DocNode[] }>(
+  const { lesson, nodes } = await read<{ lesson: ReadingLesson; nodes: DocNode[] }>(
     'lessons/' + id,
     signal,
   )
@@ -68,7 +69,7 @@ export async function readLesson(id: string, signal: AbortSignal) {
     group<Exercise>('exercises', lesson.exerciseIds, signal),
     group<Quiz>(
       'quizzes',
-      [lesson.quizId, ...(lesson.extraQuizIds ?? [])],
+      lessonQuizzes(lesson),
       signal,
     ),
     group<Compatibility>('compatibility', lesson.compatibilityIds, signal),

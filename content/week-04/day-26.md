@@ -129,6 +129,8 @@ M04 bảo vệ cả GET form, POST create, edit và delete ở controller editor
 
 Ghi một bảng ba vai trò và URL cuối. Với editor, tạo draft thử rồi chỉ sửa draft đó.
 
+Khởi động m04/solution/Web theo README, mở /account và trang sửa draft. Cho mỗi vai trò một phiên cookie riêng. Ghi URL cuối, màn hình nhìn thấy và tên draft sau lần thử.
+
 ::exercise{id="ex26-roles"}
 
 ::exercise{id="ex26-session"}

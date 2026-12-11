@@ -15,5 +15,10 @@
   "explanation": "ID giúp đọc cấu hình lâu dài.",
   "commonMistakes": [
     "Đổi cả identifier chỉ để thử tiêu đề hiển thị."
-  ]
+  ],
+  "review": {
+    "topic": "Area dùng chung qua hai template",
+    "lessonId": "d43",
+    "sectionId": "theory"
+  }
 }

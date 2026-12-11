@@ -67,7 +67,9 @@ Number("") trong JS bằng 0. int.TryParse("") trả false. Nullability của th
 
 ::sample{id="demo-d02"}
 
-Thử thay raw bằng null, chuỗi rỗng rồi "0". Hai ca đầu cho False và out bằng 0. Ca cuối parse thành công nhưng ID 0 vẫn bị từ chối ở bước kiểm nghiệp vụ.
+Đọc cụm `string? raw` là “chuỗi nhập vào có thể thiếu”. `int.TryParse(raw, out int id)` làm hai việc. Giá trị trả về cho biết có đọc được một số hay chưa. Từ khóa `out` cho phép thao tác đó ghi số vừa đọc vào biến `id`. Với "007", kết quả là True và 7. Thay raw bằng "abc" rồi bằng "0". Cả hai cho id bằng 0 nhưng chỉ lần thứ hai có parsed bằng True.
+
+Với ngày, `DateTime?` cho phép cất một ngày hoặc null. Thử đọc điều kiện `if (!date.HasValue)` thành “nếu chưa có ngày”. Chỉ đọc `date.Value` sau khi điều kiện này đã bị loại. Hàm Format trong starter lo việc in năm, tháng và ngày.
 
 ## Áp dụng vào Article Manager {#application}
 
@@ -75,7 +77,7 @@ Chỉ đưa ID đã kiểm tra vào Dictionary của Article Manager. Ngày publ
 
 ## Viết và kiểm tra trong IDE {#exercises}
 
-Mở Practice.cs. Giữ Program.cs để đối chiếu đầu vào và kết quả. Với mỗi bài, thay toàn bộ phần giữa hai dòng chú thích mang tên bài. Chạy lệnh kiểm trong tiêu chí sau mỗi lần sửa. Phân bổ 20 phút cho bài đầu và 35 phút cho bài sau.
+Mở Practice.cs. Với mỗi bài, chỉ sửa các dòng bên trong cặp chú thích mang tên bài. Chữ ký hàm, lớp và chương trình kiểm tra đã có sẵn. Dành 20 phút cho `parse` rồi 35 phút cho `date`. Sau mỗi lần sửa, chạy `dotnet run -- parse` hoặc `dotnet run -- date` tương ứng.
 
 ::exercise{id="ex02-parse"}
 

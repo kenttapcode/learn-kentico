@@ -15,5 +15,10 @@
   "explanation": "Sự kiện fixture làm mới đúng phạm vi.",
   "commonMistakes": [
     "Coi fixture invalidation là bằng chứng dummy key đã được CMS phát."
-  ]
+  ],
+  "review": {
+    "topic": "Làm mới cache sau publish",
+    "lessonId": "d41",
+    "sectionId": "theory"
+  }
 }

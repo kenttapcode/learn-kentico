@@ -1,0 +1,25 @@
+{
+  "id": "demo-cs04",
+  "path": "samples/primers/cs04/Program.cs",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "dotnet run",
+  "expected": "Site Docs",
+  "checks": [
+    {
+      "kind": "build",
+      "status": "pass",
+      "target": "SDK 10.0.401",
+      "detail": "Build và chạy starter từ ZIP, áp dụng phần sửa của học viên rồi kiểm stdout trong test:lab.",
+      "date": "2026-12-11"
+    }
+  ],
+  "sources": [
+    {
+      "title": "C# cho người mới",
+      "url": "https://learn.microsoft.com/dotnet/csharp/tour-of-csharp/",
+      "checkedOn": "2026-12-11"
+    }
+  ]
+}

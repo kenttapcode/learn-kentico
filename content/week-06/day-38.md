@@ -109,6 +109,8 @@ Chi tiết bài tái sử dụng ViewModel riêng dựa trên mạch MVC M03. Kh
 
 Ghi các ô title, heading, description và status cho hai route có bài lẫn một route thiếu.
 
+Mở lần lượt /vi-VN/articles/razor và /vi-VN/articles/routing. So h1 với title trong HTML, rồi thay slug bằng missing. Tìm nhánh trả 404 trong controller.
+
 ::exercise{id="ex38-seo"}
 
 ::exercise{id="ex38-missing"}

@@ -4,17 +4,22 @@
   "title": "Hiển thị ngày xuất bản tùy chọn",
   "level": "intermediate",
   "optional": false,
-  "prompt": "Định dạng ngày xuất bản thành yyyy-MM-dd, còn ngày thiếu hiển thị Draft. Sửa phần date trong Practice.cs.",
+  "prompt": "Trong thân Label (vùng date), trả Draft khi date chưa có giá trị. Khi có ngày, gọi Format đã cung cấp để lấy đúng định dạng.",
   "input": "null và ngày 05/03/2026 (ngày/tháng/năm)",
   "expected": "Draft và 2026-03-05",
   "acceptance": [
     "Trường hợp thiếu ngày không ném exception.",
     "Chạy dotnet run -- date và nhận PASS."
   ],
-  "hint": "Toán tử ?. chỉ gọi ToString khi có ngày, ?? chọn giá trị dự phòng.",
-  "solution": "public static class Publication\n{\n    public static string Label(DateTime? date) => date?.ToString(\"yyyy-MM-dd\", System.Globalization.CultureInfo.InvariantCulture) ?? \"Draft\";\n}",
+  "hint": "Kiểm date.HasValue trước. Khi đã có giá trị, date.Value là ngày để truyền cho Format.",
+  "solution": "if (!date.HasValue) return \"Draft\";\nreturn Format(date.Value);",
   "explanation": "Format nhất quán giúp transcript chạy giống nhau dưới nhiều locale.",
   "commonMistakes": [
-    "Đọc date.Value khi null sẽ ném InvalidOperationException."
-  ]
+    "Đọc date.Value trước khi kiểm ngày trống."
+  ],
+  "review": {
+    "topic": "Kiểm ngày trống trước khi đọc Value",
+    "lessonId": "d02",
+    "sectionId": "examples"
+  }
 }

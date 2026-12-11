@@ -15,5 +15,10 @@
   "explanation": "Biểu diễn thiếu ảnh bằng null giúp test nhánh render.",
   "commonMistakes": [
     "Render img với src rỗng."
-  ]
+  ],
+  "review": {
+    "topic": "URL media tùy chọn",
+    "lessonId": "d34",
+    "sectionId": "theory"
+  }
 }

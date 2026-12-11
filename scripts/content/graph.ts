@@ -1,5 +1,5 @@
 import { stat } from 'node:fs/promises'
-import type { Manifest } from '../../src/types/content'
+import { lessonQuizzes, type Manifest } from '../../src/types/content'
 import { fail, samplePath, type Corpus } from './source'
 
 export async function verifyGraph(
@@ -117,6 +117,15 @@ export async function verifyGraph(
       }
     }
   }
+  const primers = (c.course.primerIds ?? []).map((id, index) => {
+    const lesson = c.lessons.require(id, 'course.json', 'primerIds')
+    if (lesson.kind !== 'primer' || lesson.day !== index + 1 ||
+        c.lessons.get(id)!.file !== 'primers/' + id + '.md' || owners.has(id))
+      fail('course.json', id, 'invalid primer order, file or ID')
+    owners.set(id, 'intro')
+    const { weekId, day, kind, title, minutes, level, prereqIds, outcomes, tags } = lesson
+    return { id, weekId, day, kind, title, minutes, level, prereqIds, outcomes, tags, payload: 'lessons/' + id + '.json' }
+  })
   for (const { data: p, file } of c.projects.values())
     if (!milestones.has(p.id)) fail(file, p.id, 'unlisted milestone')
   const usedExercises = new Set<string>(),
@@ -145,7 +154,7 @@ export async function verifyGraph(
       (exercises.length > 4 || exercises.filter((e) => !e.optional).length < 2)
     )
       fail(file, 'exerciseIds', 'expected 2–4 exercises including two required')
-    const quizIds = [l.quizId, ...(l.extraQuizIds ?? [])]
+    const quizIds = lessonQuizzes(l)
     for (const [i, id] of quizIds.entries()) {
       const q = c.quizzes.require(id, file, 'quizId')
       const scope = i > 0 ? 'week' : l.kind === 'review' ? 'week' : l.kind
@@ -195,5 +204,5 @@ export async function verifyGraph(
     done.add(id)
   }
   c.lessons.forEach(({ data }) => visit(data.id))
-  return { course: c.course, weeks, days }
+  return { course: c.course, weeks, days, primers }
 }

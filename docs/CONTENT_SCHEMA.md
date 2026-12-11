@@ -148,3 +148,9 @@ Ví dụ một variant cho chủ đề page retrieval trong `VersionCompatibilit
 Export snapshot đầy đủ dưới dạng UTF-8 JSON. File có note/code cá nhân, UI nhắc người dùng tự bảo quản. Parse vào object tạm, kiểm version và courseId, kiểu, enum, thời gian, điểm, ID và quan hệ. Preview số bản ghi theo loại, số sẽ thay và ID không còn trong catalog. Giữ mục có ID cũ trong snapshot để export lại, bỏ qua khỏi thống kê hiện hành. Với ID đổi tên có bảng alias rõ ràng thì map một lần trong migration. Nếu thiết bị nhận thiếu bản đề ứng với attempt, giữ attempt cùng điểm đã ghi và hiển thị “Chưa có phiên bản đề này”. Chỉ giải thích câu sai khi tải được bản đề tương ứng.
 
 v1 là format đầu tiên. Chấp nhận v1 của course hợp lệ; version mới hơn hoặc format cũ chưa có migration phải báo lý do và giữ nguyên trạng thái. Khi có v2, viết hàm thuần v1→v2 kèm fixture trước khi đổi writer. Import ở v1 thay toàn bộ sau confirm, không tự merge. Thử ghi trước khi thay snapshot đang dùng, nếu quota lỗi giữ state cũ và cho xuất backup. Luồng học bình thường vẫn giữ thay đổi mới trong RAM khi autosave thất bại. Test round-trip cả ký tự tiếng Việt, code nhiều dòng, attempts, scroll và preferences.
+
+## Nhập môn và bài tập có hướng dẫn
+
+Course.primerIds xác định thứ tự các bài kind=primer trong content/primers. Manifest.primers nằm trước days trong luồng đọc. Tiến độ và backup v1 dùng lại lesson ID, section ID và exercise ID. Bộ đếm 56 chỉ duyệt manifest.days. Primer dùng bài tự kiểm, không có quiz tính điểm.
+
+Exercise.review liên kết một kỹ năng với lessonId và sectionId đã học. solutionTable chứa columns và rows khi đáp án có dạng bảng. Các ZIP MVC D16–D20 có lab.practice để dựng project thực hành từ file trong danh sách đóng gói, ghi đè hoặc bỏ những file thuộc bài tập; bản tham chiếu được giữ riêng.

@@ -158,6 +158,8 @@ Cùng MVC view dùng được cho M07 và M08 vì hợp đồng ILandingArticles
 
 Viết trace có đường dẫn file, input request và output từng bước. Lặp trên en-US để thấy dữ liệu khác nhưng đường đi giống nhau.
 
+Từ URL trong ticket, mở m08/solution/Site/Program.cs rồi m07/solution/Web/LandingController.cs. Ghi một dòng cho mỗi lần dữ liệu đi qua service, view model và partial.
+
 ::exercise{id="ex50-trace"}
 
 ::exercise{id="ex50-extension"}

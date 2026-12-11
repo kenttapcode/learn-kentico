@@ -75,7 +75,9 @@ Dùng ID làm khóa xuyên suốt vòng menu. Một lần rename thay value tạ
 
 ## Viết và kiểm tra trong IDE {#exercises}
 
-Mở Practice.cs. Giữ Program.cs để đối chiếu đầu vào và kết quả. Với mỗi bài, thay toàn bộ phần giữa hai dòng chú thích mang tên bài. Chạy lệnh kiểm trong tiêu chí sau mỗi lần sửa. Phân bổ 20 phút cho bài đầu và 35 phút cho bài sau.
+Mở Practice.cs. Với mỗi bài, chỉ sửa các dòng bên trong cặp chú thích mang tên bài. Chữ ký hàm, lớp và chương trình kiểm tra đã có sẵn. Dành 20 phút cho `find` rồi 35 phút cho `store`. Sau mỗi lần sửa, chạy `dotnet run -- find` hoặc `dotnet run -- store` tương ứng.
+
+Lập bảng hai cột ID và title trên giấy. Thêm khóa 3, thử thêm lại khóa 3, rồi sửa title tại khóa đó. Dự đoán Count sau từng bước trước khi chạy. Trong bài store, Create và ListIds đã có sẵn.
 
 ::exercise{id="ex06-find"}
 

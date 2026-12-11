@@ -64,6 +64,9 @@ export function ExerciseCard({ item }: { item: Exercise }) {
         {item.level === 'basic' ? 'Cơ bản' : 'Ứng dụng'}
       </div>
       <h3>{item.title}</h3>
+      {item.review && (
+        <p>Ôn trước khi làm · <a href={'#/lesson/' + item.review.lessonId + '?section=' + item.review.sectionId}>{item.review.topic}</a></p>
+      )}
       <p>{item.prompt}</p>
       {item.input && (
         <p>
@@ -104,9 +107,23 @@ export function ExerciseCard({ item }: { item: Exercise }) {
       </details>
       <details>
         <summary>Lời giải và giải thích</summary>
-        <pre tabIndex={0}>
-          <code>{item.solution}</code>
-        </pre>
+        {item.solutionTable ? (
+          <>
+            <p>{item.solution}</p>
+            <div className="table-scroll" role="region" aria-label={'Bảng đối chiếu · ' + item.title} tabIndex={0}>
+              <table>
+                <thead><tr>{item.solutionTable.columns.map((column) => (
+                  <th key={column} scope="col">{column}</th>
+                ))}</tr></thead>
+                <tbody>{item.solutionTable.rows.map((row, i) => (
+                  <tr key={i}>{row.map((cell, j) => <td key={j}>{cell}</td>)}</tr>
+                ))}</tbody>
+              </table>
+            </div>
+          </>
+        ) : (
+          <pre tabIndex={0}><code>{item.solution}</code></pre>
+        )}
         <p>{item.explanation}</p>
         <b>Lỗi thường gặp</b>
         <ul>

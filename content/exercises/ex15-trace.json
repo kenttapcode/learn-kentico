@@ -11,9 +11,14 @@
     "Giải thích được mốc 3 xảy ra sau khi action trả ViewResult."
   ],
   "hint": "Lọc log theo một TraceId để bỏ qua request favicon.",
-  "solution": "Đặt breakpoint ở return View(cards) rồi Continue. Breakpoint ở Index.cshtml dừng sau đó với Model đã có card. Đối chiếu Response trong Network.",
+  "solution": "Cùng TraceId của GET /, chép theo thứ tự log:\n1 request → 2 HomeController.Index → 3 Razor Index → 4 response 200.\nGắn breakpoint ở return View(cards) rồi ở dòng Logger trong Views/Home/Index.cshtml. Mốc 3 tạo HTML trên server. Network → Response hiển thị HTML đó.",
   "explanation": "Quá trình thực thi ViewResult diễn ra sau action.",
   "commonMistakes": [
     "Nhìn DOM cuối mà bỏ qua Response thì chưa xác định HTML đến từ đâu."
-  ]
+  ],
+  "review": {
+    "topic": "Đường đi của GET tới Razor",
+    "lessonId": "d15",
+    "sectionId": "theory"
+  }
 }

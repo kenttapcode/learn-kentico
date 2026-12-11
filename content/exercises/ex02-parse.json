@@ -11,10 +11,15 @@
     "Tất cả ca sai đều trả null và caller có thể nhận lệnh kế.",
     "Chạy dotnet run -- parse và nhận PASS."
   ],
-  "hint": "Kết hợp kết quả TryParse với điều kiện lớn hơn 0.",
-  "solution": "public static class ArticleInput\n{\n    public static int? ReadId(string? raw) => int.TryParse(raw, out int id) && id > 0 ? id : null;\n}",
+  "hint": "Viết riêng dòng TryParse, một nhánh cho kết quả false, rồi một nhánh cho ID không dương. Khi hai bước đều qua, trả id.",
+  "solution": "bool parsed = int.TryParse(raw, out int id);\nif (!parsed) return null;\nif (id <= 0) return null;\nreturn id;",
   "explanation": "null giữ trạng thái input sai tách biệt khỏi ID hợp lệ.",
   "commonMistakes": [
     "int.Parse ném exception cho chuỗi abc."
-  ]
+  ],
+  "review": {
+    "topic": "Giá trị trả về và biến out của TryParse",
+    "lessonId": "d02",
+    "sectionId": "examples"
+  }
 }

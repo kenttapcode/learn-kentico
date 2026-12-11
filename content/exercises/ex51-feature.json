@@ -15,5 +15,10 @@
   "explanation": "Service M06 đã có filter.",
   "commonMistakes": [
     "Tạo query mới trong partial."
-  ]
+  ],
+  "review": {
+    "topic": "Truyền category tới nguồn",
+    "lessonId": "d51",
+    "sectionId": "theory"
+  }
 }

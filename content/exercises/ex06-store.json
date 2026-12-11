@@ -4,7 +4,7 @@
   "title": "Tách create và edit",
   "level": "intermediate",
   "optional": false,
-  "prompt": "Viết Create và Edit trên cùng dictionary, trả bool cho caller. Dùng ListIds để trả các khóa tăng dần. Sửa phần store trong Practice.cs.",
+  "prompt": "Create và ListIds đã có sẵn. Trong thân Edit, cập nhật title nếu khóa tồn tại và trả true. Với ID thiếu, trả false và giữ nguyên số phần tử.",
   "input": "Tạo 1, 3 rồi sửa 3, thử tạo trùng 1 và sửa 9.",
   "expected": "Còn đúng hai khóa 1, 3. Bài 3 mang title mới.",
   "acceptance": [
@@ -12,9 +12,14 @@
     "Chạy dotnet run -- store và nhận PASS."
   ],
   "hint": "Kiểm ContainsKey trước khi gán ở Edit. Copy rows.Keys vào List<int> rồi Sort.",
-  "solution": "public static class Store\n{\n    public static bool Create(Dictionary<int,string> rows, int id, string title) => rows.TryAdd(id,title);\n    public static bool Edit(Dictionary<int,string> rows, int id, string title)\n    {\n        if (!rows.ContainsKey(id)) return false;\n        rows[id] = title;\n        return true;\n    }\n    public static List<int> ListIds(Dictionary<int, string> rows)\n    {\n        var ids = new List<int>(rows.Keys);\n        ids.Sort();\n        return ids;\n    }\n}",
+  "solution": "if (!rows.ContainsKey(id)) return false;\nrows[id] = title;\nreturn true;",
   "explanation": "Hai hành vi khác nhau có điều kiện tồn tại khóa trái ngược nhau.",
   "commonMistakes": [
     "Khởi tạo dictionary mới ở mỗi lần gọi sẽ mất dữ liệu."
-  ]
+  ],
+  "review": {
+    "topic": "Phân biệt thêm mới với sửa theo khóa",
+    "lessonId": "d06",
+    "sectionId": "theory"
+  }
 }

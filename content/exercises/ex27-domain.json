@@ -15,5 +15,10 @@
   "explanation": "Quy tắc đi cùng Article ngoài MVC.",
   "commonMistakes": [
     "Chỉ kiểm exception và quên trạng thái còn lại."
-  ]
+  ],
+  "review": {
+    "topic": "Trạng thái domain sau lỗi",
+    "lessonId": "d27",
+    "sectionId": "theory"
+  }
 }

@@ -113,6 +113,8 @@ M06 giữ preview trong nhánh kiểm thử riêng, public route chỉ đọc Pu
 
 Ghi ba trạng thái lạnh, ấm và sau invalidation cùng site/culture. Dùng mã KX-P7-05 và 06 cho phần CMS runtime.
 
+Dùng m06/solution/Checks/ContentTests.cs để thử preview trong tiến trình test. Ghi scope trước khi đọc và sau khi làm mới cache. Nếu thử editor hoặc cache dependency của CMS, ghi thêm kết quả trong ma trận sandbox.
+
 ::exercise{id="ex41-isolate"}
 
 ::exercise{id="ex41-invalidate"}

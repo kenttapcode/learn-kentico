@@ -4,7 +4,7 @@ Từ thư mục có global.json sau khi giải nén, chạy `dotnet run --projec
 
 Mở http://localhost:5165/. Terminal ghi các mốc 1 request, 2 controller, 3 Razor và 4 response, cùng mã trace. Nếu dùng IDE, đặt breakpoint ở HomeController.Index, ArticleService.PageAsync và dòng Logger trong Index.cshtml. Khi Razor được thực thi, action đã trả ViewResult. Browser nhận HTML có Razor đứng trước Routing, ID 2 là draft nên vắng khỏi Home.
 
-D16–D20 dùng tiếp project của buổi trước. Làm trong thư mục làm việc riêng và giữ các thay đổi. Project solution chứa các bước đã hoàn thiện để đối chiếu hoặc khôi phục khi bỏ lỡ một ngày. Chạy `dotnet run --project m03/solution/Web -- --environment Development --urls http://localhost:5165` sau khi dừng starter.
+ZIP D16–D20 có m03/practice/Web với các phần cần làm riêng cho từng ngày. Chạy dotnet run --project m03/practice/Web -- --environment Development --urls http://localhost:5165. Làm trong thư mục làm việc riêng và giữ các thay đổi. Project solution chứa các bước đã hoàn thiện để đối chiếu hoặc khôi phục khi bỏ lỡ một ngày. Chạy `dotnet run --project m03/solution/Web -- --environment Development --urls http://localhost:5165` sau khi dừng starter.
 
 ## Kiểm nhanh
 

@@ -117,9 +117,9 @@ export async function readCorpus(root: string) {
       fail(file, 'history', 'quiz ID, revision or question order mismatch')
     history.set(key, record)
   }
-  const lessons = new Registry<schema.Lesson>()
+  const lessons = new Registry<schema.ReadingLesson>()
   const bodies = new Map<string, string>()
-  for (const file of names.filter((f) => /^week-\d+\/day-\d+\.md$/.test(f))) {
+  for (const file of names.filter((f) => /^(?:week-\d+\/day-\d+|primers\/[a-z0-9-]+)\.md$/.test(f))) {
     read.add(file)
     const raw = (await readFile(path.join(content, file), 'utf8')).replace(
       /\r\n/g,
@@ -129,7 +129,9 @@ export async function readCorpus(root: string) {
     if (!match) fail(file, 'frontmatter', 'expected YAML between --- lines')
     const doc = parseDocument(match[1])
     if (doc.errors.length) fail(file, 'frontmatter', doc.errors[0].message)
-    const data = validate(schema.lessonSchema, doc.toJS(), file)
+    const data = file.startsWith('primers/')
+      ? validate(schema.primerSchema, doc.toJS(), file)
+      : validate(schema.lessonSchema, doc.toJS(), file)
     lessons.add(file, data)
     bodies.set(data.id, match[2])
   }

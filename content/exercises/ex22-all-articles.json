@@ -15,5 +15,10 @@
   "explanation": "CMS có một draft đã được tính.",
   "commonMistakes": [
     "Dùng COUNT(*) làm News thành 1."
-  ]
+  ],
+  "review": {
+    "topic": "Đếm khóa của phía có thể rỗng",
+    "lessonId": "d22",
+    "sectionId": "theory"
+  }
 }

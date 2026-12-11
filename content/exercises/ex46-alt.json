@@ -15,5 +15,10 @@
   "explanation": "ALT lấy từ ngữ cảnh của widget.",
   "commonMistakes": [
     "Dùng tên file làm ALT mọi lần."
-  ]
+  ],
+  "review": {
+    "topic": "Ảnh có alt và ảnh tùy chọn",
+    "lessonId": "d46",
+    "sectionId": "examples"
+  }
 }

@@ -42,7 +42,8 @@ export async function compileContent(
   const links: LinkCheck[] = [],
     search: SearchRecord[] = []
   const anchors = new Map<string, Set<string>>()
-  for (const day of manifest.days) {
+  const lessons = [...manifest.primers, ...manifest.days]
+  for (const day of lessons) {
     const lesson = c.lessons.get(day.id)?.data
     if (!lesson) continue
     if (lesson.lab) {
@@ -55,7 +56,7 @@ export async function compileContent(
     }
     const result = await compileMarkdown(c, lesson, snippets, links)
     anchors.set(day.id, result.anchors)
-    const week = manifest.weeks.find((w) => w.id === day.weekId)!.number
+    const week = manifest.weeks.find((w) => w.id === day.weekId)?.number
     search.push(...result.search.map((row) => ({ ...row, day: day.day, week })))
     emit('lessons/' + day.id, { lesson, nodes: result.nodes })
   }
@@ -69,10 +70,16 @@ export async function compileContent(
       )
   }
   for (const { data } of c.exercises.values()) {
-    const day = manifest.days.find((d) => d.id === data.lessonId)!
+    const day = lessons.find((d) => d.id === data.lessonId)!
+    if (data.review) {
+      const { lessonId, sectionId } = data.review
+      if (!anchors.get(lessonId)?.has(sectionId) ||
+          lessons.findIndex((d) => d.id === lessonId) > lessons.indexOf(day))
+        fail(data.id, 'review', 'expected an existing section taught by this lesson')
+    }
     search.push({
       day: day.day,
-      week: manifest.weeks.find((w) => w.id === day.weekId)!.number,
+      week: manifest.weeks.find((w) => w.id === day.weekId)?.number,
       ...indexRecord(
         'exercise',
         data.title,

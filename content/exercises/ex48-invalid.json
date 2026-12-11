@@ -15,5 +15,10 @@
   "explanation": "Bản lỗi quay lại form với thông tin đã bind.",
   "commonMistakes": [
     "Chỉ kiểm input bằng browser."
-  ]
+  ],
+  "review": {
+    "topic": "ModelState của Contact Form",
+    "lessonId": "d48",
+    "sectionId": "theory"
+  }
 }

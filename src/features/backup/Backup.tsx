@@ -1,3 +1,4 @@
+import { readingOrder } from '../../services/content/manifest'
 import { useRef, useState } from 'react'
 import { useProgress, useStore } from '../../services/progress/context'
 import { parseProgress } from '../../services/progress/store'
@@ -38,7 +39,7 @@ export function unknownIds(p: UserProgress, m: Manifest, a: Activities) {
       ...Object.keys(p.activeSeconds),
       ...(p.current ? [p.current.lessonId] : []),
     ],
-    m.days.map((d) => d.id),
+    readingOrder(m).map((d) => d.id),
   )
   check(
     Object.keys(p.exercises),

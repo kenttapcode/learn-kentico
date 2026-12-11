@@ -90,6 +90,8 @@ Detail M06 hiển thị fallback nếu thiếu media. Trang cần xuất nội d
 
 Ghi hai cột public/editor. Khi có sandbox dùng ảnh lab có quyền phân phối và kiểm ALT trong HTML.
 
+Chạy dotnet run --project m05/solution/Trace -- media. Từ cùng ID 1, đánh dấu giá trị nào đến từ public, giá trị nào từ preview. Trên sandbox, ghi riêng kết quả sau thao tác publish.
+
 ::exercise{id="ex34-missing-media"}
 
 ::exercise{id="ex34-workflow"}

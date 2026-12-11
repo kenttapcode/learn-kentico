@@ -90,6 +90,8 @@ Từ M04 giữ ViewModel nhỏ. Mapper sở hữu fallback, controller chọn re
 
 Thử copy record bằng with rồi xem Title, SEO title và summary. Cuối buổi tạo test assertion thay cho chỉ nhìn màn hình.
 
+Trong nhánh map của m05/solution/Trace/Program.cs, row with { Title = ... } tạo bản sao record với một field mới. So row.Title với kết quả sau ToDetail. Tiếp tục với ID 3 đã có SEO title riêng.
+
 ::exercise{id="ex32-rename"}
 
 ::exercise{id="ex32-override"}

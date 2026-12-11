@@ -15,5 +15,10 @@
   "explanation": "Mỗi category giữ một item ngay khi Count bằng 0.",
   "commonMistakes": [
     "Duyệt Articles để tạo group sẽ mất News."
-  ]
+  ],
+  "review": {
+    "topic": "Nguồn dữ liệu của View Component",
+    "lessonId": "d24",
+    "sectionId": "theory"
+  }
 }

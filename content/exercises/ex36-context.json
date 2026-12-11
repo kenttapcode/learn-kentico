@@ -11,9 +11,14 @@
     "Ghi not-run cho phần CMS nếu thiếu sandbox."
   ],
   "hint": "Dùng IPageDataContextRetriever khi context đã có.",
-  "solution": "TreeNode page = context.Retrieve<TreeNode>().Page;",
+  "solution": "Luồng Kentico chọn trang theo cây\nURL chi tiết → Kentico tìm page theo URL, site và culture → gắn page context cho request → controller đọc page context → view.\n\nLuồng ứng dụng khai báo route\nURL có slug → MVC bind tham số → ứng dụng tra page theo site, culture và slug \n  • Thiếu page → trả 404.\n  • Có page → khởi tạo page context khi cần preview/builder → view.\n\nFixture M06 thực hành bước tra path và trả 200/404. Đối chiếu thiết lập page context trên Kentico ở sandbox và ghi trạng thái quan sát riêng.",
   "explanation": "Đọc context cần request đã được Kentico xác định page.",
   "commonMistakes": [
     "Gọi context retriever từ console không có live site request."
-  ]
+  ],
+  "review": {
+    "topic": "Page context trong request Kentico",
+    "lessonId": "d36",
+    "sectionId": "theory"
+  }
 }

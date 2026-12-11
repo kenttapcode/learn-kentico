@@ -161,6 +161,8 @@ M08 chuẩn bị bàn giao cho người vận hành và reviewer. Giữ evidence
 
 Tự ghi một review finding với file, nguyên nhân, cách tái hiện và đề xuất sửa. Đóng lời giải trước khi tự kiểm một ca.
 
+Bắt đầu tại m08/solution/Checks/FeatureTests.cs. Chọn một assertion về category và một về culture; ghi input, expected và kết quả test. Khi bàn giao, kèm lệnh tái lập trong m08/README.md.
+
 ::exercise{id="ex55-review"}
 
 ::exercise{id="ex55-handoff"}
