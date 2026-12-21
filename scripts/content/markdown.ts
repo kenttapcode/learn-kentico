@@ -40,8 +40,13 @@ export async function extractSample(
   let depth = 1
   for (let i = start + 1; i < lines.length; i++) {
     if (/^\s*#region\b/.test(lines[i])) depth++
-    if (/^\s*#endregion\b/.test(lines[i]) && --depth === 0)
-      return lines.slice(start + 1, i).join('\n')
+    if (/^\s*#endregion\b/.test(lines[i]) && --depth === 0) {
+      const region = lines.slice(start + 1, i)
+      const indent = lines[start].match(/^\s*/)![0]
+      return region
+        .map((line) => line.startsWith(indent) ? line.slice(indent.length) : line)
+        .join('\n')
+    }
   }
   return fail(file, 'region', 'unterminated ' + sample.region)
 }

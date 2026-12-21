@@ -11,8 +11,8 @@
     "d39"
   ],
   "outcomes": [
-    "Kiểm hai trang không trùng ID và giữ query.",
-    "Trả trạng thái rỗng và related loại bài hiện tại."
+    "Chuyển trang mà vẫn giữ từ khóa, chuyên mục và thứ tự bài.",
+    "Xử lý danh sách rỗng và loại bài đang xem khỏi phần gợi ý."
   ],
   "tags": [
     "Search",
@@ -87,15 +87,21 @@ Visitor tìm Razor trong category Web và xem bài liên quan. Hai bài cùng ti
 
 Ôn [ngày 39](#/lesson/d39). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Chia ba bài thành hai trang {#theory}
 
-Áp dụng category chính xác, kết hợp keyword tìm trong title hoặc summary. Sort rank giảm, ID tăng rồi cắt trang. Total đếm sau filter nhưng trước Skip/Take để tạo link Next. Related lấy cùng category và loại ID hiện tại, vì title có thể trùng. Query string giữ cả q và category trong link phân trang. Fixture dùng OrdinalIgnoreCase. Trên SQL/CMS, xác minh collation, logic dịch và cơ chế index nếu mở rộng toàn văn.
+Sau khi lọc chuyên mục Web và sắp thứ tự, còn ba mã `7, 1, 3`. Mỗi trang chứa hai bài nên trang đầu có 7 và 1, trang sau chỉ còn 3. Thử đếm sau khi cắt trang đầu. Nếu chỉ thấy 2 và nghĩ đó là tổng số bài thì nút Trang sau sẽ biến mất.
+
+Ví dụ, chuyên mục `web` có ba bài và mỗi trang hiện hai bài. Đếm sau khi lọc cho `Total = 3`. Nhờ biết còn bài thứ ba, giao diện tạo liên kết **Next**. Nếu đếm sau khi đã lấy hai dòng, bạn sẽ tưởng chỉ có hai bài và đánh mất liên kết đó.
+
+`ListAsync` so mã chuyên mục, tìm từ khóa trong tiêu đề hoặc tóm tắt rồi xếp theo điểm và mã. Trong mẫu, `OrdinalIgnoreCase` cho phép tìm `RAZOR` bằng chữ hoa. Liên kết phân trang cần mang theo `q` và `category`. Phần gợi ý dùng chuyên mục của bài hiện tại và loại chính mã đang đọc.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
 Array.filter/sort/slice gần với cách fixture hoạt động. Khi truy vấn CMS, đưa phần dịch được vào provider trước khi lấy dữ liệu. Tránh dùng cùng một hàm để suy hành vi search Unicode của SQL.
 
 ## Chạy và lần theo ví dụ {#examples}
+
+Để thử các đường dẫn trong ví dụ, chạy `dotnet run --project m06/solution/Web -- --urls http://127.0.0.1:5167` từ `d40`. Mở đường dẫn sau `http://127.0.0.1:5167`.
 
 ::sample{id="demo-d40"}
 
@@ -107,9 +113,9 @@ M06 bàn giao tính năng tìm/lọc cho visitor. Dữ liệu nhìn thấy vẫn
 
 ## Thực hành {#exercises}
 
-Ghi bộ ID theo từng URL. So Title giống nhưng ID và Path khác để đảm bảo dùng đúng khóa.
+Mở `/vi-VN/articles?category=web&page=1`. Trong **Elements**, nhìn các `li` có `data-id`. Hai dòng Razor lần lượt dẫn tới `razor-notes` (7) và `razor` (1). Nhấn **Next**, kiểm URL còn `category=web` và `page=2`. Chỉ còn bài 3. Nếu xuất hiện cả Kentico (8), liên kết đã làm mất bộ lọc.
 
-Chạy Web M06. Mở /vi-VN/articles?category=web&page=1, đi bằng link trang sau và ghi lại URL. Với slug razor, so từng ID gợi ý với ID của trang hiện tại.
+Quay về trang đầu, chọn đúng liên kết `/vi-VN/articles/razor`. Trong danh sách liên quan, vì sao vẫn có một bài tên Razor? Hãy đối chiếu mã và đường dẫn của bài đó với mã của trang đang xem.
 
 ::exercise{id="ex40-filter"}
 

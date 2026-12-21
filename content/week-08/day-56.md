@@ -11,8 +11,8 @@
     "d55"
   ],
   "outcomes": [
-    "Tự trace request, sửa lỗi và thêm một test.",
-    "Nộp patch, log kiểm, giải thích và kế hoạch triển khai/rollback."
+    "Tự lần theo một yêu cầu, sửa lỗi gợi ý và kiểm tra thêm một trường hợp mới.",
+    "Bàn giao mã sửa, kết quả kiểm tra và kế hoạch phát hành có cách quay lại bản cũ."
   ],
   "tags": [
     "Final assessment",
@@ -127,27 +127,56 @@
 
 ## Mục tiêu buổi học {#overview}
 
-Bạn nhận ticket tích hợp từ M08. Mở m08/starter/ASSESSMENT.md trong ZIP. Làm trên bản sao riêng trước khi đọc lại reference solution.
+Mở `m08/starter/ASSESSMENT.md` trong `d56`. Bạn sẽ theo dõi một yêu cầu lọc bài, sửa lỗi gợi ý bài đang đọc, viết thêm một phép kiểm tra và lập kế hoạch đưa thay đổi vào sử dụng. Hãy làm trên bản sao của cả thư mục để còn bộ dữ liệu gốc đối chiếu.
 
-Ôn [ngày 55](#/lesson/d55). Dành 20 phút trace request, 40 phút sửa ticket và viết test, 20 phút lập release plan, 20 phút quiz và 20 phút đối chiếu bằng chứng.
+Ôn [ngày 55](#/lesson/d55). Dành 20 phút lần theo yêu cầu, 40 phút sửa lỗi và viết phép kiểm tra, 20 phút lập kế hoạch phát hành, 20 phút làm quiz và 20 phút đối chiếu kết quả.
 
 ## Cơ chế cần nắm {#theory}
 
-Ghi đường đi của request từ route/culture tới controller, widget service và Razor. Tái hiện lỗi related với tài liệu D52. Viết một ca test thêm có input/expected rõ. Sau sửa, chạy hồi quy và xác nhận output giống yêu cầu, kể cả case dữ liệu rỗng.
+Bạn cần giải thích được vì sao danh sách thay đổi khi đổi ngôn ngữ, vì sao bài đang đọc không được tự gợi ý và làm sao kiểm tra bản sửa. Trước khi đọc đáp án, ghi riêng dự đoán cho từng URL và cho bài 7 sau khi thêm bài mới.
 
 ## Chạy và lần theo ví dụ {#examples}
 
-Tại localhost, đối chiếu /en-US/landing?category=web, /vi-VN/landing?category=cms và /vi-VN/articles/razor. Ghi IDs, version cần thiết và kết quả HTTP.
+Dùng bản sao `d56` còn nguyên dữ liệu. Từ thư mục có `global.json`, chạy lệnh sau.
+
+```powershell
+dotnet run --project m08/solution/Site -- --urls http://127.0.0.1:5169
+```
+
+Mở `http://127.0.0.1:5169/en-US/landing?category=web`, rồi `/vi-VN/landing?category=cms`. Ghi thứ tự `data-id` trong Article Listing và giải thích đường đi như [ngày 50](#/lesson/d50?section=exercises). Mở `/vi-VN/articles/razor`, ghi mã bài liên quan. Dừng web bằng `Ctrl+C` và thực hiện [ba lượt kiểm tra ngày 52](#/lesson/d52?section=exercises) trên bộ dữ liệu gốc.
 
 ## Áp dụng vào Corporate Website {#application}
 
-Bàn giao patch, lệnh build/test, ma trận release và checklist những thao tác editor cần cấp sandbox. Dùng rubric trong tài liệu capstone.
+Giữ bản sao đã sửa để chạy lại `dotnet test m06/solution/Checks` và `dotnet test m08/solution/Checks`. Dùng `m08/RUNBOOK.md` để lập kế hoạch cho ba thay đổi gồm giao diện Razor, trường của loại trang và bài đã đăng. Ghi riêng các thao tác CMS còn cần sandbox.
 
 ## Thực hành {#exercises}
 
-Trong bản sao seed, thêm một bài public cùng category web, rank 20 và ID 9. Tự dự đoán các ID của related khi mở ID 7 và limit bằng 2, rồi viết assertion trước khi chạy. Giữ bản seed gốc để chạy bộ hồi quy.
+**Ca mới cho bài 7**. Dùng một bản sao khác của cả thư mục ngày học. Dữ liệu mới sẽ thay đổi thứ tự danh sách, nên phép thử này chạy riêng với bộ kiểm tra gốc.
 
-Rubric 100 điểm gồm trace 20, feature/sửa lỗi 25, test ca biên 20, public/preview/culture và version 15, runbook/rollback 10 và quiz cuối 10. Mốc tự đánh giá là 75/100. Ghi điểm quiz cuối riêng với hai quiz D55.
+1. Mở `m05/solution/Content/FixtureSource.cs`, tìm `Vietnamese()`. Trong mảng đầu, thêm dòng trang bên dưới ngay **trước** dòng có mã 8. Trong mảng thứ hai, thêm dòng nội dung cũng trước mã 8. Cả hai đều mang mã 9. Nếu thiếu dòng trang, `ToItems` không tìm được đường dẫn và sẽ bỏ bài.
+
+```csharp
+// Mảng trang
+new(9, 11, 5, false, "Bài thử", "/vi-VN/articles/test-9", "Article"),
+// Mảng nội dung
+new(9, "Bài thử", "Tóm tắt", "Nội dung", "web", 20),
+```
+
+2. Khi đang xem bài 7, bỏ chính mã 7 rồi xếp các bài `web` còn lại theo điểm giảm dần, mã tăng dần. Ghi hai mã đứng đầu. Mở `m06/solution/Checks/ContentTests.cs`, thêm hàm sau bên trong lớp `ContentTests`. Điền hai số dự đoán thay cho `0, 0` trước khi chạy.
+
+```csharp
+[TestMethod]
+public async Task RelatedForSeven()
+{
+    var features = new ContentFeatures(new PublicationCache(source));
+    var rows = await features.RelatedAsync(Vietnamese, 7, "web", default);
+    CollectionAssert.AreEqual(new[] { 0, 0 }, rows.Select(a => a.Id).ToArray());
+}
+```
+
+3. Chạy `dotnet test m06/solution/Checks --filter RelatedForSeven`. Đối chiếu ở phần tổng kết sau khi làm quiz. Trở về bản có dữ liệu gốc để chạy toàn bộ các phép kiểm tra.
+
+Thang tự chấm 100 điểm gồm lần theo yêu cầu 20, tính năng và sửa lỗi 25, kiểm tra ca biên 20, phân biệt công khai, xem trước, ngôn ngữ và phiên bản 15, kế hoạch vận hành và quay lại bản cũ 10, quiz cuối 10. Mốc tự đánh giá là 75/100. Ghi điểm quiz cuối riêng với hai quiz ngày 55.
 
 ## Kiểm tra kiến thức {#quiz}
 
@@ -155,10 +184,12 @@ Rubric 100 điểm gồm trace 20, feature/sửa lỗi 25, test ca biên 20, pub
 
 ## Debug và lỗi thường gặp {#debug}
 
-Nếu lỗi không tái hiện, tạo bản sao starter có cùng seed, chỉ đổi predicate liên quan. Nếu artifact thiếu RCL view hoặc assets, kiểm publish output và smoke trên loopback trước khi báo bàn giao.
+Nếu phép thử mới không được tìm thấy, kiểm tra `[TestMethod]`, tên `RelatedForSeven` và đúng bản sao đang mở. Nếu chỉ thấy một mã trong kết quả, so mã 9 ở hai mảng và kiểm tra giá trị `"Article"` của loại trang. Nếu test cũ về phân trang cũng đổi kết quả, hãy kiểm tra mình đang dùng bộ dữ liệu nào.
 
 ## Tổng kết và nguồn {#summary}
 
-Nộp patch có diff rõ, log đỏ/xanh, release plan và điều kiện mở lại PB-01..04, FB-01, OPS-01..03 và PERF-01. Đối chiếu rubric capstone.
+**Đối chiếu sau khi làm**. Trên dữ liệu gốc, tiếng Anh lọc `web` cho 1, 3. Tiếng Việt lọc `cms` cho 8. Bài 1 gợi ý 7, 3. Ở ca mới, khi mở bài 7, bài 9 được 20 điểm đứng đầu. Hai bài 1 và 3 cùng 10 điểm nên chọn 1. Hai số trong phép kiểm tra phải là `9, 1`.
+
+Bàn giao sơ đồ, phần mã đã sửa, kết quả lúc lỗi và sau khi sửa, phép thử mới và kế hoạch vận hành. Ghi rõ phần chưa thể xác nhận trên CMS.
 
 [Deploying websites](https://docs.kentico.com/13/deploying-websites)

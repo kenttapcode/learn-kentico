@@ -1,21 +1,22 @@
 {
   "id": "ex02-parse",
   "lessonId": "d02",
-  "title": "Chấp nhận ID nguyên dương",
+  "title": "Đổi chuỗi thành ID hợp lệ",
   "level": "basic",
   "optional": false,
-  "prompt": "Trả ID đã parse hoặc null để caller hiển thị thông báo “ID không hợp lệ”. Sửa phần parse trong Practice.cs.",
-  "input": "null, \"\", \"abc\", \"0\", \"-2\", \"007\"",
-  "expected": "Chỉ \"007\" trả 7.",
+  "prompt": "Trong Practice.cs, thay return null; giữa // parse và // end parse. Nếu đọc được một số nguyên lớn hơn 0, trả số đó. Các trường hợp còn lại trả null để nơi gọi biết cần yêu cầu nhập lại.",
+  "input": "null, \"\", \"abc\", \"0\", \"-2\", \"007\", \"12\"",
+  "expected": "Năm trường hợp đầu trả null. Hai trường hợp cuối lần lượt trả 7 và 12.",
   "acceptance": [
-    "Tất cả ca sai đều trả null và caller có thể nhận lệnh kế.",
+    "Từ chối cả chữ, số 0 và số âm. Giữ đúng giá trị của từng số dương.",
     "Chạy dotnet run -- parse và nhận PASS."
   ],
-  "hint": "Viết riêng dòng TryParse, một nhánh cho kết quả false, rồi một nhánh cho ID không dương. Khi hai bước đều qua, trả id.",
+  "hint": "Dùng dòng TryParse của ví dụ. Đọc !parsed là “chuyển đổi thất bại”, còn id <= 0 là “số vừa đọc không dương”. Dùng if và return để dừng ngay khi gặp từng trường hợp này.",
   "solution": "bool parsed = int.TryParse(raw, out int id);\nif (!parsed) return null;\nif (id <= 0) return null;\nreturn id;",
-  "explanation": "null giữ trạng thái input sai tách biệt khỏi ID hợp lệ.",
+  "explanation": "Với \"abc\", hàm dừng ở điều kiện đầu. Với \"0\", hàm dừng ở điều kiện thứ hai. Với \"007\", cả hai điều kiện đều sai nên hàm chạy đến dòng cuối và trả 7.",
   "commonMistakes": [
-    "int.Parse ném exception cho chuỗi abc."
+    "Trả id ngay sau TryParse khiến \"abc\" và \"0\" cùng trả về số 0.",
+    "Dùng id < 0 sẽ bỏ sót chính số 0."
   ],
   "review": {
     "topic": "Giá trị trả về và biến out của TryParse",

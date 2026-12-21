@@ -4,6 +4,7 @@ import { test, expect } from '@playwright/test'
 const pages = [
   ['./#/', 'Học Kentico MVC'],
   ['./#/roadmap', 'Lộ trình 8 tuần'],
+  ['./#/lesson/d02', 'Kiểu dữ liệu, nullable và chuyển kiểu'],
   ['./#/lesson/d09?section=examples', 'LINQ trên collection'],
   ['./#/exercises', 'Trung tâm bài tập'],
   ['./#/quizzes', 'Trung tâm quiz'],

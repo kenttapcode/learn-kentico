@@ -1,5 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFile, writeFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
 import { command, start, withZip } from './web-helpers.mjs'
 
 test('M05 extracts the fixture, uses the M02 service and builds the real WebApp 13.0.219 adapter', async () => {
@@ -34,6 +36,30 @@ test('M05 extracts the fixture, uses the M02 service and builds the real WebApp 
       'm05/kentico/KenticoBridge.csproj',
       '--nologo',
     ])
+  })
+})
+
+test('D32 solutions compile inside the supplied map case and preserve the correct SEO title', async () => {
+  await withZip('d32', async (root) => {
+    const project = 'm05/solution/Trace'
+    const file = resolve(root, project, 'Program.cs')
+    const starter = await readFile(file, 'utf8')
+    for (const [id, expected] of [
+      ['ex32-rename', ['Razor', 'Razor mới', 'Razor mới']],
+      ['ex32-override', ['Routing', 'Routing và MVC']],
+    ]) {
+      const { solution } = JSON.parse(
+        await readFile('dist/content/exercises/' + id + '.json', 'utf8'),
+      )
+      const program = starter.replace(
+        /case "map":[\s\S]*?break;/,
+        () => 'case "map":\n' + solution + '\nbreak;',
+      )
+      assert.notEqual(program, starter)
+      await writeFile(file, program)
+      const output = command(root, 'dotnet', ['run', '--project', project, '--', 'map'])
+      assert.deepEqual(output.trim().split(/\r?\n/).slice(-expected.length), expected)
+    }
   })
 })
 

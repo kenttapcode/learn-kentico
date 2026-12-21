@@ -11,9 +11,9 @@
     "d05"
   ],
   "outcomes": [
-    "Tạo hai bài, cập nhật một bài và xử lý lookup thiếu trong cùng kho.",
-    "Khóa vắng được xử lý và Count không đổi.",
-    "Các thao tác liên tiếp dùng chung instance và ListIds trả đúng hai ID theo thứ tự."
+    "Tạo hai bài, sửa tên một bài và thử tìm mã chưa có trong kho.",
+    "Giữ nguyên số bài khi sửa một mã không tồn tại.",
+    "Liệt kê hai mã theo thứ tự tăng dần từ cùng một kho."
   ],
   "tags": [
     "C#",
@@ -49,15 +49,23 @@
 
 ## Bắt đầu buổi học {#overview}
 
-Tạo bài đòi kiểm trùng ID, còn list đòi duyệt nhiều bản ghi. Bạn sẽ dùng một kho dữ liệu làm nguồn chung để hai lệnh luôn thấy cùng trạng thái.
+Trong kho đã có bài số 1 tên “Razor”. Một người thử tạo thêm bài số 1 tên “Draft”. Ta cần từ chối lần tạo trùng, giữ “Razor” và vẫn đếm đúng một bài. Nếu họ chọn sửa bài, ta mới cho phép thay tên.
 
-Ôn lại [bài ngày 5](#/lesson/d05). Dành 10 phút đầu để tải ZIP, giải nén vào thư mục riêng, mở terminal cạnh global.json và chạy `dotnet run`. Các lab dùng SDK 10.0.401, target net10.0.
+Ôn lại [bài ngày 5](#/lesson/d05). Dành 10 phút mở thư mục `d06`, chạy `dotnet run` và đối chiếu với [ví dụ](#examples).
 
-## Chọn collection cho kho bài {#theory}
+## Chọn cách lưu bài theo việc cần làm {#theory}
 
-Array cố định độ dài khi tạo. `List<T>` tăng số phần tử và giữ thứ tự chèn. `Dictionary<TKey,TValue>` tổ chức giá trị theo khóa duy nhất. TryAdd trả false cho khóa đã có, còn indexer khi gán có thể thay một giá trị cũ. TryGetValue cho phép xử lý khóa thiếu bằng nhánh bình thường.
+Một **collection** là nơi chứa nhiều phần tử. Chọn cách lưu tùy vào việc bạn thường làm với dữ liệu.
 
-T trong `List<T>` là tham số kiểu. Khi chọn `List<Article>`, compiler kiểm kiểu của mọi lần Add và khi đọc lại. `IEnumerable<T>` chỉ cam kết có thể duyệt, nên caller không thể dựa vào Add hay indexer qua hợp đồng này. Nếu UI yêu cầu thứ tự cụ thể, hãy định nghĩa thứ tự đó trong code.
+| Việc cần làm | Kiểu dữ liệu | Ví dụ |
+|---|---|---|
+| Giữ một số vị trí cố định | Mảng `int[]` | Ba mã ban đầu |
+| Thêm dần vào cuối danh sách | `List<int>` | Các mã cần in ra |
+| Tìm tiêu đề theo mã duy nhất | `Dictionary<int, string>` | Khóa 1 ứng với giá trị “Razor” |
+
+Trong `List<T>`, chữ `T` là chỗ điền kiểu phần tử. Điền `int` thì mỗi lần gọi `Add` phải đưa vào một số nguyên. Với `Dictionary<TKey, TValue>`, ta điền hai kiểu theo thứ tự **khóa rồi giá trị**. `IEnumerable<T>` chỉ yêu cầu có thể duyệt bằng `foreach`. Khi nhận kiểu này, bạn chưa thể giả định có hàm thêm hay có thể đọc bằng chỉ số.
+
+Trong kho tên bài, `titles[1]` nghĩa là giá trị ở **khóa 1**. Dùng `TryAdd` khi tạo. Để đọc một khóa có thể thiếu, dùng `TryGetValue`. Giống `TryParse` ở [ngày 2](#/lesson/d02?section=examples), bạn nhận một kết quả đúng/sai và lấy dữ liệu qua `out`.
 
 ## Liên hệ với JavaScript và TypeScript {#comparison}
 
@@ -65,19 +73,28 @@ Dictionary gần với Map hơn object của JS. Trong C# kiểu key và value �
 
 ## Đọc và chạy ví dụ {#examples}
 
+Dự đoán ba thứ trước khi chạy. Thêm có thành công không? Sau đó khóa 1 chứa chữ nào? Kho có bao nhiêu phần tử?
+
 ::sample{id="demo-d06"}
 
-Thử đổi TryAdd thành phép gán indexer rồi in lại title và Count. Số lượng bằng nhau ở hai cách nhưng nội dung bản ghi thay đổi.
+Dòng đầu đã đặt “Razor” ở khóa 1. Vì thế `TryAdd` trả `False`, giá trị cũ vẫn là “Razor” và `Count` vẫn bằng 1. Nếu thay cả dòng thứ hai bằng `titles[1] = "Draft";`, hãy bỏ cả phần `{added} |` trong dòng in vì biến đó không còn. Chạy lại sẽ thấy `Draft | 1`.
+
+Phép gán cũng tạo thêm khóa nếu khóa chưa tồn tại. Vì vậy khi viết chức năng **sửa**, hãy kiểm tra khóa bằng `ContainsKey` trước khi gán.
 
 ## Áp dụng vào Article Manager {#application}
 
-Dùng ID làm khóa xuyên suốt vòng menu. Một lần rename thay value tại khóa cũ. D07 ghép validation, formatter và kho này vào CLI rồi chạy một transcript từ terminal mới.
+Bạn tìm mã 99 trong kho chỉ có các mã 1, 2, 3. Đọc thẳng `rows[99]` sẽ báo lỗi. Với `rows.TryGetValue(99, out var title)`, kết quả là `false`, nên nhánh tiếp theo có thể trả `MISSING`.
+
+Khi **ghi** thì có một bất ngờ khác. `rows[99] = "Tin mới"` sẽ tạo luôn khóa 99 nếu chưa có. Lệnh sửa chỉ được đụng đến bài đã tồn tại. Hãy dùng `rows.ContainsKey(id)` để quyết định có được gán hay không.
 
 ## Viết và kiểm tra trong IDE {#exercises}
 
-Mở Practice.cs. Với mỗi bài, chỉ sửa các dòng bên trong cặp chú thích mang tên bài. Chữ ký hàm, lớp và chương trình kiểm tra đã có sẵn. Dành 20 phút cho `find` rồi 35 phút cho `store`. Sau mỗi lần sửa, chạy `dotnet run -- find` hoặc `dotnet run -- store` tương ứng.
+Mở `Practice.cs`. Chỉ sửa phần nằm giữa hai dòng chú thích của từng bài. Lưu file rồi chạy lệnh tương ứng. Mỗi lệnh sẽ in `PASS` khi bạn làm đúng. Nếu chạy trước khi sửa, bạn sẽ thấy lỗi vì phần code ban đầu chưa hoàn chỉnh.
 
-Lập bảng hai cột ID và title trên giấy. Thêm khóa 3, thử thêm lại khóa 3, rồi sửa title tại khóa đó. Dự đoán Count sau từng bước trước khi chạy. Trong bài store, Create và ListIds đã có sẵn.
+1. **20 phút** · Tìm `// find`, sửa rồi chạy `dotnet run -- find`.
+2. **35 phút** · Tìm `// store`, sửa rồi chạy `dotnet run -- store`.
+
+Trong bài `store`, hai hàm `Create` và `ListIds` đã có sẵn. Bạn chỉ cần hoàn thiện `Edit`.
 
 ::exercise{id="ex06-find"}
 

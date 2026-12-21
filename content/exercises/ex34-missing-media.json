@@ -6,12 +6,12 @@
   "optional": false,
   "prompt": "Cho MediaUrl là whitespace và map Article.",
   "input": "Title Razor không có ảnh.",
-  "expected": "MediaUrl null, detail vẫn hiện title.",
+  "expected": "Hai dòng thêm vào in Razor rồi True. Bài vẫn còn tên, còn MediaUrl đã thành null.",
   "acceptance": [
     "Razor đi vào nhánh thông báo ảnh thiếu."
   ],
   "hint": "String.IsNullOrWhiteSpace ở mapper.",
-  "solution": "string? media = string.IsNullOrWhiteSpace(article.MediaUrl) ? null : article.MediaUrl;",
+  "solution": "var path = data.Nodes.Single(n => n.Id == publicPage.Id).Path;\nvar detail = ArticleMapper.ToDetail(publicPage with { MediaUrl = \"   \" }, path);\nConsole.WriteLine(detail.Title);\nConsole.WriteLine(detail.MediaUrl is null);",
   "explanation": "Biểu diễn thiếu ảnh bằng null giúp test nhánh render.",
   "commonMistakes": [
     "Render img với src rỗng."

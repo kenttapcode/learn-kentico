@@ -8,14 +8,18 @@ import { unzipSync } from 'fflate'
 export async function withZip(day, check) {
   const root = await mkdtemp(resolve(tmpdir(), 'kentico-mvc-'))
   try {
-    const files = unzipSync(await readFile('dist/content/labs/' + day + '.zip'))
+    const prefix = day + '/'
+    const files = unzipSync(await readFile('dist/content/labs/kentico-labs.zip'), {
+      filter: ({ name }) => name.startsWith(prefix),
+    })
+    assert.ok(files[prefix + 'global.json'], 'Missing lab ' + day)
     for (const [name, data] of Object.entries(files)) {
-      const destination = resolve(root, name)
+      const destination = resolve(root, name.slice(prefix.length))
       assert.ok(destination.startsWith(root + sep))
       await mkdir(dirname(destination), { recursive: true })
       await writeFile(destination, data)
     }
-    await check(root)
+    await check(root, Object.keys(files).map((name) => name.slice(prefix.length)))
   } finally {
     assert.equal(dirname(resolve(root)), resolve(tmpdir()))
     assert.ok(basename(root).startsWith('kentico-mvc-'))

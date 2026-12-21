@@ -1,25 +1,25 @@
 {
   "id": "ex02-date",
   "lessonId": "d02",
-  "title": "Hiển thị ngày xuất bản tùy chọn",
+  "title": "Hiện Draft khi bài chưa có ngày đăng",
   "level": "intermediate",
   "optional": false,
-  "prompt": "Trong thân Label (vùng date), trả Draft khi date chưa có giá trị. Khi có ngày, gọi Format đã cung cấp để lấy đúng định dạng.",
-  "input": "null và ngày 05/03/2026 (ngày/tháng/năm)",
-  "expected": "Draft và 2026-03-05",
+  "prompt": "Trong Practice.cs, thay return \"\"; giữa // date và // end date của hàm Label. Nếu thiếu ngày, trả chuỗi \"Draft\". Nếu có ngày, dùng hàm Format có sẵn để tạo chuỗi.",
+  "input": "null, ngày 5 tháng 3 năm 2026 và ngày 1 tháng 12 năm 2027",
+  "expected": "Lần lượt là Draft, 2026-03-05 và 2027-12-01.",
   "acceptance": [
-    "Trường hợp thiếu ngày không ném exception.",
+    "Không đọc Value khi ngày còn trống. Cả hai ngày đều có tháng và ngày gồm hai chữ số.",
     "Chạy dotnet run -- date và nhận PASS."
   ],
-  "hint": "Kiểm date.HasValue trước. Khi đã có giá trị, date.Value là ngày để truyền cho Format.",
+  "hint": "Dấu ! đảo giá trị đúng/sai. Đọc !date.HasValue là “chưa có ngày”. Sau khi nhánh đó đã trả về, bạn có thể đưa date.Value vào Format.",
   "solution": "if (!date.HasValue) return \"Draft\";\nreturn Format(date.Value);",
-  "explanation": "Format nhất quán giúp transcript chạy giống nhau dưới nhiều locale.",
+  "explanation": "return kết thúc hàm ngay tại dòng đó. Khi date là null, hàm trả \"Draft\" và bỏ qua dòng dùng Value. Khi đã có ngày, Format nhận đúng giá trị DateTime và tạo chuỗi năm-tháng-ngày.",
   "commonMistakes": [
     "Đọc date.Value trước khi kiểm ngày trống."
   ],
   "review": {
-    "topic": "Kiểm ngày trống trước khi đọc Value",
+    "topic": "Đọc HasValue và Value qua ví dụ ngày đăng",
     "lessonId": "d02",
-    "sectionId": "examples"
+    "sectionId": "application"
   }
 }

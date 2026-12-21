@@ -1,6 +1,6 @@
 # M05 · Mô hình nội dung và adapter
 
-Từ thư mục chứa global.json của ZIP, chạy `dotnet run --project m05/solution/Trace -- tree`. Khi chạy trực tiếp trong repo, thêm samples/ trước đường dẫn. Các lệnh còn lại là model, map, retrieve và media. Cây có hai culture, hai site, một node ẩn, draft ID 2 và draft chồng lên bản đã publish ID 1. ArticleService và contract đến từ M02 bằng ProjectReference.
+Từ thư mục của ngày học, cạnh global.json, chạy `dotnet run --project m05/solution/Trace -- tree`. Khi chạy trực tiếp trong repo, thêm samples/ trước đường dẫn. Các lệnh còn lại là model, map, retrieve và media. Cây có hai culture, hai site, một node ẩn, draft ID 2 và draft chồng lên bản đã publish ID 1. ArticleService và contract đến từ M02 bằng ProjectReference.
 
 | Lệnh | Kiểm đầu ra |
 |---|---|

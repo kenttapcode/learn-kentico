@@ -11,8 +11,8 @@
     "d51"
   ],
   "outcomes": [
-    "Bắt lỗi bài hiện tại lọt vào related.",
-    "Giữ API view khi sửa và tối giản mapper."
+    "Tái hiện lỗi bài đang đọc xuất hiện trong phần gợi ý.",
+    "Sửa điều kiện lọc để giữ bài trùng tên có mã khác."
   ],
   "tags": [
     "Debug",
@@ -136,9 +136,17 @@ Ticket báo bài Razor lại hiển thị trong related của chính nó, trong 
 
 Ôn [ngày 51](#/lesson/d51). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Loại bài hiện tại khi hai bài trùng tên {#theory}
 
-Khoanh vùng từ data-id trong HTML sang RelatedAsync. Viết test với hai bài cùng title để chứng minh loại theo ID, không loại theo title. Tạo fixture lỗi bằng cách tạm bỏ điều kiện loại current ID trong bản sao starter. Chạy test đỏ, sửa predicate trước Take, chạy xanh. Đưa logic compose link vào ToItems để reuse mapping, giữ ListingItem của view.
+Trang đang mở là bài 1, tên Razor. Bài 7 cũng tên Razor nhưng có đường dẫn khác. Lọc theo tên sẽ loại nhầm cả hai. Hãy ghi mã của trang đang mở rồi theo từng bước trong `RelatedAsync`.
+
+| Bước | Mã còn lại |
+|---|---|
+| Các bài thuộc `web` theo thứ tự khai báo | 3, 1, 7 |
+| Loại bài đang mở có mã 1 | 3, 7 |
+| Xếp điểm cao trước, lấy tối đa hai bài | 7, 3 |
+
+Nếu lấy hai bài trước rồi mới loại bài 1 thì chỉ còn 7. Vị trí đặt điều kiện cũng quan trọng như chính điều kiện đó.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
@@ -146,9 +154,9 @@ Khoanh vùng từ data-id trong HTML sang RelatedAsync. Viết test với hai b�
 
 ## Chạy và lần theo ví dụ {#examples}
 
-::sample{id="demo-d52"}
+Sao chép **cả thư mục `d52`** để giữ nguyên các đường dẫn giữa dự án. Mở terminal ở bản sao, chạy lệnh dưới đây. Bản mẫu đã có cách sửa đúng, nên lần đầu phép kiểm tra phải đạt. Bạn sẽ cố ý tạo lại lỗi trong bản sao để xem phép kiểm tra có phát hiện được hay không.
 
-Đọc starter README. Trong thư mục tạm, bỏ điều kiện article.Id != id rồi chạy lệnh. Kiểm test đỏ đúng assertion related. Khôi phục predicate rồi chạy xanh. Kiểm /vi-VN/articles/razor và mẫu Razor thứ hai qua URL khác.
+::sample{id="demo-d52"}
 
 ## Áp dụng vào Corporate Website {#application}
 
@@ -156,9 +164,9 @@ M08 ghi patch nhỏ và log đỏ/xanh. Cách sửa không đổi contract của
 
 ## Thực hành {#exercises}
 
-Đừng chạy bản lỗi trên host đang chia sẻ. Tách bản sao và ghi tên test cùng input ID 1.
-
-Làm trên bản sao m06/solution/Core/ContentFeatures.cs. Chạy test ListingHasStablePagesRelatedAndEmptyResults trước khi sửa, sau khi tái hiện và sau khi sửa lại. Lưu bộ ID của cả ba lượt.
+1. Mở `m06/solution/Core/ContentFeatures.cs` trong bản sao. Tìm `RelatedAsync`, dòng `data.Articles.Where(...)`. Chỉ bỏ phần `article.Id != id && `, giữ nguyên điều kiện chuyên mục và các dòng `OrderByDescending`, `ThenBy`, `Take(2)` phía dưới.
+2. Lưu rồi chạy lại lệnh ở ví dụ. Trong `m06/solution/Checks/ContentTests.cs`, xem phép so sánh cuối của `ListingHasStablePagesRelatedAndEmptyResults`. Test phải báo lỗi vì đang nhận 7, 1 thay cho 7, 3.
+3. Khôi phục điều kiện loại mã hiện tại, chạy lại để thấy test đạt. Nếu cần xem HTML, chạy web theo `m08/README.md`, mở `/vi-VN/articles/razor` và đối chiếu các liên kết liên quan với `/vi-VN/articles/razor-notes`.
 
 ::exercise{id="ex52-red"}
 

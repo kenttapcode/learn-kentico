@@ -11,8 +11,8 @@
     "d33"
   ],
   "outcomes": [
-    "Chọn tài nguyên media hoặc attachment phù hợp.",
-    "So draft và bản publish, kiểm giao diện khi thiếu ảnh."
+    "Chọn cách gắn ảnh với nội dung và xử lý khi bài chưa có ảnh.",
+    "So cùng một bài ở bản công khai và bản xem trước."
   ],
   "tags": [
     "Media",
@@ -68,9 +68,13 @@ Editor thêm ảnh cho Razor rồi sửa title trước khi publish. Visitor v�
 
 Ôn [ngày 33](#/lesson/d33). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Cùng một bài, hai người thấy hai tiêu đề {#theory}
 
-Media library phù hợp tệp dùng lại; attachment gắn với page theo mô hình đính kèm của CMS. Lưu ALT theo ngữ cảnh sử dụng và ánh xạ URL trong adapter. Workflow quyết định bản nháp và bản được xuất bản. Preview editor có thể hiển thị latest, public đọc published. Fixture có hai phiên bản ID 1 và draft-only ID 2. Mapper biến URL trống thành null để Razor chọn fallback.
+Bài 1 đã đăng với tên Razor. Người biên tập lưu tên mới nhưng chưa đăng lại. Ghi ra hai dòng, một cho khách và một cho người đang xem trước. Lệnh `media` dùng dữ liệu mẫu để đối chiếu hai dòng đó và cả trường hợp bài thiếu ảnh.
+
+Một ảnh logo dùng ở nhiều trang có thể được quản lý trong thư viện dùng chung (**media library**). Một tệp gắn riêng với một trang có thể là tệp đính kèm (**attachment**). Khi hiển thị ảnh, phần chữ `alt` mô tả ý nghĩa của ảnh ở chính chỗ nó xuất hiện.
+
+Quy trình biên tập (**workflow**) quyết định khi nào bản nháp trở thành bản công khai. Trong lúc chờ, người xem trước có thể thấy nội dung khác khách truy cập. Hãy thử bài 1 đã có bản công khai và bài 2 mới chỉ có bản nháp. Khi thiếu ảnh, `ArticleMapper` đưa đường dẫn về `null` để giao diện có thể hiện lời nhắn thay thế.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
@@ -88,9 +92,9 @@ Detail M06 hiển thị fallback nếu thiếu media. Trang cần xuất nội d
 
 ## Thực hành {#exercises}
 
-Ghi hai cột public/editor. Khi có sandbox dùng ảnh lab có quyền phân phối và kiểm ALT trong HTML.
+Từ `d34`, chạy `dotnet run --project m05/solution/Trace -- media`. Dòng `Public` và `Editor fixture` là hai lần đọc cùng mã 1. Trong `m05/solution/Content/FixtureSource.cs`, tìm mảng `drafts`. Khi xem trước, bản nháp 1 thay bản đã đăng và có thêm bài 2. Khi đọc công khai, bài 2 vắng mặt.
 
-Chạy dotnet run --project m05/solution/Trace -- media. Từ cùng ID 1, đánh dấu giá trị nào đến từ public, giá trị nào từ preview. Trên sandbox, ghi riêng kết quả sau thao tác publish.
+`Media: (fallback)` xuất hiện khi đường dẫn ảnh là `null`. Để thử cả chuỗi chỉ có khoảng trắng, hãy thêm đoạn ở lời giải vào cuối `case "media"`, ngay trước `break;`, rồi chạy lại. Lúc này chính `ArticleMapper` quyết định có dùng ảnh hay không.
 
 ::exercise{id="ex34-missing-media"}
 

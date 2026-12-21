@@ -4,14 +4,14 @@
   "title": "Truyền category tới query",
   "level": "basic",
   "optional": false,
-  "prompt": "Tạo category field và truyền vào ListAsync.",
+  "prompt": "Viết lại phần gọi ListAsync trong CategoryArticles.LoadAsync để dùng chuyên mục được chọn. Giữ trang 1, giới hạn của widget và tín hiệu hủy.",
   "input": "cms ở vi-VN.",
   "expected": "Một kết quả ID 8.",
   "acceptance": [
     "Scope public và limit không đổi."
   ],
   "hint": "Truyền settings.Category, giữ Published.",
-  "solution": "var listing = await content.ListAsync(scope, null, settings.Category, 1, WidgetRules.TakeLimit(settings.Limit), token);",
+  "solution": "var listing = await content.ListAsync(scope, term: null, category: settings.Category,\n    page: 1, size: WidgetRules.TakeLimit(settings.Limit), token);\nreturn listing.Items;",
   "explanation": "Service M06 đã có filter.",
   "commonMistakes": [
     "Tạo query mới trong partial."

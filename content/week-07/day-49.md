@@ -11,8 +11,8 @@
     "d48"
   ],
   "outcomes": [
-    "Đối chiếu hai vai trò editor/visitor cho năm widget.",
-    "Ghi bằng chứng fixture và ca sandbox cần chạy."
+    "Kiểm tra bố cục, các thành phần hiển thị và một lần gửi liên hệ.",
+    "Ghi rõ những thao tác chỉnh sửa còn cần thử trên CMS."
   ],
   "tags": [
     "Ôn tuần",
@@ -115,27 +115,40 @@
 
 ## Mục tiêu buổi học {#overview}
 
-Ráp landing gồm hai Hero, FAQ, CTA, Image and Text, Article Listing cùng Contact Form. Giữ cấu hình gốc rồi đổi một vùng ở bản làm việc.
+Trên trang Landing, bạn cần đưa nút Liên hệ lên trước phần câu hỏi thường gặp. Trước khi sửa, hãy xác định vị trí của nút và dự đoán trang Content có thay đổi theo hay không.
 
-Ôn [ngày 48](#/lesson/d48). Dành 10 phút tái hiện, 40 phút sửa và kiểm, 15 phút ghi bằng chứng, 15 phút quiz và 10 phút đối chiếu reference.
+Ôn [ngày 48](#/lesson/d48). Dành 10 phút tái hiện, 40 phút sửa và kiểm, 15 phút ghi bằng chứng, 15 phút quiz và 10 phút đối chiếu bản mẫu.
 
 ## Cơ chế cần nắm {#theory}
 
-Một view hay template mô tả cấu trúc. Các cấp area/section/zone xác định vị trí. Widget giữ properties, service chuẩn bị dữ liệu. Phân biệt thứ tự cấu hình fixture với thao tác editor lưu lại.
+Dùng nút “Liên hệ” để tự kiểm tra cách đọc bố cục. Nó nằm trong vùng `actions`, thuộc khối `information` của mẫu Landing. Đổi thứ tự khối sẽ đưa cả vùng đi theo. Đổi thứ tự thành phần bên trong `actions` chỉ ảnh hưởng đến vùng đó.
 
 ## Chạy và lần theo ví dụ {#examples}
 
-Mở Landing, Content và alternate. Kiểm HTML thật, ảnh tải được và ALT, CTA không đích, bài public và một submission giả. Nếu dùng sandbox, tách bằng chứng dialog/drag-drop/template từ kết quả visitor.
+Mở terminal ở `d49` và chạy lệnh dưới đây. Mở từng đường dẫn sau `http://127.0.0.1:5168`. Trong **Elements**, so thứ tự các phần tử có `data-section`.
+
+```powershell
+dotnet run --project m07/solution/Site -- --urls http://127.0.0.1:5168
+```
+
+| Đường dẫn | Thứ tự các khối trong `corporate-main` |
+|---|---|
+| `/vi-VN/landing` | hero → information → listing |
+| `/vi-VN/landing?alternate=true` | information → hero → listing |
+| `/vi-VN/content` | listing |
+
+Cả ba đều có biểu mẫu liên hệ vì nó nằm sau vùng này trong `Index.cshtml`.
 
 ## Áp dụng vào Corporate Website {#application}
 
-Bàn giao M07 cho M08 để tiếp nhận ticket category và hồi quy related.
+Lưu cây bố cục trước và sau khi đổi thứ tự, mã hai bài cùng số phiếu. Tuần 8 sẽ thay cách chọn bài trong widget `latest` và dùng lại chính giao diện này.
 
 ## Thực hành {#exercises}
 
-Trong bản sao LandingPlans, đổi thứ tự FAQ và CTA ở zone actions. Dự đoán thứ tự DOM trên Landing và các section trên Content, rồi mới mở hai URL để kiểm.
-
-Nộp cây, ma trận widget/fixture/sandbox và kết quả form. Chạy quiz tuần sau khi tự so template và section.
+1. Dùng bản sao thư mục `d49`. Trong `m07/solution/Builder/LandingPlans.cs`, đưa dòng tạo `cta-contact` lên trước cụm `new Faq(...)` trong `actions`. Giữ `cta-empty` ở cuối. Dừng web cũ rồi chạy lại lệnh trên từ bản sao.
+2. Nút Liên hệ phải đứng trước câu hỏi đầu tiên trên Landing. Content vẫn chỉ có khối listing. Trong `hero`, kiểm tra tiêu đề hai bên khác nhau và chỉ `hero-b` có ảnh kèm chữ mô tả.
+3. Kiểm mã bài trong `latest` là 7, 1. Nhấn Liên hệ, gửi một lần với dữ liệu giả như [ngày 48](#/lesson/d48?section=exercises). Tải lại trang kết quả và ghi số phiếu.
+4. Đối chiếu kết quả với `lab-notes/KX13-P8.md`. Việc sửa cấu hình bằng mã chỉ kiểm trang mẫu. Nếu chưa vào CMS, ghi `not-run` cho thao tác kéo thả, lưu và mở lại bằng trình biên tập.
 
 ## Kiểm tra kiến thức {#quiz}
 

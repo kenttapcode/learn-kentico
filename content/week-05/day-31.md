@@ -11,8 +11,8 @@
     "d30"
   ],
   "outcomes": [
-    "Thiết kế field cho Article và Category.",
-    "Tạo hai Article cùng category và phân loại field bắt buộc."
+    "Đọc kiểu dữ liệu, cách nhập và quy tắc bắt buộc của từng trường.",
+    "Tìm các bài cùng chuyên mục, kể cả những bài trùng tên."
   ],
   "tags": [
     "Page Types",
@@ -68,9 +68,13 @@ Editor cần nhập title, summary, body, category, ảnh và metadata. Hãy quy
 
 Ôn [ngày 30](#/lesson/d30). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Từ ô nhập đến trường dữ liệu {#theory}
 
-Page type xác định cấu trúc trường và khả năng trang. Tên code dùng cho adapter. Kiểu dữ liệu xác định format lưu, form control quyết định giao diện để editor nhập. Ví dụ CategoryCode lưu text tham chiếu một mã category ổn định và chọn qua drop-down trong lab. Rank là số để sắp. SeoTitle và ảnh là tùy chọn, mapper sẽ fallback. Trạng thái publish là thuộc tính của vòng đời do CMS quản lý.
+Đọc dòng `Title` trong ví dụ như một mô tả cho người làm biểu mẫu. Tên trường là Title, nhập tối đa 120 ký tự, bắt buộc điền và hiển thị bằng ô văn bản. Hãy dùng đúng bốn câu hỏi này cho `Rank`. Giá trị `false` ở vị trí thứ ba cho biết có thể bỏ trống.
+
+**Page type** quy định loại trang này có những trường nào. Với mỗi trường, tách ba điều. Mã trường cho chương trình biết cần đọc gì. Kiểu dữ liệu cho biết có thể lưu giá trị nào. Công cụ nhập liệu trên biểu mẫu (form control) là thứ biên tập viên dùng để đặt giá trị.
+
+Ví dụ, `CategoryCode` lưu chữ `web`, nhưng người nhập chỉ cần chọn một mục trong danh sách. `Rank` là số dùng để xếp thứ tự. `SeoTitle` và ảnh có thể bỏ trống nên giao diện cần có cách xử lý khi thiếu. Việc bài đã xuất bản hay chưa do quy trình của CMS quản lý.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
@@ -78,9 +82,9 @@ Một schema form TypeScript thường tách kiểu từ UI widget. Tương tự
 
 ## Chạy và lần theo ví dụ {#examples}
 
-::sample{id="demo-d31"}
+Lệnh bên dưới đọc cấu hình `Learning.Article` từ `m05/solution/Content/PageTypes.cs`. Sau khi chạy, mở `FixtureSource.cs` cùng thư mục và tìm những bài có mã chuyên mục `web`. Với sandbox có quyền tạo nội dung, bạn có thể thử tạo chuyên mục gồm `Code`, `Title` rồi gán cùng mã đó cho hai bài.
 
-Chạy model rồi đọc seed ID 1 và 3 có category web. Khi có instance, tạo Learning.Category có Code, Title; tạo Learning.Article và nhập hai bài cùng category web. Trong lab có thể dùng danh sách code cấu hình; dự án thật xác minh lookup hoặc selector phù hợp.
+::sample{id="demo-d31"}
 
 ## Áp dụng vào Corporate Website {#application}
 
@@ -88,9 +92,11 @@ Các field này đi vào generated class ở D32. Adapter M05 sẽ đọc cùng 
 
 ## Thực hành {#exercises}
 
-Viết bảng code, type, required, control. Với media để trống trong một bài nhằm kiểm fallback.
+Từ `d31`, chạy `dotnet run --project m05/solution/Trace -- model`. Đây là danh sách **định nghĩa trường**, nên bạn sẽ thấy `Title` thay vì “Razor”.
 
-Chạy dotnet run --project m05/solution/Trace -- model. Từ một dòng, xác định phần lưu trong database và phần editor thấy trên form. Dùng Title làm ví dụ rồi tự làm Rank và SeoTitle.
+Đọc `Title | Text(120) | required | Text input` thành một câu. Trường có mã Title, lưu văn bản tối đa 120 ký tự, bắt buộc nhập và hiện thành ô gõ chữ. Làm tương tự với `Rank` và `SeoTitle`. Từ `optional` nghĩa là có thể để trống.
+
+Trong `m05/solution/Content/PageTypes.cs`, tìm `CategoryCode`. Mở `Models.cs` để thấy trong bản ghi `ArticleVersion` của dữ liệu mẫu, mã đó được giữ ở thuộc tính `Category`.
 
 ::exercise{id="ex31-fields"}
 
@@ -102,7 +108,7 @@ Chạy dotnet run --project m05/solution/Trace -- model. Từ một dòng, xác 
 
 ## Debug và lỗi thường gặp {#debug}
 
-Nếu category filter không khớp, kiểm record lưu Code hay nhãn. Khi mapper nhận chuỗi rỗng ở Rank, xem field được khai báo Integer và xử lý mặc định 0. Không thêm checkbox publish thay workflow.
+Nếu lọc `web` không ra bài, kiểm tra xem bạn đã lưu mã `web` hay nhãn hiển thị. Nếu lệnh `model` chỉ in tên trường mà không có tên bài, đó là kết quả đúng. Dữ liệu bài viết nằm trong `FixtureSource.cs`.
 
 ## Tổng kết và nguồn {#summary}
 

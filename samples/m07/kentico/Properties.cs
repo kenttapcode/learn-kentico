@@ -16,6 +16,7 @@ public sealed class HeroProperties : IWidgetProperties
     #endregion
 }
 
+#region faq-and-cta
 public sealed class FaqProperties : IWidgetProperties
 {
     [EditingComponent(TextInputComponent.IDENTIFIER, Label = "Question 1", Order = 0)]
@@ -35,6 +36,8 @@ public sealed class CtaProperties : IWidgetProperties
     [EditingComponent(TextInputComponent.IDENTIFIER, Label = "Local URL", Order = 1)]
     public string Target { get; set; } = "";
 }
+
+#endregion
 
 public sealed class ImageTextProperties : IWidgetProperties
 {

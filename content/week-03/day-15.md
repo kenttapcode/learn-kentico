@@ -11,8 +11,8 @@
     "d14"
   ],
   "outcomes": [
-    "Lần theo GET / từ routing tới HTML do Razor tạo.",
-    "Dùng nguyên ArticleService M02 và xác định vì sao Home chỉ có bài public."
+    "Theo dõi từ lúc mở trang chủ đến lúc nhận được HTML.",
+    "Tìm nơi ArticleService loại bản nháp trước khi đưa danh sách vào giao diện."
   ],
   "tags": [
     "ASP.NET Core MVC",
@@ -76,11 +76,19 @@ Một visitor gõ URL gốc để xem bài nổi bật. Home phải trả HTML h
 
 Ôn [ngày 14](#/lesson/d14). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Từ trang chủ đến hai bài viết {#theory}
 
-GET / vào Kestrel, rồi qua middleware. Routing xác định endpoint HomeController.Index từ HttpGet. MVC tạo controller bằng DI, gán CancellationToken của request và gọi action. Action chờ ArticleService lọc, sắp và chiếu ArticleCard. View(cards) tạo ViewResult. MVC thực thi kết quả, tìm Views/Home/Index.cshtml và chạy Razor trên server. Middleware tiếp tục sau next khi response đi ra.
+Khi bạn mở `http://localhost:5165/`, trình duyệt gửi một yêu cầu đọc trang (GET) đến đường dẫn `/`. Ứng dụng nhận yêu cầu và trả một phản hồi gồm mã trạng thái, thông tin về nội dung và phần HTML. Mã `200` ở đây cho biết trang đã được trả thành công.
 
-Đọc sơ đồ theo lượt: URL → middleware → endpoint → controller → service → ViewResult → Razor → HTML. Controller quyết định dữ liệu, view quyết định cách trình bày. M02 sở hữu quy tắc Published và thứ tự, nên CLI và Home cùng lấy kết quả từ một chỗ.
+| Theo thứ tự chạy | Việc xảy ra |
+|---|---|
+| `Program.cs` | Máy chủ web Kestrel nhận yêu cầu. Đoạn mã bao quanh việc xử lý (middleware) ghi mốc đầu. |
+| `[HttpGet("/")]` | Cơ chế chọn đường dẫn (routing) chọn hàm `HomeController.Index`. Hàm xử lý yêu cầu trong controller gọi là **action**. |
+| `PageAsync("", 1, 2, token)` | Lấy trang 1 với hai bài, không lọc theo từ khóa. Dịch vụ tuần trước đã bỏ bản nháp. |
+| `return View(cards)` | Action cho MVC biết cần dùng giao diện nào và đưa dữ liệu gì vào đó. |
+| `Views/Home/Index.cshtml` | Razor chạy trên máy chủ, dùng danh sách trong `Model` để tạo HTML. Sau đó middleware ghi mốc cuối. |
+
+Để theo dõi đúng một lượt mở trang, tìm bốn dòng có cùng mã `TraceId` trong terminal. Một lần tải lại trang sẽ tạo mã khác.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
@@ -90,15 +98,15 @@ React client có thể build DOM sau khi browser tải JS. Trong lab này, kiể
 
 ::sample{id="demo-d15"}
 
-Tải ZIP, giải nén và mở terminal cạnh global.json. Chạy lệnh ở trên, rồi mở `localhost:5165`. Mở Program.cs để tìm AddControllersWithViews, ba đăng ký DI và MapControllers. Đặt breakpoint ở action và dòng Logger trong Views/Home/Index.cshtml. Trong ArticleService.PageAsync, ghi input rỗng, page 1, size 2. Khi đến Razor, quan sát Model chứa hai card và ID 2 đã bị lọc.
+Mở terminal ở `d15`. Chạy lệnh ở trên, rồi mở `http://localhost:5165`. Mở `m03/starter/Web/Program.cs` để tìm AddControllersWithViews, ba đăng ký DI và MapControllers. Đặt breakpoint ở action và dòng Logger trong Views/Home/Index.cshtml. Trong ArticleService.PageAsync, ghi input rỗng, page 1, size 2. Khi đến Razor, quan sát Model chứa hai card và ID 2 đã bị lọc.
 
 ## Áp dụng vào Corporate Website {#application}
 
-Home là entry point của M03. Nó tham chiếu project Services của M02. Khi thêm Listing và Detail ở D16, giữ đường đọc public sau service/repository và tạo view riêng theo từng action.
+Giữ terminal đang chạy. Trong trình duyệt mở công cụ phát triển bằng `F12`, chọn **Network**, tải lại trang rồi chọn dòng có địa chỉ `http://localhost:5165/`. Ở **Headers** tìm mã 200. Ở **Response** tìm Razor và Routing trong HTML. Nếu có thêm dòng yêu cầu biểu tượng trang, hãy bỏ qua dòng đó.
 
 ## Thực hành {#exercises}
 
-Dùng starter cho cả hai bài. Giữ lại một bản chưa sửa để so transcript. Dừng ứng dụng trước khi chạy solution dùng cùng cổng.
+Dùng `Ctrl+C` trong terminal để dừng web. Trong `m03/starter/Web/Controllers/HomeController.cs`, tìm `PageAsync`. Đối số thứ ba là số bài mỗi trang. Sau khi sửa, lưu tệp, chạy lại đúng lệnh của ví dụ và tải lại `/`. Kiểm tra cả HTML lẫn bốn dòng log. Dừng web trước khi chạy dự án khác cùng cổng.
 
 ::exercise{id="ex15-one-card"}
 

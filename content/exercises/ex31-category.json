@@ -1,20 +1,21 @@
 {
   "id": "ex31-category",
   "lessonId": "d31",
-  "title": "Nhập hai bài cùng category",
+  "title": "Tìm các bài cùng chuyên mục",
   "level": "intermediate",
   "optional": false,
-  "prompt": "Dùng mã web cho Razor và Routing.",
-  "input": "Category Code web, Title Web Development.",
-  "expected": "Filter theo web thấy cả hai ID 1 và 3.",
+  "prompt": "Trong Vietnamese(), tìm các bản ghi có Category là web. Ghi mã tất cả bài khớp và kiểm tra xem chỉ nhìn tiêu đề có phân biệt được chúng không.",
+  "input": "Các bản ghi ArticleVersion trong Vietnamese() của FixtureSource.cs.",
+  "expected": "Có ba mã 3, 1, 7 theo thứ tự khai báo. Hai bài 1 và 7 đều có tên Razor.",
   "acceptance": [
-    "Đổi display title của category, mã trên bài giữ nguyên."
+    "Liệt kê đủ ba bài thuộc web, giữ cả hai bài trùng tên."
   ],
-  "hint": "Dùng mã category làm giá trị option.",
-  "solution": "Lưu CategoryCode=web trên cả hai bài. Khi render, map code web tới nhãn editor.",
-  "explanation": "Code ổn định giúp quan hệ tồn tại qua đổi nhãn.",
+  "hint": "Tìm giá trị web trong mảng nội dung. Phân biệt hai bài cùng tên bằng mã và đường dẫn.",
+  "solution": "ID 3 → Routing → web\nID 1 → Razor → web\nID 7 → Razor → web\nID 8 → Kentico → cms, bỏ qua khi lọc web.",
+  "explanation": "CategoryCode trong định nghĩa trường tương ứng với giá trị Category trong ArticleVersion của mẫu. Lọc theo mã chuyên mục rồi nhận diện từng bài bằng mã riêng.",
   "commonMistakes": [
-    "Lưu toàn bộ nhãn có thể thay đổi vào giá trị filter."
+    "Chỉ đếm một trong hai bài tên Razor.",
+    "Nhầm danh sách trang với danh sách nội dung."
   ],
   "review": {
     "topic": "Mã category dùng chung",

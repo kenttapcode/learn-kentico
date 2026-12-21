@@ -4,9 +4,9 @@
   "title": "Chọn cột cho danh sách",
   "level": "basic",
   "optional": false,
-  "prompt": "Bỏ Body khỏi query listing và giữ ID cùng field cần thiết.",
+  "prompt": "Trong ListingAsync, tìm các cột định danh, cột phục vụ hiển thị và cột xếp hạng. Kiểm tra xem Body có được yêu cầu không.",
   "input": "Article có Title, Summary, Body, Rank.",
-  "expected": "Danh sách truy vấn cột tối thiểu đủ cho mẫu.",
+  "expected": "Mã mẫu chọn NodeID, NodeAliasPath, DocumentName, Title và Rank. Danh sách này bỏ Body.",
   "acceptance": [
     "Detail tải field riêng khi cần."
   ],

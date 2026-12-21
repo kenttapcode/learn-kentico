@@ -1,4 +1,40 @@
 import { test, expect } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
+import { unzipSync } from 'fflate'
+
+test('one download covers the roadmap and both D02 examples', async ({ page }) => {
+  await page.goto('./#/roadmap')
+  const labs = page.getByRole('link', { name: 'Tải ZIP cả khóa' })
+  const href = await labs.getAttribute('href')
+  const pending = page.waitForEvent('download')
+  await labs.click()
+  const download = await pending
+  expect(download.suggestedFilename()).toBe('kentico-labs.zip')
+  const files = unzipSync(await readFile((await download.path())!))
+  const ids = await page.locator('.week-content a[href^="#/lesson/"]').evaluateAll(
+    (links) => links.map((link) => link.getAttribute('href')!.split('/').pop()!),
+  )
+  expect(ids).toHaveLength(60)
+  expect(Object.keys(files).filter((name) => name.endsWith('/global.json')).sort())
+    .toEqual(ids.map((id) => id + '/global.json').sort())
+  expect(files['d02/Practice.cs']).toBeDefined()
+  expect(files['d02/Program.cs']).toBeDefined()
+  expect(files['d16/m03/practice/Web/Controllers/HomeController.cs']).toBeDefined()
+  expect(files['d16/m03/practice/Web/Views/Home/About.cshtml']).toBeUndefined()
+  expect(files['d16/m03/solution/Web/Views/Home/About.cshtml']).toBeDefined()
+  await page.goto('./#/lesson/d02')
+  await expect(labs).toHaveAttribute('href', href!)
+  await expect(page.locator('.lab-actions code')).toHaveText('d02/')
+  await expect(page.locator('.sample .expected code')).toHaveText(['True | 7', 'False\n2026'])
+  await expect(page.locator('#examples ~ .table-scroll').first().getByRole('row')).toHaveCount(7)
+  await expect(page.locator('.exercise')).toHaveCount(2)
+  await page.setViewportSize({ width: 320, height: 750 })
+  for (const block of await page.locator('.sample pre').all()) {
+    expect(await block.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+  }
+  await page.locator('.exercise').nth(1).getByRole('link').click()
+  await expect(page.locator('#application')).toBeFocused()
+})
 
 test('start day 9, copy tested code, download starter and review quiz', async ({
   page,
@@ -31,8 +67,8 @@ test('start day 9, copy tested code, download starter and review quiz', async ({
     '.Where(article => article.Published)',
   )
   const zip = page.waitForEvent('download')
-  await page.getByRole('link', { name: 'Tải starter .NET' }).click()
-  expect((await zip).suggestedFilename()).toBe('d09.zip')
+  await page.getByRole('link', { name: 'Tải ZIP cả khóa' }).click()
+  expect((await zip).suggestedFilename()).toBe('kentico-labs.zip')
   const exercise = page.locator('.exercise').first()
   await exercise.getByText('Gợi ý', { exact: true }).click()
   await expect(exercise.locator('details').nth(0)).toHaveAttribute('open', '')
@@ -85,8 +121,8 @@ test('mobile navigation, themes, complete roadmap and missing routes', async ({
     'Ôn truy vấn và kiến trúc',
   )
   const milestoneZip = page.waitForEvent('download')
-  await page.getByRole('link', { name: 'Tải starter .NET' }).click()
-  expect((await milestoneZip).suggestedFilename()).toBe('d14.zip')
+  await page.getByRole('link', { name: 'Tải ZIP cả khóa' }).click()
+  expect((await milestoneZip).suggestedFilename()).toBe('kentico-labs.zip')
   await page.goto('./#/roadmap')
   await page.getByRole('link', { name: 'LINQ trên collection' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(

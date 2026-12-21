@@ -1,6 +1,6 @@
 # M01 · Console Article Manager
 
-Giải nén ZIP, mở terminal cạnh global.json. Chạy `dotnet run --project starter`. Kho trong RAM khởi động lại với ba article mỗi khi mở tiến trình mới. Gõ từng lệnh rồi nhấn Enter. Kết thúc bằng quit. Starter đã có domain và vòng đọc. Hãy hoàn thiện EditorCommands.cs. Chạy lại cùng transcript với `dotnet run --project solution` để đối chiếu.
+Mở terminal trong d07, cạnh global.json. Chạy `dotnet run --project starter`. Kho trong RAM khởi động lại với ba article mỗi khi mở tiến trình mới. Gõ từng lệnh rồi nhấn Enter. Kết thúc bằng quit. Starter đã có domain và vòng đọc. Hãy hoàn thiện EditorCommands.cs. Chạy lại cùng transcript với `dotnet run --project solution` để đối chiếu.
 
 | Lệnh | Phản hồi mong đợi |
 |---|---|

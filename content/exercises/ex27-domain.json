@@ -4,14 +4,14 @@
   "title": "Khóa hành vi Title trong unit test",
   "level": "basic",
   "optional": false,
-  "prompt": "Assert exception cho title toàn khoảng trắng rồi kiểm state.",
+  "prompt": "Trong phép kiểm tra đổi tên, xác nhận đúng loại lỗi rồi kiểm tra cả mã bài và tên bài sau khi lỗi xảy ra.",
   "input": "Article ID 1 Razor.",
-  "expected": "Ném ArgumentException, ID và title giữ.",
+  "expected": "Rename báo ArgumentException. Tên vẫn là Razor và mã vẫn là 1.",
   "acceptance": [
     "Unit test không cần DB."
   ],
   "hint": "Assert.ThrowsExactly để kiểm đúng loại.",
-  "solution": "Assert.ThrowsExactly<ArgumentException>(() => article.Rename(\"  \"));\nAssert.AreEqual(\"Razor\", article.Title);",
+  "solution": "var article = new Article(1, \"Razor\", true, 10);\nAssert.ThrowsExactly<ArgumentException>(() => article.Rename(\"  \"));\nAssert.AreEqual(\"Razor\", article.Title);\nAssert.AreEqual(1, article.Id);",
   "explanation": "Quy tắc đi cùng Article ngoài MVC.",
   "commonMistakes": [
     "Chỉ kiểm exception và quên trạng thái còn lại."

@@ -4,9 +4,9 @@
   "title": "Kiểm ba vai trò",
   "level": "basic",
   "optional": false,
-  "prompt": "Ghi kết quả mở editor và sửa title của draft.",
+  "prompt": "Mở cùng URL sửa bản nháp với từng tài khoản. Ghi URL cuối và chỉ thử lưu tên mới bằng editor.",
   "input": "Guest, reader và editor.",
-  "expected": "Login, denied, form tương ứng.",
+  "expected": "Khách được chuyển đến trang đăng nhập. Reader tới /account/denied với mã 403. Editor thấy biểu mẫu và có thể lưu.",
   "acceptance": [
     "Chỉ editor lưu thành công."
   ],

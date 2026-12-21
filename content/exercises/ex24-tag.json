@@ -4,15 +4,15 @@
   "title": "Sinh link và action form",
   "level": "intermediate",
   "optional": false,
-  "prompt": "Dùng route name cho card và asp-action cho POST editor.",
+  "prompt": "Đối chiếu thẻ liên kết trong Views/Shared/_ArticleCard.cshtml với biểu mẫu lưu trong Views/Editor/Edit.cshtml. Xem HTML mà trình duyệt nhận được.",
   "input": "Card ID 1, editor tương ứng.",
-  "expected": "Link đúng và hidden token có mặt trong form.",
+  "expected": "Liên kết tới /articles/1. Biểu mẫu POST tới /editor/articles/1/edit có trường ẩn chứa token.",
   "acceptance": [
     "Xem HTML response thay vì chỉ source cshtml."
   ],
   "hint": "Kiểm Tag Helpers đã được import.",
-  "solution": "<a asp-route=\"article-detail\" asp-route-id=\"@Model.Id\">@Model.Title</a>",
-  "explanation": "Route sinh URL từ mẫu có tên.",
+  "solution": "@* Views/Shared/_ArticleCard.cshtml *@\n<a asp-route=\"article-detail\" asp-route-id=\"@Model.Id\">@Model.Title</a>\n\n@* Views/Editor/Edit.cshtml, id lấy từ URL hiện tại *@\n<form method=\"post\" asp-action=\"Edit\" asp-route-id=\"@id\">\n    <input asp-for=\"Title\" />\n    <span asp-validation-for=\"Title\"></span>\n    <button type=\"submit\">Lưu</button>\n</form>",
+  "explanation": "asp-route chọn đường dẫn theo tên. asp-action chọn action trong controller của biểu mẫu. asp-route-id đưa mã bài vào URL. Chỉ xác nhận có trường ẩn, không sao chép giá trị token.",
   "commonMistakes": [
     "Ghép chuỗi URL trong view."
   ],

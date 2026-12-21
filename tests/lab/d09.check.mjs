@@ -1,16 +1,13 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFile, writeFile, mkdir, mkdtemp, rm } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
+import { readFile, writeFile } from 'node:fs/promises'
+import { withZip } from './web-helpers.mjs'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
-import { unzipSync } from 'fflate'
 
 test('starter đã đóng gói và hai lời giải trong giáo trình chạy được từ thư mục sạch', async () => {
-  const root = await mkdtemp(path.join(tmpdir(), 'kentico-d09-'))
-  try {
-    const files = unzipSync(await readFile('dist/content/labs/d09.zip'))
-    assert.deepEqual(Object.keys(files).sort(), [
+  await withZip('d09', async (root, files) => {
+    assert.deepEqual(files.sort(), [
       'README.md',
       'global.json',
       'shared/Article.cs',
@@ -19,11 +16,6 @@ test('starter đã đóng gói và hai lời giải trong giáo trình chạy đ
       'starter/ArticleLab.csproj',
       'starter/Listing.cs',
     ])
-    for (const [file, bytes] of Object.entries(files)) {
-      const target = path.join(root, file)
-      await mkdir(path.dirname(target), { recursive: true })
-      await writeFile(target, bytes)
-    }
     function run(args, code = 0) {
       const result = spawnSync(
         'dotnet',
@@ -53,9 +45,5 @@ test('starter đã đóng gói và hai lời giải trong giáo trình chạy đ
     assert.doesNotMatch(run(['--', 'check-ids']), /FAIL/)
     assert.doesNotMatch(run(['--', 'check-cards']), /FAIL/)
     assert.equal(run(['--', 'listing']), '1, 3\n1 | Razor\n3 | Routing')
-  } finally {
-    assert.equal(path.dirname(path.resolve(root)), path.resolve(tmpdir()))
-    assert.ok(path.basename(root).startsWith('kentico-d09-'))
-    await rm(root, { recursive: true, force: true })
-  }
+  })
 })

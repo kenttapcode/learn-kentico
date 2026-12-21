@@ -28,6 +28,13 @@ it('accounts for all teaching time, assessments and source evidence in the publi
   expect(corpus.projects.size).toBe(8)
 
   for (const day of days) {
+    const lab = day.lab
+    if (!lab) throw new Error(day.id + ' has no lab')
+    const files = lab.files.map((name) => lab.directory + '/' + name)
+    for (const id of day.sampleIds) {
+      const sample = corpus.samples.get(id)!.data
+      expect(files, id).toContain(sample.path)
+    }
     for (const source of day.sources) {
       expect(new URL(source.url).protocol, day.id).toBe('https:')
     }

@@ -69,7 +69,7 @@ console.log(
     seen.size +
     ' files · ' +
     labs.size +
-    ' labs · ' +
+    ' lab archive(s) · ' +
     archiveEntries +
     ' archive entries',
 )

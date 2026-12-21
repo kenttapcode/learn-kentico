@@ -6,12 +6,12 @@
   "optional": false,
   "prompt": "Render hình với ALT có nghĩa hoặc bỏ img khi không có đường dẫn.",
   "input": "Asset layout.png, alt mô tả sơ đồ.",
-  "expected": "Có img và alt ở case có ảnh.",
+  "expected": "Trong hero-b, ảnh có alt là Sơ đồ hai cột của landing page. Trong hero-a không có thẻ img.",
   "acceptance": [
     "Text vẫn hiển thị ở case thiếu ảnh."
   ],
   "hint": "Đọc partial _ImageText và WidgetRules.",
-  "solution": "<img src=\"@image\" alt=\"@Model.Alt\" />",
+  "solution": "@if (WidgetRules.LocalTarget(Model.Image) is { } image)\n{\n    <img src=\"@image\" alt=\"@Model.Alt\" width=\"320\" height=\"160\" />\n}",
   "explanation": "ALT lấy từ ngữ cảnh của widget.",
   "commonMistakes": [
     "Dùng tên file làm ALT mọi lần."

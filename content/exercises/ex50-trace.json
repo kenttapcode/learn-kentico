@@ -6,12 +6,12 @@
   "optional": false,
   "prompt": "Chọn URL en-US và category=web.",
   "input": "Request Landing.",
-  "expected": "Ghi được file host, controller, service, source và view.",
+  "expected": "Ở en-US có mã 1 rồi 3. Đổi sang vi-VN có mã 7 rồi 1.",
   "acceptance": [
     "Một người khác đọc trace và lặp đúng."
   ],
   "hint": "Xem ProjectReference và registration sau AddBuilderFixture.",
-  "solution": "Program → LandingController.Index/Read → ILandingArticles/CategoryArticles → ContentFeatures → LandingView → _Articles.",
+  "solution": "Site/Program.cs → ILandingArticles được cấp bằng CategoryArticles\nLandingController.Index → Read → category = web, culture = en-US\nCategoryArticles.LoadAsync → ContentFeatures.ListAsync → mã 1, 3\nLandingView.Listings[\"latest\"] → _Articles.cshtml → data-id và href",
   "explanation": "DI quyết định implementation gọi thật.",
   "commonMistakes": [
     "Bắt đầu bằng sửa Razor mà chưa xem input."

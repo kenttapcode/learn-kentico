@@ -11,7 +11,7 @@
     "URL đều cùng culture."
   ],
   "hint": "Dùng Dictionary theo Id và Reverse ở cuối.",
-  "solution": "while (cursor?.ParentId is int id && nodes.TryGetValue(id, out var parent)) { trail.Add(parent); cursor = parent; }\ntrail.Reverse();",
+  "solution": "var trail = await features.BreadcrumbAsync(Vietnamese, 1, default);\nCollectionAssert.AreEqual(new[] { 10, 11, 1 }, trail.Select(n => n.Id).ToArray());\n// Trong Views/Content/Detail.cshtml, mục cuối mang aria-current=\"page\".",
   "explanation": "Giữ cấu trúc quan hệ độc lập biểu diễn URL.",
   "commonMistakes": [
     "Cắt URL bằng Split để tự đoán cha."

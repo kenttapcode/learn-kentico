@@ -358,7 +358,7 @@ small,
   font-size: 0.96rem;
 }
 .crumb,
-.lab-actions > span,
+.prerequisites,
 .meta,
 .course-list li small {
   font-size: 0.86rem;
@@ -481,9 +481,12 @@ details[open] > summary .plus {
   font-size: 0.87rem;
   border-radius: 5px;
 }
-.course-list li > a {
+.course-list li > a[aria-current='page'] {
   font-weight: 650;
   background: var(--wash);
+}
+.course-list li > a:hover {
+  text-decoration: underline;
 }
 .course-list li small {
   display: block;
@@ -512,11 +515,25 @@ main {
   content: '·';
   margin-right: 1rem;
 }
+.prerequisites {
+  margin-top: 0.55rem;
+}
 .lab-actions {
   margin: 1.1rem 0;
+  padding: 0.85rem 1rem;
+  border-radius: 0.6rem;
+  background: var(--wash);
+  font-size: 0.94rem;
 }
 .lab-actions > span {
-  flex: 1 1 190px;
+  flex: 1 1 20rem;
+}
+.lab-actions code {
+  font-weight: 700;
+}
+.lab-actions a {
+  font-weight: 600;
+  white-space: nowrap;
 }
 .toc nav {
   position: sticky;
@@ -544,6 +561,7 @@ main {
 }
 .prose {
   line-height: 1.72;
+  overflow-wrap: anywhere;
 }
 .prose h2 {
   font-size: 1.8rem;
@@ -602,6 +620,16 @@ main {
 }
 .code-title button {
   font: inherit;
+  flex-shrink: 0;
+}
+.code-title span {
+  overflow-wrap: anywhere;
+}
+.sample p {
+  margin: 0.5rem 0;
+}
+.sample {
+  margin: 1rem 0 1.4rem;
 }
 .code-frame [role='status']:not(:empty) {
   display: block;
@@ -660,6 +688,9 @@ th {
   cursor: pointer;
   font-weight: 650;
   color: var(--accent);
+}
+.exercise-expected {
+  white-space: pre-line;
 }
 .exercise details pre {
   white-space: pre-wrap;
@@ -759,6 +790,13 @@ dialog::backdrop {
   }
 }
 @media (max-width: 767px) {
+  .prose pre {
+    white-space: pre-wrap;
+    padding: 0.8rem;
+  }
+  .prose pre code {
+    font-size: 0.82rem;
+  }
   .header-inner {
     gap: 0.65rem;
     flex-wrap: wrap;

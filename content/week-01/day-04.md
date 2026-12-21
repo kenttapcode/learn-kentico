@@ -11,9 +11,9 @@
     "d03"
   ],
   "outcomes": [
-    "Tạo Article có ID chỉ đọc và cập nhật tiêu đề qua một method kiểm tra.",
-    "Phân biệt tên có khoảng trắng ở hai đầu với tên rỗng.",
-    "Giữ nguyên object khi validation thất bại."
+    "Tạo một bài viết có mã cố định và đổi tên qua hàm Rename.",
+    "Phân biệt tên có khoảng trắng ở hai đầu với tên chỉ có khoảng trắng.",
+    "Giữ nguyên tên cũ nếu tên mới không hợp lệ."
   ],
   "tags": [
     "C#",
@@ -50,15 +50,23 @@
 
 ## Bắt đầu buổi học {#overview}
 
-Editor đổi tiêu đề một bài đã có liên kết cố định theo ID. Nếu đổi tên thất bại, cả ID lẫn tên hiện tại phải còn nguyên.
+Bài số 3 có tiêu đề “Routing”. Người biên tập xóa hết chữ rồi bấm lưu. Chương trình cần báo lỗi và vẫn giữ “Routing”. Nếu họ nhập `" URL "`, chương trình cần lưu “URL” và giữ nguyên mã 3.
 
-Ôn lại [bài ngày 3](#/lesson/d03). Dành 10 phút đầu để tải ZIP, giải nén vào thư mục riêng, mở terminal cạnh global.json và chạy `dotnet run`. Các lab dùng SDK 10.0.401, target net10.0.
+Ôn lại [bài ngày 3](#/lesson/d03). Dành 10 phút mở thư mục `d04`, chạy `dotnet run` và đối chiếu với [ví dụ](#examples).
 
-## Giữ Article hợp lệ sau mọi thay đổi {#theory}
+## Ai được phép đổi tiêu đề? {#theory}
 
-Class mô tả dữ liệu và hành vi. new cấp phát object rồi chạy constructor. Constructor là thời điểm đặt các điều kiện ban đầu. Property có get chỉ cho caller đọc, còn private set cho code trong class gán lại. Ràng buộc bất biến là điều phải đúng sau mỗi thao tác thành công, chẳng hạn title luôn có ký tự hiển thị.
+Mở `DemoArticle.cs`. Một lớp (**class**) mô tả dữ liệu và thao tác chung cho các bài viết. `new DemoArticle(3, "Routing")` tạo một bài cụ thể (**object**). Hàm được gọi lúc tạo bài có cùng tên lớp, gọi là **constructor**. Nó nhận mã 3, tiêu đề “Routing” và gán vào hai thuộc tính (**property**) `Id` và `Title`.
 
-Hai biến tham chiếu có thể cùng trỏ tới một Article. Việc đổi title qua biến thứ hai tác động object mà biến đầu nhìn thấy. Kiểm dữ liệu trước khi gán để throw không để lại object hỏng. String.IsNullOrWhiteSpace bao phủ null, chuỗi trống và chuỗi toàn dấu cách.
+So sánh các dòng khai báo trong `DemoArticle.cs` và `Practice.cs`.
+
+| Cú pháp | Từ bên ngoài đối tượng, bạn làm được gì? |
+|---|---|
+| `Id { get; }` | Đọc mã. Constructor gán mã khi tạo bài. |
+| `Title { get; set; }` | Đọc và tự gán tên mới, kể cả chuỗi trống. |
+| `Title { get; private set; }` | Đọc tên. Việc gán tên do chính lớp xử lý, chẳng hạn trong `Rename`. |
+
+Vì vậy lớp `Article` có thể buộc mọi lần đổi tên đi qua một bước kiểm tra. `string.IsNullOrWhiteSpace` phát hiện cả `null`, chuỗi rỗng lẫn chuỗi chỉ có khoảng trắng. Nếu tên hợp lệ, dùng `Trim()` để bỏ khoảng trắng ở hai đầu.
 
 ## Liên hệ với JavaScript và TypeScript {#comparison}
 
@@ -66,19 +74,28 @@ TypeScript private chủ yếu được kiểm lúc biên dịch. Trong C#, quy�
 
 ## Đọc và chạy ví dụ {#examples}
 
+Hai biến `article` và `editor` trong ví dụ có tạo ra hai bài viết không? Đếm số lần xuất hiện của `new` rồi đoán tên sẽ in ra.
+
 ::sample{id="demo-d04"}
 
-DemoArticle dùng public setter để quan sát alias. Thử gán chuỗi rỗng qua editor và thấy article cũng mang giá trị đó. Trong bài tập, đóng setter và buộc mọi lần đổi tên qua Rename.
+Chỉ một bài được tạo. Dòng `var editor = article;` cho biến thứ hai tham chiếu đến cùng bài đó. Vì thế sửa qua `editor` rồi đọc qua `article` vẫn thấy tên mới “URL”. Từ khóa `var` để trình biên dịch suy ra kiểu biến từ giá trị bên phải.
+
+Trong `Practice.cs`, thuộc tính `Title` đã có `private set`. Hãy thử nghĩ theo thứ tự “kiểm tra tên → nhận tên đã làm sạch → gán”. Nếu bước đầu báo lỗi, hai bước sau không chạy, nên tên cũ vẫn còn.
 
 ## Áp dụng vào Article Manager {#application}
 
-Lệnh edit chỉ cần đưa ID và tên mới vào Article Manager. Constructor và Rename dùng chung điều kiện để tạo mới và chỉnh sửa tuân cùng một quy tắc.
+Giả sử tên hiện tại là “Razor”. Trong `Titles.Clean`, nếu tên mới chỉ gồm khoảng trắng, dùng `throw new ArgumentException("Thiếu tiêu đề");` để báo dữ liệu sai. `throw` dừng hàm tại đó và chuyển quyền xử lý cho đoạn `catch` phù hợp.
+
+Khi đổi tên bằng `Title = Titles.Clean(title);`, C# tính vế phải trước. Nếu `Clean` báo lỗi thì phép gán chưa xảy ra, nên tên vẫn là “Razor”. Nếu bạn nhập `"  Tin mới  "`, hàm trả `"Tin mới"` rồi `Title` mới đổi.
 
 ## Viết và kiểm tra trong IDE {#exercises}
 
-Mở Practice.cs. Với mỗi bài, chỉ sửa các dòng bên trong cặp chú thích mang tên bài. Chữ ký hàm, lớp và chương trình kiểm tra đã có sẵn. Dành 20 phút cho `title` rồi 35 phút cho `rename`. Sau mỗi lần sửa, chạy `dotnet run -- title` hoặc `dotnet run -- rename` tương ứng.
+Mở `Practice.cs`. Chỉ sửa phần nằm giữa hai dòng chú thích của từng bài. Lưu file rồi chạy lệnh tương ứng. Mỗi lệnh sẽ in `PASS` khi bạn làm đúng. Nếu chạy trước khi sửa, bạn sẽ thấy lỗi vì phần code ban đầu chưa hoàn chỉnh.
 
-Constructor trong DemoArticle.cs có cùng tên với lớp. Dòng new DemoArticle(3, "Routing") gán 3 vào Id và Routing vào Title. Sau editor.Title = "URL", hai biến vẫn cùng trỏ một object. Trong Practice.cs, constructor của Article đã gọi Titles.Clean. Thử Clean riêng trước khi dùng nó từ Rename.
+1. **20 phút** · Tìm `// title`, sửa rồi chạy `dotnet run -- title`.
+2. **35 phút** · Tìm `// rename`, sửa rồi chạy `dotnet run -- rename`.
+
+Trong `Practice.cs`, hàm tạo của `Article` đã gọi `Titles.Clean`. Hãy kiểm tra `Clean` riêng trước khi dùng lại trong `Rename`.
 
 ::exercise{id="ex04-title"}
 

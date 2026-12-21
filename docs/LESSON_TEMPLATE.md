@@ -22,7 +22,7 @@ Với kiến trúc, thêm sơ đồ ngắn và lời đọc tuyến tính. Ví d
 
 ## 4. Ví dụ code {#examples}
 
-*Ví dụ ngắn đầu tiên làm rõ một cơ chế. Ví dụ tiếp theo sử dụng Article của milestone hiện tại.* Ghi filename, runtime, package, lệnh chạy, dữ liệu vào và nhãn **Kết quả mong đợi**. Dùng directive như `::sample{id="linq-article"}` để lấy code từ file mà test thực sự build. Phần giải thích phải chỉ ra dòng quyết định hành vi và điều thay đổi khi bỏ dòng đó. Nếu minh họa lỗi, ghi nhãn rõ, giải thích triệu chứng, rồi cho bản đúng.
+*Ví dụ ngắn đầu tiên làm rõ một cơ chế. Ví dụ tiếp theo sử dụng Article của milestone hiện tại.* Đặt một câu hỏi để người học dự đoán, lần theo từng giá trị đầu vào, chỉ rõ file nào chỉ đọc và file nào cần sửa. Ghi filename, runtime, package, lệnh chạy, dữ liệu vào và nhãn **Kết quả mong đợi**. Dùng directive như `::sample{id="linq-article"}` để lấy code từ file mà test thực sự build. Phần giải thích phải chỉ ra dòng quyết định hành vi và điều thay đổi khi bỏ dòng đó. Nếu minh họa lỗi, ghi nhãn rõ, giải thích triệu chứng, rồi cho bản đúng.
 
 Ví dụ walkthrough với input có ID 3 public, 2 draft, 1 public. `Where` loại 2; `OrderBy` đổi thứ tự thành 1, 3; `Select` chỉ còn ID cho listing. Output định trước là `1, 3`. Chỉ ghi “đã chạy” khi có môi trường và kết quả lệnh tương ứng. Nút copy chỉ sao chép source, không kèm số dòng hoặc output.
 
@@ -38,7 +38,7 @@ Với bài bị ảnh hưởng bởi version, đặt `::compatibility{id="page-r
 
 Ví dụ bài đầu D09 là lọc draft, có record hoàn chỉnh trong CONTENT_SCHEMA. Bài thứ hai đổi listing sang projection, yêu cầu kiểm tra cả danh sách rỗng và dữ liệu đầu vào không đổi. Dùng `::exercise{id="ex09-filter"}`. Quyền mở hint/lời giải không thay đổi completion hoặc điểm quiz.
 
-Ghi kỹ năng cần dùng và liên kết tới mục đã dạy. Starter phải chỉ rõ file và phần được sửa. Kiểm từ đúng ZIP của ngày, với lời giải đóng. Nếu đề yêu cầu bảng, sơ đồ, transcript hay thay đổi nhiều file, đáp án phải cho đủ sản phẩm đó. Ngày ôn dùng dữ liệu khác ví dụ.
+Ghi kỹ năng cần dùng và liên kết tới mục đã dạy. Starter phải chỉ rõ file và phần được sửa. Kiểm từ đúng thư mục của ngày trong ZIP chung, với lời giải đóng. Nếu đề yêu cầu bảng, sơ đồ, transcript hay thay đổi nhiều file, đáp án phải cho đủ sản phẩm đó. Ngày ôn dùng dữ liệu khác ví dụ.
 
 ## 7. Quiz và phản hồi {#quiz}
 

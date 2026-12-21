@@ -11,8 +11,8 @@
     "d26"
   ],
   "outcomes": [
-    "Kiểm title whitespace không đổi trạng thái.",
-    "Kiểm form HTTP, token và trang lỗi Production."
+    "Kiểm tra mã và tên bài vẫn nguyên khi thử đổi tên thành khoảng trắng.",
+    "Phân biệt lỗi nhập liệu, thiếu mã kiểm tra biểu mẫu và lỗi máy chủ."
   ],
   "tags": [
     "Testing",
@@ -107,9 +107,13 @@ Một refactor có thể làm validation bị bỏ qua ở một caller mới. C
 
 Ôn [ngày 26](#/lesson/d26). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Sau lần sửa sai, dữ liệu còn nguyên không? {#theory}
 
-Unit test gọi Article.Rename trực tiếp và quan sát title sau exception. Integration test đi qua routing, auth, antiforgery, binding, action và DB. Token form xác thực cặp token/cookie cùng phiên cho thao tác ghi. Kiểm validation bằng request có token để chắc chắn đi đến ModelState. Exception handler Production dựng trang lỗi chung và giữ status 500.
+Tạo bài số 1 tên Razor rồi thử đổi thành hai dấu cách. Nhận đúng lỗi chỉ trả lời được một nửa câu hỏi. Hai dòng `Assert.AreEqual` còn kiểm tra xem tên cũ và mã bài có bị thay đổi trước khi lỗi xảy ra không. Đây là quy tắc đã gặp ở [ngày 4](#/lesson/d04?section=examples).
+
+Để thử một quy tắc nhỏ (unit test), hãy tạo bài số 1, gọi `Rename("  ")` rồi kiểm tra tên cũ. Bạn có thể làm việc này ngay trong C# mà không cần web hay SQL.
+
+Để thử cả luồng (integration test), hãy theo một lần gửi biểu mẫu qua đăng nhập, kiểm tra token, đọc dữ liệu, kiểm tra tên và ghi vào kho. Nếu yêu cầu bị trả về ngay ở bước token, bạn chưa biết quy tắc độ dài tên có đúng không. Hãy dùng biểu mẫu và cookie của cùng phiên để thử riêng lỗi nhập liệu.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
@@ -117,9 +121,9 @@ Unit test gần kiểm một function TypeScript thuần có input/output nhỏ.
 
 ## Chạy và lần theo ví dụ {#examples}
 
-::sample{id="demo-d27"}
+Từ `d27`, chạy `dotnet test m04/solution/Checks`. Bộ kiểm tra này chạy trong bộ nhớ. Tìm `BlankTitleIsRejectedBeforeStateChanges` và đọc ba dòng `Assert` để xem điều gì phải đúng sau khi đổi tên thất bại.
 
-Chạy dotnet test từ ZIP đã giải nén. Mở form hợp lệ trong browser, thử chuỗi title quá dài. Dùng thiếu token trong môi trường test local để kiểm POST bị từ chối trước khi ghi. Đối chiếu title trước và sau mỗi ca. Chạy Production và kiểm /error status 500, body không lộ stack.
+::sample{id="demo-d27"}
 
 ## Áp dụng vào Corporate Website {#application}
 
@@ -127,9 +131,9 @@ M04 có test domain và test public/editor HTTP để lần đường request kh
 
 ## Thực hành {#exercises}
 
-Ghi riêng ca kiểm token, ca ModelState và ca thành công. Vì các lớp kiểm khác nhau, cùng lỗi HTTP chưa đủ chứng minh nguyên nhân.
+Phần tiếp theo cần website và `CorporateMvcLab` như [ngày 23](#/lesson/d23?section=examples). Dùng tài khoản `editor` và một bản nháp riêng. Ghi tên trước khi thử, xem từng POST trong **Network** rồi mở lại trang sửa để kiểm tra tên thực tế.
 
-Bắt đầu ở m04/solution/Checks cho quy tắc domain. Trong bài form, ghi riêng status của POST và giá trị lưu sau GET. Dùng cùng ID đối chứng khi kiểm input sai.
+Phân biệt phép thử trong trình duyệt với phép thử cần bộ kiểm tra HTTP riêng. Form bình thường tự gửi mã kiểm tra (token). Với ca thiếu token, bạn có thể đọc kết quả mẫu để giải thích. Khi chưa chạy ca đó, ghi “chưa thử”. Kiểm `/error` riêng trên bản lab chạy ở Production.
 
 ::exercise{id="ex27-domain"}
 

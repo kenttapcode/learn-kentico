@@ -56,7 +56,7 @@ export async function verifyGraph(
           fail(
             project.file,
             key,
-            'directory is missing from the assessment ZIP: ' + location,
+            'directory is missing from the assessment lab: ' + location,
           )
       }
       for (const item of p.checklist) {
@@ -70,7 +70,7 @@ export async function verifyGraph(
           fail(
             project.file,
             'checklist.' + item.id,
-            'source is missing from the assessment ZIP: ' + item.source,
+            'source is missing from the assessment lab: ' + item.source,
           )
       }
     }

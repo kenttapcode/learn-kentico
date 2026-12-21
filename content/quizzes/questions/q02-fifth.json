@@ -1,21 +1,21 @@
 {
   "id": "q02-fifth",
   "kind": "bug",
-  "prompt": "Ngày xuất bản đang là null. Dòng nào cần chạy trước khi gọi Format(date.Value)?",
+  "prompt": "Hàm Label đang nhận ngày là null. Làm gì trước khi gọi Format(date.Value)?",
   "choices": [
     {
       "id": "a",
-      "text": "Kiểm date.HasValue và trả Draft khi thiếu.",
-      "why": "Trả về sớm giúp nhánh còn lại chỉ đọc Value của ngày đã có."
+      "text": "Kiểm tra date.HasValue và trả \"Draft\" nếu chưa có ngày.",
+      "why": "Khi chưa có ngày, return kết thúc hàm trước khi chương trình đọc Value."
     },
     {
       "id": "b",
-      "text": "Gọi Format trước rồi kiểm chuỗi kết quả.",
-      "why": "Việc đọc Value xảy ra trước khi Format được gọi và có thể ném lỗi."
+      "text": "Gọi Format trước rồi kiểm tra xem kết quả có rỗng không.",
+      "why": "Chương trình phải đọc date.Value trước khi gọi Format. Nếu thiếu ngày, lỗi xảy ra ngay ở bước đọc."
     }
   ],
   "correctIds": [
     "a"
   ],
-  "explanation": "Kiểm giá trị tùy chọn trước, định dạng ngày ở nhánh đã có giá trị."
+  "explanation": "HasValue trả lời câu hỏi “đã có ngày chưa?”. Chỉ khi có ngày mới lấy Value để định dạng."
 }

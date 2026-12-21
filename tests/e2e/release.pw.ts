@@ -35,7 +35,7 @@ test('static release serves the app, lesson, search and lab at the configured ba
     expect(response.ok(), path).toBe(true)
     expect(response.headers()['content-type']).toMatch(/application\/json/)
   }
-  const lab = await request.get(new URL('content/labs/d09.zip', base).href)
+  const lab = await request.get(new URL('content/labs/kentico-labs.zip', base).href)
   expect(lab.ok()).toBe(true)
   expect((await lab.body()).subarray(0, 4).toString('hex')).toBe('504b0304')
   expect(errors).toEqual([])

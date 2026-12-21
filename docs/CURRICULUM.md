@@ -6,14 +6,14 @@ Một ngày chính gồm 10 phút ôn, 30 phút đọc và phân tích ví dụ,
 
 ## Nhập môn trước D01
 
-Bốn buổi 45 phút dành cho developer đã biết JS/TS/React và mới học C#. Lần lượt chạy console và sửa lời chào, khai báo biến và in chuỗi, viết if/else và foreach, rồi viết hàm Banner có tham số và return. Mỗi buổi có ZIP độc lập, một bài tự làm và kết quả để đối chiếu. Ba giờ nhập môn có tiến độ riêng. Cả nhập môn và 56 ngày chuyên môn đều mở tự do. Tổng dự kiến khi học cả nhập môn và tám buổi đánh giá là 111 giờ 30 phút.
+Bốn buổi 45 phút dành cho developer đã biết JS/TS/React và mới học C#. Lần lượt chạy console và sửa lời chào, khai báo biến và in chuỗi, viết if/else và foreach, rồi viết hàm Banner có tham số và return. Mỗi buổi có thư mục riêng trong ZIP cả khóa, một bài tự làm và kết quả để đối chiếu. Ba giờ nhập môn có tiến độ riêng. Cả nhập môn và 56 ngày chuyên môn đều mở tự do. Tổng dự kiến khi học cả nhập môn và tám buổi đánh giá là 111 giờ 30 phút.
 
 ## Tuần 1 · C# và Console Article Manager
 
 | Ngày | Chủ đề | Đầu vào | Phút | Sau buổi học có thể | Thực hành trong M01 | Cách đánh giá |
 |---|---|---|---|---|---|---|
 | D01 | SDK, runtime, .NET và .NET Framework | Kinh nghiệm JS/TS | 120 | Phân loại đúng console, live site và admin theo runtime. | Kiểm tra SDK, đổi lời chào, so bản DLL cũ với dotnet run và đọc runtime của tiến trình. Quan sát project file và target framework. | Chạy lại từ terminal mới, chỉ ra SDK dùng để build và runtime dùng để chạy. |
-| D02 | Kiểu dữ liệu, nullable và chuyển kiểu | D01 | 120 | Chọn kiểu cho ID, tiêu đề, ngày đăng tùy chọn. | Đọc ID từ input bằng TryParse, phân biệt giá trị trống với số 0. | ID rỗng và chữ trả thông báo, ID hợp lệ được giữ nguyên. |
+| D02 | Kiểu dữ liệu, nullable và chuyển kiểu | D01 | 120 | Chọn kiểu cho ID, tiêu đề, ngày đăng tùy chọn. | Đọc ID từ input bằng TryParse, phân biệt giá trị trống với số 0. | Dữ liệu rỗng, chữ, số 0 và số âm trả null. Chuỗi “007” trả 7. Ngày trống hiển thị Draft. |
 | D03 | Operator, control flow, method, parameter và exception | D02 | 120 | Tách lệnh CLI thành method có đầu vào và kết quả rõ. | Viết method nhận ID qua parameter, dùng toán tử so sánh để kiểm ID và phân biệt input sai với exception. | Nhập lệnh lạ rồi nhập lệnh đúng, chương trình vẫn tiếp tục. |
 | D04 | Class, constructor, property và access modifier | D03 | 120 | Bảo vệ quy tắc tiêu đề bắt buộc bên trong Article. | Tạo Article có ID chỉ đọc, cho đổi tiêu đề qua method kiểm tra dữ liệu. | Tiêu đề chỉ chứa khoảng trắng bị từ chối, lần sửa hợp lệ giữ nguyên ID. |
 | D05 | Interface, abstract class và đa hình | D04 | 120 | Giải thích khi nào dùng interface, inheritance hoặc composition. | Viết hai formatter cho Article qua một interface, đối chiếu abstract base với composition. | Cùng một hàm in nhận được cả hai formatter, không kiểm tra kiểu cụ thể. |

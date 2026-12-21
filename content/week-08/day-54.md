@@ -11,8 +11,8 @@
     "d53"
   ],
   "outcomes": [
-    "Phân loại thay đổi Razor, object cấu hình và nội dung publish.",
-    "Lập kế hoạch cùng hotfix, smoke, backup và rollback."
+    "Chọn cách chuyển từng thay đổi về giao diện, cấu hình và nội dung.",
+    "Thử quay lại gói ứng dụng cũ và xác định bước cần sao lưu dữ liệu."
   ],
   "tags": [
     "Kentico CI",
@@ -136,9 +136,17 @@
 
 Ôn [ngày 53](#/lesson/d53). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Ba thay đổi đi đến môi trường thử bằng cách nào? {#theory}
 
-Deploy code chuyển binary, static assets và cấu hình host phù hợp môi trường. Kentico CI theo dõi các object hỗ trợ dưới dạng file trong CIRepository để team review và restore theo version. Content staging đồng bộ page/object được hỗ trợ theo task giữa các môi trường Xperience thích hợp. Một object có thể thuộc vùng chức năng chồng nhau; chọn một kênh phù hợp trong lần phát hành. Khi schema và code phụ thuộc lẫn nhau, duyệt thứ tự tương thích và cửa sổ bảo trì trước khi thao tác. Backup DB cùng cấu hình môi trường và media, kiểm đường phục hồi.
+Bạn vừa sửa file hiển thị Razor, thêm một trường dữ liệu và đăng một bài mới. Trước khi đọc quy trình, ghi mỗi thay đổi thành một dòng. Đánh dấu dòng nào có mặt trong kết quả của `dotnet publish`. Hai dòng còn lại cần được kiểm tra riêng khi chuyển môi trường CMS.
+
+Giả sử cùng một lần phát hành có ba việc. Bạn sửa cách trình bày danh sách, thêm một trường cho bài viết và đăng một bài mới. Mỗi thay đổi được đưa sang môi trường thử theo một cách.
+
+- **Gói ứng dụng** chứa phần mã đã biên dịch, giao diện và tài nguyên tĩnh.
+- **Kentico CI** lưu các đối tượng cấu hình được hỗ trợ thành tệp trong `CIRepository` để nhóm kiểm tra thay đổi.
+- **Content staging** chuyển nội dung đã chọn giữa các môi trường, theo từng tác vụ đồng bộ.
+
+Kiểm tra trường mới đã sẵn sàng trước khi cho mã và bài viết phụ thuộc vào nó đi vào sử dụng. Với đối tượng có thể chuyển bằng nhiều cách, chọn một cách cho lần phát hành này để tránh chuyển trùng.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
@@ -146,9 +154,9 @@ CI pipeline GitHub/Azure DevOps build code. Kentico CI là cơ chế dữ liệu
 
 ## Chạy và lần theo ví dụ {#examples}
 
-::sample{id="demo-d54"}
+Đọc bảng trong `m08/RUNBOOK.md`. Hãy xem `DEV` là nơi chuẩn bị thay đổi, `STAGING` là nơi thử chúng. Bài này diễn tập trên máy cá nhân. Lệnh `publish` bên dưới tạo thư mục chứa ứng dụng có thể chạy. Để có một bản cũ và một bản mới để so sánh, hãy làm bước 1 của phần [thực hành](#/lesson/d54?section=exercises) trước khi chạy lệnh đó.
 
-Mở m08/RUNBOOK.md. Điền DEV và STAGING giả, cùng hotfix 13.0.219, người phê duyệt và thứ tự. Publish fixture từ ZIP vào thư mục tạm và kiểm case public. Giữ hai artifact riêng cho diễn tập quay lại. Khi có hai sandbox, mới đánh dấu bằng chứng CI restore và staging theo từng thao tác.
+::sample{id="demo-d54"}
 
 ## Áp dụng vào Corporate Website {#application}
 
@@ -156,9 +164,13 @@ Nhánh M08 giao artifacts tách code, CIRepository và content. Ghi backup ID, s
 
 ## Thực hành {#exercises}
 
-Phân loại ba thay đổi và ghi một lý do chọn kênh. Với thao tác thật, dùng OPS-01..03 trong checklist.
+Đọc bảng đầu `m08/RUNBOOK.md` và phân loại ba thay đổi. Với phần thực hành, chỉ dùng ứng dụng mẫu trên máy.
 
-Mở m08/RUNBOOK.md. Chọn từng thay đổi theo thứ tự code, cấu hình object, nội dung. Ghi đường trở lại bản chạy trước và một URL để xác nhận sau rollback.
+1. Trong một bản sao `d54`, tạo bản gốc bằng `dotnet publish m08/solution/Site -c Release -o ./fixture-baseline`. Đổi tiêu đề `Article Listing` trong `m07/solution/Web/Views/Landing/_Articles.cshtml` thành `Bài mới`. Chạy lệnh ở ví dụ để tạo bản thử trong `fixture-release`.
+2. Từ thư mục ngày học, chuyển vào bản thử bằng `Set-Location ./fixture-release`. Chạy `dotnet ./ReleaseSite.dll --urls http://127.0.0.1:5169` rồi mở `http://127.0.0.1:5169/vi-VN/landing?category=cms`. Tìm tiêu đề Bài mới và mã 8.
+3. Dừng bằng `Ctrl+C`. Chuyển sang bản cũ bằng `Set-Location ../fixture-baseline`. Chạy lại cùng lệnh `dotnet ./ReleaseSite.dll --urls http://127.0.0.1:5169`. Tải lại cùng URL. Tiêu đề phải trở về Article Listing, mã bài vẫn là 8.
+
+Ghi đây là diễn tập quay lại gói ứng dụng cũ trên máy. Nếu thay đổi có cả cấu trúc dữ liệu và nội dung, đối chiếu kế hoạch khôi phục riêng trong runbook.
 
 ::exercise{id="ex54-classify"}
 

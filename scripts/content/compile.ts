@@ -12,7 +12,8 @@ import type {
   KnowledgeSummary,
   ProjectSummary,
 } from '../../src/types/content'
-import { archiveLab } from './lab'
+import { courseLabPath } from '../../src/types/content'
+import { archiveCourseLabs } from './lab'
 
 const knowledgeKinds: Record<string, KnowledgeKind> = {
   glossary: 'glossary',
@@ -46,14 +47,6 @@ export async function compileContent(
   for (const day of lessons) {
     const lesson = c.lessons.get(day.id)?.data
     if (!lesson) continue
-    if (lesson.lab) {
-      const bytes = await archiveLab(
-        root,
-        lesson.lab,
-        c.lessons.get(day.id)!.file,
-      )
-      emitBinary?.('content/labs/' + day.id + '.zip', bytes)
-    }
     const result = await compileMarkdown(c, lesson, snippets, links)
     anchors.set(day.id, result.anchors)
     const week = manifest.weeks.find((w) => w.id === day.weekId)?.number
@@ -192,5 +185,7 @@ export async function compileContent(
   emit('project-index', projects)
   emit('catalog', catalog)
   emit('search', search)
+  const archive = await archiveCourseLabs(root, c.lessons.values())
+  if (archive) emitBinary?.('content/' + courseLabPath, archive)
   return assets
 }

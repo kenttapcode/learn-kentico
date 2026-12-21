@@ -24,24 +24,39 @@ npm run dev
 
 Base tương đối giúp phục vụ cùng bản dist ở root hoặc dưới prefix của repository. Chỉ đưa nội dung dist lên static host. [Hướng dẫn Vite về base](https://vite.dev/guide/build.html#public-base-path).
 
+## Bộ thực hành dùng chung
+
+Ở **Lộ trình**, chọn **Tải ZIP cả khóa** rồi giải nén `kentico-labs.zip` một lần. Liên kết ở bài học và Dự án cũng trỏ tới cùng file. Trong bộ thực hành có mục lục `README.md`, bốn thư mục nhập môn `cs01/` đến `cs04/` và 56 thư mục `d01/` đến `d56/`. Mỗi thư mục giữ mã khởi đầu riêng để bạn có thể học tiếp mà vẫn giữ bài hôm trước.
+
+Ví dụ, mở [Tuần 1 / Ngày 2](http://127.0.0.1:5173/#/lesson/d02) khi chạy Vite ở cổng 5173. Mở terminal ngay trong `d02/`, cạnh `global.json`.
+
+| Lệnh | Điều cần quan sát |
+|---|---|
+| `dotnet run` | Chuỗi “007” cho kết quả `True \| 7`. |
+| `dotnet run -- compare` | So sánh sáu đầu vào. “abc” và “0” cùng cho số 0 nhưng khác kết quả chuyển đổi. |
+| `dotnet run -- show-date` | Xem trạng thái thiếu ngày và năm của ngày đã có. |
+| `dotnet run -- parse` và `dotnet run -- date` | Kiểm từng hàm trong `Practice.cs`. Mỗi lệnh in `PASS` khi làm đúng. |
+
+Khi đổi bài, mở thư mục tương ứng và chạy lệnh trong bài từ đó. Nếu đã làm trên các ZIP cũ, giữ nguyên thư mục bài đã làm. Giải nén bộ mới sang chỗ khác để tránh ghi đè.
+
 ## Dùng thử bài LINQ
 
-Chọn **Bắt đầu nhập môn · buổi 1** ở trang đầu để học bốn buổi C# cho developer JS/TS. Mục Lộ trình cho phép mở trực tiếp D01–D56. Hai bộ đếm dùng chung cơ chế tự lưu trên trình duyệt. Để đi thẳng tới bài LINQ, mở `/#/lesson/d09?section=examples` trên server local. Tải ZIP ngay đầu bài, giải nén rồi chạy `dotnet run --project starter`. Xem [hướng dẫn lab và lệnh kiểm](samples/m02/day-09/README.md). SDK được chốt trong [global.json](global.json).
+Chọn **Bắt đầu nhập môn · buổi 1** ở trang đầu để học bốn buổi C# cho developer JS/TS. Mục Lộ trình cho phép mở trực tiếp D01–D56. Hai bộ đếm dùng chung cơ chế tự lưu trên trình duyệt. Để đi thẳng tới bài LINQ, mở `/#/lesson/d09?section=examples` trên server local. Mở thư mục `d09/` rồi chạy `dotnet run --project starter`. Xem [hướng dẫn lab và lệnh kiểm](samples/m02/day-09/README.md). SDK được chốt trong [global.json](global.json).
 
 Để tái kiểm từ gốc repo, chạy `npm run build`, `npm run test:lab` (cần .NET SDK), rồi `npm run test:e2e`. Playwright dùng Chromium, cài bằng `npx playwright install chromium`. Trên máy đã có Chrome, có thể đặt biến môi trường `PW_CHANNEL=chrome`. Các test trình duyệt tự mở bản build dưới prefix /kentico-learning/.
 
 ## Nghiệm thu tuần 1–2
 
-Sau khi học D01–D06, mở D07 và tải lab M01 để kiểm bốn lệnh quản lý bài. Sau D08–D13, mở D14 và tải lab M02 để sửa hai lỗi về paging và hủy truy vấn. Hai gói ôn có starter và reference solution. D13 và M02 cần truy cập NuGet cho lần restore đầu. M02 dùng cùng domain và dữ liệu mẫu từ M01.
+Sau khi học D01–D06, mở `d07/` của M01 để kiểm bốn lệnh quản lý bài. Sau D08–D13, mở `d14/` của M02 để sửa hai lỗi về paging và hủy truy vấn. Hai thư mục ôn có starter và reference solution. D13 và M02 cần truy cập NuGet cho lần restore đầu. M02 dùng cùng domain và dữ liệu mẫu từ M01.
 
 - [Lệnh và transcript M01](samples/m01/README.md)
 - [Lệnh và kiểm thử M02](samples/m02/README.md)
 
 ## Nghiệm thu tuần 3–4
 
-Từ D15, tải ZIP và chạy MVC Home với ArticleService của M02. D21 nghiệm thu Home, About, Listing, Detail và form sửa tên. D22 dùng SQL viết tay trong CorporateSqlLab. D23–D28 dùng EF Core, auth cookie và role editor trong CorporateMvcLab. Xem [lệnh M03](samples/m03/README.md) và [hướng dẫn SQL Server, migration và CRUD M04](samples/m04/README.md).
+Trong `d15/`, chạy MVC Home với ArticleService của M02. D21 nghiệm thu Home, About, Listing, Detail và form sửa tên. D22 dùng SQL viết tay trong CorporateSqlLab. D23–D28 dùng EF Core, auth cookie và role editor trong CorporateMvcLab. Xem [lệnh M03](samples/m03/README.md) và [hướng dẫn SQL Server, migration và CRUD M04](samples/m04/README.md).
 
-Chạy `npm run build` rồi `npm run test:mvc` để kiểm các ZIP M03 qua HTTP. Đặt `P6_SQL_SERVER` trỏ tới SQL Server lab nếu muốn chạy cả bộ kiểm SQL và MVC M04.
+Chạy `npm run build` rồi `npm run test:mvc` để kiểm M03 qua HTTP. Đặt `P6_SQL_SERVER` trỏ tới SQL Server lab nếu muốn chạy cả bộ kiểm SQL và MVC M04.
 
 Suite dùng Windows Authentication mặc định. Với SQL Server Developer chạy trong container lab, đặt thêm `P6_SQL_USER` và cấp mật khẩu qua biến môi trường `SQLCMDPASSWORD`. Xóa các biến này sau khi kiểm xong.
 
@@ -49,17 +64,17 @@ Suite dùng Windows Authentication mặc định. Với SQL Server Developer ch�
 
 Bắt đầu D29 bằng cách kiểm version, license, quyền và khả năng mở admin/live site. M05 có Trace để kiểm tree, schema, mapping, retrieval contract và trạng thái publish. M06 có website MVC fixture với hai culture, routing, phân trang, SEO, breadcrumb và related. Các bài preview/cache thử cơ chế ứng dụng trong bộ test và giữ checklist riêng cho instance Kentico. [CMS-01](samples/lab-notes/KX13.md) · [M05](samples/m05/README.md) · [M06](samples/m06/README.md)
 
-Chạy `npm run build` và `npm run test:kentico` để kiểm ZIP D35/D42, build bridge .NET 10 với Kentico 13.0.219 và chạy HTTP trên nhánh fixture. Lần restore đầu cần truy cập NuGet. ZIP chứa project tham chiếu package và source tự viết.
+Chạy `npm run build` và `npm run test:kentico` để kiểm thư mục d35 và d42, build bridge .NET 10 với Kentico 13.0.219 và chạy HTTP trên nhánh fixture. Lần restore đầu cần truy cập NuGet. ZIP chứa project tham chiếu package và source tự viết.
 
 ## Nghiệm thu tuần 7–8
 
 D43 bắt đầu với template, editable area, section và widget zone. M07 có năm widget và Contact Form fixture. M08 thêm category, regression test related, phép đo cold/warm và runbook release. [M07](samples/m07/README.md) · [M08](samples/m08/README.md) · [Runbook](samples/m08/RUNBOOK.md)
 
-Chạy `npm run build:release` và `npm run test:builder` để kiểm ZIP D49/D56, build Bridge và thử artifact fixture bằng HTTP. Đối chiếu riêng các ca cần editor, Form Builder, CI, staging và database thật. [Checklist sandbox P8](samples/lab-notes/KX13-P8.md)
+Chạy `npm run build:release` và `npm run test:builder` để kiểm thư mục d49 và d56, build Bridge và thử artifact fixture bằng HTTP. Đối chiếu riêng các ca cần editor, Form Builder, CI, staging và database thật. [Checklist sandbox P8](samples/lab-notes/KX13-P8.md)
 
 ## Dự án và tra cứu
 
-Mở **Dự án** để đi từ M01 đến M08, tải ZIP thực hành, xem hướng dẫn và lưu checklist. Phần **Lời giải tham chiếu** chỉ đường dẫn tới thư mục lời giải trong ZIP. Phần **Bằng chứng lab** ghi các ca cần sandbox.
+Mở **Dự án** để đi từ M01 đến M08, mở đúng thư mục thực hành, xem hướng dẫn và lưu checklist. Phần **Lời giải tham chiếu** chỉ đường dẫn tới thư mục lời giải trong ZIP. Phần **Bằng chứng lab** ghi các ca cần sandbox.
 
 Mở **Tra cứu** để đọc thuật ngữ, năm cheat sheet, lỗi thường gặp và bảng tương thích Kentico. Mỗi trang có URL riêng và link về heading liên quan trong bài. Tìm từ thanh điều hướng để mở trực tiếp một mục tra cứu.
 

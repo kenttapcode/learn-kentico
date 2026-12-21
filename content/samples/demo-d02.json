@@ -11,16 +11,16 @@
     {
       "kind": "build",
       "status": "pass",
-      "date": "2026-12-04",
+      "date": "2026-12-21",
       "target": ".NET SDK 10.0.401",
-      "detail": "Đối chiếu stdout của ví dụ từ ZIP bằng test:lab."
+      "detail": "Đối chiếu kết quả mặc định và sáu đầu vào của compare bằng test:lab."
     }
   ],
   "sources": [
     {
-      "title": "Nullable value types",
-      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/nullable-value-types",
-      "checkedOn": "2026-12-04"
+      "title": "Int32.TryParse",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.int32.tryparse?view=net-10.0",
+      "checkedOn": "2026-12-21"
     }
   ]
 }

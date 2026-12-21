@@ -37,14 +37,12 @@ export function useReading(
         )
         .at(-1)
       const sectionId = current?.id
-      const offsetPx = Math.max(
-        0,
-        Math.round(
-          current
-            ? margin(current) - current.getBoundingClientRect().top
-            : window.scrollY,
-        ),
-      )
+      // scrollIntoView rounds the absolute destination to a device pixel.
+      // Rounding the distance instead can add a pixel on every restore.
+      const start = current
+        ? Math.round(window.scrollY + current.getBoundingClientRect().top - margin(current))
+        : 0
+      const offsetPx = Math.max(0, Math.round(window.scrollY) - start)
       mark(sectionId ?? headings[0]?.id)
       store.update((p) => {
         if (

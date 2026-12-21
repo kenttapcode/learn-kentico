@@ -11,8 +11,8 @@
     "d36"
   ],
   "outcomes": [
-    "Định nghĩa projection nhỏ và sort ổn định.",
-    "Phân biệt logic fixture với truy vấn tại nguồn chưa đo."
+    "Chọn các cột cần đọc và giữ thứ tự ổn định giữa hai trang.",
+    "Phân biệt kết quả phân trang trong bộ nhớ với số liệu cần đo trên CMS."
   ],
   "tags": [
     "DocumentQuery",
@@ -89,15 +89,21 @@ Listing chỉ cần title và URL. Kéo cả body rồi mới cắt trang làm t
 
 Ôn [ngày 36](#/lesson/d36). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Lấy đúng dữ liệu cho trang thứ hai {#theory}
 
-Đặt filter có thể dịch và sort trước paging. Cột projection phải chứa dữ liệu cần để nhận dạng và render; tránh giảm cột trước khi hiểu cache dependency hoặc URL fields. DocumentQuery Page dùng chỉ số bắt đầu từ 0. D40 đưa page UI bắt đầu từ 1 nên adapter chuyển page-1. Sort Rank giảm rồi NodeID tăng tạo thứ tự xác định. Fixture so ID, còn số query và SQL cần đo trong sandbox.
+Người đọc chọn trang 2, mỗi trang 2 bài. Ta bỏ qua hai bài đầu và lấy tối đa hai bài tiếp theo. Trong hàm `ListingAsync`, tìm chỗ đổi số trang người đọc nhìn thấy sang chỉ số bắt đầu từ 0 của hàm `Page`. Nếu truyền thẳng 2, bạn sẽ bỏ qua cả trang cần xem.
+
+Hãy hình dung cần in một dòng có liên kết và tiêu đề. Bạn cần mã để nhận biết bài, dữ liệu để tìm đường dẫn, tiêu đề để hiển thị và điểm để sắp xếp. Phần thân bài `Body` không được in ở đây. Việc chỉ chọn những cột cần dùng gọi là **projection**.
+
+Lọc trước, xếp `Rank` giảm dần rồi `NodeID` tăng dần, sau cùng mới lấy một trang. Lúc tối ưu truy vấn thực, còn phải kiểm tra các trường được dùng để tạo URL và làm mới bộ nhớ đệm. Hãy so số liệu trên CMS trước và sau khi thay đổi.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
 Trong app React, cắt mảng tại client vẫn phải tải cả mảng. Cắt ở API/provider tránh chuyển mọi hàng. Test Array và test SQL là hai mức riêng.
 
 ## Chạy và lần theo ví dụ {#examples}
+
+Để thử các đường dẫn trong ví dụ, chạy `dotnet run --project m06/solution/Web -- --urls http://127.0.0.1:5167` từ `d37`. Mở đường dẫn sau `http://127.0.0.1:5167`. Lệnh build bên dưới chỉ kiểm tra mã tích hợp Kentico. Dùng terminal khác để chạy lệnh đó.
 
 ::sample{id="demo-d37"}
 
@@ -111,9 +117,11 @@ Contract của M05 cho phép chuyển source. Giữ projection tại nguồn ở
 
 ## Thực hành {#exercises}
 
-Khi so hiệu năng thật, ghi số query, số hàng và dữ liệu trả với và không có projection. Ca chưa có SQL CMS ghi not-run.
+Đọc hai cách phân trang ở hai tệp khác nhau.
 
-Bắt đầu ở m05/kentico/KenticoArticleRepository.cs và m06/solution/Core/ContentFeatures.cs trong ZIP. Đánh dấu field dùng làm khóa, để sắp và để render. Thử page 1 rồi page 2 với cùng category.
+1. Trong `m05/kentico/KenticoContentExamples.cs`, tìm `ListingAsync`. Đánh dấu `Columns`, `OrderBy` và `Page`. Với giao diện trang 2, mỗi trang 2 bài, lời gọi là `Page(1, 2)` vì chỉ số ở đây bắt đầu từ 0.
+2. Trong `m06/solution/Core/ContentFeatures.cs`, tìm `ListAsync`. Bản mẫu chạy trong bộ nhớ. Mở `/vi-VN/articles?category=web&page=1` rồi trang 2. Dùng **Elements** để đọc `data-id` trên từng thẻ `li` của danh sách. Tên hai bài ở trang đầu giống nhau.
+3. Ghi kết quả web mẫu riêng. Muốn kết luận đã giảm số cột hay số hàng thực sự đọc từ SQL, cần có số đo trước và sau trên cùng dữ liệu CMS.
 
 ::exercise{id="ex37-columns"}
 

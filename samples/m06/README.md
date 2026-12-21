@@ -1,6 +1,6 @@
 # M06 · Feature nội dung động
 
-ZIP chứa domain và seed M05, service Core và project Web của M06. Từ thư mục có global.json, chạy `dotnet run --project m06/solution/Web -- --urls http://127.0.0.1:5167`. Trong repo thêm samples/ vào đầu đường dẫn.
+Mỗi thư mục thực hành tuần 6 chứa domain và seed M05, service Core và project Web của M06. Từ thư mục có global.json, chạy `dotnet run --project m06/solution/Web -- --urls http://127.0.0.1:5167`. Trong repo thêm samples/ vào đầu đường dẫn.
 
 | URL | Kết quả mong đợi |
 |---|---|

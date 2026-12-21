@@ -11,8 +11,8 @@
     "d35"
   ],
   "outcomes": [
-    "Chọn routing theo cây hoặc route tùy chỉnh.",
-    "Detail fixture mở đúng culture và trả 404 khi thiếu."
+    "Giải thích hai cách tìm trang dựa trên URL.",
+    "Mở đúng bài theo ngôn ngữ và nhận 404 khi không có trang."
   ],
   "tags": [
     "Routing",
@@ -89,15 +89,24 @@ Visitor chia sẻ URL trang bài ở tiếng Anh. Trang phải hiển thị đú
 
 Ôn [ngày 35](#/lesson/d35). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Đổi ngôn ngữ bằng đường dẫn {#theory}
 
-Content tree-based routing sinh URL cho page type có URL feature và ánh xạ page vào endpoint đã đăng ký. IPageDataContextRetriever đọc page context của request. Với custom route, app có thể tìm page theo tham số rồi khởi tạo context khi cần preview hoặc builder. Fixture có route MVC riêng, tra path chính xác trong snapshot theo culture. Trong sandbox, kiểm chính sách combine with default culture thay vì suy từ fixture không fallback.
+Giữ nguyên `/articles/razor` và chỉ thay phần đầu của đường dẫn từ `/vi-VN` sang `/en-US`. Cả hai đều hỏi về bài Razor nhưng cần đọc hai bản dịch khác nhau. Thử thêm `/fr-FR` để xem ứng dụng mẫu xử lý trường hợp thiếu bản dịch thế nào.
+
+Có hai cách để biết người dùng đang mở trang nào.
+
+- Khi định tuyến theo cây, Kentico dựa trên URL của trang và cấu hình loại trang. Ứng dụng dùng `IPageDataContextRetriever` để lấy thông tin trang đã chọn cho yêu cầu hiện tại.
+- Khi tự đặt đường dẫn, ứng dụng nhận các phần của URL rồi tự tìm trang. Nếu dùng chức năng xem trước hay Page Builder, cần xác định nơi ứng dụng khởi tạo thông tin trang cho những chức năng ấy.
+
+Web mẫu dùng cách thứ hai. Nó tìm đúng đường dẫn trong dữ liệu của ngôn ngữ đã chọn. Nếu CMS có cấu hình dùng ngôn ngữ mặc định khi thiếu bản dịch, hãy kiểm tra tình huống đó riêng.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
 Router của React thường chọn component theo path. Kentico còn chọn trang đã lưu, phiên bản dịch và cấu hình page type trước khi view render.
 
 ## Chạy và lần theo ví dụ {#examples}
+
+Để thử các đường dẫn trong ví dụ, chạy `dotnet run --project m06/solution/Web -- --urls http://127.0.0.1:5167` từ `d36`. Mở đường dẫn sau `http://127.0.0.1:5167`. Lệnh build bên dưới chỉ kiểm tra mã tích hợp Kentico. Dùng terminal khác để chạy lệnh đó.
 
 ::sample{id="demo-d36"}
 
@@ -111,9 +120,16 @@ M06 gắn Detail vào cùng seed M05. Hành vi 404 trong app fixture là chính 
 
 ## Thực hành {#exercises}
 
-Ghi hai test 200 khác title, một test slug sai và một test culture ngoài phạm vi. Ghi chính sách ngôn ngữ áp dụng.
+Từ `d36`, mở web theo lệnh ở ví dụ. Nối từng đường dẫn sau vào `http://127.0.0.1:5167`. Phần cuối URL nhận diện bài (slug), chẳng hạn `razor`. Giữ nguyên một phần, chỉ thay phần còn lại để biết điều gì làm kết quả đổi.
 
-Khởi động m06/solution/Web theo README. Thử /vi-VN/articles/razor, /en-US/articles/razor và /fr-FR/articles/razor. Ghi URL, title và status; sau đó đặt hai đường đi từ URL tới view cạnh nhau.
+| Đường dẫn | Kết quả của web mẫu |
+|---|---|
+| `/vi-VN/articles/razor` | 200, Razor |
+| `/en-US/articles/razor` | 200, Razor guide |
+| `/vi-VN/articles/missing` | 404 vì thiếu bài |
+| `/fr-FR/articles/razor` | 404 vì ngôn ngữ nằm ngoài phạm vi mẫu |
+
+Mở `m06/solution/Web/Controllers/ContentController.cs` và tìm nơi chọn ngôn ngữ trước khi gọi `DetailAsync`. Đối chiếu với ví dụ CMS ở trên. Ghi rõ ở mỗi cách, ai tìm trang dựa trên URL.
 
 ::exercise{id="ex36-route"}
 

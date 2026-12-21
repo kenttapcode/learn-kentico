@@ -4,13 +4,13 @@
   "optional": false,
   "title": "Tạo ArticleCard cho trang listing",
   "level": "intermediate",
-  "prompt": "Dành 35 phút triển khai Cards. Chỉ lấy bài public, ưu tiên rank cao, nếu bằng nhau lấy ID nhỏ trước. Trả về ArticleCard có ID và title. Thêm bài ID 7 public, rank 20 để tự kiểm khóa chính.",
+  "prompt": "Dành 35 phút cho Cards. Chỉ lấy bài đã đăng, ưu tiên Rank cao. Nếu bằng điểm, lấy mã nhỏ trước. Tạo một ArticleCard gồm mã và tiêu đề cho mỗi bài. Bộ kiểm tra tự thêm bài 7 có Rank 20.",
   "input": "Seed có hai bài public cùng rank 10 và một draft rank 99.",
-  "expected": "Seed: 1 | Razor, 3 | Routing. Khi thêm bài 7: thứ tự ID là 7, 1, 3.",
+  "expected": "Khi chạy listing, bạn sẽ thấy ba dòng sau.\n1, 3\n1 | Razor\n3 | Routing",
   "acceptance": [
-    "dotnet run --project starter -- check-cards trả về 0.",
-    "Mảng rỗng hoặc toàn draft cho kết quả rỗng.",
-    "dotnet run --project starter -- listing in đúng cả ID và tiêu đề."
+    "Chạy dotnet run --project starter -- check-cards và thấy 5 dòng PASS.",
+    "Với bài 7 trong bộ kiểm tra, thứ tự là 7, 1, 3. Nguồn rỗng hoặc toàn bản nháp cho mảng rỗng.",
+    "Chạy dotnet run --project starter -- listing và so từng dòng với kết quả trên."
   ],
   "hint": "Sau OrderByDescending, thêm khóa phụ bằng ThenBy. Lấy cả ID và title trong một projection.",
   "solution": "return articles.Where(a => a.Published)\n    .OrderByDescending(a => a.Rank)\n    .ThenBy(a => a.Id)\n    .Select(a => new ArticleCard(a.Id, a.Title))\n    .ToArray();",

@@ -11,7 +11,7 @@
     "ArticleService vẫn từ M02."
   ],
   "hint": "Truyền repo và scope Published vào constructor.",
-  "solution": "var service = new ArticleService(new FixtureArticleRepository(source, scope));\nvar cards = await service.PageAsync(\"\", 1, 2, token);",
+  "solution": "// Nội dung của nhánh retrieve trong Trace/Program.cs\nvar service = new ArticleService(new FixtureArticleRepository(source, scope));\nvar cards = await service.PageAsync(\"\", 1, 2, default);\nConsole.WriteLine(string.Join(\",\", cards.Select(item => item.Id)));",
   "explanation": "Repo map dữ liệu, service giữ lọc/sort.",
   "commonMistakes": [
     "Map nhầm draft thành bình thường trong snapshot public."

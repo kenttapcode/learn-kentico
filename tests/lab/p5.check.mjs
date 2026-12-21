@@ -1,31 +1,12 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
-import { resolve, dirname, sep, basename } from 'node:path'
+import { readFile, writeFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
-import { unzipSync } from 'fflate'
+import { withZip } from './web-helpers.mjs'
 
 const json = async (file) =>
   JSON.parse(await readFile('dist/content/' + file + '.json', 'utf8'))
-
-async function withLab(day, check) {
-  const root = await mkdtemp(resolve(tmpdir(), 'kentico-p5-'))
-  try {
-    const zip = unzipSync(await readFile('dist/content/labs/' + day + '.zip'))
-    for (const [name, content] of Object.entries(zip)) {
-      const target = resolve(root, name)
-      assert.ok(target.startsWith(root + sep))
-      await mkdir(dirname(target), { recursive: true })
-      await writeFile(target, content)
-    }
-    return await check(root)
-  } finally {
-    assert.equal(dirname(resolve(root)), resolve(tmpdir()))
-    assert.ok(basename(root).startsWith('kentico-p5-'))
-    await rm(root, { recursive: true, force: true })
-  }
-}
 
 function dotnet(root, args, { input, status = 0 } = {}) {
   const result = spawnSync('dotnet', args, {
@@ -44,11 +25,11 @@ function dotnet(root, args, { input, status = 0 } = {}) {
 }
 
 for (const id of ['cs01', 'cs02', 'cs03', 'cs04']) {
-  test(id + ' runs the starter and the learner edit from its ZIP', async () => {
+  test(id + ' runs the starter and the learner edit from the course ZIP', async () => {
     const { lesson } = await json('lessons/' + id)
     const sample = await json('samples/' + lesson.sampleIds[0])
     const exercise = await json('exercises/' + lesson.exerciseIds[0])
-    await withLab(id, async (root) => {
+    await withZip(id, async (root) => {
       assert.equal(dotnet(root, ['run']).output, sample.expected)
       const file = resolve(root, 'Program.cs')
       const code = id === 'cs04' ? await readFile(file, 'utf8') + '\n' + exercise.solution : exercise.solution
@@ -59,7 +40,7 @@ for (const id of ['cs01', 'cs02', 'cs03', 'cs04']) {
 }
 
 test('D01 compares saved source, built DLL, SDK and running runtime', async () => {
-  await withLab('d01', async (root) => {
+  await withZip('d01', async (root) => {
     assert.match(dotnet(root, ['--version']).output, /^10\.0\.4\d\d$/)
     assert.match(dotnet(root, ['--list-runtimes']).output, /Microsoft\.NETCore\.App 10\./)
     dotnet(root, ['build'])
@@ -78,11 +59,11 @@ for (const n of [2, 3, 4, 5, 6, 8, 10, 11, 12, 13]) {
   const day = 'd' + String(n).padStart(2, '0')
   test(
     day +
-      ' ZIP builds, prints the documented output and checks both learner edits',
+      ' folder builds, prints the documented output and checks both learner edits',
     async () => {
       const { lesson } = await json('lessons/' + day)
       const sample = await json('samples/' + lesson.sampleIds[0])
-      await withLab(day, async (root) => {
+      await withZip(day, async (root) => {
         const project = n === 13 ? 'Corporate.slnx' : 'Lab.csproj'
         dotnet(root, ['build', project, '--nologo'])
         const run = (...flags) => [
@@ -93,6 +74,14 @@ for (const n of [2, 3, 4, 5, 6, 8, 10, 11, 12, 13]) {
           ...flags,
         ]
         assert.equal(dotnet(root, run()).output, sample.expected)
+        if (n === 2) {
+          assert.equal(dotnet(root, run('--', 'compare')).output, [
+            'null | False | 0', '"" | False | 0', '"abc" | False | 0',
+            '"0" | True | 0', '"-2" | True | -2', '"007" | True | 7',
+          ].join('\n'))
+          const dates = await json('samples/demo-d02-dates')
+          assert.equal(dotnet(root, run('--', 'show-date')).output, dates.expected)
+        }
         const target = resolve(root, 'Practice.cs')
         let source = (await readFile(target, 'utf8')).replaceAll('\r\n', '\n')
         for (const id of lesson.exerciseIds) {
@@ -103,7 +92,13 @@ for (const n of [2, 3, 4, 5, 6, 8, 10, 11, 12, 13]) {
           )
           assert.match(source, marker)
           const fail = dotnet(root, run('--', command), { status: 'nonzero' })
-          assert.match(fail.errors, /InvalidOperationException/)
+          if (n === 2) {
+            assert.match(fail.errors, command === 'parse'
+              ? /FAIL · ReadId\("007"\) phải trả 7/
+              : /FAIL · Label\(null\) phải trả Draft/)
+          } else {
+            assert.match(fail.errors, /InvalidOperationException/)
+          }
           source = source.replace(marker, () => exercise.solution)
           await writeFile(target, source)
           dotnet(root, ['build', project, '--nologo'])
@@ -115,7 +110,7 @@ for (const n of [2, 3, 4, 5, 6, 8, 10, 11, 12, 13]) {
 }
 
 test('D07 milestone preserves data and keeps accepting commands after bad input', async () => {
-  await withLab('d07', async (root) => {
+  await withZip('d07', async (root) => {
     const input = [
       'oops',
       'add abc News',
@@ -170,7 +165,7 @@ test('D07 milestone preserves data and keeps accepting commands after bad input'
 })
 
 test('D14 milestone reproduces and fixes stable ordering and cancellation', async () => {
-  await withLab('d14', async (root) => {
+  await withZip('d14', async (root) => {
     const starterTest = ['test', 'starter-tests/Checks.csproj', '--nologo']
     const before = dotnet(root, starterTest, { status: 'nonzero' }).output
     assert.match(before, /Failed.*ListingFiltersBeforeStablePaging/)

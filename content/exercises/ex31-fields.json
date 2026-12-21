@@ -11,7 +11,7 @@
     "Ghi control và giá trị fallback."
   ],
   "hint": "Title bắt buộc giúp SEO dùng title an toàn.",
-  "solution": "Chạy dotnet run --project m05/solution/Trace -- model. Đọc ba dòng Title, Rank và SeoTitle trong bảng cấu hình Article.",
+  "solution": "Title | Text(120) | required | Text input\nRank | Integer | optional | Number input\nSeoTitle | Text(120) | optional | Text input",
   "explanation": "Form control không đổi kiểu dữ liệu lưu.",
   "commonMistakes": [
     "Đặt SEO title required dù có fallback."

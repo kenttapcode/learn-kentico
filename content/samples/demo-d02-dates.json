@@ -1,0 +1,26 @@
+{
+  "id": "demo-d02-dates",
+  "path": "samples/m01/day-02/Program.cs",
+  "region": "demo-d02-dates",
+  "language": "csharp",
+  "runtime": "net10.0",
+  "dependencies": [],
+  "command": "dotnet run -- show-date",
+  "expected": "False\n2026",
+  "checks": [
+    {
+      "kind": "build",
+      "status": "pass",
+      "date": "2026-12-21",
+      "target": ".NET SDK 10.0.401",
+      "detail": "Kiểm hai dòng kết quả của dotnet run -- show-date bằng test:lab."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nullable value types",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/nullable-value-types",
+      "checkedOn": "2026-12-21"
+    }
+  ]
+}

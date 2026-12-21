@@ -4,14 +4,14 @@
   "title": "Chọn smoke và rollback",
   "level": "intermediate",
   "optional": false,
-  "prompt": "Lập điều kiện dừng và minh họa quay lại artifact.",
+  "prompt": "Giả sử bản thử làm mất bài số 8 khi chọn CMS. Ghi điều kiện dừng và mở lại bản gốc đã lưu trên máy.",
   "input": "Fixture release A/B, schema tương thích.",
-  "expected": "Mở lại baseline và smoke public đạt.",
+  "expected": "Sau khi đổi lại gói cũ, trang trở về tiêu đề Article Listing và bộ lọc CMS trả mã 8.",
   "acceptance": [
     "Ghi riêng backup khi schema/content bị thay đổi."
   ],
   "hint": "Hash artifacts, giữ thư mục riêng.",
-  "solution": "Dừng candidate, khởi động baseline trên loopback, thử Home/Listing/Detail, ghi log. Với DB schema không tương thích, cần kế hoạch restore và người quyết định.",
+  "solution": "Dừng bản thử bằng Ctrl+C. Từ thư mục fixture-release chạy\nSet-Location ../fixture-baseline\ndotnet ./ReleaseSite.dll --urls http://127.0.0.1:5169\nMở http://127.0.0.1:5169/vi-VN/landing?category=cms\nKiểm tiêu đề, mã 8 và trang chi tiết. Ghi kết quả thực tế trước và sau khi đổi gói.",
   "explanation": "Rollback code khác phục hồi dữ liệu.",
   "commonMistakes": [
     "Copy đè artifact baseline, mất đường quay lại."

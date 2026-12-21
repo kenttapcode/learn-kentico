@@ -11,8 +11,8 @@
     "d17"
   ],
   "outcomes": [
-    "Bind q và page từ query string.",
-    "Chuyển dữ liệu sang ViewModel dành riêng cho Listing."
+    "Đọc từ khóa và số trang từ URL, nhận ra số trang không hợp lệ.",
+    "Hiển thị lại từ khóa trong ô tìm kiếm cùng danh sách kết quả."
   ],
   "tags": [
     "Model Binding",
@@ -85,9 +85,13 @@ Visitor gõ từ khóa hoặc dùng link gửi từ người khác. Listing cầ
 
 Ôn [ngày 17](#/lesson/d17). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Từ chuỗi trên URL đến biến trong C# {#theory}
 
-Model binding chuyển input HTTP thành giá trị ở action. Với [FromQuery] ListingInput, binder đọc q, page và ghi lỗi chuyển kiểu vào ModelState. Validation kiểm độ dài q và page từ 1 đến 100. Controller xử lý lỗi trước khi gọi service. Domain Article giữ quy tắc tên, DTO hoặc card chuyển dữ liệu, ListingViewModel mang cả rows, filter và trang cho Razor.
+Mở `/articles?q=raz&page=1`. MVC đưa `raz` vào `input.Q` và đổi chuỗi `1` thành số trong `input.Page`. Đổi `1` thành `abc` và nhớ lại [bài chuyển kiểu](#/lesson/d02?section=examples). Nếu không đổi được thành số thì cần dừng trước khi tìm bài.
+
+MVC đọc chữ trong URL và gán cho các thuộc tính của `ListingInput`. Bước này gọi là **model binding**. Sau đó MVC kiểm tra các quy tắc như từ khóa dài tối đa 120 ký tự, số trang từ 1 đến 100. Đây là bước **validation**.
+
+`ModelState` ghi lại các lỗi của cả hai bước. Nếu hợp lệ, `Index` gọi dịch vụ tìm bài rồi tạo `ListingViewModel` gồm danh sách kết quả, từ khóa và số trang. Nhờ vậy, khi nhận được kết quả người đọc vẫn thấy mình vừa tìm gì.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
@@ -95,17 +99,23 @@ Trong React thường đọc URLSearchParams rồi tự parse number. ASP.NET Co
 
 ## Chạy và lần theo ví dụ {#examples}
 
+Trong `d18`, chạy bản mẫu bằng `dotnet run --project m03/solution/Web -- --environment Development --urls http://localhost:5165`. Giữ cửa sổ này mở, rồi dùng trình duyệt hoặc terminal thứ hai để thử yêu cầu bên dưới.
+
 ::sample{id="demo-d18"}
 
 Trong Index quan sát input.Q và input.Page. Thử không có q, q=raz và q=foo. Với page=abc, nhìn ModelState trước khi gọi service. Xem file Index.cshtml và xác nhận view chỉ đọc ListingViewModel.
 
 ## Áp dụng vào Corporate Website {#application}
 
-Filter ở tuần 3 vẫn chạy trong Service M02 trên collection. D23 đưa nguồn lưu trữ sang EF Core. Giữ ViewModel để thay nguồn mà giữ contract hiển thị.
+Trong `Index`, `[FromQuery]` yêu cầu đọc phần sau dấu `?` của URL. Thử `/articles?page=abc` để thấy lỗi đổi kiểu và `/articles?page=0` để thấy lỗi ngoài khoảng cho phép. Cả hai đều phải cho 400 trước khi gọi `PageAsync`.
+
+Với `/articles?q=%20raz%20`, `%20` là khoảng trắng. `input.Q?.Trim()` bỏ khoảng trắng hai đầu nếu có chuỗi. `?? ""` dùng chuỗi rỗng khi thiếu `q`. Đưa giá trị đã chuẩn hóa vào cả truy vấn lẫn ô tìm kiếm. Kết quả là một bài Razor và ô tìm kiếm vẫn hiện `raz`.
 
 ## Thực hành {#exercises}
 
-Mở ZIP của đúng ngày. Từ thư mục có global.json, chạy `dotnet run --project m03/practice/Web -- --environment Development --urls http://localhost:5165`. Tất cả đường dẫn file dưới đây tính từ m03/practice/Web. Dừng bằng Ctrl+C rồi chạy lại sau khi sửa C#.
+Hai bài cùng sửa một hàm. Ở bài đầu, thay `Index` cũ bằng bản nhận `ListingInput`. Ở bài sau, chỉnh tiếp **chính hàm đó** và cập nhật view. Giữ một action `Index` duy nhất.
+
+Dừng web ví dụ bằng Ctrl+C. Từ `d18`, chạy `dotnet run --project m03/practice/Web -- --environment Development --urls http://localhost:5165`. Tất cả đường dẫn file dưới đây tính từ m03/practice/Web. Dừng bằng Ctrl+C rồi chạy lại sau khi sửa C#.
 
 Models.cs có các kiểu xuất ra view. Thêm ListingInput cạnh chúng. Trong Controllers/ArticlesController.cs thay chữ ký và thân Index. Trong Views/Articles/Index.cshtml gắn lại giá trị ô q. Kiểm /articles?q=raz&page=1 và /articles?page=abc.
 

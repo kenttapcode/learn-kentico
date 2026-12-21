@@ -10,6 +10,7 @@ const level = z.enum(['basic', 'intermediate', 'advanced'])
 const status = z.enum(['not-started', 'in-progress', 'completed'])
 const labFile = z.string().regex(/^(?:[\w-]+\/)*[\w-]+(?:\.[\w-]+)*\.(?:md|cs|csproj|slnx|json|sql|cshtml|css|png)$/)
 const labFolder = z.string().regex(/^[\w-]+(?:\/[\w-]+)*$/)
+export const courseLabPath = 'labs/kentico-labs.zip'
 const positive = z.number().int().positive()
 const natural = z.number().int().nonnegative()
 const source = z.strictObject({

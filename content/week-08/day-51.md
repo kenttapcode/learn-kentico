@@ -11,8 +11,8 @@
     "d50"
   ],
   "outcomes": [
-    "Truyền category qua config đến query public.",
-    "Kiểm giá trị trống giữ danh sách mặc định."
+    "Lọc danh sách bài theo chuyên mục và ngôn ngữ được chọn.",
+    "Kiểm tra khi bỏ chọn chuyên mục, danh sách trở về mặc định."
   ],
   "tags": [
     "Feature",
@@ -136,15 +136,21 @@ User story yêu cầu widget giới hạn theo chuyên mục do editor chọn. K
 
 Ôn [ngày 50](#/lesson/d50). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Thêm bộ lọc mà vẫn giữ danh sách mặc định {#theory}
 
-Category thuộc properties và phải đi cùng scope culture. Fixture M08 mô phỏng chỉnh property qua query/category; Bridge Core dùng DropDownComponent với code web/cms. CategoryArticles dùng ContentFeatures.ListAsync, kết hợp optional filter và limit đã clamp. Service trả DTO giữ API của partial. Category rỗng dùng query mặc định, category không có kết quả dùng empty state. Dữ liệu draft vẫn bị loại ở scope public.
+Thử ba lần với cùng trang tiếng Việt. Để trống chuyên mục, chọn Web rồi chọn CMS. Trong mỗi lượt, tìm giá trị `settings.Category` được truyền vào `ListAsync`. Lượt để trống giúp bạn phát hiện trường hợp tính năng mới vô tình làm mất danh sách ban đầu.
+
+Đọc `?category=cms` như lựa chọn của người dùng trong ô Chuyên mục. Bản mẫu đưa lựa chọn này vào `settings.Category`. `CategoryArticles` chuyển nó cùng ngôn ngữ và giới hạn số bài đến `ListAsync`. Dữ liệu trả về vẫn gồm mã, tên và đường dẫn mà giao diện cũ cần.
+
+Có hai tình huống dễ nhầm. Bỏ trống chuyên mục nghĩa là lấy danh sách mặc định. Chọn một chuyên mục không có bài ở ngôn ngữ hiện tại thì danh sách rỗng. Trong phần tích hợp CMS, tìm `DropDownComponent` để đối chiếu cách chọn mã `web` hoặc `cms`.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
 Với React, chọn option truyền value vào cùng data loader. Nhãn UI và mã lưu có thể khác. Kiểm cả việc clear lựa chọn để tránh lệch hành vi baseline.
 
 ## Chạy và lần theo ví dụ {#examples}
+
+Từ `d51`, chạy `dotnet run --project m08/solution/Site -- --urls http://127.0.0.1:5169`. Thêm đường dẫn trong yêu cầu bên dưới vào sau `http://127.0.0.1:5169`.
 
 ::sample{id="demo-d51"}
 
@@ -156,9 +162,16 @@ Feature đi từ config tới service, view tái dùng. Điều này cho phép P
 
 ## Thực hành {#exercises}
 
-Ghi user story và ca acceptance cho trống, web, cms và culture không có bài. Cần PB-04 để xác minh thuộc tính lưu thật trong Kentico.
+Trong `m08/solution/Features/CategoryArticles.cs`, tìm `settings.Category`. Lần theo giá trị này tới `ListAsync` trong `m06/solution/Core/ContentFeatures.cs`. Dự án `solution` đã có bộ lọc. Hãy tự viết lại phần gọi `ListAsync` trong bản sao rồi dùng các lượt sau để kiểm.
 
-Mở m08/solution/Features/CategoryArticles.cs và theo settings.Category vào ListAsync. Kiểm lần lượt category trống, web và cms trước khi đổi culture sang en-US.
+| Đường dẫn | `data-id` trong Article Listing |
+|---|---|
+| `/vi-VN/landing` hoặc chọn Tất cả | 7, 1 |
+| `/vi-VN/landing?category=web` | 7, 1 |
+| `/vi-VN/landing?category=cms` | 8 |
+| `/en-US/landing?category=cms` | Không có bài phù hợp |
+
+Hai dòng đầu giống nhau vì hai bài đứng đầu đều thuộc `web`. Dòng thứ ba mới giúp phát hiện lỗi bỏ qua chuyên mục. Dòng cuối kiểm tra rằng dữ liệu tiếng Việt không lọt sang trang tiếng Anh.
 
 ::exercise{id="ex51-feature"}
 

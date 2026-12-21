@@ -11,8 +11,8 @@
     "d54"
   ],
   "outcomes": [
-    "Lặp test từ thư mục giải nén sạch.",
-    "Ghi rõ test đã chạy và ca runtime còn thiếu bằng chứng."
+    "Chạy lại phép kiểm tra chuyên mục từ thư mục mới giải nén.",
+    "Ghi rõ cách tái hiện, kết quả quan sát và phần còn thiếu môi trường kiểm tra."
   ],
   "tags": [
     "Unit test",
@@ -135,13 +135,17 @@
 
 ## Mục tiêu buổi học {#overview}
 
-Reviewer khác cần chạy lại bài từ ZIP mà không dùng trạng thái phiên của bạn. Chuẩn bị tên project, fixture, lệnh và expected output.
+Reviewer khác cần chạy lại bài từ thư mục `d55` mà không dùng trạng thái phiên của bạn. Chuẩn bị tên project, fixture, lệnh và expected output.
 
 Ôn [ngày 54](#/lesson/d54). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Người khác có chạy lại được phép thử không? {#theory}
 
-Unit test khóa hành vi hẹp như category trống, CTA target vắng và validation. Integration test đi qua MVC, Razor và HTTP. Review thay đổi kể cả ID ổn định, dùng đúng API theo phiên bản, package build, cách xử lý lỗi và dữ liệu nằm trong artifact. Mỗi kết quả ghi môi trường và trạng thái pass/fail/not-run. Bằng chứng runtime Xperience cần instance thật.
+Đọc tên hàm kiểm thử dưới đây thành hai yêu cầu. Chọn chuyên mục phải đổi danh sách. Bỏ lựa chọn phải trả lại kết quả cũ. Ghi dữ liệu đầu vào và mã bài mong đợi cho từng yêu cầu trước khi so với các lệnh kiểm tra trong hàm.
+
+Một phép kiểm tra nhỏ (**unit test**) trả lời một câu hỏi, chẳng hạn khi bỏ trống chuyên mục thì danh sách còn giống trước không. Kiểm tra tích hợp đi qua nhiều phần cùng lúc, chẳng hạn mở URL qua HTTP và kiểm các liên kết Razor đã tạo.
+
+Khi đọc một thay đổi, hãy ghi rõ đầu vào, kết quả cần có và điều quan sát được. Đánh dấu `pass` nếu đạt, `fail` nếu đã chạy và sai, `not-run` nếu chưa chạy. Kết quả trình duyệt trên mẫu cục bộ và kết quả trên CMS cần ghi riêng.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
@@ -151,7 +155,7 @@ Test component trong React có thể kiểm DOM, còn unit test C# kiểm servic
 
 ::sample{id="demo-d55"}
 
-Tạo thư mục tạm, giải nén ZIP, đọc README và chạy build/test theo thứ tự. Dùng checklist review: đầu vào, hành vi happy path, empty/error, culture, scope, trạng thái. Trong 15 phút quiz, làm cả quiz D55 và quiz ôn tuần 8, mỗi quiz có 5 câu và lịch sử độc lập.
+Sao chép `d55` sang thư mục tạm, mở bản sao, đọc `m08/README.md` và chạy build/test theo thứ tự. Dùng checklist review: đầu vào, hành vi happy path, empty/error, culture, scope, trạng thái. Trong 15 phút quiz, làm cả quiz D55 và quiz ôn tuần 8, mỗi quiz có 5 câu và lịch sử độc lập.
 
 ## Áp dụng vào Corporate Website {#application}
 
@@ -159,9 +163,13 @@ M08 chuẩn bị bàn giao cho người vận hành và reviewer. Giữ evidence
 
 ## Thực hành {#exercises}
 
-Tự ghi một review finding với file, nguyên nhân, cách tái hiện và đề xuất sửa. Đóng lời giải trước khi tự kiểm một ca.
+Chạy `dotnet test m08/solution/Checks` từ `d55`. Tìm `CategoryChangesTheListAndEmptySelectionPreservesDefault` trong `m08/solution/Checks/FeatureTests.cs`.
 
-Bắt đầu tại m08/solution/Checks/FeatureTests.cs. Chọn một assertion về category và một về culture; ghi input, expected và kết quả test. Khi bàn giao, kèm lệnh tái lập trong m08/README.md.
+- `original` lấy danh sách cũ. Dòng so sánh với `Category = ""` kiểm tra người không chọn chuyên mục vẫn thấy danh sách cũ.
+- `filtered` lấy chuyên mục CMS ở `vi-VN`. Kết quả phải là đúng một mã 8.
+- `english` dùng cùng chuyên mục ở `en-US`. `english.Count` phải bằng 0.
+
+Chọn một dòng và thử viết nhận xét như khi đọc mã của đồng đội. Ghi tệp, dữ liệu vào, lỗi phép kiểm tra có thể bắt và cách chạy lại. Nếu chưa phát hiện lỗi thật, ghi đó là rủi ro đã có phép kiểm tra bảo vệ.
 
 ::exercise{id="ex55-review"}
 
@@ -175,7 +183,7 @@ Bắt đầu tại m08/solution/Checks/FeatureTests.cs. Chọn một assertion v
 
 ## Debug và lỗi thường gặp {#debug}
 
-Nếu test chỉ chạy trên máy tác giả, xem project references và fixture có nằm trong ZIP không. Nếu archive thiếu quiz cũ, tránh sửa câu hỏi revision đã phát hành, tạo revision phù hợp. Nếu test khác culture, kiểm fixture và định dạng log.
+Nếu test chỉ chạy trên máy tác giả, xem project references và fixture có nằm trong `d55` không. Nếu archive thiếu quiz cũ, tránh sửa câu hỏi revision đã phát hành, tạo revision phù hợp. Nếu test khác culture, kiểm fixture và định dạng log.
 
 ## Tổng kết và nguồn {#summary}
 

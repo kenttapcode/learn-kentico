@@ -1,11 +1,11 @@
 import { readingOrder } from '../services/content/manifest'
 import { useReading } from '../services/progress/reading'
 import { StudyNotes } from '../components/StudyNotes'
+import { CourseLabs } from '../components/CourseLabs'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import type { Manifest } from '../types/content'
 import {
-  asset,
   readLesson,
   type Heading,
   type LessonData,
@@ -66,25 +66,21 @@ function Reader({ data, m }: { data: LessonData; m: Manifest }) {
             </span>
             {l.exerciseIds.length > 0 && <span>{l.exerciseIds.length} bài tập</span>}
           </div>
-        </div>
-        <div className="lab-actions">
-          {l.lab && (
-            <a
-              className="primary"
-              download
-              href={asset('labs/' + l.id + '.zip')}
-            >
-              Tải starter .NET <span aria-hidden="true">↓</span>
-            </a>
+          {l.prereqIds.length > 0 && (
+            <div className="prerequisites">
+              Ôn trước khi học{' '}
+              {l.prereqIds.map((id, index) => (
+                <span key={id}>
+                  {index > 0 && ', '}
+                  <Link to={'/lesson/' + id}>
+                    {available.find((d) => d.id === id)?.title ?? id}
+                  </Link>
+                </span>
+              ))}
+            </div>
           )}
-          <span>
-            Đầu vào ·{' '}
-            {l.prereqIds
-              .map((k) => readingOrder(m).find((d) => d.id === k)?.title)
-              .join(', ') || 'Bắt đầu khóa'}
-          </span>
         </div>
-        <StudyNotes id={l.id} />
+        {l.lab && <CourseLabs folder={l.id} />}
         <div className="toc-compact">
           <button aria-expanded={expanded} onClick={() => expand(!expanded)}>
             Trong bài này {expanded ? '−' : '+'}
@@ -96,6 +92,7 @@ function Reader({ data, m }: { data: LessonData; m: Manifest }) {
             <Body key={i} node={n} data={data} />
           ))}
         </div>
+        <StudyNotes id={l.id} />
         <nav className="lesson-footer" aria-label="Chuyển bài">
           {available[i - 1] && (
             <Link to={'/lesson/' + available[i - 1].id}>← Bài trước</Link>

@@ -16,13 +16,13 @@ P1 chỉ kiểm tài liệu. Các lệnh dưới đây là giao diện CI cần 
 
 ## Kiểm thử lab tuần 1–2
 
-Chạy `npm run build` rồi `npm run test:lab`. Bộ kiểm giải nén từng ZIP vào thư mục tạm, dùng SDK từ global.json, build, đối chiếu kết quả mẫu và chạy hai bài tập sau khi điền lời giải trong giáo trình. Với D13, lệnh kiểm build qua Corporate.slnx. Lần restore đầu cho D13 và M02 dùng NuGet.
+Chạy `npm run build` rồi `npm run test:lab`. Bộ kiểm giải nén thư mục từng bài từ ZIP chung vào thư mục tạm, dùng SDK từ global.json, build, đối chiếu kết quả mẫu và chạy hai bài tập sau khi điền lời giải trong giáo trình. Với D13, lệnh kiểm build qua Corporate.slnx. Lần restore đầu cho D13 và M02 dùng NuGet.
 
 D07 kiểm transcript gồm lệnh lạ, ID sai, lệnh tạo trùng, title trống, tìm ID thiếu, tiêu đề tiếng Việt và trạng thái cuối. D14 chạy hai ca hồi quy trên starter để xác nhận lỗi, áp dụng sửa và chạy lại trên starter lẫn reference. Ca token dùng một repository fake giữ task đang chờ để kiểm tín hiệu hủy mà không phụ thuộc thời gian phản hồi của server.
 
 ## Kiểm thử MVC và SQL tuần 3–4
 
-Chạy `npm run build`, rồi `npm run test:mvc`. Bộ kiểm mở ZIP D15, D21 và D28, build .NET vào thư mục tạm và gọi Kestrel bằng HTTP loopback. D15 xác nhận thứ tự request, controller, Razor và response theo cùng TraceId. D21 kiểm route, trạng thái rỗng, form và redirect. Hướng dẫn đặt breakpoint nằm trong bài D15 và hướng dẫn lab M03.
+Chạy `npm run build`, rồi `npm run test:mvc`. Bộ kiểm mở các thư mục d15, d21 và d28 từ ZIP chung, build .NET vào thư mục tạm và gọi Kestrel bằng HTTP loopback. D15 xác nhận thứ tự request, controller, Razor và response theo cùng TraceId. D21 kiểm route, trạng thái rỗng, form và redirect. Hướng dẫn đặt breakpoint nằm trong bài D15 và hướng dẫn lab M03.
 
 Đặt `P6_SQL_SERVER` trỏ đến instance lab có quyền tạo hai database để chạy thêm D28. Bài test khởi tạo schema D22 khi database mới, chạy migration EF trong database riêng, chạy MSTest, kiểm quyền guest/reader/editor, tạo draft, sửa, restart rồi xóa đúng draft. Trường hợp Production và database không truy cập được kiểm status 500 cùng trang lỗi chung.
 
@@ -36,7 +36,7 @@ Chạy `npm run build:release` rồi `npm run test:builder`. Suite giải nén D
 
 ## Kiểm thử tài sản dùng chung P9
 
-Chạy `npm run content:check -- --release` và `npm test` để kiểm heading, snippet dùng chung, các đường dẫn trong ZIP và chỉ mục. Sau `npm run build:release`, chạy `npm run test:e2e`. Kịch bản P9 lần lượt tải tám ZIP, tìm thư mục lời giải, kiểm checklist đã lưu sau reload, mở URL độc lập của từng mục tra cứu và kiểm focus tại heading đích sau khi đi từ Search qua glossary.
+Chạy `npm run content:check -- --release` và `npm test` để kiểm heading, snippet dùng chung, các đường dẫn trong ZIP và chỉ mục. Sau `npm run build:release`, chạy `npm run test:e2e`. Kịch bản P9 tải một ZIP rồi tìm thư mục lời giải của tám milestone, kiểm checklist đã lưu sau reload, mở URL độc lập của từng mục tra cứu và kiểm focus tại heading đích sau khi đi từ Search qua glossary.
 
 ## Kiểm phát hành P10
 
@@ -86,6 +86,6 @@ Ví dụ ghi nhận hợp lệ cho KX01 trước khi có sandbox là “docs: pa
 
 ## Kiểm lộ trình nhập môn và bài thực hành
 
-Chạy test:lab trên artifact release để đối chiếu bốn ZIP nhập môn, ca D01 quan sát bản build và runtime, cùng vùng sửa trong thân hàm ở D02–D13. test:mvc build project thực hành riêng trong từng ZIP D16–D20 và áp dụng đáp án binding/validation trước khi gửi request. test:e2e kiểm nhập backup 0.6.0, resume bài cũ, đánh dấu nhập môn, tải lại và xuất backup. Mẫu SQL D28 cần một SQL Server lab riêng.
+Chạy test:lab trên artifact release để đối chiếu bốn thư mục nhập môn, ca D01 quan sát bản build và runtime, cùng vùng sửa trong thân hàm ở D02–D13. test:mvc build project thực hành riêng trong từng thư mục d16 đến d20 và áp dụng đáp án binding/validation trước khi gửi request. test:e2e kiểm nhập backup 0.6.0, resume bài cũ, đánh dấu nhập môn, tải lại và xuất backup. Mẫu SQL D28 cần một SQL Server lab riêng.
 
 Lượt học thử có người tham gia cần một developer biết JS/TS/React, mới với C#. Người học tự thao tác từ nhập môn 1 tới D03, đóng lời giải trước lần tự làm đầu tiên. Ghi số phút thực tế mỗi buổi, câu hướng dẫn phải đọc lại, dòng đầu tiên cần gợi ý, và kết quả dự đoán so với kết quả chạy. Giữ nhãn thời lượng dự kiến cho đến khi đã có số liệu.

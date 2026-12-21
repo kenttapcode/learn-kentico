@@ -4,7 +4,7 @@
   "title": "Đổi chữ và kiểm tra bản build",
   "level": "basic",
   "optional": false,
-  "prompt": "Từ ZIP đã giải nén, chạy dotnet build rồi dotnet bin/Debug/net10.0/Lab.dll. Trong Program.cs đổi đúng chữ Corporate thành News, lưu lại rồi chạy lại DLL cũ. Cuối cùng chạy dotnet run.",
+  "prompt": "Trong thư mục d01, chạy dotnet build rồi dotnet bin/Debug/net10.0/Lab.dll. Trong Program.cs đổi đúng chữ Corporate thành News, lưu lại rồi chạy lại DLL cũ. Cuối cùng chạy dotnet run.",
   "input": "Dòng có sẵn in Corporate CMS.",
   "expected": "DLL đã build in Corporate CMS. Sau dotnet run, ứng dụng in News CMS.",
   "acceptance": [

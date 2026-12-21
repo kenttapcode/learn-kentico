@@ -11,8 +11,8 @@
     "d49"
   ],
   "outcomes": [
-    "Lần request từ entry point đến adapter, service và Razor.",
-    "Chỉ ra cấu hình, generated code và extension point."
+    "Theo dõi một yêu cầu từ URL đến từng liên kết trong danh sách.",
+    "Tìm nơi thay cách chọn bài mà vẫn dùng lại giao diện cũ."
   ],
   "tags": [
     "Source reading",
@@ -136,15 +136,21 @@ Bạn tiếp nhận một ticket cho Article Listing. Trước khi sửa, tìm �
 
 Ôn [ngày 49](#/lesson/d49). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Từ URL đến đoạn code chọn bài {#theory}
 
-Đọc Program.cs để biết DI registration cuối cùng. M08 ghi CategoryArticles cho ILandingArticles sau AddBuilderFixture. LandingController đọc URL/culture, các widget config, gọi interface và dựng LandingView. ContentFeatures chuẩn bị kết quả và Razor render ViewModel. Trong host Kentico, component registration chọn type và view, generated classes map schema. Giữ generated code tách khỏi nơi bạn sửa behavior.
+Trên đường dẫn `/en-US/landing?category=web`, đánh dấu hai giá trị có thể làm thay đổi kết quả là `en-US` và `web`. Theo chúng từ hàm xử lý yêu cầu đến `LoadAsync`. Nếu có nhiều lớp cùng thực hiện `ILandingArticles`, xem nơi đăng ký trong `Program.cs` để biết lớp nào đang được dùng.
+
+Khi thấy `ILandingArticles` trong `LandingController`, bạn mới biết chương trình cần một dịch vụ lấy bài. Mở `Program.cs` để biết lớp nào thực hiện việc đó. Trong M08, sau `AddBuilderFixture`, chương trình đăng ký `CategoryArticles` cho giao diện này.
+
+`LandingController.Read` gom dữ liệu thành `LandingView`. `CategoryArticles` nhờ `ContentFeatures` chọn bài. Razor chỉ còn việc tạo danh sách liên kết. Nếu cần đổi điều kiện chọn bài, hãy tìm chỗ gọi dịch vụ trước khi sửa giao diện. Với lớp được sinh từ định nghĩa CMS, giữ phần xử lý riêng để không bị ghi đè khi sinh lại.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
 Bắt đầu ở route giống truy dấu route React. MVC bổ sung host DI, repository và render trên server. Tìm cạnh ProjectReference để biết mã nằm ở milestone nào.
 
 ## Chạy và lần theo ví dụ {#examples}
+
+Từ `d50`, chạy `dotnet run --project m08/solution/Site -- --urls http://127.0.0.1:5169`. Thêm đường dẫn trong yêu cầu bên dưới vào sau `http://127.0.0.1:5169`.
 
 ::sample{id="demo-d50"}
 
@@ -156,9 +162,16 @@ Cùng MVC view dùng được cho M07 và M08 vì hợp đồng ILandingArticles
 
 ## Thực hành {#exercises}
 
-Viết trace có đường dẫn file, input request và output từng bước. Lặp trên en-US để thấy dữ liệu khác nhưng đường đi giống nhau.
+Mở `/en-US/landing?category=web`. Từ tiêu đề Article Listing trong **Elements**, tìm `data-id` rồi lần theo cùng một yêu cầu qua bốn tệp.
 
-Từ URL trong ticket, mở m08/solution/Site/Program.cs rồi m07/solution/Web/LandingController.cs. Ghi một dòng cho mỗi lần dữ liệu đi qua service, view model và partial.
+| Tệp | Giá trị hoặc câu hỏi cần ghi |
+|---|---|
+| `m08/solution/Site/Program.cs` | `ILandingArticles` được nối với lớp nào? |
+| `m07/solution/Web/LandingController.cs` | `Index` nhận `en-US` và `web`. `Read` đưa mã chuyên mục vào `config` ở đâu? |
+| `m08/solution/Features/CategoryArticles.cs` | `LoadAsync` truyền ngôn ngữ, chuyên mục và giới hạn 2 cho `ListAsync` thế nào? |
+| `m07/solution/Web/Views/Landing/_Articles.cshtml` | Từng `row.Id` và `row.Path` xuất hiện ở thuộc tính HTML nào? |
+
+Đổi riêng `en-US` thành `vi-VN`. Hai danh sách cùng lọc `web`, nhưng bài 7 chỉ có ở tiếng Việt.
 
 ::exercise{id="ex50-trace"}
 

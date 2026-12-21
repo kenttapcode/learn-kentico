@@ -4,15 +4,15 @@
   "title": "Từ chối input sai",
   "level": "basic",
   "optional": false,
-  "prompt": "Thử email sai hoặc topic ngoài allowlist bằng một POST test có token.",
-  "input": "bad-email, Unknown.",
-  "expected": "Validation, count vẫn 0.",
+  "prompt": "Thử để trống chủ đề rồi gửi lại với chủ đề General. Tìm trong Contact cách máy chủ xử lý giá trị nằm ngoài danh sách.",
+  "input": "Email learner@example.test, lời nhắn Thử liên hệ, lần đầu chưa chọn chủ đề.",
+  "expected": "Lần đầu hiện lỗi, chưa có phiếu. Lần gửi hợp lệ đầu tiên trong phiên web mới nhận số 1.",
   "acceptance": [
     "Giữ giá trị nhập để sửa."
   ],
-  "hint": "Kiểm ModelState trước Add.",
-  "solution": "if (!ModelState.IsValid) return View(\"Index\", await Read(culture, template, false, null, input, token));",
-  "explanation": "Bản lỗi quay lại form với thông tin đã bind.",
+  "hint": "Xem lệnh trả lại biểu mẫu nằm trước hay sau inbox.Add.",
+  "solution": "if (!string.IsNullOrWhiteSpace(input.Topic) && !ContactTopics.Options.Contains(input.Topic))\n    ModelState.AddModelError(\"Contact.Topic\", \"Chọn chủ đề trong danh sách.\");\nif (!ModelState.IsValid)\n    return View(\"Index\", await Read(culture, template, false, null, input, token));",
+  "explanation": "Required bắt trường để trống. Options.Contains kiểm tra chủ đề được phép. Khi có lỗi, action trả lại biểu mẫu cùng dữ liệu vừa nhập trước khi gọi inbox.Add.",
   "commonMistakes": [
     "Chỉ kiểm input bằng browser."
   ],

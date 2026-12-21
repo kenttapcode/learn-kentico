@@ -1,21 +1,21 @@
 {
   "id": "q02-fourth",
   "kind": "single",
-  "prompt": "Đọc EOF từ Console.ReadLine nhận gì?",
+  "prompt": "Console.ReadLine() nhận gì khi đã hết dữ liệu để đọc (EOF)?",
   "choices": [
     {
       "id": "b",
-      "text": "\"0\"",
-      "why": "Số 0 chỉ xuất hiện khi người dùng nhập nó."
+      "text": "Chuỗi rỗng \"\"",
+      "why": "Chuỗi rỗng nghĩa là đã đọc một dòng không có ký tự nào, chẳng hạn người dùng chỉ nhấn Enter."
     },
     {
       "id": "a",
       "text": "null",
-      "why": "Luồng đầu vào đã kết thúc."
+      "why": "Không còn dòng để đọc nên hàm trả null."
     }
   ],
   "correctIds": [
     "a"
   ],
-  "explanation": "Luồng đầu vào đã kết thúc."
+  "explanation": "Phân biệt một dòng trống với việc không còn dòng nào."
 }

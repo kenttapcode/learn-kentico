@@ -11,9 +11,9 @@
     "d09"
   ],
   "outcomes": [
-    "So output của query và snapshot sau khi thêm item. Trả hai trang liên tiếp không trùng ID.",
-    "Việc thêm bản ghi vào nguồn sau khi gọi không đổi snapshot.",
-    "Trang ngoài phạm vi rỗng, ID không lặp và draft không xuất hiện."
+    "So kết quả truy vấn với bản đã lưu sau khi thêm một bài.",
+    "Giải thích vì sao mảng mã đã tạo không tự có thêm mã mới.",
+    "Lấy hai trang không trùng mã và trả danh sách rỗng khi đã hết bài."
   ],
   "tags": [
     "LINQ",
@@ -50,15 +50,24 @@
 
 ## Bắt đầu buổi học {#overview}
 
-Listing có thể thay đổi giữa lúc editor dựng truy vấn và lúc visitor mở trang. Hôm nay bạn dự đoán dữ liệu nhìn thấy ở từng thời điểm và phân trang trên thứ tự ổn định.
+Danh sách mã bài đang là 3, 1. Bạn chọn các mã lớn hơn 1 rồi thêm mã 4 vào danh sách gốc. Lúc in ra, bạn sẽ thấy một mã hay hai mã? Câu trả lời phụ thuộc vào thời điểm bạn lấy kết quả.
 
-Ôn lại [bài ngày 9](#/lesson/d09). Dành 10 phút đầu để tải ZIP, giải nén vào thư mục riêng, mở terminal cạnh global.json và chạy `dotnet run`. Các lab dùng SDK 10.0.401, target net10.0.
+Ôn lại [bài ngày 9](#/lesson/d09). Dành 10 phút mở thư mục `d10`, chạy `dotnet run` và đối chiếu với [ví dụ](#examples).
 
-## Từ mô tả truy vấn tới snapshot {#theory}
+## Khi nào danh sách kết quả được tạo? {#theory}
 
-Với IEnumerable, Where thường chỉ giữ nguồn và predicate cho đến lúc có người duyệt. ToArray và ToList buộc duyệt ngay và lưu phần tử vào collection mới. Nếu phần tử là object có thể sửa, snapshot giữ tham chiếu đến object đó. Nó không tự deep clone. Khi duyệt toàn bộ một dãy đã OrderBy, bước sắp xếp cần xét các phần tử đầu vào trước khi trả dãy theo thứ tự.
+`IEnumerable<int>` cho phép duyệt từng số. Trong ví dụ, `Where` ghi lại nguồn và quy tắc chọn số. Chương trình đợi đến lúc bạn duyệt mới áp dụng điều kiện. Cách làm này gọi là **thực thi trì hoãn** (deferred execution).
 
-`IQueryable<T>` còn mang expression tree và provider. Queryable.Where ghi lại biểu thức. Khi thực thi, provider quyết định dịch được phần nào, chẳng hạn EF Core trên SQL Server thường dịch điều kiện và paging sang SQL. List.AsQueryable dùng provider trong bộ nhớ, nên output đúng chưa cho biết SQL có được dịch. Hai biểu thức có thể cùng viết `rows.Where(a => a.Published)` nhưng đi qua overload khác nhau. Với `IEnumerable<Article>`, overload Enumerable nhận delegate để gọi trên từng hàng. Với `IQueryable<Article>`, overload Queryable nhận expression tree chứa phép đọc Published. Trong tuần 4, thử cùng biểu thức với EF Core, xem SQL trước khi chạy và so lại tập kết quả trên SQL Server.
+Gọi `ToArray()` hoặc `ToList()` sẽ duyệt ngay để lưu kết quả tại thời điểm đó (**snapshot**). Nếu các phần tử là đối tượng, bạn vẫn có thể thấy thay đổi bên trong từng đối tượng vì mảng chỉ giữ các tham chiếu. Khi sắp xếp toàn bộ dãy bằng `OrderBy`, chương trình cần xét hết dữ liệu trước khi trả ra dãy đã sắp.
+
+Ở bài tập phân trang, bạn còn gặp `IQueryable<T>`. Cùng viết `rows.Where(a => a.Published)`, cơ chế phụ thuộc vào kiểu của `rows`.
+
+| Kiểu nguồn | Bước tiếp theo |
+|---|---|
+| `IEnumerable<Article>` | Gọi hàm điều kiện trên từng bài khi duyệt. |
+| `IQueryable<Article>` | Lưu điều kiện thành một cấu trúc mô tả phép tính (expression tree) để bộ xử lý truy vấn (provider) thực thi. |
+
+Lab dùng `AsQueryable()` trên danh sách trong bộ nhớ. Ở tuần 4 ta mới thử một provider chuyển truy vấn sang SQL và kiểm tra câu lệnh được tạo.
 
 ## Liên hệ với JavaScript và TypeScript {#comparison}
 
@@ -66,17 +75,32 @@ filter trên JS Array tạo array mới ngay. Trong lab, biến query mô tả l
 
 ## Đọc và chạy ví dụ {#examples}
 
+Hãy đánh dấu vị trí của `ToArray()` so với `Add(4)`. Sau đó dự đoán hai dòng mà `WriteLine` sẽ in.
+
 ::sample{id="demo-d10"}
 
-Dừng sau ToArray và thêm breakpoint trước mỗi WriteLine. Ở lần đầu string.Join duyệt lại nguồn đã thêm 4. Ở lần sau nó duyệt mảng đã được tạo trước đó.
+1. Trước khi thêm 4, `snapshot` đã giữ mảng gồm số 3.
+2. Sau khi thêm 4, nguồn có 3, 1, 4. Lần in đầu dùng `string.Join` để duyệt `query`, lấy các số lớn hơn 1 rồi nối chúng bằng dấu phẩy. Kết quả là `3,4`.
+3. Lần in sau duyệt mảng đã lưu nên chỉ có `3`. Thử chuyển dòng `ids.Add(4);` lên ngay trước dòng tạo `snapshot`. Hai dòng sẽ cùng in `3,4`.
 
 ## Áp dụng vào Article Manager {#application}
 
-Sắp Rank giảm dần rồi Id tăng dần trước khi phân trang. Nếu chỉ sắp theo Rank, hai bài hòa điểm có thể đổi chỗ giữa hai lần đọc ở nguồn khác. Chọn page bắt đầu từ 1 và kiểm page size dương.
+Sau khi lọc và sắp, giả sử còn ba mã `7, 1, 3`. Mỗi trang lấy hai bài. `Skip` bỏ qua một số bài đầu, `Take` lấy tối đa số bài tiếp theo.
+
+| Trang | Số bài bỏ qua `(page - 1) * size` | Mã được lấy |
+|---|---|---|
+| 1 | 0 | 7, 1 |
+| 2 | 2 | 3 |
+| 3 | 4 | Rỗng |
+
+Trang 0 là dữ liệu sai, khác với trang 3 hợp lệ nhưng đã hết bài. Dùng `ArgumentOutOfRangeException.ThrowIfLessThan(page, 1)` và kiểm tra `size` tương tự. `checked(...)` giúp phát hiện khi phép nhân vượt phạm vi của `int`.
 
 ## Viết và kiểm tra trong IDE {#exercises}
 
-Mở Practice.cs. Với mỗi bài, chỉ sửa các dòng bên trong cặp chú thích mang tên bài. Chữ ký hàm, lớp và chương trình kiểm tra đã có sẵn. Dành 20 phút cho `freeze` rồi 35 phút cho `page`. Sau mỗi lần sửa, chạy `dotnet run -- freeze` hoặc `dotnet run -- page` tương ứng.
+Mở `Practice.cs`. Chỉ sửa phần nằm giữa hai dòng chú thích của từng bài. Lưu file rồi chạy lệnh tương ứng. Mỗi lệnh sẽ in `PASS` khi bạn làm đúng. Nếu chạy trước khi sửa, bạn sẽ thấy lỗi vì phần code ban đầu chưa hoàn chỉnh.
+
+1. **20 phút** · Tìm `// freeze`, sửa rồi chạy `dotnet run -- freeze`.
+2. **35 phút** · Tìm `// page`, sửa rồi chạy `dotnet run -- page`.
 
 Đánh số phần tử sau bước sort. Trang 1 với size 2 bỏ qua 0 phần tử và lấy 2. Trang 2 bỏ qua 2. Khi rank bằng nhau, xếp ID tăng để cùng một phần tử luôn nằm ở cùng vị trí.
 
@@ -96,6 +120,6 @@ Nếu page 1 trùng page 2, ghi lại dãy ID sau sort nhưng trước Skip. N�
 
 ## Ghi nhớ và tự kiểm {#summary}
 
-`Where` mô tả, `ToArray` thực thi, `Skip((page - 1) * size).Take(size)` cắt dãy sau sort. Ghi rõ provider và vị trí materialization trước khi giải thích chi phí.
+`Where` đặt điều kiện lọc. Sắp xếp trước khi cắt trang bằng `Skip` và `Take`. `ToArray()` duyệt và chốt kết quả. Nếu gọi `ToArray()` trước khi phân trang, bạn đã yêu cầu lấy cả dãy.
 
 [Deferred execution and lazy evaluation](https://learn.microsoft.com/en-us/dotnet/standard/linq/deferred-execution-lazy-evaluation)

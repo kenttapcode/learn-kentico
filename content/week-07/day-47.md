@@ -11,8 +11,8 @@
     "d46"
   ],
   "outcomes": [
-    "Phân biệt template với widget data source.",
-    "Kiểm limit và chỉ đọc nội dung public trong fixture."
+    "Phân biệt bố cục toàn trang với dữ liệu của danh sách bài.",
+    "Thử ba giới hạn số bài và kiểm tra bản nháp không xuất hiện."
   ],
   "tags": [
     "Page Templates",
@@ -124,15 +124,21 @@ Editor chọn Landing hoặc Content. Cả hai có Article Listing, nhưng mỗi
 
 Ôn [ngày 46](#/lesson/d46). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Đổi bố cục, giữ quy tắc chọn bài {#theory}
 
-Page template là cấu hình khung toàn trang, được đăng ký với RegisterPageTemplate. Article Listing là widget đọc dữ liệu và nhận Limit riêng. Fixture dùng Landing và Content; RecentArticles gọi ArticleService từ M02 với fixture scope Published rồi map URL. Clamp limit trong khoảng 1–6. D51 bổ sung category bằng service M06. Sandbox chạy widget Core dùng truy vấn Kentico và context live site đã cấu hình.
+Mở hai trang Landing và Content. Tìm khối danh sách bài trên từng trang rồi ghi lại các mã trong `data-id`. Cùng ngôn ngữ và giới hạn hai bài, cả hai cần trả 7 và 1. Nếu vị trí khác nhau, xem mẫu trang. Nếu mã bài khác nhau, xem dữ liệu mà hàm `LoadAsync` nhận được.
+
+Hai trang có thể dùng chung danh sách bài dù bố cục khác nhau. Mẫu trang (**page template**) chọn những khối có mặt trên toàn trang. Còn thành phần Article Listing tự có một thuộc tính `Limit` cho biết muốn lấy bao nhiêu bài.
+
+Trong bài này, `RecentArticles` gọi lại `ArticleService` từ tuần 2 để lấy các bài đã đăng rồi ghép mã với đường dẫn. Mẫu trang CMS được đăng ký bằng `RegisterPageTemplate`. Ở ngày 51 bạn sẽ thêm bộ lọc chuyên mục vào cách chọn bài.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
 Template giống page-level layout trong React. Widget tự lấy projection nhỏ rồi đưa vào view. Layout không nên chép lại điều kiện lọc bài.
 
 ## Chạy và lần theo ví dụ {#examples}
+
+Để xem trang mẫu, chạy `dotnet run --project m07/solution/Site -- --urls http://127.0.0.1:5168` trong `d47`. Mở `http://127.0.0.1:5168/vi-VN/landing`.
 
 ::sample{id="demo-d47"}
 
@@ -144,9 +150,9 @@ Giữ filter ở service. Contact Form tiếp tục nằm cuối landing fixture
 
 ## Thực hành {#exercises}
 
-Lập test giới hạn mặc định 2, giới hạn nhỏ 1 và scope khác culture. Ghi PB-04 cho runtime CMS.
+Mở `/vi-VN/landing` rồi `/vi-VN/content`. Đếm thẻ có `data-section` bên trong `data-area="corporate-main"`. Sau đó tìm `data-widget="latest"` và đếm các dòng có `data-id` bên trong nó. Bạn vừa đếm hai thứ khác nhau là số khối bố cục và số bài trong một khối.
 
-Mở /vi-VN/landing và /vi-VN/content. Đếm data-section cho từng trang trước, sau đó sửa Limit của Articles trong LandingPlans.cs và đếm widget cards. Ghi số bài hiện có trong seed khi thử giới hạn 99.
+Trong `m07/solution/Builder/LandingPlans.cs`, tìm `new Articles("latest", 2)`. Thay số 2 lần lượt bằng 1 và 99. Dừng web, lưu tệp, chạy lại và tải lại trang sau mỗi lần sửa. `TakeLimit` giữ giá trị trong khoảng 1 đến 6. Nếu nguồn chỉ có bốn bài đã đăng, giới hạn 6 vẫn chỉ trả bốn bài. Trả giá trị về 2 rồi thử `/en-US/landing`.
 
 ::exercise{id="ex47-templates"}
 

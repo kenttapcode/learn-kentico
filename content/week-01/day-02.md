@@ -11,9 +11,9 @@
     "d01"
   ],
   "outcomes": [
-    "Phân biệt null, sai định dạng và ID hợp lệ trước khi tra cứu.",
-    "Tất cả ca sai đều trả null và caller có thể nhận lệnh kế.",
-    "Trường hợp thiếu ngày không ném exception."
+    "Đổi chuỗi “007” thành mã bài 7 và hiển thị “Draft” nếu bài viết chưa có ngày đăng.",
+    "Phân biệt chuỗi rỗng, null, số 0 và ID hợp lệ.",
+    "Kiểm tra ngày trước khi lấy giá trị để định dạng."
   ],
   "tags": [
     "C#",
@@ -21,7 +21,8 @@
     "Validation"
   ],
   "sampleIds": [
-    "demo-d02"
+    "demo-d02",
+    "demo-d02-dates"
   ],
   "exerciseIds": [
     "ex02-parse",
@@ -31,9 +32,24 @@
   "compatibilityIds": [],
   "sources": [
     {
+      "title": "Int32.TryParse",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.int32.tryparse?view=net-10.0",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "title": "Console.ReadLine",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.console.readline?view=net-10.0",
+      "checkedOn": "2026-12-21"
+    },
+    {
       "title": "Nullable value types",
       "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/nullable-value-types",
-      "checkedOn": "2026-12-04"
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "title": "Nullable reference types",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/null-safety/nullable-reference-types",
+      "checkedOn": "2026-12-21"
     }
   ],
   "lab": {
@@ -47,54 +63,105 @@
 }
 ---
 
-## Bắt đầu buổi học {#overview}
+## Khi người dùng gõ 007 {#overview}
 
-Editor gõ ID trong terminal. Một lần nhấn Enter, chữ “abc” và số 0 dẫn đến ba tình huống khác nhau. Bạn cần xác định khi nào có thể gọi thao tác tìm bài.
+Bạn đang làm ô tìm bài viết theo mã số (ID). Người dùng gõ `007`. Ô nhập đưa cho bạn **ba ký tự** `"007"`, còn hàm tìm bài cần **một số nguyên** `7`. Nếu người dùng gõ `abc` hoặc `0`, bạn sẽ báo ID không hợp lệ. Hai trường hợp này sai vì hai lý do khác nhau.
 
-Ôn lại [bài ngày 1](#/lesson/d01). Dành 10 phút đầu để tải ZIP, giải nén vào thư mục riêng, mở terminal cạnh global.json và chạy `dotnet run`. Các lab dùng SDK 10.0.401, target net10.0.
+Hôm nay bạn viết hai hàm. `ReadId` quyết định có mã để tìm bài hay chưa. `Label` quyết định hiện ngày đăng hay chữ `Draft` (bản nháp). Bạn có thể đọc ví dụ và đoán kết quả trước khi chạy thử.
 
-## Đọc input có thể thiếu {#theory}
+Dành 10 phút mở thư mục `d02` và tìm hai file. `Program.cs` chứa ví dụ và phần kiểm tra đã viết sẵn. Bạn chỉ sửa `Practice.cs`. Nếu chưa quen cách [chạy chương trình](#/lesson/d01?section=examples), [viết điều kiện if](#/lesson/cs03) hoặc [trả kết quả bằng return](#/lesson/cs04), hãy xem lại ví dụ ngắn tương ứng.
 
-Console.ReadLine trả string? vì luồng có thể kết thúc. Một dòng trống là chuỗi có độ dài 0. int.TryParse trả bool và gán kết quả vào biến out. Khi parse thất bại, biến out bằng 0, vì vậy kiểm bool trước khi dùng giá trị. Sau khi parse thành công còn phải kiểm quy tắc nghiệp vụ ID lớn hơn 0.
+## Có chữ, có số hay chưa có gì? {#theory}
 
-Với thời điểm xuất bản, DateTime? biểu diễn cả một giá trị DateTime và trạng thái chưa có ngày. Kiểm HasValue hoặc dùng toán tử ?. trước khi định dạng. Chuỗi tiêu đề có thể nullable ngay ở biên nhập liệu, sau validation domain có thể yêu cầu một string thực sự.
+Hãy đọc `string? raw` từ trái sang phải. `string` là kiểu chuỗi, `?` cho biết giá trị có thể là `null` (không có chuỗi), còn `raw` là tên biến lưu dữ liệu ban đầu. Khi đọc một dòng bằng `Console.ReadLine()`, có ba tình huống dễ lẫn.
 
-## Liên hệ với JavaScript và TypeScript {#comparison}
+| Thao tác | Giá trị của `raw` | Ý nghĩa |
+|---|---|---|
+| Gõ 0 rồi nhấn Enter | `"0"` | Một ký tự |
+| Chỉ nhấn Enter | `""` | Có dòng, dài 0 ký tự |
+| Hết dữ liệu để đọc (EOF) | `null` | Không còn dòng nào |
 
-Number("") trong JS bằng 0. int.TryParse("") trả false. Nullability của tham chiếu C# giúp compiler phát hiện đường đi có thể dereference null. int? còn mang trạng thái thiếu giá trị khi chương trình chạy.
+Để đi từ chuỗi đến ID, hỏi lần lượt hai câu.
 
-## Đọc và chạy ví dụ {#examples}
+1. **Có đọc được một số nguyên không?** `int` là kiểu số nguyên. `int.TryParse` thử chuyển chuỗi thành một số thuộc kiểu này. Với `"abc"`, ta dừng ở đây.
+2. **Số ấy có lớn hơn 0 không?** Ứng dụng quy định mã bài bắt đầu từ 1. Với `"0"`, ta đọc được số nhưng phải từ chối mã. Với `"007"`, ta giữ số 7.
+
+`ReadId` cần trả được cả số 7 lẫn trạng thái “chưa có ID dùng được”. Vì vậy kiểu kết quả là `int?`. Dấu hỏi trong `int?` nghĩa là biến có thể chứa một số nguyên hoặc `null`. Kiểu cho phép thiếu giá trị như vậy được gọi là **nullable**.
+
+## So với ô nhập trong JavaScript {#comparison}
+
+Trong JavaScript, thử nhẩm `Number("")` và `Number("0")`. Cả hai đều cho số 0. Trong C#, `int.TryParse` còn cho biết việc chuyển đổi có thành công hay không. Nhờ vậy ta phân biệt được ô trống với người vừa nhập số 0.
+
+Nếu quen TypeScript, hãy đọc `string?` gần như `string | null`. Với chuỗi, dấu hỏi giúp trình biên dịch cảnh báo khi bạn dùng một chuỗi có thể thiếu. Với `int?`, chương trình còn lưu được trạng thái có số hay chưa có số khi đang chạy.
+
+## Đọc ba dòng C# và thử sáu đầu vào {#examples}
+
+Trong 30 phút đọc và thử ví dụ, bắt đầu bằng lệnh `dotnet run` tại `d02`. Chương trình dùng sẵn chuỗi `"007"`, nên bạn không cần gõ ID. Thử đoán hai giá trị mà dòng cuối sẽ in.
 
 ::sample{id="demo-d02"}
 
-Đọc cụm `string? raw` là “chuỗi nhập vào có thể thiếu”. `int.TryParse(raw, out int id)` làm hai việc. Giá trị trả về cho biết có đọc được một số hay chưa. Từ khóa `out` cho phép thao tác đó ghi số vừa đọc vào biến `id`. Với "007", kết quả là True và 7. Thay raw bằng "abc" rồi bằng "0". Cả hai cho id bằng 0 nhưng chỉ lần thứ hai có parsed bằng True.
+1. Dòng đầu đặt chuỗi `"007"` vào biến `raw`.
+2. Dòng thứ hai cho **hai kết quả**. Hàm trả về `true` hoặc `false` vào biến `parsed` có kiểu `bool` (đúng hoặc sai). Cụm `out int id` tạo biến số nguyên `id` để hàm ghi số vừa đọc vào đó.
+3. Dòng cuối in `parsed` ở bên trái và `id` ở bên phải. Dấu `|` ở giữa chỉ dùng để ngăn cách. `True | 7` nghĩa là “đọc được số, số đó là 7”.
 
-Với ngày, `DateTime?` cho phép cất một ngày hoặc null. Thử đọc điều kiện `if (!date.HasValue)` thành “nếu chưa có ngày”. Chỉ đọc `date.Value` sau khi điều kiện này đã bị loại. Hàm Format trong starter lo việc in năm, tháng và ngày.
+**Thử dự đoán.** Với `"abc"` và `"0"`, bên nào của dấu `|` sẽ thay đổi? Chạy `dotnet run -- compare` để xem ba cột đầu. Cột cuối là kết quả mà bạn sẽ tự viết trong bài tập 1.
 
-## Áp dụng vào Article Manager {#application}
+| `raw` | `parsed` | `id` | `ReadId` cần trả |
+|---|---|---|---|
+| `null` | False | 0 | `null` |
+| `""` | False | 0 | `null` |
+| `"abc"` | False | 0 | `null` |
+| `"0"` | True | 0 | `null` |
+| `"-2"` | True | -2 | `null` |
+| `"007"` | True | 7 | `7` |
 
-Chỉ đưa ID đã kiểm tra vào Dictionary của Article Manager. Ngày publish thiếu nên hiển thị “Draft” để editor tránh nhầm với ngày đầu tiên của kiểu DateTime.
+Khi chuyển đổi thất bại, `TryParse` ghi 0 vào `id`. Vì vậy chỉ nhìn `id` thì không biết người dùng đã nhập chữ hay số 0. Hãy đọc `parsed` trước. Dòng `"-2"` cho thấy vì sao vẫn cần kiểm tra số dương sau đó.
 
-## Viết và kiểm tra trong IDE {#exercises}
+## Khi bài viết chưa có ngày đăng {#application}
 
-Mở Practice.cs. Với mỗi bài, chỉ sửa các dòng bên trong cặp chú thích mang tên bài. Chữ ký hàm, lớp và chương trình kiểm tra đã có sẵn. Dành 20 phút cho `parse` rồi 35 phút cho `date`. Sau mỗi lần sửa, chạy `dotnet run -- parse` hoặc `dotnet run -- date` tương ứng.
+Giả sử bạn đã tìm được bài số 7, tiêu đề `"Razor"`. Tiêu đề là một chuỗi `string`. Ngày đăng có thể còn thiếu vì tác giả đang viết dở. Ta dùng `DateTime?` để lưu một ngày giờ hoặc `null`.
+
+Chạy `dotnet run -- show-date`. Đoán xem giá trị nào sẽ được in trước khi biến `date` có ngày và sau khi bạn gán ngày cho nó.
+
+::sample{id="demo-d02-dates"}
+
+- Lúc đầu `date` là `null`. Câu hỏi `date.HasValue` (“đã có ngày chưa?”) cho kết quả `False`.
+- `new DateTime(2026, 3, 5)` tạo ngày 5 tháng 3 năm 2026 theo thứ tự năm, tháng, ngày. Bây giờ `HasValue` là `true`, nên chương trình vào nhánh `if`.
+- `date.Value` lấy ngày đang có. `.Year` lấy năm của ngày đó, nên dòng thứ hai in `2026`. Nếu đọc `Value` khi chưa có ngày, chương trình sẽ báo lỗi.
+
+Trong bài tập 2, bạn cần cả ngày thay vì chỉ lấy năm. Hàm `Format` có sẵn trong `Practice.cs` nhận một `DateTime` và tạo chuỗi như `"2026-03-05"`.
+
+## Tự viết hai hàm trong Practice.cs {#exercises}
+
+Mở `Practice.cs`. Mỗi hàm đã có một dòng `return` tạm để chương trình chạy được. **Thay dòng đó** trong vùng có tên bài, giữ nguyên hai dòng chú thích và dấu ngoặc. Lưu file trước mỗi lần kiểm tra.
+
+**Bài 1 · 25 phút.** Đọc `int? ReadId(string? raw)` là “nhận một chuỗi có thể thiếu, trả về một số nguyên hoặc null”. Chạy `dotnet run -- parse` trước khi sửa. Dòng `FAIL · ReadId("007") phải trả 7` là điều dự kiến vì hàm đang trả `null` cho mọi đầu vào.
 
 ::exercise{id="ex02-parse"}
 
+**Bài 2 · 30 phút.** Đọc `string Label(DateTime? date)` là “nhận ngày có thể thiếu, luôn trả về chữ”. Kiểm hàm bạn viết bằng `dotnet run -- date`. Tự vẽ hai nhánh trên giấy rồi viết lệnh `return` cho từng nhánh.
+
 ::exercise{id="ex02-date"}
 
-## Kiểm tra sau thực hành {#quiz}
+## Tự kiểm trong 15 phút {#quiz}
 
-Dành 15 phút trả lời, sau đó mở lịch sử để đối chiếu câu sai với code vừa chạy.
+Trước khi chọn đáp án, thử nói thành lời vì sao `"0"` đọc được thành số mà vẫn bị từ chối.
 
 ::quiz{id="quiz02"}
 
-## Chẩn đoán và sửa lỗi {#debug}
+## Khi kết quả chưa đúng {#debug}
 
-Đặt breakpoint ngay sau TryParse, quan sát đồng thời raw, parsed và id. Nếu ID sai vẫn đi vào lookup, tìm nhánh chỉ xét id hoặc đang bỏ qua kết quả bool. Với ngày, kiểm HasValue trước khi gọi Value.
+| Bạn thấy gì? | Việc cần kiểm tra |
+|---|---|
+| Không tìm thấy project | Mở terminal ở `d02`, nơi có `Lab.csproj` và `Practice.cs`. |
+| Sửa xong vẫn thấy `True \| 7` | Bạn vừa chạy ví dụ. Thêm `-- parse` hoặc `-- date` để kiểm hàm mình viết. |
+| `ReadId("0")` hoặc `ReadId("-2")` bị báo sai | Xem lại nhánh từ chối các số nhỏ hơn hoặc bằng 0. |
+| `Nullable object must have a value` | Tìm dòng đọc `date.Value`. Đảm bảo nhánh thiếu ngày đã trả về `"Draft"` trước dòng đó. |
 
-## Ghi nhớ và tự kiểm {#summary}
+## Tự giải thích trước khi sang ngày 3 {#summary}
 
-Dùng `int.TryParse(raw, out int id)` tại biên. Kiểm `id > 0` sau parse. Dùng `DateTime?` cho ngày được phép thiếu. Ghi một dòng transcript cho từng input trống, chữ, số 0 và ID 7.
+Dành 10 phút cuối để chạy lại cả hai lệnh kiểm tra. Mỗi lệnh cần in `PASS`. Sau đó đóng file và thử kể lại đường đi của `"abc"`, `"0"` và `"007"`. Với ngày đăng, giải thích vì sao cần hỏi `HasValue` trước khi đọc `Value`.
 
-[Nullable value types](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/nullable-value-types)
+Ở [ngày 3](#/lesson/d03), bạn sẽ dùng `return` để xử lý một lệnh sai rồi tiếp tục nhận lệnh tiếp theo.
+
+Đọc thêm trên Microsoft Learn về [TryParse](https://learn.microsoft.com/en-us/dotnet/api/system.int32.tryparse?view=net-10.0), [ReadLine](https://learn.microsoft.com/en-us/dotnet/api/system.console.readline?view=net-10.0), [kiểu giá trị nullable](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/nullable-value-types) và [chuỗi có thể null](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/null-safety/nullable-reference-types).

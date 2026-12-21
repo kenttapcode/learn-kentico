@@ -2,7 +2,9 @@
 
 ## Hành trình mặc định
 
-Lần đầu vào Dashboard thấy mục tiêu 8 tuần, thời lượng, track chính và ngày hết hỗ trợ Xperience 13. Nút bắt đầu trỏ tới bài đầu tiên có payload. Với bản pilot, nhãn là “Bắt đầu ngày 9”. Từ P5, nhãn là “Bắt đầu ngày 1”. Sau một phiên, “Học tiếp” mở đúng bài và heading đã lưu. Người học có thể bỏ qua prerequisite gợi ý, chuyển tuần hoặc làm lại bài. Sửa note và nộp quiz không đánh dấu đã học xong. Người học chủ động đánh dấu hoàn thành hoặc mở lại. Sau khi đánh dấu, đề xuất ngày tiếp theo và vẫn giữ quyền xem lại.
+Lần đầu vào Dashboard thấy mục tiêu 8 tuần, thời lượng, track chính và ngày hết hỗ trợ Xperience 13. Nút bắt đầu trỏ tới bài đầu tiên có payload. Người mới bắt đầu ở buổi nhập môn C# đầu tiên. Sau một phiên, “Học tiếp” mở đúng bài và heading đã lưu. Người học có thể bỏ qua prerequisite gợi ý, chuyển tuần hoặc làm lại bài. Sửa note và nộp quiz không đánh dấu đã học xong. Người học chủ động đánh dấu hoàn thành hoặc mở lại. Sau khi đánh dấu, đề xuất ngày tiếp theo và vẫn giữ quyền xem lại.
+
+Người học tải và giải nén ZIP một lần từ Lộ trình, Bài học hoặc Dự án. Đầu mỗi bài ghi thư mục cần mở. Các ví dụ hiển thị đường dẫn trong ZIP, lệnh hoặc yêu cầu HTTP và kết quả. Ghi chú và nút hoàn thành nằm ở cuối bài.
 
 ## Khung giao diện
 
@@ -20,7 +22,8 @@ Mobile
 [Menu]  [Tìm kiếm]  [Tiến độ]  [Theme]
 Tuần 2 / Ngày 9 · LINQ trên collection
 [Mục lục bài] [Đánh dấu để đọc lại]
-Nội dung, code cuộn ngang trong block, bài tập, quiz
+Nội dung, code tự xuống dòng, bài tập, quiz
+[Ghi chú] [Đánh dấu hoàn thành]
 [Trước]                     [Tiếp]
 ```
 

@@ -40,11 +40,14 @@ test('D09: run learner code, complete, retry, resume, export and restore on a fr
   await page.goto('./#/roadmap')
   await page.getByRole('link', { name: 'LINQ trên collection' }).click()
   const down = page.waitForEvent('download')
-  await page.getByRole('link', { name: 'Tải starter .NET' }).click()
-  const lab = testInfo.outputPath('lab')
-  const files = unzipSync(await readFile((await (await down).path())!))
+  await page.getByRole('link', { name: 'Tải ZIP cả khóa' }).click()
+  const root = testInfo.outputPath('lab')
+  const lab = path.join(root, 'd09')
+  const files = unzipSync(await readFile((await (await down).path())!), {
+    filter: ({ name }) => name.startsWith('d09/'),
+  })
   for (const [file, bytes] of Object.entries(files)) {
-    const dest = path.resolve(lab, file)
+    const dest = path.resolve(root, file)
     expect(dest.startsWith(path.resolve(lab) + path.sep)).toBe(true)
     await mkdir(path.dirname(dest), { recursive: true })
     await writeFile(dest, bytes)
@@ -107,25 +110,20 @@ test('D09: run learner code, complete, retry, resume, export and restore on a fr
   await expect(page.getByLabel('Code tự viết')).toHaveValue(code)
   await page.goto('./#/lesson/d09')
   await expect(page.getByLabel('Ghi chú cá nhân')).toHaveValue(note)
-  await page.locator('#examples').evaluate((el) => {
+  const anchorY = await page.locator('#examples').evaluate((el) => {
     el.scrollIntoView()
+    const start = window.scrollY
     window.scrollBy(0, 21)
+    return start
   })
   await expect
     .poll(async () => (await snapshot(page))?.current)
     .toEqual({ lessonId: 'd09', sectionId: 'examples', offsetPx: 21 })
   await page.reload()
   await expect(page.locator('#examples')).toBeFocused()
-  const position = () =>
-    page
-      .locator('#examples')
-      .evaluate((el) =>
-        Math.round(
-          parseFloat(getComputedStyle(el).scrollMarginTop) -
-            el.getBoundingClientRect().top,
-        ),
-      )
+  const position = () => page.evaluate(() => window.scrollY).then((y) => y - anchorY)
   expect(await position()).toBe(21)
+  await expect.poll(async () => (await snapshot(page))?.current?.offsetPx).toBe(21)
   await page.getByRole('link', { name: /Kentico\s*Lab/ }).click()
   await expect(page.getByText('1 / 48')).toBeVisible()
   await expect(page.getByText('100%', { exact: true })).toBeVisible()

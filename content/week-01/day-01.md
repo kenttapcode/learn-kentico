@@ -9,9 +9,9 @@
   "level": "basic",
   "prereqIds": [],
   "outcomes": [
-    "Từ terminal mới, build và chạy tên website, xác định SDK và runtime đang dùng.",
-    "Đổi tên trong lời chào và quan sát kết quả trước và sau khi build.",
-    "Ghi riêng phiên bản SDK, target framework và runtime của tiến trình."
+    "Tự biên dịch và chạy chương trình in tên website.",
+    "Đổi tên trong lời chào và so kết quả trước, sau khi biên dịch.",
+    "Phân biệt bộ công cụ SDK, phiên bản dự án nhắm tới và phiên bản .NET đang chạy."
   ],
   "tags": [
     ".NET CLI",
@@ -51,15 +51,27 @@
 
 ## Bắt đầu buổi học {#overview}
 
-Editor muốn mở công cụ quản lý và nhìn thấy tên website trước khi nhập lệnh. Hôm nay bạn chạy ứng dụng console đầu tiên và xác định phần nào của máy chịu trách nhiệm build, phần nào thực thi nó.
+Hãy tưởng tượng bạn vừa đổi tên website từ Corporate sang News trong `Program.cs`. Bạn lưu xong mà chạy ứng dụng vẫn thấy tên cũ. Có phải bạn sửa nhầm file? Hôm nay ta sẽ tự tạo tình huống này để biết lúc nào cần biên dịch lại.
 
-Nếu mới chuyển từ JS/TS sang C#, hãy học [bốn buổi nhập môn, bắt đầu từ cách chạy chương trình](#/lesson/cs01). Bạn cũng có thể làm trực tiếp bài hôm nay bằng chuỗi có sẵn. Dành 10 phút đầu để tải ZIP, giải nén vào thư mục riêng, mở terminal cạnh global.json và chạy `dotnet run`. Các lab dùng SDK 10.0.401, target net10.0.
+Nếu mới chuyển từ JS/TS sang C#, hãy học [bốn buổi nhập môn, bắt đầu từ cách chạy chương trình](#/lesson/cs01). Bạn cũng có thể làm trực tiếp bài hôm nay bằng chuỗi có sẵn. Dành 10 phút mở thư mục `d01`, chạy `dotnet run` và đối chiếu với [ví dụ](#examples). Bài này dùng .NET SDK 10.0.401 và nhắm đến `net10.0`.
 
-## Từ project đến ứng dụng chạy được {#theory}
+## Từ một dòng chữ đến chương trình chạy được {#theory}
 
-Tệp Lab.csproj mô tả sản phẩm. OutputType bằng Exe chọn điểm vào thực thi. TargetFramework bằng net10.0 xác định tập API có thể gọi khi biên dịch. SDK chứa compiler và các công cụ restore/build. Khi chạy, host dotnet chọn runtime tương thích để nạp assembly đã build. Bản vá SDK và bản vá runtime có thể mang số khác nhau.
+Mở thư mục `d01`. Bạn sẽ dùng ba file sau.
 
-Chạy `dotnet --version` bên cạnh global.json để thấy SDK được chọn. Chạy `dotnet --list-runtimes` để xem các runtime đã cài. Sau `dotnet build`, chạy `dotnet bin/Debug/net10.0/Lab.dll` để thử trực tiếp đầu ra. Dùng `dotnet --info` khi cần xác định kiến trúc và vị trí cài. Với lab .NET 10 trên máy mới, hãy cài SDK đúng feature band ghi trong global.json trước buổi học.
+| File | Mở để xem gì? |
+|---|---|
+| `Program.cs` | Các câu lệnh C# bạn viết. Tìm dòng in tên website. |
+| `Lab.csproj` | Cấu hình của dự án. `Exe` cho biết đây là ứng dụng có thể chạy. `net10.0` cho biết dự án dùng các API của .NET 10. |
+| `global.json` | Phiên bản bộ công cụ phát triển (SDK) mà dự án yêu cầu. |
+
+Hãy thử từng lệnh ở cùng một cửa sổ terminal.
+
+1. `dotnet --version` cho biết máy đang chọn SDK nào. SDK chứa trình biên dịch để chuyển mã C# thành chương trình.
+2. `dotnet build` biên dịch dự án. Tìm đường dẫn kết thúc bằng `Lab.dll` trong kết quả. File chứa mã đã biên dịch này còn gọi là **assembly**.
+3. `dotnet bin/Debug/net10.0/Lab.dll` chạy đúng bản vừa tạo. Môi trường thực thi (**runtime**) nạp và chạy mã trong file đó.
+
+Nếu sửa `Program.cs` rồi chạy lại lệnh số 3, bạn vẫn chạy bản đã biên dịch trước khi sửa. Lệnh `dotnet run` tiện hơn khi đang viết code vì nó sẽ biên dịch lại nếu cần rồi chạy. Dùng `dotnet --list-runtimes` để xem các runtime đã cài và `dotnet --info` để xem thêm vị trí cài đặt.
 
 ## Liên hệ với JavaScript và TypeScript {#comparison}
 
@@ -69,15 +81,17 @@ Bạn từng chạy npm build rồi dùng Node để chạy JavaScript. Ở đâ
 
 ::sample{id="demo-d01"}
 
-Chạy ví dụ rồi chỉ vào phần chữ nằm trong ngoặc kép. Đổi Corporate thành tên khác ở bản thử và chạy lại. Muốn tạo project tương tự, mở một thư mục trống, chạy `dotnet new console -f net10.0` rồi `dotnet run`. Nhánh in phiên bản trong ZIP đã được viết sẵn. [Ôn cách chạy dòng C# đầu tiên](#/lesson/cs01).
+Dấu ngoặc kép bao quanh phần chữ cần in. Trong `Program.cs`, thử đổi `Corporate` thành tên của bạn, lưu rồi chạy `dotnet run`. Chữ trong ngoặc thay đổi thế nào thì kết quả trên màn hình thay đổi như thế đó. Đặt lại `Corporate` trước bài tập.
+
+Bạn có thể bỏ qua phần kiểm tra `runtime` ở đầu file cho đến bài tập 2. Nó chỉ chạy khi bạn gõ `dotnet run -- runtime`. [Ôn cách chạy dòng C# đầu tiên](#/lesson/cs01).
 
 ## Áp dụng vào Article Manager {#application}
 
-CLI và live site ASP.NET Core của track chính chạy trên .NET hiện đại. Ứng dụng administration của Xperience 13 dùng ASP.NET Web Forms trên .NET Framework. Khi nhận một project, tìm target trong project file trước khi chọn SDK hoặc cách chạy.
+Bạn vừa chạy một chương trình nhận lệnh trong terminal (CLI). Khi mở dự án khác, hãy tìm tệp `.csproj` và đọc dòng `TargetFramework` trước. Ví dụ, `net10.0` cho biết ứng dụng hướng tới .NET 10. Trong khóa này, phần website phục vụ khách dùng ASP.NET Core. Phần quản trị của Xperience 13 dùng ASP.NET Web Forms trên .NET Framework và có cách chạy riêng.
 
 ## Viết và kiểm tra trong IDE {#exercises}
 
-Bắt đầu với ZIP mới. Dành 20 phút so bản build và 35 phút xác định ba thông tin phiên bản, lặp lại từ một terminal mới. Chỉ bài đầu cần sửa một chuỗi trong Program.cs.
+Đặt lại dòng in trong `Program.cs` thành `Console.WriteLine("Corporate CMS");` trước khi bắt đầu. Dành 20 phút so bản build và 35 phút xác định ba thông tin phiên bản, lặp lại từ một terminal mới. Chỉ bài đầu cần sửa một chuỗi trong Program.cs.
 
 ::exercise{id="ex01-banner"}
 
@@ -95,6 +109,6 @@ Nếu báo thiếu SDK, so kết quả `dotnet --list-sdks` với global.json. N
 
 ## Ghi nhớ và tự kiểm {#summary}
 
-SDK để build, TargetFramework mô tả API đích, runtime nạp assembly. Lưu transcript gồm lệnh kiểm SDK, build, chạy DLL và tên website. Mở terminal thứ hai và lặp lại từ thư mục vừa giải nén.
+Nếu bạn đã lưu “News CMS” mà vẫn thấy “Corporate CMS”, hãy kiểm tra mình đang chạy tệp nào. Sửa `Program.cs` chỉ thay mã nguồn. `dotnet build` tạo lại tệp DLL. Chạy lại chính DLL đó để thấy tên mới. Ghi kèm phiên bản SDK dùng để biên dịch và phiên bản .NET thật sự chạy chương trình.
 
 [Lệnh dotnet](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet) · [Kentico Xperience 13 system requirements](https://docs.kentico.com/13/installation/system-requirements)

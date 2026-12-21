@@ -11,8 +11,8 @@
     "d43"
   ],
   "outcomes": [
-    "Đăng ký Hero và truyền properties vào view.",
-    "Kiểm hai instance độc lập với một ảnh tùy chọn."
+    "Theo dõi tiêu đề và ảnh từ cấu hình Hero đến giao diện.",
+    "Sửa một trong hai Hero mà vẫn giữ nguyên nội dung của Hero còn lại."
   ],
   "tags": [
     "Hero Banner",
@@ -124,15 +124,21 @@ Editor muốn một Hero cho trang công ty và một Hero khác cho mục lab. 
 
 Ôn [ngày 43](#/lesson/d43). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Hai khối Hero có dùng chung dữ liệu? {#theory}
 
-Widget type định nghĩa identifier và cấu hình. Instance mang dữ liệu từng vị trí. Dùng RegisterWidget và lớp IWidgetProperties trên Core. View nhận ComponentViewModel với properties tương ứng. Fixture dùng record Hero và partial strongly typed. Optional image chỉ render khi có đường dẫn hợp lệ, alt đi kèm ảnh.
+Trang mẫu có hai khối giới thiệu lớn (Hero). Một khối hiện “Corporate Website”, khối kia hiện “Corporate Lab”. Chúng có chung tên trường `Title`, nhưng mỗi khối lưu giá trị riêng. Nếu đổi tên khối đầu mà cả hai cùng đổi, hãy kiểm tra nơi truyền cấu hình vào từng khối.
+
+Bạn có thể đặt cùng một loại biểu ngữ ở hai vị trí. **Loại** quy định biểu ngữ có tiêu đề, ảnh và mô tả. Mỗi **lần đặt cụ thể** (instance) giữ một bộ giá trị riêng. Vì vậy `hero-a` và `hero-b` dùng cùng cách trình bày nhưng không cần có cùng tiêu đề.
+
+Trong mẫu, `Hero` giữ giá trị và `_Hero.cshtml` đọc chúng. Trong mã tích hợp, tìm `RegisterWidget` để biết loại nào được đăng ký, `IWidgetProperties` để biết các thuộc tính có thể nhập và `ComponentViewModel` để xem dữ liệu đến giao diện bằng cách nào.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
 Tương tự hai lần gọi component React cùng loại với props khác nhau. Khi để config vào biến static của class, hai instance có thể vô tình dùng cùng một trạng thái.
 
 ## Chạy và lần theo ví dụ {#examples}
+
+Để xem trang mẫu, chạy `dotnet run --project m07/solution/Site -- --urls http://127.0.0.1:5168` trong `d44`. Mở `http://127.0.0.1:5168/vi-VN/landing`. Dùng terminal khác nếu muốn chạy lệnh build phần tích hợp Kentico.
 
 ::sample{id="demo-d44"}
 
@@ -144,9 +150,9 @@ Hero là mẫu chung để viết FAQ, CTA, Image and Text và Article Listing. 
 
 ## Thực hành {#exercises}
 
-Kiểm HTML giữa hai vùng và chụp lại instance ID. Với sandbox, lưu, reload và mở lại properties để kiểm PB-02.
-
-Mở m07/solution/Builder/LandingPlans.cs, tìm hero-a và hero-b. Sửa title của hero-a trong bản làm việc, chạy lại Site và xem HTML của cả hai instance. View của chúng là Views/Landing/_Hero.cshtml trong m07/solution/Web.
+1. Trong `m07/solution/Builder/LandingPlans.cs`, tìm hai chỗ gọi `new Hero(...)`. Các giá trị theo thứ tự là mã, tiêu đề, đường dẫn ảnh và chữ mô tả ảnh. Cả hai dùng chung tệp `m07/solution/Web/Views/Landing/_Hero.cshtml`.
+2. Dừng web bằng `Ctrl+C`. Chỉ thay chuỗi `"Corporate Website"` của `hero-a` bằng `"Trang chính"`. Giữ nguyên mã `hero-a`. Lưu, chạy lại lệnh ở ví dụ rồi tải lại `/vi-VN/landing`.
+3. Tìm `data-widget="hero-a"` và `data-widget="hero-b"`. Nếu cả hai cùng đổi tên, hãy xem bạn có gõ tên cố định trong `_Hero.cshtml` không. Kiểm tra thêm bên nào có thẻ `img`.
 
 ::exercise{id="ex44-independent"}
 

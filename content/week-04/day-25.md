@@ -11,8 +11,8 @@
     "d24"
   ],
   "outcomes": [
-    "Giải thích thứ tự middleware và action filter.",
-    "Ghi timeline theo TraceId mà không đưa connection string vào log."
+    "Xác định đoạn mã nào chạy trước và sau khi mở trang chủ.",
+    "Dùng mã yêu cầu để ghép các dòng nhật ký của cùng một lượt truy cập."
   ],
   "tags": [
     "Configuration",
@@ -107,15 +107,21 @@ Khi trang chậm, developer cần biết thời gian nằm ở action hay lúc d
 
 Ôn [ngày 24](#/lesson/d24). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Theo một lượt mở trang bằng TraceId {#theory}
 
-Configuration gom nguồn cấu hình như JSON, environment variables và command line. ConnectionStrings__Corporate thành khóa `ConnectionStrings:Corporate`. Middleware bao quanh phần sau của pipeline bằng await next. Filter action bao quanh lời gọi action bên trong MVC. Order quan sát khi mở Home là request start → action before → Home → action after/ViewResult → Razor → request end. Log development gồm TraceId, tên mốc, status; giữ connection string ngoài source.
+Khi hai người mở hai trang, các dòng nhật ký có thể xen kẽ. Chọn mã `TraceId` ở đầu một lượt rồi tìm các dòng có cùng mã. Đọc `await next(context)` là “giao yêu cầu cho bước kế tiếp và đợi nó xong”. Dòng ngay sau đó mới ghi được kết quả cuối.
+
+Hình dung có hai cặp mốc thời gian. Cặp ngoài do **middleware** ghi khi bắt đầu và kết thúc xử lý một yêu cầu. Cặp trong do **action filter** ghi ngay trước và sau khi chạy hàm của controller. Khi hàm trả `ViewResult`, Razor còn phải tạo HTML nên mốc sau action có thể xuất hiện trước mốc Razor.
+
+Khi đọc nhật ký (log), dùng `TraceId` để nhận diện một yêu cầu. Chỉ cần ghi mã, bước xử lý và trạng thái. Cấu hình có thể lấy từ JSON, dòng lệnh hoặc biến môi trường. Ví dụ `ConnectionStrings__Corporate` tương ứng với khóa `ConnectionStrings:Corporate`. Giữ giá trị kết nối ngoài nhật ký.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
 Express middleware cũng có next, còn action filter tập trung ở tầng MVC và nhận metadata action/model state. Một filter không nhìn thấy request chưa được routing hoặc static response ngoài MVC.
 
 ## Chạy và lần theo ví dụ {#examples}
+
+Từ `d25`, chạy website theo `m04/README.md` với cơ sở dữ liệu `CorporateMvcLab` đã chuẩn bị ở [ngày 23](#/lesson/d23?section=examples).
 
 ::sample{id="demo-d25"}
 
@@ -127,9 +133,9 @@ Trong M04, thứ tự UseRouting, session, authentication, authorization và Map
 
 ## Thực hành {#exercises}
 
-Ghi timeline một GET Home và một URL không có endpoint. So log hai trace theo ID, đối chiếu với tab Network.
+Chạy web ở `Development`, mở `http://localhost:5166/` rồi `/missing-route`. Ghi mã trạng thái ở **Network**. Trong terminal, nhóm các dòng có cùng `TraceIdentifier` để không lẫn hai lượt.
 
-Trong m04/solution/Web, theo dõi Program.cs trước và sau await next(context), sau đó ActionTraceFilter.cs quanh action. Ghi TraceIdentifier của từng GET để tránh trộn hai request.
+Đọc `Program.cs` như hai nửa của một hàm. Phần trước `await next(context)` chạy khi nhận yêu cầu. Phần sau chạy khi xử lý phía trong đã xong. Trong `ActionTraceFilter.cs`, `await next()` chỉ bao quanh action. Hãy dự đoán mốc nào xuất hiện trước lúc Razor tạo HTML.
 
 ::exercise{id="ex25-timeline"}
 

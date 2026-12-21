@@ -6,12 +6,12 @@
   "optional": false,
   "prompt": "Lấy menu root và tập con dưới Articles.",
   "input": "Root 10, Articles 11, node ẩn 13.",
-  "expected": "Root 12,11. Menu con không có 13.",
+  "expected": "Dưới trang 10 có 12 rồi 11. Dưới trang 11 không có mục nào được bật trên menu.",
   "acceptance": [
     "Tách InMenu khỏi khả năng tồn tại của page."
   ],
   "hint": "Lọc theo ParentId và InMenu trước OrderBy.",
-  "solution": "data.Nodes.Where(node => node.ParentId == rootId && node.InMenu).OrderBy(node => node.Order).ThenBy(node => node.Id);",
+  "solution": "var root = await features.MenuAsync(Vietnamese, 10, default);\nvar children = await features.MenuAsync(Vietnamese, 11, default);\nCollectionAssert.AreEqual(new[] { 12, 11 }, root.Select(n => n.Id).ToArray());\nAssert.AreEqual(0, children.Count);",
   "explanation": "Các node cùng cha được sắp theo ý editor.",
   "commonMistakes": [
     "Sắp bởi Title làm sai thứ tự editor."

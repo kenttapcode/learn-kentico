@@ -11,8 +11,8 @@
     "d21"
   ],
   "outcomes": [
-    "Tạo schema và seed ở CorporateSqlLab.",
-    "Dùng LEFT JOIN và COUNT theo ID để giữ nhóm rỗng."
+    "Tạo bảng và dữ liệu mẫu trong CorporateSqlLab.",
+    "Dùng LEFT JOIN và COUNT để vẫn thấy chuyên mục có số bài bằng 0."
   ],
   "tags": [
     "SQL Server",
@@ -55,9 +55,13 @@ Editor cần bảng đếm bài public theo chuyên mục, gồm cả mục chư
 
 Ôn [ngày 21](#/lesson/d21). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Vì sao vẫn hiện chuyên mục có 0 bài? {#theory}
 
-Khóa chính xác định một hàng. Foreign key từ Article.CategoryId chỉ đến Category. INNER JOIN trả cặp khớp, LEFT JOIN giữ hàng bên trái và điền NULL cho cột bài nếu không có cặp phù hợp. GROUP BY gom các hàng theo category. COUNT(a.Id) bỏ NULL nên nhóm không có bài public được 0. Điều kiện Published nằm trong ON để category vẫn xuất hiện khi mọi bài của nó là draft.
+Ta muốn ba dòng kết quả dù chỉ Web có bài đã đăng. Hãy lấy ba tên Web, CMS, News làm điểm xuất phát. Với từng tên, nối các bài đã đăng rồi đếm mã bài tìm được. Nếu bắt đầu từ các bài đã đăng thì ngay từ đầu ta đã mất hai tên CMS và News.
+
+Trong bảng chuyên mục, `Id` nhận diện duy nhất một hàng, gọi là **khóa chính**. Trên mỗi bài, `CategoryId` chỉ tới mã chuyên mục của bài đó, gọi là **khóa ngoại**. Phép nối `JOIN` dùng hai cột này để ghép bài với chuyên mục.
+
+`INNER JOIN` chỉ giữ các cặp khớp. `LEFT JOIN` giữ cả chuyên mục ở bảng bên trái khi không tìm thấy bài. Lúc ấy cột `a.Id` ở bên bài viết nhận `NULL`. Đặt điều kiện đã đăng trong `ON` để chỉ ghép bài phù hợp. Cuối cùng `GROUP BY` gom theo chuyên mục và `COUNT(a.Id)` chỉ đếm các mã khác `NULL`.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
@@ -65,19 +69,21 @@ Array.reduce có thể nhóm các article đã tải. SQL Server làm phép nhó
 
 ## Chạy và lần theo ví dụ {#examples}
 
+Mở `m04/README.md` trong `d22`. Làm theo hướng dẫn tạo hai cơ sở dữ liệu thử và đặt biến `$labServer`. Chọn `CorporateSqlLab`, chạy `01-schema-seed.sql` trước khi chạy `02-counts.sql`.
+
 ::sample{id="demo-d22"}
 
-Mở m04/README.md trong ZIP. Tạo hai DB, dùng CorporateSqlLab chạy 01-schema-seed.sql rồi 02-counts.sql. Trong SSMS, chọn đúng database ở thanh công cụ. Chạy 03-editor-list.sql để nhìn cả draft ID 2 và category. Dùng cùng seed khi qua D23.
+Trong SSMS, chọn đúng database ở thanh công cụ. Chạy 03-editor-list.sql để nhìn cả draft ID 2 và category. Dùng cùng seed khi qua D23.
 
 ## Áp dụng vào Corporate Website {#application}
 
-Article và Category ở D22 độc lập với schema do EF migration tạo. Cùng bộ seed giúp đối chiếu phân nhóm và public filter.
+Đọc kết quả `03-editor-list.sql` theo từng nhóm. Web có bài 1 và 3 đã đăng. CMS có bài 2 nhưng đó là bản nháp. News chưa có bài nào. Đây là hai lý do khác nhau cùng cho số đếm 0.
+
+Hãy che cột số đếm đi và thử dự đoán. Nếu bỏ điều kiện `a.Published = 1`, chỉ CMS tăng từ 0 lên 1. Nếu News cũng tăng lên 1, kiểm tra xem bạn có dùng `COUNT(*)` để đếm cả dòng trống do `LEFT JOIN` tạo ra hay không.
 
 ## Thực hành {#exercises}
 
-Chạy truy vấn thực hành ở cửa sổ mới trên CorporateSqlLab. Giữ 02-counts.sql làm mốc và ghi output trước/sau.
-
-Mở SSMS trên CorporateSqlLab mới, tạo dữ liệu theo m04/README.md. Đọc ba hàng của dbo.Articles trước khi viết JOIN. Với seed gốc, bảng đếm public là Web 2, CMS 0, News 0. Khi tính cả draft, chỉ CMS đổi thành 1.
+Ngày 22 chỉ cần các script SQL. Mở cửa sổ truy vấn mới trong SQL Server Management Studio (SSMS) và chọn `CorporateSqlLab`. Chạy `SELECT DB_NAME();` để xác nhận tên. Xem ba bài bằng `SELECT Id, Title, Published, CategoryId FROM dbo.Articles ORDER BY Id;`. Giữ nguyên `02-counts.sql` để đối chiếu. Ngày 23 dùng cơ sở dữ liệu riêng `CorporateMvcLab`.
 
 ::exercise{id="ex22-empty-group"}
 

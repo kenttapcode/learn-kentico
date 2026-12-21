@@ -4,15 +4,15 @@
   "title": "Review một testcase",
   "level": "basic",
   "optional": false,
-  "prompt": "Tìm test default và cms, thêm assertion về culture khi cần.",
+  "prompt": "Đọc ba phép so sánh trong bài kiểm tra chuyên mục. Chọn một phép so sánh để mô tả lỗi có thể phát hiện.",
   "input": "Base fixture và CategoryArticles.",
   "expected": "Default giống M07, cms chỉ 8 ở vi-VN, en-US rỗng.",
   "acceptance": [
-    "Test chạy trên ZIP tạm."
+    "Test chạy trên bản sao tạm của d55."
   ],
   "hint": "Không thay dữ liệu seed để làm test xanh.",
-  "solution": "Assert.AreEqual(0, (await after.LoadAsync(\"en-US\", config with { Category = \"cms\" }, default)).Count);",
-  "explanation": "Test bảo vệ chính sách dữ liệu cross-culture.",
+  "solution": "var english = await after.LoadAsync(\"en-US\", config with { Category = \"cms\" }, default);\nAssert.AreEqual(0, english.Count);",
+  "explanation": "Nếu bỏ qua ngôn ngữ và luôn lấy dữ liệu tiếng Việt, trường hợp CMS tiếng Việt vẫn đúng, nhưng tiếng Anh lại có bài 8. Phép so sánh với 0 bắt được lỗi đó.",
   "commonMistakes": [
     "Test một culture rồi suy mọi culture."
   ],

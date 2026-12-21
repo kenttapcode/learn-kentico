@@ -1,7 +1,8 @@
 import { useCallback } from 'react'
 import { Link, Navigate, NavLink, useParams } from 'react-router-dom'
 import { AsyncView } from '../../components/AsyncView'
-import { asset, read } from '../../services/content/lesson'
+import { CourseLabs } from '../../components/CourseLabs'
+import { read } from '../../services/content/lesson'
 import { useProgress, useStore } from '../../services/progress/context'
 import type { Manifest, Milestone, ProjectSummary } from '../../types/content'
 import { usePageTitle } from '../Course'
@@ -76,11 +77,10 @@ function MilestoneContent({
   const lessons = m.days.filter(
     (day) => day.weekId === project.weekId && day.payload,
   )
-  const download = summary.labDirectory
-    ? asset('labs/' + summary.assessmentId + '.zip')
-    : undefined
   const zipPath = (path: string) =>
-    summary.labDirectory ? path.slice(summary.labDirectory.length + 1) : path
+    summary.labDirectory
+      ? summary.assessmentId + '/' + path.slice(summary.labDirectory.length + 1)
+      : path
   usePageTitle(project.title)
   return (
     <article className="reference-content">
@@ -98,12 +98,8 @@ function MilestoneContent({
         ))}
       </ul>
       <h2>Starter</h2>
-      {download ? (
-        <p>
-          <a className="primary" href={download} download>
-            Tải ZIP thực hành
-          </a>
-        </p>
+      {summary.labDirectory ? (
+        <CourseLabs folder={summary.assessmentId} />
       ) : (
         <p>Gói thực hành đang được chuẩn bị.</p>
       )}
@@ -145,11 +141,6 @@ function MilestoneContent({
           Mở <code>{zipPath(project.referenceSolution)}/</code> sau khi tự kiểm
           checklist.
         </p>
-        {download && (
-          <a href={download} download>
-            Tải ZIP chứa lời giải
-          </a>
-        )}
       </details>
     </article>
   )

@@ -4,9 +4,9 @@
   "title": "Tạo đúng một receipt",
   "level": "intermediate",
   "optional": false,
-  "prompt": "Gửi dữ liệu hợp lệ rồi reload URL kết quả.",
+  "prompt": "Nếu vừa gửi thành công ở bài trước, dùng luôn phiếu đó. Nếu chưa, gửi một lần với dữ liệu hợp lệ. Tải lại trang phiếu.",
   "input": "learner@example.test, General, lời nhắn giả.",
-  "expected": "302 rồi GET receipt 1; refresh vẫn 1.",
+  "expected": "POST chuyển hướng bằng 302 rồi GET mở phiếu. Tải lại trang vẫn giữ nguyên số. Phiếu đầu tiên sau khi khởi động web có số 1.",
   "acceptance": [
     "Không phát sinh lần POST thứ hai khi refresh."
   ],

@@ -10,6 +10,12 @@ test('Project Workspace follows all eight milestones and keeps checklist progres
     .getByRole('navigation', { name: 'Điều hướng chính' })
     .getByRole('link', { name: 'Dự án' })
     .click()
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('link', { name: 'Tải ZIP cả khóa' }).click(),
+  ])
+  expect(download.suggestedFilename()).toBe('kentico-labs.zip')
+  const zip = unzipSync(await readFile((await download.path())!))
   for (let milestone = 1; milestone <= 8; milestone++) {
     const id = 'm0' + milestone
     await expect(page).toHaveURL(new RegExp('#/projects/' + id + '$'))
@@ -33,14 +39,10 @@ test('Project Workspace follows all eight milestones and keeps checklist progres
     await reference.getByText('Lời giải tham chiếu', { exact: true }).click()
     const solution = await reference.locator('code').textContent()
     expect(solution).toBeTruthy()
-    const [download] = await Promise.all([
-      page.waitForEvent('download'),
-      page.getByRole('link', { name: 'Tải ZIP thực hành' }).click(),
-    ])
-    expect(download.suggestedFilename()).toBe(
-      'd' + String(milestone * 7).padStart(2, '0') + '.zip',
-    )
-    const zip = unzipSync(await readFile((await download.path())!))
+    const folder = 'd' + String(milestone * 7).padStart(2, '0') + '/'
+    expect(solution!.startsWith(folder)).toBe(true)
+    await expect(page.getByRole('link', { name: 'Tải ZIP cả khóa' }))
+      .toHaveAttribute('href', /content\/labs\/kentico-labs\.zip$/)
     expect(Object.keys(zip).some((name) => name.startsWith(solution!))).toBe(
       true,
     )

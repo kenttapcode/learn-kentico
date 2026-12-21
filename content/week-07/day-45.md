@@ -11,8 +11,8 @@
     "d44"
   ],
   "outcomes": [
-    "Giữ thứ tự cặp FAQ.",
-    "Kiểm CTA bỏ link khi đích vắng, phân biệt input text với selector."
+    "Đổi thứ tự câu hỏi mà vẫn giữ đúng câu trả lời.",
+    "Kiểm tra khi nào nút Liên hệ có đường dẫn và khi nào phải ẩn."
   ],
   "tags": [
     "FAQ",
@@ -124,15 +124,21 @@ FAQ cần hiện câu hỏi theo thứ tự editor chọn. CTA có thể đượ
 
 Ôn [ngày 44](#/lesson/d44). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Sắp xếp ô nhập và kiểm tra đích của nút {#theory}
 
-EditingComponent cấu hình control editor. Text input nhận chuỗi; selector thường trả tham chiếu cần resolve sang entity hoặc URL. Cần định nghĩa dữ liệu đã lưu khi item bị ẩn/xóa hoặc thiếu quyền. Bridge dùng local path text cho CTA và ảnh, còn flow dùng selector thật có checklist riêng. FAQ giữ list cặp hỏi đáp theo thứ tự. CTA chỉ sinh link khi URL thuộc policy local và label phù hợp.
+Đọc hai lớp trong ví dụ theo nhu cầu của người biên tập. `FaqProperties` đặt từng câu hỏi bên cạnh câu trả lời qua số thứ tự `Order`. `CtaProperties` tách chữ trên nút (`Label`) khỏi địa chỉ cần mở (`Target`). Hãy đoán nên hiển thị gì nếu nút đã có chữ nhưng chưa có địa chỉ.
+
+Trong biểu mẫu cấu hình của CMS, `EditingComponent` cho biết dùng công cụ nào để nhập thuộc tính. Ô văn bản trả lại chữ đã gõ. Bộ chọn (**selector**) có thể trả về mã của trang hay tệp. Khi đó cần tìm lại đối tượng để lấy URL, đồng thời xử lý trường hợp nó đã bị xóa hoặc không còn được phép đọc.
+
+Mẫu này dùng đường dẫn cục bộ nhập dưới dạng chữ. Nếu không có đích phù hợp thì `_Cta.cshtml` bỏ qua liên kết. Với câu hỏi thường gặp (FAQ), mỗi phần tử chứa cả câu hỏi lẫn câu trả lời, nên bạn có thể đổi thứ tự mà vẫn giữ đúng từng cặp.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
 Props của UI có thể chứa stable ID hoặc URL. Với selector, giữ giá trị theo contract và resolve tập trung, giống dùng khóa từ dropdown để đọc record sau đó.
 
 ## Chạy và lần theo ví dụ {#examples}
+
+Để xem trang mẫu, chạy `dotnet run --project m07/solution/Site -- --urls http://127.0.0.1:5168` trong `d45`. Mở `http://127.0.0.1:5168/vi-VN/landing`. Dùng terminal khác nếu muốn chạy lệnh build phần tích hợp Kentico.
 
 ::sample{id="demo-d45"}
 
@@ -144,9 +150,9 @@ Mẫu FAQ/CTA nối vào section actions. Widget không nên biến property l�
 
 ## Thực hành {#exercises}
 
-Ghi mỗi property gồm type, control, default, cách resolve và điều kiện bỏ qua. Ca dialog/selector là PB-02.
+Trong `m07/solution/Builder/LandingPlans.cs`, tìm `new Faq("faq-a", ...)`. Trong danh sách `Items`, đổi vị trí **cả cặp câu hỏi và câu trả lời** của câu 1 và 2. Khởi động lại web, mở `/vi-VN/landing` và bấm từng câu để kiểm tra phần trả lời. `_Faq.cshtml` duyệt theo thứ tự bạn vừa đặt.
 
-Mở LandingPlans.cs để đổi thứ tự hai câu FAQ. Theo widget qua _Faq.cshtml rồi _Cta.cshtml. Tại /vi-VN/landing, kiểm nội dung theo thứ tự DOM và kiểm href ở CTA có đích.
+Ở cùng vùng `actions`, tìm `cta-contact` và `cta-empty`. Một nút kêu gọi hành động (CTA) cần có đích đến. Trong **Elements**, kiểm tra phần tử nào chứa liên kết `a`. Nhấn “Liên hệ” và xem trang có cuộn đến phần tử `id="contact"` hay không. So `WidgetRules.LocalTarget` với điều kiện trong `_Cta.cshtml`.
 
 ::exercise{id="ex45-faq-order"}
 
@@ -158,7 +164,7 @@ Mở LandingPlans.cs để đổi thứ tự hai câu FAQ. Theo widget qua _Faq.
 
 ## Debug và lỗi thường gặp {#debug}
 
-Nếu FAQ đổi thứ tự, so input với thứ tự for-each. Nếu CTA mở domain ngoài ngoài dự kiến, kiểm LocalTarget và validate khi lưu. Nếu selector null sau reload, xem kiểu collection hoặc tham chiếu đang dùng.
+Nếu FAQ sai thứ tự, đối chiếu `Items` với vòng lặp trong `_Faq.cshtml`. Nếu nút xuất hiện dù thiếu đích đến, kiểm tra điều kiện `LocalTarget` trong `_Cta.cshtml`. Khi dùng trình chọn của CMS, hãy mở lại thuộc tính sau khi lưu để kiểm tra mục đã chọn.
 
 ## Tổng kết và nguồn {#summary}
 

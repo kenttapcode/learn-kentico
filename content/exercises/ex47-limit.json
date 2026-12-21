@@ -6,13 +6,13 @@
   "optional": false,
   "prompt": "Chạy 1, 2 và 99 trên cùng seed vi-VN.",
   "input": "ID 2 draft, 7 rank cao.",
-  "expected": "Limit 1 trả 7; limit 2 trả 7,1; 99 được clamp.",
+  "expected": "Giới hạn 1 cho mã 7. Giới hạn 2 cho 7, 1. Nhập 99 thì giới hạn thực tế là 6, nhưng chỉ có bốn bài 7, 1, 3, 8.",
   "acceptance": [
     "Không trả ID 2."
   ],
   "hint": "Dùng scope Published và TakeLimit.",
   "solution": "Trong bản làm việc LandingPlans.cs, lần lượt đặt Limit của widget latest thành 1, 2, 99. Build và mở lại /vi-VN/landing sau mỗi lần. Kiểm thứ tự theo ID thay vì title, vì hai bài cùng tên Razor.",
-  "explanation": "Điều kiện public thuộc nguồn và service.",
+  "explanation": "Math.Clamp(limit, 1, 6) giữ số bài yêu cầu trong khoảng từ 1 đến 6. Nguồn công khai không có bản nháp 2.",
   "commonMistakes": [
     "Map tất cả Node thành public."
   ],

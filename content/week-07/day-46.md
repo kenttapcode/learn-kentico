@@ -11,8 +11,8 @@
     "d45"
   ],
   "outcomes": [
-    "Dựng section hai zone, thử thứ tự đọc trên màn hình hẹp.",
-    "Render Image and Text với ALT."
+    "Kiểm tra thứ tự đọc của hai cột khi thu hẹp màn hình.",
+    "Hiển thị ảnh có chữ mô tả và bỏ thẻ ảnh nếu thiếu đường dẫn."
   ],
   "tags": [
     "Section",
@@ -124,9 +124,13 @@ Landing có phần kể chuyện bên cạnh FAQ và CTA. Khi hiển thị một
 
 Ôn [ngày 45](#/lesson/d45). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Hai cột sẽ xếp thế nào trên điện thoại? {#theory}
 
-Section quản lý cấu trúc vùng, widget cung cấp nội dung. Dùng zone primary/secondary với tên ổn định. CSS grid có thể chuyển từ hai cột xuống một cột; thứ tự DOM của zones vẫn là thứ tự đọc và Tab. Image and Text giữ heading, body và hình ảnh tùy chọn có alt. Khi đổi section type qua Kentico, kiểm vị trí các widget được chuyển theo quy tắc zones của platform.
+Trước khi thu nhỏ cửa sổ, đọc thứ tự hai vùng trong HTML. Vùng `primary` đứng trước `secondary`. Khi không đủ chỗ cho hai cột, hãy kiểm tra nội dung nào xuất hiện trước. Sau đó thử chuyển cả phần thông tin lên trên Hero và phân biệt thay đổi thứ tự các phần với thay đổi số cột.
+
+Khối bố cục quyết định có những vị trí nào. Widget quyết định mỗi vị trí hiển thị nội dung gì. Khi không đủ chỗ cho hai cột, CSS Grid của mẫu xếp cột sau xuống dưới. Các phần tử trong HTML vẫn theo thứ tự cũ. Hãy thử đọc bằng bàn phím và quan sát vị trí nhận phím Tab.
+
+Trong khối Image and Text, tiêu đề và đoạn chữ vẫn có ích ngay cả khi thiếu ảnh. Khi có ảnh, `alt` cần diễn tả thông tin mà hình bổ sung. Khi đổi loại khối trên CMS, hãy kiểm tra lại widget đã nằm đúng vị trí sau khi lưu.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
@@ -134,9 +138,11 @@ CSS Grid trên React cũng có thể đổi vị trí thị giác mà không đ�
 
 ## Chạy và lần theo ví dụ {#examples}
 
+Để xem trang mẫu, chạy `dotnet run --project m07/solution/Site -- --urls http://127.0.0.1:5168` trong `d46`. Mở `http://127.0.0.1:5168/vi-VN/landing`.
+
 ::sample{id="demo-d46"}
 
-Đọc HTML của information và ảnh Image and Text. Thử viewport 320 rồi so thứ tự heading và tiết mục. Bật alternate trong fixture để so config khác. Trên sandbox, đặt section hai cột, di chuyển một widget, lưu rồi tải lại.
+Trong khối `information`, tìm ảnh bên cạnh phần chữ và đọc thuộc tính `alt`. Thử thu hẹp cửa sổ rồi quan sát thứ tự các tiêu đề. Nếu có sandbox, thử di chuyển một widget trên trang thử nghiệm, lưu và tải lại để xem vị trí có được giữ lại.
 
 ## Áp dụng vào Corporate Website {#application}
 
@@ -144,9 +150,11 @@ Section hai cột dùng lại được trên template Landing. PB-03 dành cho p
 
 ## Thực hành {#exercises}
 
-Ghi một đường đọc theo DOM và một kết quả desktop/mobile. Dùng alt mô tả nội dung ảnh có ích trong ngữ cảnh.
+Mở `/vi-VN/landing` ở cửa sổ rộng. Trong **Elements**, tìm `data-section="hero"` và ghi thứ tự hai vùng `lead`, `aside`. Bật chế độ mô phỏng thiết bị, đặt chiều rộng 320 px. Hai cột chuyển thành hai hàng. Đối chiếu thứ tự đọc với lúc màn hình rộng.
 
-Trong fixture đọc .builder-section tại m07/solution/Web/wwwroot/builder.css và data-zone tại Views/Landing/Index.cshtml. Với view Kentico, mở m07/kentico/Views/Shared/KxWidgets/TwoColumns.cshtml để tìm tên hai zone đăng ký.
+Mở `/vi-VN/landing?alternate=true`. Lần này chính thứ tự các khối thay đổi, `information` đứng trước `hero`. So `LandingPlans.cs` với `.builder-section` trong `m07/solution/Web/wwwroot/builder.css` để phân biệt thay đổi do dữ liệu và do CSS.
+
+Trong `m07/kentico/Views/Shared/KxWidgets/TwoColumns.cshtml`, hai vị trí có tên riêng là `primary` và `secondary`. Đây là ví dụ tích hợp vào CMS.
 
 ::exercise{id="ex46-zones"}
 

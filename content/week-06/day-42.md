@@ -11,8 +11,8 @@
     "d41"
   ],
   "outcomes": [
-    "Khoanh vùng lỗi routing, lookup, mapping và cache.",
-    "Chạy ma trận public/editor và ghi điều kiện sandbox."
+    "Tìm bước đầu tiên làm sai ngôn ngữ, đường dẫn hoặc tiêu đề bài.",
+    "Đối chiếu trang công khai với bản xem trước và ghi rõ các bước cần CMS."
   ],
   "tags": [
     "Ôn tuần",
@@ -78,27 +78,40 @@
 
 ## Mục tiêu buổi học {#overview}
 
-Ticket báo editor thấy bản nháp đúng nhưng hai culture ở public có thể lẫn title. Kiểm các lớp theo thứ tự từ URL đến cache và DTO.
+Biên tập viên thấy đúng bản nháp nhưng có người báo rằng trang tiếng Anh đôi khi hiện tên tiếng Việt. Hãy mở cùng bài ở hai ngôn ngữ và lần theo dữ liệu để kiểm tra nhận định đó.
 
-Ôn [ngày 41](#/lesson/d41). Dành 10 phút tái hiện, 40 phút sửa và kiểm, 15 phút ghi bằng chứng, 15 phút quiz và 10 phút đối chiếu reference.
+Ôn [ngày 41](#/lesson/d41). Dành 10 phút tái hiện, 40 phút sửa và kiểm, 15 phút ghi bằng chứng, 15 phút quiz và 10 phút đối chiếu bản mẫu.
 
 ## Cơ chế cần nắm {#theory}
 
-Để tái hiện, trace culture từ routing xuống ContentScope. So node đường dẫn và record được mapper nhận. Kiểm rằng các ca page thiếu trả 404, filter rỗng trả 200 và preview đọc trực tiếp ngữ cảnh riêng.
+Nếu trang tiếng Anh hiện tên tiếng Việt, trước tiên xem ngôn ngữ trong URL. Tiếp theo kiểm `ContentScope` mà controller tạo, dữ liệu tìm thấy theo đường dẫn và cuối cùng là khóa lưu tạm. Dừng ở bước đầu tiên có giá trị khác dự đoán.
 
 ## Chạy và lần theo ví dụ {#examples}
 
-Chạy test m06/solution/Checks và Web theo README. Đối chiếu paging, breadcrumb, title/description, related và ảnh thiếu. In bảng ba cột HTTP public, fixture editor và CMS editor.
+Từ `d42`, chạy hai lệnh dưới đây theo thứ tự. Chờ kiểm tra xong mới mở web.
+
+```powershell
+dotnet test m06/solution/Checks
+dotnet run --project m06/solution/Web -- --urls http://127.0.0.1:5167
+```
+
+Mở `http://127.0.0.1:5167/vi-VN/articles/routing`, sau đó chỉ đổi `vi-VN` thành `en-US`. Ghi tên bài trong `h1`, tên trên thẻ trình duyệt và các mục trong đường dẫn phân cấp.
 
 ## Áp dụng vào Corporate Website {#application}
 
-Bàn giao nền đọc nội dung cho P8. Ca staging và editor builder cần sandbox riêng và quyền được cấp.
+Chia bảng kết quả thành ba phần. Lưu URL và mã phản hồi từ web công khai, kết quả xem trước từ `ContentTests.cs`, và kết quả CMS nếu có sandbox. Mỗi phần dùng nguồn dữ liệu riêng.
 
 ## Thực hành {#exercises}
 
-Thử đường dẫn /en-US/articles/routing sau khi đã mở tiếng Việt. Dự đoán title, chuỗi ID tổ tiên và status. Đối chiếu lần lượt với seed và HTTP để tìm bước đầu tiên sai.
+| Thử trên web mẫu | Đối chiếu sau khi tự dự đoán |
+|---|---|
+| `/vi-VN/articles/routing` | 200, tên Routing, tiêu đề SEO là Routing và MVC |
+| `/en-US/articles/routing` | 200, tên Routing guide, đường dẫn Home → Articles → Routing guide ứng với 10 → 11 → 3 |
+| `/vi-VN/articles?category=web&page=2` | Chỉ bài 3. Về trang trước có bài 7 và 1. |
+| `/vi-VN/articles?q=zzz` | 200 với thông báo không có bài phù hợp |
+| `/vi-VN/articles/missing` | 404 vì thiếu trang chi tiết |
 
-Trước khi mở đáp án, thử sửa một nhánh: bỏ culture khỏi key trong bản làm việc hoặc đổi thứ tự Rank/ID. Chạy lại test để thấy vị trí lỗi, rồi phục hồi quy tắc.
+Nếu lỗi ở thứ tự, xem `ListAsync`. Nếu sai ngôn ngữ, đối chiếu từng lượt trong [bài về cache](#/lesson/d41?section=exercises). Tắt web bằng `Ctrl+C` trước khi chạy lại bộ kiểm tra sau khi sửa.
 
 ## Kiểm tra kiến thức {#quiz}
 

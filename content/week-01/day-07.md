@@ -11,8 +11,8 @@
     "d06"
   ],
   "outcomes": [
-    "Thực hiện add, edit, find và list trong cùng phiên.",
-    "Từ chối input sai, giữ ID, số lượng và tiêu đề cũ sau lỗi."
+    "Thêm, sửa, tìm và liệt kê bài trong cùng một lần chạy.",
+    "Kiểm tra số bài và tên cũ sau khi thử thêm trùng mã hoặc sửa thành tên trống."
   ],
   "tags": [
     "Ôn tuần",
@@ -50,27 +50,32 @@
 
 ## Ticket tuần 1 {#overview}
 
-Editor nhập “find 99” nhưng CLI báo COMMAND, còn danh sách in theo thứ tự 3, 2, 1. Khôi phục các lệnh editor và thứ tự ID tăng dần. Dùng kiến thức D01–D06 để hoàn thiện EditorCommands.cs trên dữ liệu mới mỗi lần chạy.
+Bạn gõ `find 99` để tìm bài, nhưng chương trình báo không nhận ra lệnh. Gõ `list` thì ba bài hiện theo thứ tự 3, 2, 1. Hãy sửa `EditorCommands.cs` để chương trình hiểu các lệnh thêm, sửa, tìm và in danh sách theo thứ tự mã tăng dần.
 
-Dành 10 phút tái hiện, 40 phút sửa và test, 15 phút ghi bằng chứng, 15 phút làm quiz rồi 10 phút đối chiếu lời giải. Tải ZIP ở đầu bài và mở terminal cạnh global.json. README.md có transcript theo từng lệnh.
+Dành 10 phút tái hiện, 40 phút sửa và kiểm tra, 15 phút ghi bằng chứng, 15 phút làm quiz rồi 10 phút đối chiếu lời giải. Mở thư mục `d07`. Xem `README.md` để đối chiếu từng lệnh và kết quả.
 
 ## Tái hiện và sửa {#exercises}
 
-Tự tạo ID 17 với tên Tin mới, thử tạo trùng, đổi thành Tin tháng sáu và tìm ID 17. Ghi lại một dòng chứng minh kho vẫn chỉ có một bản ghi mang ID này.
-
-1. Chạy `dotnet run --project starter`. Gõ list, find 99 và quit. Ghi lại hai khác biệt so với README.
-2. Trong EditorCommands.Execute, chia dòng thành tối đa ba phần để giữ cả title. Kiểm ID bằng TryParse, từ chối title trống trước khi ghi. Dùng Find và Add của ArticleStore. Đổi title bằng Article.Rename.
-3. Khi list, duyệt các ID tăng dần. Nếu chưa quen LINQ, chép key vào `List<int>`, gọi Sort rồi tìm bài theo key. Dùng lại một format cho find và list.
-4. Chạy lại từ terminal mới. Tạo hai bài, sửa một bài, thử input sai và ghi số dòng cuối. Đặt breakpoint ở TryParse để giải thích vì sao không có bài mới sau lỗi.
+1. Từ `d07`, chạy `dotnet run --project starter`. Khi thấy tên chương trình, nhập lần lượt `list`, `find 99`, `quit`, mỗi lệnh một dòng. Bạn sẽ thấy mã 3, 2, 1 và thông báo `COMMAND` cho lệnh tìm. `quit` đưa bạn trở về terminal để sửa mã.
+2. Mở `starter/EditorCommands.cs`, tìm hàm `Execute`. Tách lệnh bằng `line.Split(' ', 3, StringSplitOptions.RemoveEmptyEntries)`. Với `edit 4 Tin mới`, phần tử `[0]` là `edit`, `[1]` là `4`, `[2]` giữ cả `Tin mới`. Kiểm tra độ dài mảng trước khi đọc từng vị trí. Xử lý `list` trước vì lệnh này không cần mã.
+3. Với `find`, `add` và `edit`, dùng `int.TryParse` và kiểm tra mã dương. Dùng `store.Find(id)` để biết đã có bài chưa. Nếu thêm hoặc sửa, kiểm tra tiêu đề trước khi gọi `store.Add(new Article(id, title))` hoặc `Rename` trên bài vừa tìm được. Xem cách báo từng lỗi trong `README.md`.
+4. Để sắp danh sách, tạo `var ids = new List<int>();`. Duyệt `foreach (var article in store.All)` và thêm `article.Id` vào `ids`. Gọi `ids.Sort()`, rồi duyệt từng mã và dùng `store.Find` để lấy bài. In mỗi bài theo mẫu `4 | Tin mới` như lệnh tìm.
+5. Lưu tệp, chạy lại lệnh khởi động. Nhập bảng bên dưới từ trên xuống trong **cùng một phiên**. Mỗi lần khởi động lại, kho trở về ba bài ban đầu.
 
 ## Nghiệm thu M01 {#application}
 
-- Thêm ID 4 và 5, từ chối ID trùng và input chữ.
-- Sửa title của ID 4 giữ nguyên ID. Title trống bị từ chối và tên cũ còn nguyên.
-- Tìm 99 trả MISSING và phiên tiếp tục xử lý lệnh đúng.
-- List cuối có năm dòng vì seed có ba bài và hai lần tạo thành công.
+| Bạn gõ trong chương trình | Kết quả cần thấy |
+|---|---|
+| `list` | Ba bài theo thứ tự 1, 2, 3 |
+| `add 4 Tin mới` rồi `list` | `ADDED` và bốn bài |
+| `add 4 Bài khác` rồi `list` | `DUPLICATE`, vẫn bốn bài và tên Tin mới |
+| `add 5 Hỏi đáp` | `ADDED` |
+| `edit 4 Tin tháng sáu` | `UPDATED` |
+| `edit 4` rồi `find 4` | `TITLE`, sau đó vẫn thấy mã 4 và tên Tin tháng sáu |
+| `add abc Tin` rồi `find 99` | `ID` rồi `MISSING` |
+| `list` rồi `quit` | Năm bài theo thứ tự 1 đến 5, sau đó thoát |
 
-Nộp transcript gồm input, output và Count trước/sau lần add trùng. Viết hai câu giải thích lựa chọn Dictionary và cách bảo vệ title.
+Lưu các lệnh và kết quả. Đếm số dòng bài viết trong hai lần `list` quanh lần thêm trùng. Vì sao từ chối tiêu đề trống trước khi gọi `Rename` lại giúp giữ tên cũ?
 
 ## Quiz tuần {#quiz}
 

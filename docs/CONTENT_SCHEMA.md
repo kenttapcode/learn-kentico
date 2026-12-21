@@ -56,9 +56,9 @@ type UserProgress = { schemaVersion: 1, courseId: Id, contentVersion: string,
 
 Lesson là frontmatter. Phần body Markdown theo ngay sau frontmatter. Fenced code hoặc directive có khả năng tham chiếu sample. Registry sample gồm ID, path, region tùy chọn, ngôn ngữ, runtime/TFM, dependencies và version, lệnh chạy, expected output/hành vi và evidence. Ví dụ CMS phải có track, hotfix thực hoặc điều kiện tương thích đã chứng minh, nguồn và trạng thái runtime. Fixture có ID riêng, lưu ngoài corpus phát hành.
 
-Với bài có starter .NET tải được, `lab.directory` là thư mục dưới `samples/`, còn `files` là danh sách đường dẫn tương đối được phép đóng gói. Build xuất `content/labs/<lessonId>.zip` gồm các tệp này và global.json của dự án.
+Với bài có starter .NET tải được, `lab.directory` là thư mục dưới `samples/`, còn `files` là danh sách đường dẫn tương đối được phép đóng gói. Build xuất một tệp `content/labs/kentico-labs.zip`. Mỗi thư mục `<lessonId>/` có `global.json`, các tệp đã khai báo và phần thực hành phát sinh nếu có. `README.md` ở gốc ZIP liệt kê các bài. Đường dẫn khi chạy lệnh tính từ thư mục của bài.
 
-Project Workspace lấy thứ tự milestone và bài đánh giá từ lịch tuần. Starter và reference solution dùng ZIP của ngày đánh giá. Trong checklist, `lessonId` trỏ tới bài đã biên soạn thuộc cùng milestone. `source` trỏ tới tệp tính từ gốc repo và phải có trong allowlist của ZIP.
+Project Workspace lấy thứ tự milestone và bài đánh giá từ lịch tuần. Starter và reference solution dùng thư mục của ngày đánh giá trong ZIP chung. Trong checklist, `lessonId` trỏ tới bài đã biên soạn thuộc cùng milestone. `source` trỏ tới tệp tính từ gốc repo và phải có trong danh sách cho phép của chính ngày đánh giá.
 
 Kho kiến thức lấy nhóm từ thư mục `glossary`, `cheat-sheets`, `common-errors` hoặc `version-guides`. Mỗi `lessonLinks` trỏ đến heading đã tồn tại. `sampleId` dùng chung snippet với một bài được liên kết. `compatibilityIds` lấy bảng track và bằng chứng từ registry hiện có. URL theo ID giữ dạng `#/knowledge?id=<id>`.
 
@@ -153,4 +153,4 @@ v1 là format đầu tiên. Chấp nhận v1 của course hợp lệ; version m�
 
 Course.primerIds xác định thứ tự các bài kind=primer trong content/primers. Manifest.primers nằm trước days trong luồng đọc. Tiến độ và backup v1 dùng lại lesson ID, section ID và exercise ID. Bộ đếm 56 chỉ duyệt manifest.days. Primer dùng bài tự kiểm, không có quiz tính điểm.
 
-Exercise.review liên kết một kỹ năng với lessonId và sectionId đã học. solutionTable chứa columns và rows khi đáp án có dạng bảng. Các ZIP MVC D16–D20 có lab.practice để dựng project thực hành từ file trong danh sách đóng gói, ghi đè hoặc bỏ những file thuộc bài tập; bản tham chiếu được giữ riêng.
+Exercise.review liên kết một kỹ năng với lessonId và sectionId đã học. solutionTable chứa columns và rows khi đáp án có dạng bảng. Các bài MVC D16–D20 dùng `lab.practice` để dựng project thực hành từ danh sách đóng gói, ghi đè hoặc bỏ các file thuộc bài tập và giữ riêng bản tham chiếu.

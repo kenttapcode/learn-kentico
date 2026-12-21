@@ -1,0 +1,123 @@
+{
+  "quiz": {
+    "id": "quiz02",
+    "ownerDayId": "d02",
+    "scope": "lesson",
+    "title": "Tự kiểm · Đọc mã bài và ngày đăng",
+    "revision": 3,
+    "questionIds": [
+      "q02-first",
+      "q02-second",
+      "q02-third",
+      "q02-fourth",
+      "q02-fifth"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q02-first",
+      "kind": "output",
+      "prompt": "Với chuỗi \"abc\", int.TryParse(raw, out int id) cho kết quả nào?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "false và id bằng 0",
+          "why": "Không thể đổi \"abc\" thành số nguyên. Khi đó hàm trả false và ghi 0 vào id."
+        },
+        {
+          "id": "b",
+          "text": "true và id bằng 0",
+          "why": "Chỉ nhìn số 0 trong id chưa đủ để biết hàm có đọc được số hay không."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Hãy xem giá trị đúng/sai trước. Chuỗi \"abc\" cho false, còn chuỗi \"0\" cho true."
+    },
+    {
+      "id": "q02-second",
+      "kind": "single",
+      "prompt": "Người dùng gõ \"0\". TryParse trả true và id bằng 0. Cần kiểm tra thêm điều gì trước khi tìm bài?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "raw khác null",
+          "why": "Chuỗi \"0\" đã có nội dung. Điều kiện này vẫn cho phép tìm mã 0."
+        },
+        {
+          "id": "a",
+          "text": "id > 0",
+          "why": "Mã bài trong ứng dụng bắt đầu từ 1, vì vậy phải từ chối cả số 0 và số âm."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Đọc được một số là bước đầu. Ứng dụng còn quy định những số nào được dùng làm ID."
+    },
+    {
+      "id": "q02-third",
+      "kind": "single",
+      "prompt": "Bài nháp chưa có ngày đăng. Kiểu nào cho phép lưu cả một ngày cụ thể lẫn null?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "DateTime?",
+          "why": "Dấu hỏi cho phép biểu diễn trạng thái chưa có ngày."
+        },
+        {
+          "id": "b",
+          "text": "DateTime",
+          "why": "DateTime chỉ lưu giá trị ngày giờ. Ngay cả ngày nhỏ nhất của kiểu này vẫn là một ngày cụ thể."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Khi chưa có ngày đăng, đặt giá trị là null. Lúc đó HasValue là false."
+    },
+    {
+      "id": "q02-fourth",
+      "kind": "single",
+      "prompt": "Console.ReadLine() nhận gì khi đã hết dữ liệu để đọc (EOF)?",
+      "choices": [
+        {
+          "id": "b",
+          "text": "Chuỗi rỗng \"\"",
+          "why": "Chuỗi rỗng nghĩa là đã đọc một dòng không có ký tự nào, chẳng hạn người dùng chỉ nhấn Enter."
+        },
+        {
+          "id": "a",
+          "text": "null",
+          "why": "Không còn dòng để đọc nên hàm trả null."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "Phân biệt một dòng trống với việc không còn dòng nào."
+    },
+    {
+      "id": "q02-fifth",
+      "kind": "bug",
+      "prompt": "Hàm Label đang nhận ngày là null. Làm gì trước khi gọi Format(date.Value)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Kiểm tra date.HasValue và trả \"Draft\" nếu chưa có ngày.",
+          "why": "Khi chưa có ngày, return kết thúc hàm trước khi chương trình đọc Value."
+        },
+        {
+          "id": "b",
+          "text": "Gọi Format trước rồi kiểm tra xem kết quả có rỗng không.",
+          "why": "Chương trình phải đọc date.Value trước khi gọi Format. Nếu thiếu ngày, lỗi xảy ra ngay ở bước đọc."
+        }
+      ],
+      "correctIds": [
+        "a"
+      ],
+      "explanation": "HasValue trả lời câu hỏi “đã có ngày chưa?”. Chỉ khi có ngày mới lấy Value để định dạng."
+    }
+  ]
+}

@@ -11,8 +11,8 @@
     "d40"
   ],
   "outcomes": [
-    "Kiểm public không thấy draft và hai culture độc lập.",
-    "Mô phỏng publish và kiểm invalidation trong fixture."
+    "Kiểm tra khách chỉ thấy bài đã đăng và đúng ngôn ngữ.",
+    "Mô phỏng xuất bản và kiểm tra bản lưu nào cần được làm mới."
   ],
   "tags": [
     "Preview",
@@ -89,9 +89,13 @@ Editor sửa Razor nhưng visitor vẫn đọc bản cũ đã publish. Sau publi
 
 Ôn [ngày 40](#/lesson/d40). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Lần theo một lần xuất bản {#theory}
 
-Preview lấy bản mới trong ngữ cảnh editor được Kentico xác nhận. IPageRetriever hỗ trợ chọn version theo context. Cache public key bao gồm site/culture và các tham số làm đổi kết quả. Fixture cache toàn snapshot theo site và culture. Test preview bypass cache rồi mô phỏng publish, xóa entry tương ứng và xác nhận nó được đọc lại. Trong CMS dùng dummy dependency theo page type/site hoặc node path phù hợp; kiểm touch key từ hành vi publish thật. Culture fallback theo site settings cần có ca riêng.
+Ghi ba cột trên giấy cho bài Razor. Cột đầu là khách đọc tiếng Việt, cột sau là người xem bản nháp, cột cuối là khách đọc tiếng Anh. Khi đăng bản tiếng Việt, dự đoán cột nào cần lấy lại dữ liệu. Lần theo từng dòng kiểm tra trong ví dụ để đối chiếu.
+
+Để khỏi đọc lại nguồn mỗi lần, ứng dụng lưu tạm kết quả (**cache**). Cần một khóa để tìm lại đúng bản đã lưu. Trong mẫu, mỗi bản chứa cả dữ liệu của một website và một ngôn ngữ nên khóa gồm `Site` và `Culture`. Nếu chỉ lưu kết quả của từng bộ lọc, khóa còn cần phân biệt những bộ lọc đó.
+
+Lượt xem trước đọc thẳng từ nguồn để bản nháp không thay thế bản công khai. Sau khi xuất bản, loại bản lưu cũ (**invalidation**) để lần đọc tiếp theo lấy nội dung mới. Với CMS, hãy kiểm tra thao tác xuất bản thực sự báo thay đổi cho khóa phụ thuộc tương ứng và thử riêng trường hợp thiếu bản dịch.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
@@ -111,9 +115,17 @@ M06 giữ preview trong nhánh kiểm thử riêng, public route chỉ đọc Pu
 
 ## Thực hành {#exercises}
 
-Ghi ba trạng thái lạnh, ấm và sau invalidation cùng site/culture. Dùng mã KX-P7-05 và 06 cho phần CMS runtime.
+Chạy `dotnet test m06/solution/Checks --filter PreviewBypassesCacheAndPublishInvalidatesOnlyOneCulture` từ `d41`. Kết quả kiểm tra chỉ cho biết đạt hay lỗi. Để đọc từng giá trị, tìm hàm cùng tên trong `m06/solution/Checks/ContentTests.cs` và theo từng dòng `Assert`.
 
-Dùng m06/solution/Checks/ContentTests.cs để thử preview trong tiến trình test. Ghi scope trước khi đọc và sau khi làm mới cache. Nếu thử editor hoặc cache dependency của CMS, ghi thêm kết quả trong ma trận sandbox.
+| Lượt đọc bài 1 | Giá trị cần thấy | Lý do |
+|---|---|---|
+| Công khai tiếng Việt lần đầu | Razor | Chưa có bản lưu (cache lạnh) |
+| Xem trước rồi trở về công khai | Razor · bản nháp, sau đó Razor | Bản xem trước đọc riêng |
+| Sau `SimulatePublish`, trước `Invalidate` | Razor | Vẫn dùng bản lưu cũ (cache ấm) |
+| Sau `Invalidate` cho tiếng Việt | Razor đã phát hành | Bản cũ đã bị loại và dữ liệu được đọc lại |
+| Đọc lại tiếng Anh | Razor guide | Bản lưu tiếng Anh vẫn còn |
+
+Trang công khai của lab luôn dùng `Published`. Phép thử xem trước nằm trong bộ kiểm tra. Ghi riêng các ca CMS ở KX-P7-05 và 06.
 
 ::exercise{id="ex41-isolate"}
 

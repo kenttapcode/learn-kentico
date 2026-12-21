@@ -11,8 +11,8 @@
     "d18"
   ],
   "outcomes": [
-    "Dùng chung layout cho Home, About và Listing.",
-    "Giữ heading khi list rỗng và tái dùng card."
+    "Dùng chung khung trang cho trang chủ, giới thiệu và danh sách bài.",
+    "Dùng lại giao diện của từng bài và giữ tiêu đề trang khi danh sách rỗng."
   ],
   "tags": [
     "Razor",
@@ -86,9 +86,13 @@ Khi thay điều hướng công ty, cả ba trang cần nhận cùng thay đổi
 
 Ôn [ngày 18](#/lesson/d18). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Một thẻ bài viết được tạo ở đâu? {#theory}
 
-View strongly typed khai báo @model, truy cập Model bằng kiểu đã cho. _ViewStart chọn layout trước khi chạy view chính. Layout gọi RenderBody để chèn phần riêng của trang. Partial nhận model nhỏ và render một phần HTML. Truy vấn thuộc controller/service, nên cùng một partial có thể dùng với bất kỳ nguồn card nào.
+Tìm dòng có chữ “Razor” trong HTML trả về. Số 1 nằm trong `data-id` và địa chỉ liên kết, còn chữ “Razor” nằm giữa hai thẻ `a`. Chúng lần lượt đến từ `Model.Id` và `Model.Title` của cùng một bài. Trang chủ và trang danh sách có thể dùng lại đoạn HTML này.
+
+Hãy đọc dòng `@model ArticleCard` ở đầu tệp như một ghi chú cho người viết giao diện. Tệp này cần dữ liệu của một thẻ bài viết. Ở các dòng dưới, `@Model.Title` lấy tên từ thẻ cụ thể được truyền vào. Chú ý chữ `m` nhỏ khi khai báo kiểu và `M` lớn khi đọc giá trị.
+
+Trong Razor, **layout** là khung dùng chung quanh nội dung trang, còn **partial** là một phần giao diện nhỏ có thể gọi nhiều lần. Controller chuẩn bị sẵn danh sách. Mỗi lượt lặp truyền một bài cho partial nên phần giao diện này có thể dùng lại ở trang chủ.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
@@ -96,17 +100,21 @@ Partial khá gần một component presentational nhận props. Razor chạy tr�
 
 ## Chạy và lần theo ví dụ {#examples}
 
+Trong `d19`, chạy bản mẫu bằng `dotnet run --project m03/solution/Web -- --environment Development --urls http://localhost:5165`. Giữ cửa sổ này mở, rồi dùng trình duyệt hoặc terminal thứ hai để thử yêu cầu bên dưới.
+
 ::sample{id="demo-d19"}
 
 Mở _ViewStart, _Layout và _ArticleCard. Từ Home và Listing, theo biến card vào partial. Đổi q thành chuỗi không có kết quả, kiểm tra heading vẫn hiện vì nó nằm ngoài nhánh if.
 
 ## Áp dụng vào Corporate Website {#application}
 
-View của M03 thống nhất layout với site công ty. D24 thêm category component khi phần giao diện thực sự cần đọc dữ liệu.
+Hãy ghép từng phần vào trang `/articles?q=raz`. `_ViewStart.cshtml` chọn `_Layout.cshtml` làm khung dùng chung. Khi gặp `@RenderBody()`, khung đặt nội dung riêng của `Index.cshtml` vào đó. Trong danh sách, mỗi lần gọi partial `_ArticleCard` chỉ truyền **một bài** cho `@model ArticleCard`.
+
+Đổi sang `/articles?q=zzz`. Không có bài nào nên vòng lặp không chạy. Nếu thanh điều hướng mất, kiểm tra layout. Nếu tiêu đề trang mất, kiểm tra xem bạn có đặt nó nhầm bên trong vòng lặp hay không.
 
 ## Thực hành {#exercises}
 
-Mở ZIP của đúng ngày. Từ thư mục có global.json, chạy `dotnet run --project m03/practice/Web -- --environment Development --urls http://localhost:5165`. Tất cả đường dẫn file dưới đây tính từ m03/practice/Web. Dừng bằng Ctrl+C rồi chạy lại sau khi sửa C#.
+Dừng web ví dụ bằng Ctrl+C. Từ `d19`, chạy `dotnet run --project m03/practice/Web -- --environment Development --urls http://localhost:5165`. Tất cả đường dẫn file dưới đây tính từ m03/practice/Web. Dừng bằng Ctrl+C rồi chạy lại sau khi sửa C#.
 
 Tạo Views/Shared/_Layout.cshtml và đổi Views/_ViewStart.cshtml để Home và About nhận cùng thanh điều hướng. Với listing, tạo Views/Shared/_ArticleCard.cshtml và sửa Views/Articles/Index.cshtml. Kiểm /, /about, /articles và /articles?q=xxy.
 

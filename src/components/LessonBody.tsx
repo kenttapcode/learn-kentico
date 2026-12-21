@@ -74,7 +74,7 @@ export function ExerciseCard({ item }: { item: Exercise }) {
         </p>
       )}
       {item.expected && (
-        <p>
+        <p className="exercise-expected">
           <b>Kết quả mong đợi</b> · {item.expected}
         </p>
       )}
@@ -177,12 +177,18 @@ export function Body({ node: n, data }: { node: DocNode; data: LessonData }) {
       return <Code block={n} />
     case 'sample': {
       const s = data.samples[n.id]
+      const { lab, id } = data.lesson
+      const file = lab && s.path.startsWith(lab.directory + '/')
+        ? id + s.path.slice(lab.directory.length)
+        : s.path
+      const request = /^(GET|POST) /.test(s.command)
       return (
-        <div>
-          <Code
-            block={n.block}
-            filename={s.path.split('/').pop() + ' · ' + s.runtime}
-          />
+        <div className="sample">
+          <Code block={n.block} filename={file + ' · ' + s.runtime} />
+          <p>
+            <b>{request ? 'Khi web đã chạy, thử yêu cầu' : 'Lệnh kiểm tra ví dụ'}</b>{' '}
+            <code>{s.command}</code>
+          </p>
           <p className="expected">
             <b>Kết quả mong đợi</b>{' '}
             <code style={{ whiteSpace: 'pre-wrap' }}>{s.expected}</code>

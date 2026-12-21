@@ -11,8 +11,8 @@
     "Assertion cần nêu 7,3."
   ],
   "hint": "Dùng bộ test đã có seed trùng title.",
-  "solution": "var rows = data.Articles.Where(article => article.Category == category); // Ticket cố ý tái hiện",
-  "explanation": "Một biến thể có lỗi giúp khẳng định test có lực.",
+  "solution": "var rows = data.Articles.Where(article => article.Category == category)\n    .OrderByDescending(article => article.Rank).ThenBy(article => article.Id).Take(2);",
+  "explanation": "Cả bài 1 và 7 đều được lọc vào chuyên mục web. Bài 1 đứng ngay sau bài 7 nên chiếm mất chỗ gợi ý thứ hai của bài 3.",
   "commonMistakes": [
     "Tạo lỗi ở route rồi coi đó là test related."
   ],

@@ -11,9 +11,9 @@
     "d08"
   ],
   "outcomes": [
-    "Lọc đúng bài public bằng Where và chiếu sang dữ liệu cho Article Listing.",
-    "Sắp theo hai khóa để các bài cùng mức ưu tiên có thứ tự xác định.",
-    "Kiểm chứng kết quả với seed có draft, rank trùng và collection rỗng."
+    "Dùng Where để giữ bài đã đăng và Select để chọn dữ liệu hiển thị.",
+    "Xếp bài cùng điểm theo mã tăng dần.",
+    "Kiểm tra cả bản nháp được điểm cao và danh sách rỗng."
   ],
   "tags": [
     "C#",
@@ -58,7 +58,7 @@
 
 Trang Article Listing đang hiển thị cả bài biên tập viên chưa công bố. Việc đầu tiên là quyết định bài nào được xuất hiện. Việc tiếp theo là sắp chúng đúng thứ tự và chỉ đưa dữ liệu cần thiết cho giao diện. Trong bài này bạn viết hai method C# thực hiện ba bước đó trên collection trong bộ nhớ.
 
-Dùng 10 phút đầu tải starter, giải nén và mở terminal ở thư mục có `global.json`. Chạy `dotnet --version`, sau đó chạy `dotnet run --project starter`. Bạn cần .NET SDK 10.0.401 hoặc bản vá cùng feature band. Kết quả đầu tiên là `Routing, Razor`. Trong `shared/Article.cs`, đọc từ trái sang phải bốn field của Article: ID, title, trạng thái Published và Rank. Nếu mới gặp lambda, hãy đọc `a => a.Published` thành “nhận một bài a, trả về giá trị Published của nó”.
+Dùng 10 phút đầu mở thư mục `d09` và tìm hai thư mục con `starter` và `shared`. Chạy `dotnet --version`, sau đó chạy `dotnet run --project starter`. Bạn cần .NET SDK 10.0.401 hoặc bản vá cùng feature band. Kết quả đầu tiên là `Routing, Razor`. Trong `shared/Article.cs`, đọc từ trái sang phải bốn field của Article: ID, title, trạng thái Published và Rank. Nếu mới gặp lambda, hãy đọc `a => a.Published` thành “nhận một bài a, trả về giá trị Published của nó”.
 
 Ôn cách truyền predicate ở [ngày 8](#/lesson/d08?section=theory). Sau phần khởi động, dành 30 phút đọc và thử ví dụ, 55 phút làm hai bài tập, 15 phút làm quiz và 10 phút đối chiếu lỗi. Đầu ra cuối buổi là một listing có thể kiểm lại qua CLI.
 
@@ -93,7 +93,7 @@ Khi so với JavaScript, chú ý rằng Array.sort thay đổi thứ tự mảng
 
 ## Đọc và chạy ví dụ {#examples}
 
-Đây là đoạn code trong Program.cs của starter. Nó cố ý giữ thứ tự ban đầu để bạn thấy riêng tác dụng của Where và Select.
+Mở `shared/Program.cs` để xem ví dụ. Nó cố ý giữ thứ tự ban đầu để bạn thấy riêng tác dụng của Where và Select.
 
 ::sample{id="public-titles"}
 
@@ -109,7 +109,18 @@ Hôm nay Published là field bool trong dữ liệu mẫu. Khi sang Xperience 13
 
 ## Thực hành trong IDE {#exercises}
 
-Mở starter/Listing.cs. Ban đầu cả hai method trả mảng rỗng. Chạy lệnh check tương ứng để thấy tiêu chí nào còn FAIL, tự sửa rồi chạy lại. Bạn có thể mở gợi ý riêng và giữ lời giải đóng trong lúc viết.
+Mở `starter/Listing.cs`. Sau tên mỗi hàm có `=> [];`, nghĩa là trả ngay một mảng rỗng. Chạy `dotnet run --project starter -- check-ids` một lần để thấy các dòng `FAIL` ban đầu.
+
+Giữ nguyên phần khai báo đến hết dấu `)`. **Thay cả cụm `=> [];`** bằng một cặp ngoặc nhọn và đặt lệnh `return` bên trong. Ví dụ, bước chuyển cú pháp đầu tiên vẫn trả mảng rỗng như sau.
+
+```csharp
+public static int[] PublishedIds(IEnumerable<Article> articles)
+{
+    return [];
+}
+```
+
+Bây giờ thay `[]` sau `return` bằng truy vấn của bạn. Làm tương tự cho `Cards`, giữ kiểu trả về `ArticleCard[]`. Bộ kiểm tra trong `shared/Checks.cs` tự tạo cả nguồn rỗng lẫn bài 7. Giữ nguyên dữ liệu mẫu để đối chiếu lần chạy cuối.
 
 ::exercise{id="ex09-ids"}
 

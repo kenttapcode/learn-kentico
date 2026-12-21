@@ -11,8 +11,8 @@
     "d52"
   ],
   "outcomes": [
-    "So lượt đọc trước/sau trên cùng seed.",
-    "Kiểm giữ culture, published state và điều kiện đo SQL."
+    "So số lần đọc nguồn của hai phiên bản với cùng dữ liệu.",
+    "Kiểm tra thứ tự mã, ngôn ngữ và trạng thái đã đăng trước khi so thời gian."
   ],
   "tags": [
     "Performance",
@@ -136,9 +136,13 @@ Widget baseline đọc snapshot để lấy danh sách rồi lại dùng dữ li
 
 Ôn [ngày 52](#/lesson/d52). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Đếm số lần đọc cho cùng một kết quả {#theory}
 
-Giữ seed, culture, chế độ Published, page size và thứ tự cố định. Cold bắt đầu với cache rỗng; warm gọi lại cùng input. CountedSource đo số lượt gọi interface trước/sau. M07 thực hiện 2 cold và 1 warm, M08 dùng snapshot của ContentFeatures nên còn 1 cold và 0 warm. Stopwatch in thời gian quan sát lẻ, có JIT và nhiễu. Chạy nhiều lần và ghi phân bố nếu cần đánh giá latency. Trên Kentico, đo query thật và dummy-key invalidation theo PERF-01.
+Hãy so hai phiên bản với cùng yêu cầu lấy bài 7 và 1. Lượt đầu chưa có dữ liệu lưu sẵn (cold), lượt kế có thể dùng lại dữ liệu (warm). Ghi số lần đọc nguồn ở từng lượt. Chỉ so mức giảm khi cả hai bản vẫn cho đúng mã và thứ tự.
+
+Trong M07, `RecentArticles` đọc nguồn để lấy các bài rồi lại lấy dữ liệu để ghép đường dẫn. Trong M08, `ContentFeatures` chọn cả bài và đường dẫn từ cùng một bản dữ liệu. Để đo riêng thay đổi đó, giữ nguyên tiếng Việt, chế độ đã đăng, số bài mỗi trang và thứ tự.
+
+`CountedSource` đếm số lượt gọi nguồn mẫu. `Stopwatch` đo thời gian. Thời gian còn chịu ảnh hưởng của việc khởi động và tải máy, nên hai lần chạy có thể cho số mili giây khác nhau dù số lượt đọc giống hệt nhau. Để đánh giá SQL, cần đo truy vấn thực trong môi trường thử.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
@@ -156,9 +160,14 @@ Giữ cold/warm ở cùng môi trường đủ để đối chiếu patch. Khi p
 
 ## Thực hành {#exercises}
 
-Ghi bảng marker cold, warm, ids và timing từng lượt. Đánh dấu PERF-01 not-run nếu chưa có nguồn SQL CMS.
+Từ `d53`, chạy `dotnet run --project m08/solution/Bench` hai lần. Mỗi lệnh tự đo cả lượt đầu (cold) và lượt kế tiếp trên cùng bộ nhớ đệm (warm). Đừng lấy lần chạy lệnh thứ hai làm số đo warm của lần đầu.
 
-Từ gốc ZIP chạy dotnet run --project m08/solution/Bench. Đọc từng dòng từ nhãn M07 hoặc M08 tới cold, warm, ids rồi timing-ms. Giữ nguyên scope giữa hai lần đo.
+| Nhãn | Lượt đọc nguồn lần đầu | Lượt đọc thêm khi gọi lại | Mã bài |
+|---|---|---|---|
+| M07 | 2 | 1 | 7, 1 |
+| M08 | 1 | 0 | 7, 1 |
+
+Trong `m08/solution/Bench/Program.cs`, tìm `Reads++` và `source.Reads - coldReads`. Số 0 nghĩa là lần sau không gọi lại nguồn mẫu. Vẫn có hai bài để hiển thị. Chép `timing-ms` riêng cho từng lượt. Số này có thể thay đổi theo máy. Phép đo số truy vấn CMS thực tế thuộc PERF-01.
 
 ::exercise{id="ex53-measure"}
 

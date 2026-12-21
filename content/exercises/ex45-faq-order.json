@@ -11,8 +11,8 @@
     "Không sort theo chuỗi hiển thị."
   ],
   "hint": "Duyệt Items nguyên thứ tự.",
-  "solution": "@foreach (var item in Model.Items) { <details><summary>@item.Question</summary><p>@item.Answer</p></details> }",
-  "explanation": "Danh sách cấu hình đã có order.",
+  "solution": "new Faq(\"faq-a\", [\n    new(\"2. Tôi liên hệ thế nào?\", \"Dùng form ở cuối trang.\"),\n    new(\"1. Tôi bắt đầu ở đâu?\", \"Mở chương trình.\")\n]),",
+  "explanation": "Trong _Faq.cshtml, foreach đi theo danh sách Items. Số 1 và 2 là một phần của câu chữ nên chúng không tự sắp lại.",
   "commonMistakes": [
     "OrderBy theo Question."
   ],

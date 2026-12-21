@@ -1,6 +1,6 @@
 # M07 · Page Builder và Contact Form
 
-Từ thư mục đã giải nén, mở terminal cạnh global.json. Chạy `dotnet run --project m07/solution/Site -- --urls http://127.0.0.1:5168`. Khi chạy trong repo, thêm samples/ vào đầu đường dẫn. Mở /vi-VN/landing, /vi-VN/landing?alternate=true và /vi-VN/content. Mẫu dùng hai culture và mạch đọc public từ M05–M06. Giữ nguyên thư mục m02, m05, m06 và m07 trong cùng gốc ZIP để ProjectReference hoạt động.
+Mở terminal trong thư mục của ngày học, cạnh global.json. Chạy `dotnet run --project m07/solution/Site -- --urls http://127.0.0.1:5168`. Khi chạy trong repo, thêm samples/ vào đầu đường dẫn. Mở /vi-VN/landing, /vi-VN/landing?alternate=true và /vi-VN/content. Mẫu dùng hai culture và mạch đọc public từ M05–M06. Giữ nguyên thư mục m02, m05, m06 và m07 trong cùng thư mục của ngày học để ProjectReference hoạt động.
 
 ```text
 Page

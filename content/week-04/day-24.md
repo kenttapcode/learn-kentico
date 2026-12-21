@@ -11,8 +11,8 @@
     "d23"
   ],
   "outcomes": [
-    "Render category qua component có model riêng.",
-    "Sinh rõ URL và form bằng Tag Helpers."
+    "Hiển thị số bài đã đăng của từng chuyên mục bên cạnh danh sách bài.",
+    "Kiểm tra liên kết và biểu mẫu mà Razor tạo ra trong HTML."
   ],
   "tags": [
     "Razor",
@@ -107,15 +107,21 @@ Listing cần hiển thị ba nhóm cùng số bài public. Home vẫn dùng par
 
 Ôn [ngày 23](#/lesson/d23). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Dữ liệu của khối Chuyên mục đến từ đâu? {#theory}
 
-Partial nhận model đã chuẩn bị. View Component có lớp và InvokeAsync, dùng DI để đọc dữ liệu nếu vùng UI cần một nguồn riêng. Class chuẩn bị CategoryCount[], cshtml chỉ render số lượng. Tag Helpers đọc asp-action, asp-controller và asp-route để sinh URL dựa trên routing. Form Tag Helper cung cấp token cho form POST theo cấu hình.
+Trang danh sách có hai vùng. Vùng giữa hiện bài viết, bên cạnh hiện số bài theo từng chuyên mục. Vùng nào cần các cặp như `Web (2)` và `CMS (0)`? Hàm `InvokeAsync` bên dưới chuẩn bị dữ liệu riêng cho vùng đó.
+
+Ở ngày 19, mỗi thẻ bài đã nhận đủ dữ liệu từ danh sách. Với **View Component**, ta có thêm một lớp C# để tự lấy số liệu của thanh bên. `InvokeAsync` đọc các chuyên mục, tạo ra từng `CategoryCount` rồi đưa cả danh sách cho `Default.cshtml` hiển thị.
+
+Các thuộc tính bắt đầu bằng `asp-` là cách yêu cầu Razor tạo HTML giúp bạn. Ví dụ, `asp-route` chọn đường dẫn đã đặt tên, `asp-action` chỉ hàm xử lý. Cơ chế này gọi là **Tag Helper**. Khi xem HTML nhận được, hãy tìm `href` của liên kết, `action` của biểu mẫu và trường ẩn trong mẫu POST.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
 Một component React có thể nhận props và render ở client hoặc server tùy nền tảng. View Component ở đây được MVC gọi trên server; browser chỉ thấy HTML của aside.
 
 ## Chạy và lần theo ví dụ {#examples}
+
+Từ `d24`, chạy website theo `m04/README.md` với cơ sở dữ liệu `CorporateMvcLab` đã chuẩn bị ở [ngày 23](#/lesson/d23?section=examples).
 
 ::sample{id="demo-d24"}
 
@@ -127,9 +133,10 @@ Category sidebar độc lập với Listing nhưng dùng cùng dữ liệu publi
 
 ## Thực hành {#exercises}
 
-Chạy trên seed trước khi đổi dữ liệu. Kiểm cả nhóm 0 và link có ký tự được encode.
+Các tệp ở `m04/solution/Web` đã có mã hoàn chỉnh. Hãy tự dự đoán kết quả trước khi đối chiếu.
 
-Mở ViewComponents/CategoriesViewComponent.cs trong m04/solution/Web rồi theo tên Categories tới Views/Shared/Components/Categories/Default.cshtml. Sau đó xem thuộc tính href đã render trong thẻ a của card.
+1. Mở `/articles?q=raz`. Danh sách còn một bài, nhưng cột Chuyên mục vẫn đếm tất cả bài đã đăng. Trong `ViewComponents/CategoriesViewComponent.cs`, tìm nguồn `db.Categories`. Xem `Views/Shared/Components/Categories/Default.cshtml` để biết mỗi số được in ở đâu.
+2. Mở HTML trả về của `/articles` và tìm liên kết của Razor. Đăng nhập `editor`, mở `/editor/articles/1/edit` để xem HTML của biểu mẫu lưu. So thuộc tính `action` với đường dẫn vừa mở. Chỉ quan sát, giữ nguyên bài 1.
 
 ::exercise{id="ex24-counts"}
 
@@ -141,7 +148,7 @@ Mở ViewComponents/CategoriesViewComponent.cs trong m04/solution/Web rồi theo
 
 ## Debug và lỗi thường gặp {#debug}
 
-Nếu View Component không tìm thấy view, kiểm tên Categories và đường dẫn Views/Shared/Components/Categories/Default.cshtml. Nếu HTML còn asp-action nguyên văn, kiểm _ViewImports.
+Nếu thiếu giao diện chuyên mục, đối chiếu tên `Categories` với đường dẫn `Views/Shared/Components/Categories/Default.cshtml`. Nếu trong HTML trình duyệt vẫn còn `asp-action`, hãy kiểm tra khai báo Tag Helper trong `Views/_ViewImports.cshtml`.
 
 ## Tổng kết và nguồn {#summary}
 

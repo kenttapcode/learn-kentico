@@ -4,15 +4,15 @@
   "title": "Kiểm ba response thường gặp",
   "level": "intermediate",
   "optional": false,
-  "prompt": "Ghi HTTP khi token thiếu, khi title dài và khi backend lỗi trong môi trường test.",
+  "prompt": "Ghi riêng mã trả về khi thiếu token, khi tên quá dài và khi lưu được. Đọc thêm kết quả của trang báo lỗi /error trên bản Production của lab.",
   "input": "POST thiếu token, POST có token với title sai, response lỗi.",
-  "expected": "400, 200 form lỗi, 500 thông báo chung.",
+  "expected": "Thiếu token trả 400. Tên sai trả biểu mẫu 200. Lưu được trả 302 rồi mở lại bằng GET. Trang /error trả 500.",
   "acceptance": [
     "Không đổi dữ liệu sau cả hai POST lỗi."
   ],
   "hint": "Lấy token mới từ cùng phiên đang đăng nhập.",
-  "solution": "So status và body trước rồi GET lại title. Với lỗi Production, chỉ kiểm thông báo thân thiện và status 500.",
-  "explanation": "Các lớp antiforgery, validation và exception handler có mục tiêu riêng.",
+  "solution": "POST thiếu token → 400, tên cũ còn nguyên.\nPOST có token, 121 chữ A → 200, hiện lỗi, tên cũ còn nguyên.\nPOST hợp lệ → 302 → GET trang sửa, tên mới đã lưu.\nGET /error ở Production → 500, thông báo chung.",
+  "explanation": "200 có thể là trang hiện lỗi nhập liệu. Để biết dữ liệu đã lưu hay chưa, mở lại trang sửa và đọc tiêu đề từ kho. Trang /error là một yêu cầu độc lập.",
   "commonMistakes": [
     "Đọc stack trace trong body như tiêu chí debug Production."
   ],

@@ -11,8 +11,8 @@
     "d20"
   ],
   "outcomes": [
-    "Theo request từ endpoint qua binding, controller, service và view.",
-    "Nộp bằng chứng HTTP 200/404, validation và redirect."
+    "Lần theo một lượt mở trang từ URL đến nội dung hiển thị.",
+    "Phân biệt hai nguyên nhân trả 404 và kiểm tra biểu mẫu trước, sau khi lưu."
   ],
   "tags": [
     "Ôn tuần",
@@ -67,23 +67,42 @@
 
 ## Mục tiêu buổi học {#overview}
 
-Ticket QA báo detail ID thiếu đang mở một trang rỗng, form sai lại làm mất nội dung nhập. Hãy tái hiện trên bản bạn đã làm, kiểm binding và chọn response.
+Hôm nay bạn kiểm tra đường đi từ danh sách đến chi tiết và sửa tên. Nếu trang báo 404, hãy phân biệt URL sai với mã bài chưa có. Nếu tên nhập sai, kiểm tra người dùng có thể sửa lại ngay trên biểu mẫu hay không.
 
-Ôn [ngày 20](#/lesson/d20). Dành 10 phút tái hiện, 40 phút sửa và kiểm, 15 phút ghi bằng chứng, 15 phút quiz và 10 phút đối chiếu reference.
+Ôn [ngày 20](#/lesson/d20). Dành 10 phút mở dự án, 40 phút thử và sửa, 15 phút ghi kết quả, 15 phút làm quiz và 10 phút đối chiếu.
 
 ## Chạy và lần theo ví dụ {#examples}
 
-Dùng m03/README.md để chạy bản làm việc. Ghi status của bốn trang, hai 404 từ hai nguyên nhân khác nhau và chuỗi POST sai/POST đúng. Với mỗi lỗi, đặt breakpoint tại nơi có thể phân biệt được nguyên nhân.
+Nếu đã hoàn thành ngày 20, hãy mở terminal **ở `d20`** và chạy lại bản bạn đã sửa. Thư mục này có sẵn các chức năng từ các ngày trước.
+
+```powershell
+dotnet run --project m03/practice/Web -- --environment Development --urls http://localhost:5165
+```
+
+Nếu vào thẳng buổi ôn, mở terminal **ở `d21`** và dùng bản hoàn chỉnh bên dưới để quan sát. `m03/starter/Web` chỉ có trang chủ. Mỗi lần chỉ chạy một web trên cổng 5165. Dùng `Ctrl+C` để dừng bản đang chạy trước khi đổi.
+
+```powershell
+dotnet run --project m03/solution/Web -- --environment Development --urls http://localhost:5165
+```
 
 ## Áp dụng vào Corporate Website {#application}
 
-Bàn giao M03 cho M04. Giữ ArticleService và layout, thay repository. Ghi một sơ đồ request từ URL đến HTML có vị trí kiểm ModelState.
+Chọn một dòng trong bảng và giải thích từ URL đến HTML. Đánh dấu chỗ dịch vụ lấy dữ liệu. Đó là nơi tuần tới sẽ đổi cách đọc từ bộ nhớ sang SQL Server.
 
 ## Thực hành {#exercises}
 
-Với kho RAM vừa khởi động, dùng ID 3 thay cho ID 1. Đổi title thành Bản thử MVC, refresh trang chi tiết và kiểm lại bài ID 1 vẫn giữ tên Razor.
+Mở `http://localhost:5165/`. Trong **Network**, bật **Preserve log** và ghi mã trạng thái cho từng lượt.
 
-Trước khi mở reference, thử /articles/abc, /articles/99 và form Title 121 ký tự. Sửa nếu kết quả sai. Sau đó chạy solution với cùng seed. Nộp transcript status, URL redirect và title cuối.
+| Lượt thử | Kết quả đúng | Khi khác dự kiến, xem ở đâu? |
+|---|---|---|
+| `/`, `/about`, `/articles`, `/articles/1` | Bốn trang đều trả 200 | Đường dẫn trên các action và tệp view tương ứng |
+| `/articles/abc` | 404 trước khi vào `Detail` | Điều kiện `int` trong mẫu đường dẫn |
+| `/articles/99` | Vào `Detail` rồi trả 404 | Kết quả `FindAsync` |
+| `/articles?q=zzz` | 200, danh sách rỗng | Vòng lặp trong `Index.cshtml` |
+| `/articles/3/edit`, gửi tên dài 121 chữ A | Biểu mẫu hiện lỗi, tên bài vẫn là Routing | `ModelState` trước `Rename` |
+| Cũng trên bài 3, lưu `Bản thử MVC` | POST 302 rồi GET `/articles/3` trả 200 | `RedirectToRoute` sau khi ghi |
+
+Tải lại trang chi tiết. Tên mới vẫn còn và `/articles/1` vẫn là Razor. Nếu tất cả đều đúng, giữ lại bảng kết quả để đối chiếu. Nếu có lỗi, sửa ở bản thực hành rồi chạy lại từ dữ liệu ban đầu.
 
 ## Kiểm tra kiến thức {#quiz}
 

@@ -11,9 +11,9 @@
     "d02"
   ],
   "outcomes": [
-    "Gửi lệnh lạ rồi lệnh đúng trong cùng phiên và quan sát hai phản hồi.",
-    "Lệnh lạ vẫn cho phép gọi Dispatch với lệnh kế.",
-    "Hai lần đọc kế tiếp đều trả đúng."
+    "Gửi một lệnh lạ rồi một lệnh đúng trong cùng phiên.",
+    "Biết lúc nào trả UNKNOWN và lúc nào trả MISSING.",
+    "Xử lý trường hợp không tìm thấy bài để chương trình tiếp tục nhận lệnh."
   ],
   "tags": [
     "C#",
@@ -49,15 +49,23 @@
 
 ## Bắt đầu buổi học {#overview}
 
-Một lỗi chính tả trong lệnh tìm bài không nên kết thúc phiên biên tập. Bạn sẽ tách quyết định xử lý lệnh khỏi vòng đọc terminal.
+Bạn gõ nhầm `oops`, sau đó gõ đúng `list`. Chương trình cần trả lời hai lần và tiếp tục chạy. Ta sẽ tách phần xử lý **một lệnh** ra khỏi phần đọc **nhiều lệnh**, giống như tách hàm xử lý một lần bấm khỏi màn hình đang mở.
 
-Ôn lại [bài ngày 2](#/lesson/d02). Dành 10 phút đầu để tải ZIP, giải nén vào thư mục riêng, mở terminal cạnh global.json và chạy `dotnet run`. Các lab dùng SDK 10.0.401, target net10.0.
+Ôn lại [bài ngày 2](#/lesson/d02). Dành 10 phút mở thư mục `d03`, chạy `dotnet run` và đối chiếu với [ví dụ](#examples).
 
-## Điều phối lệnh và phục hồi sau lỗi {#theory}
+## Trả lời một lệnh rồi nhận lệnh kế {#theory}
 
-Method nhận dữ liệu qua parameter và trao lại kết quả bằng return. return chỉ rời method hiện tại. break rời vòng lặp hoặc switch gần nhất, còn continue chuyển tới lượt lặp tiếp theo. Dùng điều kiện && khi muốn kiểm vế phải chỉ khi vế trái đúng.
+Trong [ngày 2](#/lesson/d02?section=exercises), `return null` kết thúc một lần gọi `ReadId`. Lần này hãy nhìn vào `string Dispatch(string command)` trong `Practice.cs`. Đây là một phương thức (method), tức một hàm nằm trong lớp. Nó nhận chuỗi `command` và trả về một chuỗi.
 
-Dữ liệu do người dùng nhập sai là một nhánh bình thường, có thể trả thông báo. Exception mang kiểu lỗi và stack trace khi một thao tác không thực hiện được. Catch ở biên chỉ khi có thể phản hồi hoặc phục hồi, và bắt kiểu cụ thể. Ví dụ, caller có thể báo ID thiếu khi đọc từ dictionary, còn lỗi lập trình vẫn cần chẩn đoán.
+Thử theo dõi lệnh `" LIST "`. Gọi `Trim()` để bỏ khoảng trắng hai đầu, được `"LIST"`. Gọi tiếp `ToLowerInvariant()` để đổi về chữ thường, được `"list"`. Lúc này phép so sánh `== "list"` mới đúng. Nếu cần kiểm hai điều kiện bằng `&&`, chương trình chỉ kiểm vế phải khi vế trái đúng.
+
+| Câu lệnh | Nếu đang duyệt nhiều lệnh thì chuyện gì xảy ra? |
+|---|---|
+| `return "UNKNOWN";` trong Dispatch | Hàm trả chuỗi cho nơi gọi. Vòng lặp ở ngoài hàm vẫn có thể đọc lệnh tiếp theo. |
+| `continue;` trong vòng lặp | Bỏ phần còn lại của lượt này, sang lượt kế. |
+| `break;` trong vòng lặp | Thoát vòng lặp gần nhất. Nếu đang ở trong `switch` lồng trong vòng lặp, `break` thoát `switch` trước. |
+
+Lệnh gõ sai là tình huống có thể dự đoán và xử lý bằng `if`. Một hàm có sẵn đôi khi báo thất bại bằng **ngoại lệ** (exception). Từ khóa `throw` phát tín hiệu lỗi. Khối `catch` có kiểu phù hợp cho phép ta xử lý lỗi đó. Nếu không bắt được, thông tin lỗi kèm danh sách các hàm đã gọi nhau (stack trace) giúp tìm vị trí xảy ra lỗi.
 
 ## Liên hệ với JavaScript và TypeScript {#comparison}
 
@@ -65,9 +73,13 @@ switch và return quen thuộc trong event handler JavaScript. Với C#, chữ k
 
 ## Đọc và chạy ví dụ {#examples}
 
+Chương trình mẫu có sẵn hai lệnh, chạy theo thứ tự từ trái sang phải. Hãy thử đoán số dòng được in.
+
 ::sample{id="demo-d03"}
 
-Theo dấu hai lệnh oops và list. Viết điều kiện bằng if trước khi rút gọn thành biểu thức. Ở bài thứ hai, hàm FindTitle có sẵn nhận một ID và trả tiêu đề. Khi ID thiếu, từ khóa throw chuyển điều khiển tới khối catch phù hợp. Hãy đọc từ trên xuống qua hai lần gọi trong ví dụ nhỏ này.
+Lượt 1, `command` là `"oops"`, nên nhánh `else` in “Lệnh lạ”. Lượt 2, `command` là `"list"`, nên nhánh `if` in “Danh sách”. Ví dụ dùng `Console.WriteLine` để bạn thấy đường đi. Trong bài tập, `Dispatch` sẽ **trả về** chuỗi để chương trình kiểm tra có thể so sánh kết quả.
+
+Tiếp theo, xem hàm `FindTitle` trong `Practice.cs`. Nó trả `"Razor"` cho ID 1 và phát sinh `KeyNotFoundException` khi thiếu bài. Đoạn minh họa dưới đây cho thấy cách bắt đúng lỗi này bên trong lớp `Lookup`.
 
 ```csharp
 try
@@ -85,11 +97,14 @@ Với 1, luồng chạy đến WriteLine trong try. Đổi thành 99, dòng in t
 
 ## Áp dụng vào Article Manager {#application}
 
-Đặt Dispatch bên dưới vòng đọc. Vòng ngoài duy nhất quyết định khi nào thoát. Khi thêm lệnh tìm ở ngày 6, caller có thể dùng lại kết quả parse ID từ ngày 2.
+Có hai chỗ dễ nhầm. Người dùng nhập `hello` thì `Dispatch` trả `UNKNOWN` vì không nhận ra lệnh. Khi đã biết cần tìm bài nhưng kho thiếu mã đó, `FindTitle` báo lỗi `KeyNotFoundException`. Hàm bọc bên ngoài bắt đúng lỗi ấy và trả `MISSING`. Cả hai kết quả đều có thể được in ra trước khi hỏi lệnh tiếp theo.
 
 ## Viết và kiểm tra trong IDE {#exercises}
 
-Mở Practice.cs. Với mỗi bài, chỉ sửa các dòng bên trong cặp chú thích mang tên bài. Chữ ký hàm, lớp và chương trình kiểm tra đã có sẵn. Dành 20 phút cho `dispatch` rồi 35 phút cho `recover`. Sau mỗi lần sửa, chạy `dotnet run -- dispatch` hoặc `dotnet run -- recover` tương ứng.
+Mở `Practice.cs`. Chỉ sửa phần nằm giữa hai dòng chú thích của từng bài. Lưu file rồi chạy lệnh tương ứng. Mỗi lệnh sẽ in `PASS` khi bạn làm đúng. Nếu chạy trước khi sửa, bạn sẽ thấy lỗi vì phần code ban đầu chưa hoàn chỉnh.
+
+1. **20 phút** · Tìm `// dispatch`, sửa rồi chạy `dotnet run -- dispatch`.
+2. **35 phút** · Tìm `// recover`, sửa rồi chạy `dotnet run -- recover`.
 
 ::exercise{id="ex03-dispatch"}
 
@@ -107,6 +122,6 @@ Nếu terminal dừng sau lệnh sai, đặt breakpoint ngay trước return tro
 
 ## Ghi nhớ và tự kiểm {#summary}
 
-Viết rõ parameter và kiểu trả về. Phân biệt return trong Dispatch và return trong entry point. Chạy hai lệnh kế tiếp để phát hiện một nhánh vô tình kết thúc cả phiên.
+`return` kết thúc hàm đang chạy. Trong `Dispatch`, nó trả chữ về cho đoạn mã gọi hàm. Ở phần chính của chương trình, `return` có thể kết thúc cả phiên. Hãy thử giải thích vì sao sau một lệnh lạ, người dùng vẫn cần gõ được `list`.
 
 [Exception handling](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/exceptions/exception-handling)

@@ -5,6 +5,7 @@ import type { Manifest } from '../types/content'
 
 import { useProgress, statuses } from '../services/progress/context'
 import { AsyncView } from '../components/AsyncView'
+import { CourseLabs } from '../components/CourseLabs'
 import { loadActivities } from '../services/content/activities'
 import { DashboardProgress } from './dashboard/Progress'
 export function usePageTitle(title: string) {
@@ -114,6 +115,7 @@ export function Roadmap({ m }: { m: Manifest }) {
         48 bài chính, 7 buổi ôn tập và một đánh giá cuối khóa. Chọn tuần để xem
         mục tiêu và từng ngày học.
       </p>
+      <CourseLabs />
       <div className="weeks">
         {lessonGroups(m).map((w) => (
           <details

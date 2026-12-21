@@ -11,9 +11,9 @@
     "d07"
   ],
   "outcomes": [
-    "Gọi cùng bộ lọc với hai predicate khác nhau và dự đoán hai dãy ID.",
-    "Một policy kiểm đúng cả public lẫn draft.",
-    "Hai điều kiện dùng cùng vòng duyệt và nguồn rỗng cho danh sách rỗng."
+    "Dùng một vòng lặp với hai điều kiện lọc và dự đoán các mã được giữ lại.",
+    "Chọn khi nào được phép hiện cả bản nháp.",
+    "Xử lý được cả danh sách không có bài nào."
   ],
   "tags": [
     "C#",
@@ -50,15 +50,17 @@
 
 ## Bắt đầu buổi học {#overview}
 
-Cùng danh sách Article, editor muốn xem tất cả còn visitor chỉ xem bài đã đăng. Bạn giữ một vòng duyệt và truyền điều kiện vào từ caller.
+Có hai bài viết. Bài số 2 đang là bản nháp, bài số 3 đã đăng. Người đọc chỉ được thấy bài 3, còn người biên tập cần thấy cả hai. Ta sẽ viết một vòng lặp và thay điều kiện chọn bài tùy người xem.
 
-Ôn lại [bài ngày 7](#/lesson/d07). Dành 10 phút đầu để tải ZIP, giải nén vào thư mục riêng, mở terminal cạnh global.json và chạy `dotnet run`. Các lab dùng SDK 10.0.401, target net10.0.
+Ôn lại [bài ngày 7](#/lesson/d07). Dành 10 phút mở thư mục `d08`, chạy `dotnet run` và đối chiếu với [ví dụ](#examples).
 
-## Truyền điều kiện lọc qua delegate {#theory}
+## Truyền điều kiện chọn bài vào một hàm {#theory}
 
-Delegate mô tả một chữ ký có thể gọi. `Func<Article,bool>` nhận một Article và trả bool. Biểu thức a => a.Published tạo một hàm phù hợp chữ ký khi compiler biết kiểu mong đợi. Truyền predicate khác với thực thi nó. Chỉ tại predicate(article) thì kết quả của phần tử hiện tại mới được tính.
+Bắt đầu với một bài tên `article`. Giá trị `article.Published` trả lời câu hỏi “bài này đã đăng chưa?”. Viết `article => article.Published` là tạo một hàm ngắn, gọi là **lambda**. Bên trái mũi tên là tham số, bên phải là kết quả cho tham số đó.
 
-Extension method có thể khai báo trong static class với tham số đầu tiên mang từ khóa this. Cú pháp rows.Keep(test) tương ứng với Filters.Keep(rows,test). Method của lab tạo List mới ngay khi được gọi. Thời điểm thực thi do code của method quyết định.
+- `Func<Article, bool>` mô tả kiểu của hàm. Hãy đọc là “nhận một Article và trả về đúng hoặc sai”. Trong C#, kiểu dùng để giữ và gọi hàm như thế này gọi là **delegate**.
+- Khi dùng hàm đúng/sai để quyết định có giữ một bài hay không, ta gọi nó là điều kiện lọc (**predicate**). `visible` là tên hàm trong ví dụ. `visible(article)` mới là lúc kiểm tra một bài cụ thể.
+- Trong `Practice.cs`, `Keep` nhận danh sách và điều kiện lọc. Từ khóa `this` ở tham số đầu cho phép viết `rows.Keep(test)` thay cho `Filters.Keep(rows, test)`. Đây là **phương thức mở rộng** (extension method). Cả hai cách đều chạy cùng vòng lặp và tạo danh sách mới ngay lúc gọi.
 
 ## Liên hệ với JavaScript và TypeScript {#comparison}
 
@@ -66,17 +68,26 @@ Callback của Array.filter nhận một phần tử và trả giá trị dùng 
 
 ## Đọc và chạy ví dụ {#examples}
 
+Đọc hai lần gọi `visible`. Trong `new Article(2, false)`, số 2 là mã bài, còn `false` cho biết bài chưa đăng.
+
 ::sample{id="demo-d08"}
 
-Đọc kiểu từ trái sang phải, đầu vào Article, đầu ra bool. Thử đổi thân lambda thành article.Id == 2 và so hai dòng trước và sau.
+Lần đầu, `article.Published` là `false`, nên dòng đầu in `False`. Lần thứ hai, bài 3 đã đăng nên dòng sau in `True`. Thử đổi biểu thức bên phải mũi tên thành `article.Id == 2`. Lúc này hai dòng đảo ngược vì điều kiện đã chuyển sang hỏi “đây có phải bài 2 không?”.
+
+Trong bài tập, nếu `includeDraft` đúng, ta giữ mọi bài. Nếu sai, ta chỉ giữ những bài đã đăng. Toán tử `||` có nghĩa là “hoặc”, chỉ cần một trong hai điều kiện đúng.
 
 ## Áp dụng vào Article Manager {#application}
 
-Chuyển ArticleStore.All của M01 sang hàm lọc. Tham số predicate cho phép test với draft, nguồn rỗng và một điều kiện tùy ý. D09 sẽ thay vòng lặp này bằng Where và thêm phép chiếu.
+Trong `var test = Policy.Visible(false);`, ta đã chọn ẩn bản nháp nhưng chưa kiểm tra bài nào. Hàm trả về ghi nhớ giá trị `false` của `includeDraft` để dùng về sau. Đây là cách một **closure** hoạt động.
+
+Với các bài lần lượt là 3 đã đăng, 2 nháp, 1 đã đăng, `rows.Keep(test)` giữ 3 và 1. Đổi sang `rows.Keep(a => a.Id < 3)` thì phải giữ 2 và 1. Nếu cả hai lượt đều trả 3 và 1, có thể bạn đã viết cố định `article.Published` trong vòng lặp thay vì gọi `test(article)`.
 
 ## Viết và kiểm tra trong IDE {#exercises}
 
-Mở Practice.cs. Với mỗi bài, chỉ sửa các dòng bên trong cặp chú thích mang tên bài. Chữ ký hàm, lớp và chương trình kiểm tra đã có sẵn. Dành 20 phút cho `policy` rồi 35 phút cho `keep`. Sau mỗi lần sửa, chạy `dotnet run -- policy` hoặc `dotnet run -- keep` tương ứng.
+Mở `Practice.cs`. Chỉ sửa phần nằm giữa hai dòng chú thích của từng bài. Lưu file rồi chạy lệnh tương ứng. Mỗi lệnh sẽ in `PASS` khi bạn làm đúng. Nếu chạy trước khi sửa, bạn sẽ thấy lỗi vì phần code ban đầu chưa hoàn chỉnh.
+
+1. **20 phút** · Tìm `// policy`, sửa rồi chạy `dotnet run -- policy`.
+2. **35 phút** · Tìm `// keep`, sửa rồi chạy `dotnet run -- keep`.
 
 Viết điều kiện article.Published cho đúng một Article trước. Ghép thành article => article.Published rồi mới truyền cho Keep. Trong foreach, test(article) cho một bool, còn ids.Add(article.Id) thay đổi danh sách kết quả.
 

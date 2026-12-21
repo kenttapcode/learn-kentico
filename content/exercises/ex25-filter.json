@@ -4,15 +4,15 @@
   "title": "Xác định ranh giới filter",
   "level": "intermediate",
   "optional": false,
-  "prompt": "Đặt log vào action filter và so Home với URL không có endpoint.",
+  "prompt": "Theo dõi filter đã đăng ký trong Program.cs, tìm hai mốc trong ActionTraceFilter.cs rồi so GET / với GET /missing-route.",
   "input": "GET / và /missing-route.",
-  "expected": "Chỉ Home có Action before/after.",
+  "expected": "Trang chủ có hai mốc Action. Đường dẫn không tồn tại chỉ có hai mốc Request trong số các mốc của lab.",
   "acceptance": [
     "Không in nội dung cấu hình/secret."
   ],
   "hint": "Đăng ký filter ở AddControllersWithViews trong Development.",
-  "solution": "if (builder.Environment.IsDevelopment()) options.Filters.AddService<ActionTraceFilter>();",
-  "explanation": "Filter chỉ được MVC gọi khi thực thi action.",
+  "solution": "GET / → Request start → Action before → Action after ViewResult → 3 Razor Index → Request end 200\nGET /missing-route → Request start → Request end 404",
+  "explanation": "Ở trang chủ, action trả ViewResult trước khi Razor tạo HTML. Với URL không khớp, không có action để filter bao quanh. Middleware vẫn ghi nhận yêu cầu.",
   "commonMistakes": [
     "Mong filter chạy cho mọi 404."
   ],

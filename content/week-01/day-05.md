@@ -11,9 +11,9 @@
     "d04"
   ],
   "outcomes": [
-    "Chuyển giữa hai formatter khi gọi cùng một hàm in.",
-    "Formatter đọc chính ID và title của từng article.",
-    "Một method hỗ trợ cả hai implementation."
+    "Dùng cùng một hàm để in riêng tiêu đề hoặc in cả mã và tiêu đề.",
+    "Lấy mã và tên từ chính bài đang xử lý.",
+    "Giải thích vì sao thay đối tượng định dạng lại thay đổi được kết quả."
   ],
   "tags": [
     "C#",
@@ -50,15 +50,22 @@
 
 ## Bắt đầu buổi học {#overview}
 
-Editor muốn đọc một dòng ngắn trên console, còn người review muốn giữ ID trong transcript. Hai cách trình bày cùng đọc một bài.
+Cùng bài số 1, màn hình cần hiện `Razor` còn người kiểm tra muốn thấy `1 Razor`. Làm sao thay cách viết một dòng mà không phải sửa hàm in mỗi lần có thêm yêu cầu?
 
-Ôn lại [bài ngày 4](#/lesson/d04). Dành 10 phút đầu để tải ZIP, giải nén vào thư mục riêng, mở terminal cạnh global.json và chạy `dotnet run`. Các lab dùng SDK 10.0.401, target net10.0.
+Ôn lại [bài ngày 4](#/lesson/d04). Dành 10 phút mở thư mục `d05`, chạy `dotnet run` và đối chiếu với [ví dụ](#examples).
 
-## Chọn cách trình bày qua interface {#theory}
+## Một bài viết, hai cách trình bày {#theory}
 
-Interface công bố hợp đồng mà caller cần. Một class thực hiện interface cung cấp method đúng chữ ký. Khi biến có kiểu interface trỏ tới một instance cụ thể, lời gọi được chuyển đến implementation của instance đó. Abstract class cho phép chia sẻ cả hành vi và trạng thái. Lớp con override phần biến đổi, còn caller vẫn dùng hợp đồng chung.
+Mở `Contracts.cs`. Dòng `record Article(int Id, string Title)` định nghĩa dữ liệu của một bài. Còn `IFormatter` định nghĩa việc cần làm với dữ liệu ấy. **Interface** là lời cam kết về những thao tác một đối tượng phải cung cấp. Ở đây chỉ có một thao tác, `string Format(Article article)`, nhận bài viết và trả về chữ.
 
-Nếu các formatter chỉ cần cùng một chữ ký, interface là đủ. Nếu mỗi formatter đều tạo cùng một prefix, có thể gom hành vi vào base class hoặc đưa đối tượng tạo prefix vào constructor. Cách thứ hai là composition và cho phép đổi prefix độc lập với kiểu formatter.
+| Bạn đọc ở đâu? | Điều cần tìm |
+|---|---|
+| `IFormatter` | Hàm nào phải có, nhận gì và trả gì? |
+| `FormatterBase` | Lớp cơ sở dùng `abstract` để dành phần viết hàm cho lớp con. |
+| `TitleFormatter` | `override` cung cấp cách làm cụ thể. Dấu `=>` ở đây nghĩa là trả luôn biểu thức bên phải. |
+| `AuditFormatter` trong `Practice.cs` | Lớp này thực hiện trực tiếp `IFormatter`. Bạn sẽ tự viết phần trả về cả ID và tiêu đề. |
+
+Nếu nhiều lớp cần dùng chung code, lớp cơ sở có thể chứa phần chung. Một lựa chọn khác là truyền vào một đối tượng phụ trách phần chung đó, ví dụ một hàm tạo tiền tố. Cách ghép đối tượng này gọi là **composition**.
 
 ## Liên hệ với JavaScript và TypeScript {#comparison}
 
@@ -66,19 +73,28 @@ TypeScript thường kiểm tra kiểu theo hình dạng. Với C#, class có me
 
 ## Đọc và chạy ví dụ {#examples}
 
+Đọc từ bên phải dấu `=` ở dòng đầu. Đối tượng thật được tạo là `TitleFormatter`. Bên trái cho biết người dùng biến `formatter` chỉ cần biết nó có hàm `Format`.
+
 ::sample{id="demo-d05"}
 
-Mở Contracts.cs, lần theo IFormatter đến TitleFormatter.Format. Đổi implementation nhưng giữ kiểu của biến formatter để thấy caller chỉ phụ thuộc chữ ký.
+Dòng thứ hai tạo bài số 1, truyền nó vào `Format`, rồi in chuỗi nhận được. `TitleFormatter` chỉ lấy `article.Title`, vì thế kết quả thiếu số 1 là đúng.
+
+Sau khi làm bài tập đầu, thử thay `new TitleFormatter()` bằng `new AuditFormatter()` trong `Program.cs`. Giữ nguyên dòng in và chạy lại. Khi thấy `1 Razor`, bạn vừa thay được hành vi mà không sửa nơi gọi `Format`.
 
 ## Áp dụng vào Article Manager {#application}
 
-Lệnh list dùng một formatter cho mọi article. Khi xuất transcript M01, thay formatter ở đầu phiên. Dữ liệu trong Article vẫn nguyên vẹn.
+Đọc `AuditFormatter : IFormatter` là “lớp AuditFormatter cung cấp hàm mà IFormatter yêu cầu”. Bạn có thể tạo `new AuditFormatter()` hoặc `new TitleFormatter()`. Lớp có chữ `abstract` như `FormatterBase` chưa thể dùng với `new`.
+
+Thử với bài số 3 tên Routing. `TitleFormatter` cho `Routing`. Trong `AuditFormatter`, dấu `$` trước chuỗi cho phép chèn giá trị trong `{}`. Chẳng hạn `$"Mã {article.Id}"` cho `Mã 3`. Bài tập yêu cầu `3 Routing`. Khi `Render.Line` gọi `formatter.Format(article)`, đối tượng bạn truyền vào quyết định cách in. Đó là một ví dụ về **đa hình**.
 
 ## Viết và kiểm tra trong IDE {#exercises}
 
-Mở Practice.cs. Với mỗi bài, chỉ sửa các dòng bên trong cặp chú thích mang tên bài. Chữ ký hàm, lớp và chương trình kiểm tra đã có sẵn. Dành 20 phút cho `audit` rồi 35 phút cho `render`. Sau mỗi lần sửa, chạy `dotnet run -- audit` hoặc `dotnet run -- render` tương ứng.
+Mở `Practice.cs`. Chỉ sửa phần nằm giữa hai dòng chú thích của từng bài. Lưu file rồi chạy lệnh tương ứng. Mỗi lệnh sẽ in `PASS` khi bạn làm đúng. Nếu chạy trước khi sửa, bạn sẽ thấy lỗi vì phần code ban đầu chưa hoàn chỉnh.
 
-Theo một lời gọi formatter.Format(article). Xem kiểu IFormatter ở tham số và lớp cụ thể được truyền cho nó. Đổi formatter tại nơi gọi. Hàm nhận giữ nguyên nhưng chuỗi in ra thay đổi.
+1. **20 phút** · Tìm `// audit`, sửa rồi chạy `dotnet run -- audit`.
+2. **35 phút** · Tìm `// render`, sửa rồi chạy `dotnet run -- render`.
+
+Bài 2 dùng lại kết quả của bài 1. Hãy chắc chắn lệnh kiểm `audit` đã in `PASS` trước khi kiểm `render`.
 
 ::exercise{id="ex05-audit"}
 

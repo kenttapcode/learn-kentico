@@ -20,6 +20,6 @@ Kentico CI trong cấu hình installer mặc định lưu XML tại `CMS/App_Dat
 
 ## Diễn tập fixture
 
-Chạy `dotnet publish m08/solution/Site -c Release -o ./fixture-release` từ ZIP tạm. Tạo manifest bằng Get-FileHash, ghi các file Published site và release config đã dùng. Mở artifact trên loopback, chạy URL trong README và ghi kết quả. Khi mô phỏng rollback, dừng process candidate rồi mở artifact baseline đã lưu ở thư mục khác. Cách thử này xác nhận gói app fixture; CI, staging, backup/restore và admin/live site thật còn thuộc bảng sandbox.
+Chạy `dotnet publish m08/solution/Site -c Release -o ./fixture-release` từ bản sao của thư mục ngày học. Tạo manifest bằng Get-FileHash, ghi các file Published site và release config đã dùng. Mở artifact trên loopback, chạy URL trong README và ghi kết quả. Khi mô phỏng rollback, dừng process candidate rồi mở artifact baseline đã lưu ở thư mục khác. Cách thử này xác nhận gói app fixture; CI, staging, backup/restore và admin/live site thật còn thuộc bảng sandbox.
 
 [Kentico CI](https://docs.kentico.com/13/developing-websites/setting-up-continuous-integration) · [Content staging](https://docs.kentico.com/13/deploying-websites/content-staging) · [Deploying websites](https://docs.kentico.com/13/deploying-websites)

@@ -11,7 +11,7 @@
     "Trang 1 có 7,1; trang 2 không trùng."
   ],
   "hint": "Truyền asp-route-category và asp-route-q.",
-  "solution": "asp-route-category=\"@Model.Category\" asp-route-q=\"@Model.Query\" asp-route-page=\"@(Model.Data.Page + 1)\"",
+  "solution": "<a asp-action=\"Index\" asp-route-culture=\"@Model.Culture\"\n   asp-route-q=\"@Model.Query\" asp-route-category=\"@Model.Category\"\n   asp-route-page=\"@(Model.Data.Page + 1)\">Next</a>",
   "explanation": "Link giữ trạng thái của filter trên URL.",
   "commonMistakes": [
     "Chỉ đổi page mà bỏ category."

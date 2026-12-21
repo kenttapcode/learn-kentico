@@ -11,8 +11,8 @@
     "d22"
   ],
   "outcomes": [
-    "Dùng InitialLab tạo schema và seed ở CorporateMvcLab.",
-    "Tạo, sửa, đọc sau restart và xóa đúng một draft."
+    "Tạo bảng và dữ liệu mẫu bằng bản cập nhật InitialLab trong CorporateMvcLab.",
+    "Tạo một bản nháp, sửa tên, khởi động lại để đọc rồi xóa đúng bản đã tạo."
   ],
   "tags": [
     "EF Core",
@@ -107,9 +107,13 @@ Kho RAM tuần 3 mất các chỉnh sửa khi restart. Tuần 4 giữ dữ liệ
 
 Ôn [ngày 22](#/lesson/d22). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Lần theo một hàng từ SQL đến màn hình {#theory}
 
-DbContext quản lý mô hình và theo dõi entity dùng để ghi. Migration mô tả thay đổi schema theo phiên bản. SqlArticleRepository đọc bằng AsNoTracking và map hàng SQL sang Article. ArticleService M02 tiếp tục gọi contract cũ. Với luồng hiện tại, ToArrayAsync truy vấn SQL rồi service lọc và phân trang collection. Lệnh show-query riêng minh họa IQueryable dịch filter/order ở provider.
+Theo mã bài 1 từ `db.Articles`. `Select` liệt kê các giá trị cần để tạo một `Article`. Đến `ToArrayAsync`, chương trình mới lấy dữ liệu. Phân biệt hai việc khi đọc ví dụ. `ReadAsync` lấy các hàng cho dịch vụ xử lý, còn lệnh `--show-query` in SQL của một truy vấn minh họa riêng trong `Program.cs`.
+
+Một **migration** là bản mô tả những thay đổi cần áp dụng cho cơ sở dữ liệu. Bản `InitialLab` tạo các bảng và thêm dữ liệu ban đầu. Sau đó, ứng dụng làm việc với các bảng qua `DbContext`, đối tượng giúp đọc và theo dõi thay đổi cần ghi.
+
+Khi chỉ đọc danh sách, `SqlArticleRepository` dùng `AsNoTracking()` vì không định sửa từng hàng vừa lấy. Sau `ToArrayAsync()`, dữ liệu đã ở trong bộ nhớ. Dịch vụ tuần 2 tiếp tục lọc và phân trang trên dữ liệu đó. Hãy đối chiếu với truy vấn riêng của lệnh `--show-query`, nơi điều kiện lọc và thứ tự được đưa vào SQL.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
@@ -117,9 +121,11 @@ ORM vẫn truy cập DB qua query. Một object bạn tạo ở JS/C# chưa ghi 
 
 ## Chạy và lần theo ví dụ {#examples}
 
+Trong `d23`, làm theo `m04/README.md` để đặt chuỗi kết nối và chạy `--migrate` trên `CorporateMvcLab` trước khi thử lệnh xem SQL.
+
 ::sample{id="demo-d23"}
 
-Làm theo README để đặt chuỗi kết nối trong biến môi trường và chạy --migrate. Mở SSMS xem __EFMigrationsHistory, Categories, Articles. Mở các route như D21. Draft CRUD qua /editor/articles/new bằng tài khoản lab editor theo README. D26 giải thích chi tiết cookie và role đã cấu hình sẵn trong reference.
+Mở SSMS xem __EFMigrationsHistory, Categories, Articles. Mở các route như D21. Draft CRUD qua /editor/articles/new bằng tài khoản lab editor theo README. D26 giải thích chi tiết cookie và role đã cấu hình sẵn trong reference.
 
 ## Áp dụng vào Corporate Website {#application}
 
@@ -127,9 +133,10 @@ M04 dùng nguyên service của M02 trong Home và Listing. Adapter SQL là đi�
 
 ## Thực hành {#exercises}
 
-Dùng một ID chưa có, ví dụ 4001. Không sửa seed để có thể so kết quả ngẫu nhiên qua nhiều lần học.
-
-Chọn CorporateMvcLab trong SSMS. Sau migration có các ID 1, 2, 3. Ghi title của ID 1 làm đối chứng. Với draft mới 4001, ghi title sau create, sau edit, sau restart, rồi kiểm xóa. Lệnh khởi động và biến môi trường ở m04/README.md.
+1. Từ `d23`, dùng phần chạy MVC trong `m04/README.md` để chuẩn bị `CorporateMvcLab`. Giữ cùng cửa sổ PowerShell cho các lần chạy. Mở `http://localhost:5166/account/login` và đăng nhập bằng tài khoản `editor` của lab.
+2. Trong SSMS chọn `CorporateMvcLab`, chạy `SELECT Id, Title FROM dbo.Articles WHERE Id IN (1, 4001);`. Ghi tên bài 1. Nếu 4001 đã có, chọn mã dương khác còn trống và thay 4001 trong các bước sau.
+3. Mở `/editor/articles/new`, tạo bản nháp “Thử lưu” rồi đổi thành “Sau khi sửa”. Dừng web bằng `Ctrl+C`, chạy lại lệnh khởi động trong cùng cửa sổ. Mở `/editor/articles/4001/edit` và đăng nhập lại nếu cần. So tên trong biểu mẫu với tên trong SQL.
+4. Bài tập thứ hai dùng chính bản nháp vừa tạo. Chỉ xóa bản đó rồi chạy lại câu SELECT trên. Bài 1 phải còn nguyên.
 
 ::exercise{id="ex23-persist"}
 

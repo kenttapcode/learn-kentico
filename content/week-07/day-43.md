@@ -11,8 +11,8 @@
     "d42"
   ],
   "outcomes": [
-    "Vẽ đúng quan hệ page, template, area, section, zone và widget.",
-    "Chỉ ra vùng editor có thể chỉnh trên fixture và bước đối chiếu sandbox."
+    "Vẽ vị trí một thành phần từ mẫu toàn trang đến đúng vùng chứa nó.",
+    "Tìm vùng có thể chỉnh sửa trong cấu trúc mẫu và xác định bước cần thử trong CMS."
   ],
   "tags": [
     "Page Builder",
@@ -124,9 +124,13 @@ Editor cần một vùng cho Hero ở đầu trang và một vùng đặt CTA. B
 
 Ôn [ngày 42](#/lesson/d42). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Tìm vị trí của một khối nội dung {#theory}
 
-Template là khung dùng lại của page. Editable area là điểm gắn ổn định trong template. Area chứa các section. Một section tổ chức một hoặc nhiều widget zone. Zone chứa các instance widget theo thứ tự. Mỗi widget có cấu hình riêng. Đổi mã area hoặc zone có thể ảnh hưởng cấu hình đã lưu, nên chọn tên theo vai trò và kiểm lại nội dung cũ. Fixture thể hiện mỗi cấp bằng một thuộc tính data trong HTML. Editor thật dùng UI Page Builder của Xperience 13.
+Bắt đầu với tiêu đề “Corporate Website” trên trang mẫu. Lần từ trong ra ngoài, khối Hero này có mã `hero-a`, nằm trong vùng `lead` của phần `hero`. Mỗi cấp trả lời một câu hỏi khác nhau. Đó là nội dung gì, đặt ở đâu và thuộc phần bố cục nào?
+
+Bắt đầu từ trang lớn nhất rồi đi dần vào trong. **Template** là khung toàn trang. Trong khung có vùng cho phép biên tập (**editable area**). Một khối bố cục (**section**) có thể chia vùng này thành hai cột. Mỗi vị trí để đặt nội dung là một **zone**. Một thành phần như biểu ngữ hoặc nút liên hệ là một **widget**.
+
+Mỗi vị trí có mã để chương trình biết nội dung nằm ở đâu. Nếu đổi mã, hãy kiểm tra nội dung đã lưu trước đó. Trong mẫu, các thuộc tính `data-` trên HTML giúp bạn nhìn rõ từng cấp. Để thử thao tác kéo thả và lưu, cần dùng giao diện Page Builder trên CMS.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
@@ -134,9 +138,11 @@ Editable area gần một vùng composition cấp trang. Zone giữ danh sách c
 
 ## Chạy và lần theo ví dụ {#examples}
 
+Để xem trang mẫu, chạy `dotnet run --project m07/solution/Site -- --urls http://127.0.0.1:5168` trong `d43`. Mở `http://127.0.0.1:5168/vi-VN/landing`.
+
 ::sample{id="demo-d43"}
 
-Mở README M07 trong ZIP và chạy Site. Trong DevTools, bắt đầu từ data-template, lần data-area, data-section, data-zone và data-widget. Ghi chú cây tại README. Với sandbox, bật UsePageBuilder trong AddKentico của host, có styles/scripts, template dùng editable-area và section dùng widget-zone theo Core Tag Helpers.
+Trong DevTools, bắt đầu từ data-template, lần data-area, data-section, data-zone và data-widget. Ghi chú cây tại README. Với sandbox, bật UsePageBuilder trong AddKentico của host, có styles/scripts, template dùng editable-area và section dùng widget-zone theo Core Tag Helpers.
 
 ## Áp dụng vào Corporate Website {#application}
 
@@ -144,9 +150,17 @@ Giữ một area có identifier corporate-main và tạo hai zone cho hero, mộ
 
 ## Thực hành {#exercises}
 
-Thử Landing, Content và Landing với alternate=true. Đánh dấu ID ổn định và thứ tự đọc. Ca editor mở và lưu vùng thực tế dùng PB-01.
+Mở `/vi-VN/landing`, bấm `F12`, chọn **Elements**. Đây là nơi xem các phần tử HTML mà trình duyệt đã dựng (DOM). Nhấn `Ctrl+F`, tìm `data-widget="hero-a"` rồi nhìn lần lượt các thẻ cha bao quanh nó.
 
-Chạy Site M07 theo m07/README.md. Trong Elements tìm main[data-template], rồi lần qua data-area, data-section, data-zone, data-widget. Đổi landing sang content trên URL và vẽ lại cây.
+| Thuộc tính | Câu hỏi cần trả lời | Giá trị ở ví dụ |
+|---|---|---|
+| `data-template` | Toàn trang theo mẫu nào? | `landing` |
+| `data-area` | Vùng nội dung nào được bố trí? | `corporate-main` |
+| `data-section` | Khối bố cục nào? | `hero` |
+| `data-zone` | Vị trí nào trong khối? | `lead` |
+| `data-widget` | Thành phần cụ thể nào? | `hero-a` |
+
+Lặp lại với `cta-contact`. Sau đó mở `/vi-VN/content` và tìm `data-section`. Chỉ tính các phần tử có thuộc tính này. Biểu mẫu liên hệ nằm ngoài `corporate-main`.
 
 ::exercise{id="ex43-tree"}
 

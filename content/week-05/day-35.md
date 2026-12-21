@@ -11,8 +11,8 @@
     "d34"
   ],
   "outcomes": [
-    "Trace field từ page type tới ArticleDetail.",
-    "Ghi độc lập kết quả fixture, build API và ca CMS chưa chạy."
+    "Lần theo một trường từ định nghĩa loại trang tới dữ liệu hiển thị.",
+    "Tách kết quả chạy mẫu, biên dịch phần tích hợp và kiểm tra trực tiếp trên CMS."
   ],
   "tags": [
     "Ôn tuần",
@@ -59,27 +59,37 @@
 
 ## Mục tiêu buổi học {#overview}
 
-Ticket bàn giao yêu cầu một dev khác giải thích title và category đi từ page type tới view. Trước khi mở lời giải, đọc README M05 rồi chọn nhánh theo checklist CMS-01.
+Khi đổi tiêu đề của bài, tên trên trang và tên trên thẻ trình duyệt có luôn đổi cùng nhau không? Hãy dùng bộ dữ liệu trong `m05` để giải thích và chỉ ra đoạn mã quyết định điều đó. Mở `lab-notes/KX13.md` nếu cần đối chiếu với CMS.
 
-Ôn [ngày 34](#/lesson/d34). Dành 10 phút tái hiện, 40 phút sửa và kiểm, 15 phút ghi bằng chứng, 15 phút quiz và 10 phút đối chiếu reference.
+Ôn [ngày 34](#/lesson/d34). Dành 10 phút tái hiện, 40 phút sửa và kiểm, 15 phút ghi bằng chứng, 15 phút quiz và 10 phút đối chiếu bản mẫu.
 
 ## Cơ chế cần nắm {#theory}
 
-Ghi đường field → TreeNode hoặc generated class → adapter → ArticleVersion → ViewModel. So con đường fixture với con đường request Kentico. Dành riêng một ô cho điều kiện license, quyền editor và draft được publish thật.
+Một trang có hai nhóm thông tin. `PageNode` cho ta mã, trang cha và URL. `ArticleVersion` cho ta tiêu đề, nội dung và chuyên mục. `ArticleMapper.ToDetail` nhận bản ghi cùng đường dẫn, rồi chọn giá trị cho giao diện. Hãy theo một mã bài qua cả ba bước.
 
 ## Chạy và lần theo ví dụ {#examples}
 
-Chạy tree, model, map, retrieve, media. Đối chiếu parent 11, ID 7,1 và fallback metadata. Build KenticoBridge nếu restore package có thể thực hiện.
+Mở terminal trong `d35`. Với mỗi hàng, thay từ cuối trong `dotnet run --project m05/solution/Trace -- tree` bằng tên lệnh tương ứng.
+
+| Lệnh cuối | Dấu hiệu đọc đúng dữ liệu |
+|---|---|
+| `tree` | Trang 7 có cha 11 và đường dẫn kết thúc bằng `razor-notes`. |
+| `model` | `Title` bắt buộc, `SeoTitle` có thể để trống. |
+| `map` | Bài 1 đổi thành Razor mới, tiêu đề SEO cũng đổi theo. |
+| `retrieve` | Lấy hai mã 7, 1 theo thứ tự ưu tiên. |
+| `media` | Bài 1 có tên công khai khác tên bản nháp. |
+
+Nếu đã khôi phục được gói thư viện, chạy riêng `dotnet build m05/kentico/KenticoBridge.csproj` để kiểm tra phần tích hợp.
 
 ## Áp dụng vào Corporate Website {#application}
 
-Bàn giao domain và seed cho M06. Không ghi thao tác CMS thành công chỉ vì trace fixture đúng.
+Ghi kết quả của năm lệnh và website `corporate`, ngôn ngữ `vi-VN`, chế độ `Published` của lần thử đổi tên SEO. Đối chiếu các mục KX-P7-01 đến 05 trong `lab-notes/KX13.md`. Chỉ ghi kết quả CMS khi đã thử trong sandbox. Giữ `not-run` cho các mục còn thiếu.
 
 ## Thực hành {#exercises}
 
-Trong bản sao fixture, đổi SEO title của ID 7, giữ Title. Ghi heading và metadata mong đợi rồi kiểm qua mapper. Ghi site và culture của snapshot đã dùng.
+Dùng một bản sao của `m05/solution/Trace/Program.cs`. Trong `case "map"`, đổi mã cần tìm từ 1 thành 7, giữ cách tìm `page` theo `row.Id`. Thay `row with { Title = "Razor mới" }` bằng `row with { SeoTitle = "Ghi chú Razor" }`.
 
-Nộp bảng đầu ra từng lệnh, 2 ảnh hoặc đoạn log khi có quyền sandbox, và checklist KX-P7-01..05 với bằng chứng riêng.
+Trước khi chạy, ghi dự đoán cho tên hiển thị và tên SEO. Chạy `dotnet run --project m05/solution/Trace -- map`. Cả `Before` và `After` phải là Razor, còn `SEO` là Ghi chú Razor. Nếu cả hai tên cùng đổi, hãy xem bạn vừa gán `Title` hay `SeoTitle`.
 
 ## Kiểm tra kiến thức {#quiz}
 

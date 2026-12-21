@@ -1,21 +1,21 @@
 {
   "id": "q02-second",
   "kind": "single",
-  "prompt": "Kiểm nào còn thiếu khi TryParse(\"0\") thành công?",
+  "prompt": "Người dùng gõ \"0\". TryParse trả true và id bằng 0. Cần kiểm tra thêm điều gì trước khi tìm bài?",
   "choices": [
     {
       "id": "b",
-      "text": "raw != null",
-      "why": "Chuỗi \"0\" đã có giá trị."
+      "text": "raw khác null",
+      "why": "Chuỗi \"0\" đã có nội dung. Điều kiện này vẫn cho phép tìm mã 0."
     },
     {
       "id": "a",
       "text": "id > 0",
-      "why": "Domain yêu cầu ID dương."
+      "why": "Mã bài trong ứng dụng bắt đầu từ 1, vì vậy phải từ chối cả số 0 và số âm."
     }
   ],
   "correctIds": [
     "a"
   ],
-  "explanation": "Domain yêu cầu ID dương."
+  "explanation": "Đọc được một số là bước đầu. Ứng dụng còn quy định những số nào được dùng làm ID."
 }

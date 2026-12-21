@@ -11,8 +11,8 @@
     "d31"
   ],
   "outcomes": [
-    "Xác định field sinh từ page type.",
-    "Đổi title ở source và thấy ViewModel phản ánh đúng."
+    "Tìm các trường xuất phát từ định nghĩa loại trang trong CMS.",
+    "Đổi tên một bài và kiểm tra khi nào tiêu đề SEO đổi theo."
   ],
   "tags": [
     "Generated class",
@@ -68,9 +68,13 @@ Khi đổi field trong admin, developer cần cập nhật class sinh và giữ 
 
 Ôn [ngày 31](#/lesson/d31). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Khi tiêu đề SEO bị bỏ trống {#theory}
 
-Generated class là lớp ánh xạ kiểu mạnh của page type, thường kế thừa TreeNode trong Xperience 13. Code generation căn cứ vào field code, data type và schema đang dùng. Giữ source sinh tách riêng, thêm mapper xử lý default, fallback và dữ liệu rỗng. Fixture ArticleVersion cung cấp contract dạng record cho mapper nhưng công cụ Kentico sinh class trên instance mới là bằng chứng về field code thực tế.
+Giả sử bài mang tên Razor và ô tiêu đề cho công cụ tìm kiếm (SEO) để trống. Bạn đổi tên bài thành “Razor mới”. Trang chi tiết cần hiển thị tên mới ở cả hai nơi. Tìm dòng chọn giữa `article.Title` và `article.SeoTitle` rồi đoán điều gì xảy ra nếu đã nhập tiêu đề SEO riêng.
+
+Khi định nghĩa loại trang đã có các trường, công cụ của CMS có thể sinh ra một lớp C# tương ứng (**generated class**). Ví dụ, thay vì tự nhớ tên trường mỗi khi đọc bài, bạn có thể dùng thuộc tính `Title` trên lớp đã sinh. Nếu đổi định nghĩa trường, hãy sinh lại lớp và rà những chỗ dùng nó.
+
+Phần chọn tên thay thế khi `SeoTitle` trống nằm ở hàm chuyển dữ liệu (**mapper**) do bạn viết riêng. Nhờ vậy sinh lại lớp không làm mất quy tắc hiển thị. Trong bài chạy trên máy, `ArticleVersion` đóng vai trò dữ liệu đầu vào. Bạn cần máy có CMS để đối chiếu lớp được sinh thực tế.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
@@ -88,9 +92,9 @@ Từ M04 giữ ViewModel nhỏ. Mapper sở hữu fallback, controller chọn re
 
 ## Thực hành {#exercises}
 
-Thử copy record bằng with rồi xem Title, SEO title và summary. Cuối buổi tạo test assertion thay cho chỉ nhìn màn hình.
-
-Trong nhánh map của m05/solution/Trace/Program.cs, row with { Title = ... } tạo bản sao record với một field mới. So row.Title với kết quả sau ToDetail. Tiếp tục với ID 3 đã có SEO title riêng.
+1. Trong `d32`, mở `m05/solution/Trace/Program.cs`, tìm `case "map"`. `row` là thông tin bài, `page` là vị trí của bài trong cây. **Cùng một mã** nối bài với đường dẫn của nó.
+2. Chạy `dotnet run --project m05/solution/Trace -- map`. Cú pháp `row with { Title = "Razor mới" }` tạo bản sao. So `Before` của bản gốc với `After` và `SEO` của bản đã chuyển đổi. Tìm hai quy tắc chọn giá trị thay thế trong `m05/solution/Content/Models.cs`.
+3. Để thử bài 3, thay phần giữa `case "map":` và `break;` bằng đoạn của bài tập thứ hai, giữ nguyên hai dòng bao ngoài. Chạy lại cùng lệnh. Dùng một bản sao tệp nếu muốn so hai phiên bản.
 
 ::exercise{id="ex32-rename"}
 
@@ -102,7 +106,7 @@ Trong nhánh map của m05/solution/Trace/Program.cs, row with { Title = ... } t
 
 ## Debug và lỗi thường gặp {#debug}
 
-Nếu title đổi mà SEO không đổi, kiểm seo override có chủ đích hay mapper bỏ qua title. Nếu compiler thiếu property trong generated code, tái sinh từ đúng hướng dẫn thay vì sửa trực tiếp.
+Nếu báo trùng tên biến, kiểm tra xem bạn có giữ cả phần cũ lẫn phần mới trong `case "map"` không. Vòng lặp của nhánh `tree` đã dùng tên `node`, hãy dùng `page` cho biến đường dẫn trong nhánh `map`. Khi tiêu đề SEO sai, xem `SeoTitle` của bài gốc có thật sự trống không.
 
 ## Tổng kết và nguồn {#summary}
 

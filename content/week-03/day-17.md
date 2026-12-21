@@ -11,8 +11,8 @@
     "d16"
   ],
   "outcomes": [
-    "Dự đoán endpoint từ mẫu route.",
-    "Sinh link detail bằng route name và ID."
+    "Nhìn một URL và dự đoán hàm nào sẽ xử lý nó.",
+    "Tạo liên kết tới trang chi tiết từ tên đường dẫn và mã bài."
   ],
   "tags": [
     "Routing",
@@ -84,9 +84,13 @@ Visitor chia sẻ /articles/1. Server phải mở được URL này khi browser 
 
 Ôn [ngày 16](#/lesson/d16). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Hai lý do cùng dẫn đến 404 {#theory}
 
-Endpoint routing dùng template và HTTP method. [Route("articles")] trên controller đặt prefix. `[HttpGet("{id:int:min(1)}")]` bổ sung một segment ID nguyên dương. Constraint loại URL không phù hợp ở bước chọn endpoint, nên action không chạy với chữ. Một ID hợp lệ về dạng vẫn có thể thiếu trong kho, khi đó 404 đến từ action.
+Đặt cạnh nhau `/articles/abc` và `/articles/99`. Cả hai đều báo 404. Chỉ URL thứ hai đi vào hàm `Detail`. Muốn biết vì sao, hãy tách `{id:int:min(1)}` thành ba phần. Tên tham số là `id`, kiểu phải là số nguyên và số nhỏ nhất cho phép là 1.
+
+Khi chọn hàm để chạy, MVC xem cả cách gửi yêu cầu (`GET` hay `POST`) lẫn mẫu đường dẫn. Với `GET /articles/1`, phần `articles` khớp với `[Route("articles")]`. Phần còn lại được so với mẫu viết trên hàm `Detail`.
+
+Điều kiện ngay trong mẫu đường dẫn gọi là **route constraint**. Nó giúp xác định hàm có thể nhận yêu cầu. Việc tìm xem bài đó có tồn tại hay không diễn ra sau, bên trong hàm. Vì thế hai địa chỉ cùng báo 404 có thể dừng ở hai bước khác nhau.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
@@ -94,17 +98,27 @@ Router của SPA chọn UI theo URL trong browser. Routing MVC thực hiện tr�
 
 ## Chạy và lần theo ví dụ {#examples}
 
+Trong `d17`, chạy bản mẫu bằng `dotnet run --project m03/solution/Web -- --environment Development --urls http://localhost:5165`. Giữ cửa sổ này mở, rồi dùng trình duyệt hoặc terminal thứ hai để thử yêu cầu bên dưới.
+
 ::sample{id="demo-d17"}
 
 Thử /articles/abc, /articles/0, /articles/99 và /articles/1. Đặt breakpoint trong Detail. Hai URL đầu trượt constraint. ID 99 đến action rồi trả 404. Mở HTML của listing để xem href do route name article-detail sinh ra.
 
 ## Áp dụng vào Corporate Website {#application}
 
-Đặt tên route cho link từ Home và Listing. Tập trung mẫu URL ở endpoint để đổi link nhất quán.
+Trong `Program.cs`, `MapControllers()` đưa các đường dẫn khai báo trong controller vào ứng dụng. Ghép phần `articles` của controller với `{id:int:min(1)}` của `Detail`. `int` yêu cầu số nguyên, `min(1)` yêu cầu ít nhất 1.
+
+| URL | Có chạy vào `Detail` sau khi sửa? | Kết quả |
+|---|---|---|
+| `/articles/abc` hoặc `/articles/0` | Không khớp mẫu | 404 |
+| `/articles/99` | Có, nhưng tìm không ra bài | 404 |
+| `/articles/1` | Có, tìm thấy Razor | 200 |
+
+Trong thẻ liên kết, `asp-route` chọn đường dẫn theo tên `article-detail`, còn `asp-route-id` đưa mã vào chỗ `{id}`. Mở HTML trả về của `/articles` và kiểm tra liên kết của Razor có `href="/articles/1"`.
 
 ## Thực hành {#exercises}
 
-Mở ZIP của đúng ngày. Từ thư mục có global.json, chạy `dotnet run --project m03/practice/Web -- --environment Development --urls http://localhost:5165`. Tất cả đường dẫn file dưới đây tính từ m03/practice/Web. Dừng bằng Ctrl+C rồi chạy lại sau khi sửa C#.
+Dừng web ví dụ bằng Ctrl+C. Từ `d17`, chạy `dotnet run --project m03/practice/Web -- --environment Development --urls http://localhost:5165`. Tất cả đường dẫn file dưới đây tính từ m03/practice/Web. Dừng bằng Ctrl+C rồi chạy lại sau khi sửa C#.
 
 Trong Controllers/ArticlesController.cs sửa template của Detail. Sau đó mở Views/Shared/_ArticleCard.cshtml, sửa thẻ a để sinh link theo tên route. Kiểm /articles/abc, /articles/0 và href khi mở /articles.
 

@@ -11,8 +11,8 @@
     "d47"
   ],
   "outcomes": [
-    "Theo binding, validation và một submission hợp lệ.",
-    "Giữ dữ liệu thử tách khỏi Xperience runtime."
+    "Theo dõi một lần gửi biểu mẫu từ nhập dữ liệu đến nhận số phiếu.",
+    "Phân biệt phiếu trong bộ nhớ của ứng dụng mẫu với bản ghi của CMS."
   ],
   "tags": [
     "Form Builder",
@@ -124,15 +124,21 @@ Visitor cần gửi email giả, chọn chủ đề và viết nội dung thử.
 
 Ôn [ngày 47](#/lesson/d47). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Điều gì xảy ra sau khi bấm Gửi? {#theory}
 
-Form Builder quản lý định nghĩa form và lưu submission trong Xperience. FormComponent có properties, [BindableProperty], GetValue, SetValue và một view. TopicComponent giới hạn các giá trị hợp lệ. Fixture thay bằng MVC form cùng danh sách chủ đề, antiforgery, ModelState và Inbox trong RAM. POST hợp lệ lưu một record rồi redirect sang GET receipt. Refresh đọc receipt và không gửi lại POST.
+Lần đầu bỏ trống chủ đề. Bạn cần thấy biểu mẫu kèm lỗi và chưa có biên nhận. Lần sau nhập đủ dữ liệu thử. Theo dõi hai yêu cầu liên tiếp trong Network để biết lúc nào ứng dụng ghi thông tin và lúc nào nó chỉ hiển thị biên nhận.
+
+Trong Form Builder, người biên tập chọn các trường, còn mỗi lần người dùng gửi thành công tạo một bản ghi. Để đọc mã của một trường tùy chỉnh, tìm `BindableProperty` để biết giá trị nào nhận từ biểu mẫu, `GetValue` để lấy giá trị và `SetValue` để đặt lại giá trị. Ví dụ `TopicComponent` chỉ chấp nhận một số chủ đề.
+
+Trang mẫu dùng biểu mẫu MVC. `ModelState` giữ lỗi nhập liệu. Khi mọi trường đều hợp lệ, `FixtureInbox` lưu lời nhắn trong bộ nhớ rồi ứng dụng chuyển đến trang xem phiếu. Nếu khởi động lại web, các phiếu thử sẽ mất.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
 React form nhận local state, nhưng server vẫn kiểm email, topic và nội dung. PRG giúp browser không lặp thao tác khi tải lại trang sau submit.
 
 ## Chạy và lần theo ví dụ {#examples}
+
+Để xem trang mẫu, chạy `dotnet run --project m07/solution/Site -- --urls http://127.0.0.1:5168` trong `d48`. Mở `http://127.0.0.1:5168/vi-VN/landing`.
 
 ::sample{id="demo-d48"}
 
@@ -144,9 +150,11 @@ M07 bàn giao validation và luồng submission. PB-01 và FB-01 là điều ki�
 
 ## Thực hành {#exercises}
 
-Dùng dữ liệu giả và kiểm ca trống, email sai, topic lạ và hợp lệ. Nếu cần, dùng test harness để đảm bảo POST vượt qua token hợp lệ trước khi vào validation.
+Dùng một phiên web vừa khởi động để số phiếu bắt đầu từ 1. Mở `/vi-VN/landing#contact`, bật **Network → Preserve log**. Thử theo thứ tự sau.
 
-Từ /vi-VN/landing, gửi Contact Form bằng dữ liệu lab. Ghi URL và số phiếu khi dữ liệu hợp lệ; khi sai, ghi trường có lỗi. Kiểm refresh chỉ tải lại trang phiếu.
+1. Nhập `learner@example.test` và lời nhắn `Thử liên hệ`, để trống chủ đề. Nhấn **Gửi fixture**. Nếu trình duyệt chặn trước khi gửi, bạn chưa kiểm tra được phía máy chủ. Khi POST tới ứng dụng, lỗi nhập liệu phải đưa bạn về biểu mẫu và chưa cấp phiếu.
+2. Chọn `General`, gửi lại cùng dữ liệu. Dòng POST trả 302, tiếp theo là GET `/vi-VN/landing/receipt/1`. Tải lại URL này, số phiếu vẫn là 1.
+3. Trong `m07/solution/Builder/Contact.cs`, xem ba giá trị trong `ContactTopics.Options`. Đối chiếu nhánh từ chối chủ đề ngoài danh sách ở `LandingController.Contact`. Danh sách chọn bình thường chỉ chứa các giá trị hợp lệ. Mẫu lưu phiếu trong bộ nhớ của web cục bộ.
 
 ::exercise{id="ex48-invalid"}
 

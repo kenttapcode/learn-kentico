@@ -5,14 +5,14 @@
   "level": "basic",
   "optional": false,
   "prompt": "Viết lại ba khai báo từ trí nhớ cho website News có 3 bài, đã xuất bản. Giữ hai dòng WriteLine để kiểm.",
-  "input": "Program.cs từ ZIP của buổi này.",
+  "input": "cs02/Program.cs trong bộ thực hành.",
   "expected": "News có 3 bài\nTrue",
   "acceptance": [
-    "Đổi riêng biến articles thành 0 rồi chạy. Dòng đầu phải đổi thành News có 0 bài, dòng sau vẫn là True."
+    "Chương trình in hai dòng theo đúng thứ tự. Đổi articles chỉ làm thay đổi dòng đầu."
   ],
   "hint": "Số nguyên và giá trị bool được viết trực tiếp. Chỉ đặt tên website trong dấu ngoặc kép.",
   "solution": "string site = \"News\";\nint articles = 3;\nbool published = true;\nConsole.WriteLine($\"{site} có {articles} bài\");\nConsole.WriteLine(published);",
-  "explanation": "TypeScript đặt kiểu sau tên biến.",
+  "explanation": "Giữ News trong ngoặc kép vì đó là chuỗi. Gán 3 cho biến số nguyên articles và true cho biến bool published. Lệnh in đầu thay hai biến vào câu, lệnh in sau hiển thị True.",
   "commonMistakes": [
     "Đặt tên biến trong dấu ngoặc kép khi muốn in giá trị."
   ],

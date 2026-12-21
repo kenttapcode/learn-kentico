@@ -11,8 +11,8 @@
     "Bài ID 7 cùng title vẫn có mặt."
   ],
   "hint": "Dùng so sánh Id.",
-  "solution": "var rows = data.Articles.Where(article => article.Id != id && article.Category == category);",
-  "explanation": "Khóa ID phân biệt hai bài trùng tên.",
+  "solution": "var rows = data.Articles.Where(article => article.Id != id && article.Category == category)\n    .OrderByDescending(article => article.Rank).ThenBy(article => article.Id).Take(2);",
+  "explanation": "Bỏ bài 1 trước khi lấy hai dòng để còn đủ bài 7 và 3. Giữ bài 7 dù có cùng tên Razor với bài 1.",
   "commonMistakes": [
     "So Title và bỏ nhầm ID 7."
   ],

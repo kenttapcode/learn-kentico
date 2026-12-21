@@ -11,8 +11,8 @@
     "d32"
   ],
   "outcomes": [
-    "Giải thích request context và shape TreeNode.",
-    "Thay repo bằng fake để test contract của ArticleService."
+    "Xác định website, ngôn ngữ và phiên bản nội dung cần đọc.",
+    "Dùng kho mẫu để kiểm tra ArticleService vẫn lấy đúng hai bài đầu."
   ],
   "tags": [
     "IPageRetriever",
@@ -70,9 +70,17 @@ M05 đổi nguồn đọc của ArticleService. Hãy giữ cùng contract rồi 
 
 Ôn [ngày 32](#/lesson/d32). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Giữ nguyên danh sách khi thay nguồn đọc {#theory}
 
-TreeNode đại diện cho trang đã tải. DocumentQuery mô tả truy vấn, có thể dùng riêng khi phải chỉ rõ site, culture và version. IPageRetriever của live site áp dụng ngữ cảnh request, dùng DocumentQuery/MultiDocumentQuery phía trong. Nó chọn site, culture, thiết lập gộp ngôn ngữ mặc định và version public hoặc preview phù hợp. Phân biệt Published() lọc trạng thái và PublishedVersion() chọn dữ liệu của phiên bản. Các ca quyền truy cập và hành vi nguồn thật cần sandbox.
+Ở ngày 9, danh sách lấy dữ liệu từ các bài có sẵn trong bộ nhớ. Bây giờ `ReadAsync` nối hai bên. Phía CMS trả về các trang, còn `ArticleService` chỉ biết đọc `Article`. Đọc `Select` để xác định mỗi trang cung cấp những giá trị nào cho một bài viết.
+
+Đọc ba tên trong ví dụ theo công việc mà mỗi tên đảm nhận.
+
+- `TreeNode` biểu diễn một trang đã lấy được, gồm các thông tin để đọc nội dung của trang.
+- `DocumentQuery` mô tả cần tìm những trang nào. Hai câu hỏi khác nhau là bài có đang được công bố hay không (`Published()`) và cần đọc dữ liệu của bản nào (`PublishedVersion()`).
+- `IPageRetriever` là dịch vụ lấy trang trên website. Nó dùng thông tin của yêu cầu hiện tại để chọn website, ngôn ngữ và phiên bản phù hợp với người đọc hoặc người xem trước.
+
+Trong dữ liệu mẫu, bạn chọn các giá trị đó qua `ContentScope`. Khi có CMS, kiểm chứng riêng cách chọn ngôn ngữ dự phòng và quyền đọc trên từng trang.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
@@ -92,9 +100,13 @@ Chạy dotnet run --project m05/solution/Trace -- retrieve. Breakpoint trong Art
 
 ## Thực hành {#exercises}
 
-Chia bằng chứng theo docs, build API và instance. Ghi riêng site, culture và chế độ preview trước khi so output.
+Từ `d33`, chạy `dotnet run --project m05/solution/Trace -- retrieve`. Lệnh chỉ in hai mã. Mở `m05/solution/Trace/Program.cs`, tìm `case "retrieve"` và lần ngược xem vì sao lại là hai mã đó.
 
-Chạy dotnet run --project m05/solution/Trace -- retrieve. Theo dõi scope từ Program.cs vào FixtureArticleRepository. Ghi hai ID trả về trước khi đối chiếu cùng điều kiện trong adapter Kentico.
+- `scope` ở đầu tệp chọn website corporate, tiếng Việt và nội dung đã đăng. Bản nháp 2 bị loại dù có điểm cao.
+- `FixtureArticleRepository` đưa các bài về kiểu dữ liệu mà `ArticleService` tuần 2 hiểu được. Bài 7 được 20 điểm. Hai bài 1 và 3 cùng 10 điểm nên bài 1 đứng trước.
+- `PageAsync("", 1, 2, default)` lấy hai bài đầu. Kiểm tra xem màn hình có in `7,1`.
+
+Đọc riêng `m05/kentico/KenticoArticleRepository.cs`. Đoạn gọi `IPageRetriever` dùng cho CMS. Kết quả của lệnh `retrieve` ở trên đến từ dữ liệu mẫu.
 
 ::exercise{id="ex33-repo"}
 

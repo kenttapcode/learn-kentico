@@ -4,15 +4,15 @@
   "title": "Tách site và culture",
   "level": "intermediate",
   "optional": false,
-  "prompt": "Đọc cùng ID từ corporate và partner, rồi so hai culture corporate.",
+  "prompt": "Tìm mã 1 trong hai ngôn ngữ của corporate rồi so với website partner. Phân biệt danh sách trang Nodes và danh sách bài Articles.",
   "input": "ID 1 ở corporate, partner không có Article.",
-  "expected": "vi-VN Razor, en-US Razor guide.",
+  "expected": "Corporate có bài 1 tên Razor ở vi-VN và Razor guide ở en-US. Partner có trang 1 tên Đối tác nhưng không có bài viết.",
   "acceptance": [
     "Partner trả danh sách bài rỗng."
   ],
   "hint": "Tạo ContentScope với site và culture rõ.",
-  "solution": "await source.ReadAsync(new ContentScope(\"partner\", \"vi-VN\", Visibility.Published), token);",
-  "explanation": "Lookup phạm vi trước khi dùng ID.",
+  "solution": "// Thêm sau dòng khai báo data trong Trace/Program.cs rồi chạy tree.\nvar english = await source.ReadAsync(scope with { Culture = \"en-US\" }, default);\nvar partner = await source.ReadAsync(scope with { Site = \"partner\" }, default);\nConsole.WriteLine(data.Articles.Single(a => a.Id == 1).Title);\nConsole.WriteLine(english.Articles.Single(a => a.Id == 1).Title);\nConsole.WriteLine(partner.Nodes.Single(a => a.Id == 1).Title);\nConsole.WriteLine(partner.Articles.Length);",
+  "explanation": "Một trang thông tin cũng có thể có mã 1. Chọn đúng website, ngôn ngữ và loại nội dung trước khi lấy tiêu đề.",
   "commonMistakes": [
     "Gộp toàn bộ site vào một danh sách theo ID."
   ],

@@ -11,8 +11,8 @@
     "d25"
   ],
   "outcomes": [
-    "Đối chiếu kết quả cho guest, reader và editor.",
-    "Phân biệt role claim với bộ đếm session."
+    "So kết quả mở trang sửa bài khi chưa đăng nhập, khi là người đọc và khi là biên tập viên.",
+    "Giải thích vì sao số lần mở trang tài khoản không làm thay đổi quyền sửa bài."
   ],
   "tags": [
     "Authentication",
@@ -107,15 +107,23 @@ Visitor đọc bài public. Chỉ editor được vào các action tạo, sửa 
 
 Ôn [ngày 25](#/lesson/d25). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Đã đăng nhập có được phép sửa bài? {#theory}
 
-Authentication dựng ClaimsPrincipal từ auth cookie. Authorization áp dụng metadata Authorize/Roles trên endpoint. Guest được challenge và redirect tới trang login. Reader được forbid và cookie handler chuyển tới trang denied. Editor có role tương ứng nên action thực thi. Session giữ trạng thái ngắn hạn ở server cùng một cookie định danh; lab dùng nó đếm lượt mở /account. Quyền đến từ role claim.
+Cùng mở đường dẫn sửa bài số 1 bằng ba phiên riêng. Khách cần đăng nhập. Người có vai trò Reader đã đăng nhập nhưng thiếu quyền sửa. Người có vai trò Editor mới xem được biểu mẫu. Tìm dòng `[Authorize(Roles = "Editor")]` để thấy quy tắc áp dụng cho cả lớp.
+
+Hãy tách ba câu hỏi mà ứng dụng cần trả lời.
+
+- **Bạn là ai?** Khi đăng nhập thành công, trình duyệt giữ một cookie xác thực. Từ đó ứng dụng nhận ra tài khoản trong các lần mở trang sau. Bước này gọi là xác thực (authentication).
+- **Bạn được phép làm gì?** Trang sửa yêu cầu vai trò `Editor`. Ứng dụng đối chiếu vai trò đã ghi khi đăng nhập (role claim) với yêu cầu này. Đây là phân quyền (authorization). Khách được mời đăng nhập, còn `reader` được đưa tới trang từ chối quyền.
+- **Bạn đã mở trang bao nhiêu lần?** Phiên làm việc (session) giữ bộ đếm trên máy chủ. Mở `/account` làm tăng số này, còn vai trò của tài khoản vẫn giữ nguyên.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
 React có thể ẩn nút theo vai trò, nhưng sửa UI client không áp dụng quyền cho request. MVC kiểm role ở server trước khi gọi action. Cookie gửi theo request sau khi đăng nhập.
 
 ## Chạy và lần theo ví dụ {#examples}
+
+Từ `d26`, chạy website theo `m04/README.md` với cơ sở dữ liệu `CorporateMvcLab` đã chuẩn bị ở [ngày 23](#/lesson/d23?section=examples).
 
 ::sample{id="demo-d26"}
 
@@ -127,9 +135,9 @@ M04 bảo vệ cả GET form, POST create, edit và delete ở controller editor
 
 ## Thực hành {#exercises}
 
-Ghi một bảng ba vai trò và URL cuối. Với editor, tạo draft thử rồi chỉ sửa draft đó.
+Tạo trước một bản nháp thử bằng `editor` tại `/editor/articles/new`. Chọn mã còn trống, chẳng hạn 4001, và ghi lại URL sửa. Bản nháp của [ngày 23](#/lesson/d23?section=exercises) có thể đã bị xóa. Nếu dùng mã không tồn tại, ngay cả editor cũng gặp 404.
 
-Khởi động m04/solution/Web theo README, mở /account và trang sửa draft. Cho mỗi vai trò một phiên cookie riêng. Ghi URL cuối, màn hình nhìn thấy và tên draft sau lần thử.
+Đăng xuất. Lần lượt thử cùng URL khi chưa đăng nhập, khi đăng nhập `reader` và khi đăng nhập `editor`. Đăng xuất giữa các lượt. Sau khi đăng nhập, ứng dụng tự mở `/account`. Ghi số đếm ngay lúc đó, tải lại đúng một lần rồi mới mở lại URL sửa. Sau khi kiểm tra quyền, chỉ xóa bản nháp mình vừa tạo.
 
 ::exercise{id="ex26-roles"}
 

@@ -4,15 +4,15 @@
   "title": "Hiển thị số lượng của từng category",
   "level": "basic",
   "optional": false,
-  "prompt": "Tạo category component luôn trả nhóm rỗng.",
+  "prompt": "Từ danh sách chuyên mục, tính số bài đã đăng của mỗi mục. Đối chiếu biểu thức của bạn với InvokeAsync trong CategoriesViewComponent.cs.",
   "input": "Seed có một draft CMS.",
-  "expected": "2,0,0.",
+  "expected": "Web 2, CMS 0, News 0, cả khi danh sách bài đang lọc theo raz.",
   "acceptance": [
     "Listing có aside nhãn Chuyên mục."
   ],
   "hint": "Khởi tạo truy vấn từ Categories, project Count theo matching ID và Published.",
   "solution": "new CategoryCount(c.Name, db.Articles.Count(a => a.CategoryId == c.Id && a.Published))",
-  "explanation": "Mỗi category giữ một item ngay khi Count bằng 0.",
+  "explanation": "Mỗi chuyên mục tạo một CategoryCount. Điều kiện bên trong Count chỉ chọn bài thuộc đúng mục đó và đã đăng. Với News, số bài khớp bằng 0 nên tên mục vẫn còn.",
   "commonMistakes": [
     "Duyệt Articles để tạo group sẽ mất News."
   ],

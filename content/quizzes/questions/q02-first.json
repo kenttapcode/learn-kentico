@@ -1,21 +1,21 @@
 {
   "id": "q02-first",
   "kind": "output",
-  "prompt": "TryParse(\"abc\", out int id) cho cặp nào?",
+  "prompt": "Với chuỗi \"abc\", int.TryParse(raw, out int id) cho kết quả nào?",
   "choices": [
     {
       "id": "a",
-      "text": "false và 0",
-      "why": "Định dạng sai nên bool là false và out nhận mặc định."
+      "text": "false và id bằng 0",
+      "why": "Không thể đổi \"abc\" thành số nguyên. Khi đó hàm trả false và ghi 0 vào id."
     },
     {
       "id": "b",
-      "text": "true và 0",
-      "why": "0 ở out chưa thể dùng để kết luận parse thành công."
+      "text": "true và id bằng 0",
+      "why": "Chỉ nhìn số 0 trong id chưa đủ để biết hàm có đọc được số hay không."
     }
   ],
   "correctIds": [
     "a"
   ],
-  "explanation": "Định dạng sai nên bool là false và out nhận mặc định."
+  "explanation": "Hãy xem giá trị đúng/sai trước. Chuỗi \"abc\" cho false, còn chuỗi \"0\" cho true."
 }

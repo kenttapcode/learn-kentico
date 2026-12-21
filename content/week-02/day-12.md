@@ -11,9 +11,9 @@
     "d11"
   ],
   "outcomes": [
-    "Chứng minh hai lần resolve trong cùng scope dùng một instance và thay repository qua constructor.",
-    "Cùng service type hoạt động với hai nguồn.",
-    "Hai scope chứa repository khác nhau và service resolve thành công."
+    "Thay kho ba bài bằng kho rỗng mà không sửa cách đếm.",
+    "Truyền kho vào hàm tạo của ArticleService.",
+    "Kiểm tra khi nào hai lần yêu cầu dịch vụ trả về cùng một đối tượng."
   ],
   "tags": [
     "C#",
@@ -50,15 +50,25 @@
 
 ## Bắt đầu buổi học {#overview}
 
-Muốn kiểm ArticleService khi chưa có CMS, bạn cần đưa một nguồn bài giả vào cùng service mà CLI đang dùng.
+Cùng gọi hàm đếm bài, ta muốn nhận 3 khi dùng kho mẫu và 0 khi dùng kho trống. Nếu hàm luôn tự tạo kho mẫu bên trong, bạn sẽ thử được trường hợp thứ hai bằng cách nào?
 
-Ôn lại [bài ngày 11](#/lesson/d11). Dành 10 phút đầu để tải ZIP, giải nén vào thư mục riêng, mở terminal cạnh global.json và chạy `dotnet run`. Các lab dùng SDK 10.0.401, target net10.0.
+Ôn lại [bài ngày 11](#/lesson/d11). Dành 10 phút mở thư mục `d12`, chạy `dotnet run` và đối chiếu với [ví dụ](#examples).
 
-## Lắp ArticleService từ dependency {#theory}
+## Đưa kho bài vào từ bên ngoài {#theory}
 
-Dependency injection đưa cộng tác viên vào object từ bên ngoài. Service chỉ gọi contract IRepo. Composition root là nơi chọn implementation, đăng ký lifetime và tạo scope cho một đơn vị công việc. Với console host, ta tự tạo scope; trong ứng dụng web, framework thường tạo scope cho request.
+Trong `Practice.cs`, tìm `ArticleService(IRepo repository)`. Hàm tạo nhận một kho bài từ bên ngoài. Cách cấp cho đối tượng thứ nó cần như vậy gọi là **dependency injection** (DI). `IRepo` cho biết kho cần có thao tác nào. Cả `SeedRepo` (ba bài) và `EmptyRepo` (không có bài) đều đáp ứng yêu cầu này.
 
-Transient tạo instance ở mỗi lần resolve. Scoped dùng một instance trong một scope. Singleton dùng cùng instance trong vòng đời container. Singleton giữ một dependency scoped dài hơn scope sẽ làm sai ranh giới tài nguyên. Dùng using để container giải phóng dependency mà nó sở hữu khi scope đóng.
+Ta có thể tự truyền kho lúc gọi `new ArticleService(...)`. Khi số lớp tăng lên, một bộ phận gọi là **DI container** có thể tạo và nối các đối tượng giúp ta. Nơi tập trung khai báo cách lắp các lớp này thường được gọi là **composition root**.
+
+Khi xin một kho từ container (resolve), bạn nhận lại kho cũ hay một kho mới? Điều này tùy cách đăng ký vòng đời.
+
+| Cách đăng ký | Xin hai lần trong nhóm A | Xin tiếp ở nhóm B |
+|---|---|---|
+| Transient | Hai đối tượng khác nhau | Tạo mới |
+| Scoped | Cùng một đối tượng | Tạo mới cho B |
+| Singleton | Cùng một đối tượng | Dùng lại đối tượng của A trong cùng container |
+
+Mỗi nhóm ở đây là một phạm vi sử dụng (**scope**). Trong chương trình console ta tự tạo scope, còn ở web thường mỗi yêu cầu có một scope riêng. `using` giúp giải phóng tài nguyên khi dùng xong. Tránh để singleton giữ một đối tượng scoped sau khi scope của nó kết thúc.
 
 ## Liên hệ với JavaScript và TypeScript {#comparison}
 
@@ -66,17 +76,24 @@ React Context giúp component đọc dependency từ provider. DI container .NET
 
 ## Đọc và chạy ví dụ {#examples}
 
+Hai kho đều chứa ba bài chưa chắc là cùng một kho. Hàm `ReferenceEquals` sẽ cho biết hai biến có trỏ tới đúng một đối tượng hay không.
+
 ::sample{id="demo-d12"}
 
-Đặt hai breakpoint tại GetRequiredService. Mở thêm một scope trên host.Services và thử lại phép so sánh qua hai scope. Instance của SeedRepo là điểm cần quan sát, cùng số lượng bản ghi chưa chứng minh cùng instance.
+`AddScoped<IRepo, SeedRepo>()` yêu cầu container tạo một `SeedRepo` cho mỗi scope có dùng `IRepo`. Cả hai dòng lấy kho đều dùng chung biến `scope` nên kết quả là `True`. Đổi thử `AddScoped` thành `AddTransient` và chạy lại. Kết quả thành `False` dù số bài trong mỗi kho vẫn là 3.
 
 ## Áp dụng vào Article Manager {#application}
 
-M02 dùng repository trong bộ nhớ với fixture nhỏ. Test tạo ArticleService bằng fake trực tiếp giúp tái hiện nguồn rỗng. Ở P6 vẫn có thể dùng contract này từ controller.
+Trong `Wiring.Add`, đọc `services.AddScoped<IRepo, SeedRepo>()` là “khi cần IRepo, hãy cấp một SeedRepo cho phạm vi hiện tại”. Đăng ký thêm `ArticleService` để bộ DI có thể tạo nó và đưa kho vào hàm tạo.
+
+Thử xin `ArticleService` hai lần trong cùng một phạm vi (scope), rồi một lần ở phạm vi mới. Dùng `ReferenceEquals` để xem có đúng là **cùng một đối tượng**. Hai kho khác nhau vẫn có thể cùng trả số 3, nên chỉ so số bài sẽ chưa phân biệt được chúng.
 
 ## Viết và kiểm tra trong IDE {#exercises}
 
-Mở Practice.cs. Với mỗi bài, chỉ sửa các dòng bên trong cặp chú thích mang tên bài. Chữ ký hàm, lớp và chương trình kiểm tra đã có sẵn. Dành 20 phút cho `inject` rồi 35 phút cho `scopes`. Sau mỗi lần sửa, chạy `dotnet run -- inject` hoặc `dotnet run -- scopes` tương ứng.
+Mở `Practice.cs`. Chỉ sửa phần nằm giữa hai dòng chú thích của từng bài. Lưu file rồi chạy lệnh tương ứng. Mỗi lệnh sẽ in `PASS` khi bạn làm đúng. Nếu chạy trước khi sửa, bạn sẽ thấy lỗi vì phần code ban đầu chưa hoàn chỉnh.
+
+1. **20 phút** · Tìm `// inject`, sửa rồi chạy `dotnet run -- inject`.
+2. **35 phút** · Tìm `// scopes`, sửa rồi chạy `dotnet run -- scopes`.
 
 Ở constructor, this.repository là field trên object, repository bên phải là tham số được truyền vào. Thử Count với hai repository trước khi đăng ký DI. Sang bài scopes, ghi danh tính của lần resolve thứ nhất và thứ hai trong cùng scope.
 

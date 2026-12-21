@@ -5,14 +5,14 @@
   "level": "basic",
   "optional": false,
   "prompt": "Thay đúng chữ Corporate giữa hai dấu ngoặc kép trong Program.cs bằng News. Lưu file rồi chạy lại.",
-  "input": "Program.cs từ ZIP của buổi này.",
+  "input": "cs01/Program.cs trong bộ thực hành.",
   "expected": "News",
   "acceptance": [
-    "Thử đổi tiếp thành News CMS. Chạy lại và đọc toàn bộ dòng. Nếu kết quả cũ còn hiện, kiểm tra đã lưu đúng Program.cs và terminal đang mở cạnh Lab.csproj."
+    "Sau khi sửa, terminal in đúng một dòng News."
   ],
   "hint": "Giữ nguyên dấu ngoặc kép để trình biên dịch nhận ra đây là văn bản.",
   "solution": "Console.WriteLine(\"News\");",
-  "explanation": "Trong JavaScript, `console.log` in một dòng ra terminal.",
+  "explanation": "WriteLine in đúng phần nằm trong ngoặc kép. Bạn chỉ cần đổi Corporate thành News rồi lưu Program.cs. Chạy lại dotnet run sẽ dùng nội dung vừa lưu.",
   "commonMistakes": [
     "Chạy terminal trong thư mục chứa ZIP khi chưa giải nén."
   ],

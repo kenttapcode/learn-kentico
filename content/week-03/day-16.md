@@ -11,8 +11,8 @@
     "d15"
   ],
   "outcomes": [
-    "Thêm About và Detail, chọn rõ 200 hoặc 404.",
-    "Giữ ViewModel tách khỏi Article."
+    "Thêm trang giới thiệu và trả đúng trang chi tiết khi tìm được bài.",
+    "Chọn dữ liệu cần hiển thị và trả 404 khi bài chưa đăng hoặc không tồn tại."
   ],
   "tags": [
     "Controller",
@@ -85,9 +85,13 @@ Website có trang Home rồi. Visitor cần About, Listing và trang chi tiết 
 
 Ôn [ngày 15](#/lesson/d15). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Khi nào trả trang, khi nào trả 404? {#theory}
 
-Controller nhóm các action liên quan. Một action xử lý HTTP request chọn IActionResult. ViewResult render khi có dữ liệu, NotFoundResult trả 404. Controller giữ trách nhiệm chuyển kết quả domain thành trạng thái HTTP. Detail chỉ lộ các field mà view cần. Truy vấn bằng seed thử cả ID draft và ID thiếu để quy tắc public có bằng chứng.
+Với `/articles/1`, hàm `FindAsync` tìm thấy bài Razor. Với `/articles/99`, hàm trả `null`. Trong dòng `điều kiện ? A : B`, nếu điều kiện đúng ta chọn A, nếu sai ta chọn B. Vì vậy `article is null` dẫn đến `NotFound()` khi thiếu bài và `View(...)` khi có bài.
+
+Một **controller** nhóm các hàm xử lý yêu cầu có liên quan. Trong `ArticlesController`, `Index` xử lý trang danh sách còn `Detail` xử lý từng bài. Mỗi hàm như vậy gọi là một **action**.
+
+Đọc kiểu trả về `IActionResult` là “kết quả MVC sẽ gửi cho người dùng”. Có bài thì `View(...)` yêu cầu MVC tạo HTML. Không tìm thấy thì `NotFound()` trả mã 404. Trước khi gọi `View`, controller đưa riêng mã và tên vào `ArticleViewModel`. Nhờ vậy bạn có thể biết giao diện cần những gì chỉ bằng cách đọc lớp này.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
@@ -95,17 +99,21 @@ Với Express bạn thường gọi res.status hoặc res.render trong handler. 
 
 ## Chạy và lần theo ví dụ {#examples}
 
+Trong `d16`, chạy bản mẫu bằng `dotnet run --project m03/solution/Web -- --environment Development --urls http://localhost:5165`. Giữ cửa sổ này mở, rồi dùng trình duyệt hoặc terminal thứ hai để thử yêu cầu bên dưới.
+
 ::sample{id="demo-d16"}
 
-Giữ tiến trình D15 hoặc mở solution như m03/README.md. Mở GET /, /about, /articles và /articles/1. Đặt breakpoint trước return ở Detail rồi đổi sang ID 2 và 99 để thấy hai lần lookup không có mẫu public.
+Mở GET /, /about, /articles và /articles/1. Đặt breakpoint trước return ở Detail rồi đổi sang ID 2 và 99 để thấy hai lần lookup không có mẫu public.
 
 ## Áp dụng vào Corporate Website {#application}
 
-Home gọi Service. Listing cũng gọi Service để giữ thứ tự M02. Detail dùng lookup một ID qua repository của lab rồi map ArticleViewModel.
+Trong bản thực hành, `/about` chưa có hàm xử lý. Khi thêm `About()` trả `View()`, MVC dùng tên controller và action để tìm `Views/Home/About.cshtml`. Hãy lưu phần C# vào lớp `HomeController`, phần HTML vào tệp `.cshtml` mới.
+
+`/articles/1` lại có sẵn hàm `Detail` nhưng đang trả `NotFound()` cho mọi mã. Thay dòng đó bằng bước tìm bài. `FindAsync` đã kiểm tra cả mã lẫn trạng thái đã đăng. Kết quả có bài thì đưa mã và tên vào `ArticleViewModel`. Nếu là bản nháp 2 hoặc mã 99 không tồn tại thì trả 404.
 
 ## Thực hành {#exercises}
 
-Mở ZIP của đúng ngày. Từ thư mục có global.json, chạy `dotnet run --project m03/practice/Web -- --environment Development --urls http://localhost:5165`. Tất cả đường dẫn file dưới đây tính từ m03/practice/Web. Dừng bằng Ctrl+C rồi chạy lại sau khi sửa C#.
+Dừng web ví dụ bằng Ctrl+C. Từ `d16`, chạy `dotnet run --project m03/practice/Web -- --environment Development --urls http://localhost:5165`. Tất cả đường dẫn file dưới đây tính từ m03/practice/Web. Dừng bằng Ctrl+C rồi chạy lại sau khi sửa C#.
 
 Trong Controllers/HomeController.cs, thêm action About. Tạo Views/Home/About.cshtml. Sang Controllers/ArticlesController.cs, sửa phần trả về của Detail. Helper FindAsync, model và view Detail đã có. Kiểm /about, /articles/1, /articles/2 và /articles/99.
 

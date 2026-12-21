@@ -228,4 +228,27 @@ Lệnh tái kiểm và bố cục nguồn nằm trong [README](../README.md).
 
 Giáo trình 0.7.0 giữ D01–D56, bổ sung cs01–cs04 và cập nhật 96 bài tập. Đề D02 và D03 có revision 2, bản r1 còn trong history. Đã kiểm content:check -- --release, build:release và release:check (60 ZIP); 29 test đơn vị, 15 kịch bản trình duyệt, 18 ca C#/CLI, 8 ca MVC/SQL, 2 ca Kentico fixture và 2 ca Builder/Release. D28 chạy riêng với SQL Server 2022 Developer tạm. D18 và D20 đã build project thực hành và gửi request sau khi áp dụng phần đáp án tương ứng.
 
+## Sau LEARN-02 · Thực hành và đọc ví dụ
+
+- LEARN-03 · DONE · R05, R08, R11, R16. Từ 60 lab của 0.7.0, sửa compiler, giao diện, giáo trình và tài liệu để tải một lần, mở đúng thư mục, lần theo ví dụ rồi tự kiểm. D02 phải giải thích được ba đầu vào “abc”, “0”, “007” và trường hợp thiếu ngày. Kiểm bằng build và đối chiếu gói phát hành, Vitest, .NET và Playwright.
+
 Còn cần đo thời lượng nhập môn và D01–D03 với học viên mới C#. Các bước CMS cần instance và quyền editor tiếp tục theo trạng thái trong ma trận P7/P8. Quy trình học thử ở TESTING_STRATEGY.md.
+
+### Kiểm tra LEARN-03 · 21/12/2026
+
+- Giáo trình 0.8.0 có một ZIP chung, mục lục và 60 thư mục độc lập. Đã đối chiếu 52 ví dụ với file trong gói và xác nhận bản tải từ Vite khớp bản phát hành local. Giữ nguyên ID bài, mục và bài tập. D02 có quiz r3, giữ r1 và r2 cho lịch sử. Không đổi ID glossary và các mốc M01–M08.
+- Node 22.22.2, npm 10.9.7, .NET SDK 10.0.401. Đạt `npm run typecheck`, `npm run content:check -- --release`, 29 kiểm thử Vitest, `npm run build:release` và `npm run release:check` (654 file, một ZIP, 2.297 mục).
+- 16 kiểm thử Playwright dưới prefix và một ca tại root đạt. Đã kiểm màn hình rộng 320 px, chuyển bài, vị trí đọc, tải ZIP và thư mục lời giải của tám mốc. Thử riêng D02 được 5/5 và xem lại đủ năm câu.
+- Chạy năm bộ `tests/lab/*.check.mjs`, 29 ca đạt. Kiểm lại riêng D02 sau khi đổi tên lệnh ví dụ thành `show-date`. Ca D28 cần `P6_SQL_SERVER` nên bỏ qua. Dùng thư mục tạm trên ổ D khi ổ C hết chỗ. Chưa kiểm trên CMS thật hoặc đo thời lượng với người mới học.
+
+## Rà soát sau LEARN-03
+
+- LEARN-04 · DONE · R01, R05, R16. Đọc lại nhập môn, các bài còn lại và tám buổi đánh giá theo mạch kiến thức. Đối chiếu ví dụ, bài tập, quiz và mã trong bộ thực hành. Sửa nội dung thiếu bước, từ khó và chỗ chưa khớp. Kiểm bằng compiler, Vitest, Playwright và các lab liên quan.
+
+### Kiểm tra LEARN-04 · 21/12/2026
+
+- Giáo trình 0.8.1. Rà bốn bài nhập môn và 55 ngày còn lại sau D02, gồm bảy buổi ôn và đánh giá cuối khóa. Viết lại mục tiêu, giải thích theo ví dụ, chỉ rõ tệp, lệnh, đầu vào và cách tự đối chiếu. Giữ nguyên ID, lịch sử quiz, mốc và cấu trúc một ZIP.
+- D07 dùng `store.All` có sẵn. D09 giải thích cách thay thân hàm. D21 chỉ rõ khi nào dùng `d20/m03/practice` và khi nào dùng `d21/m03/solution`. D31 đủ ba bài web. D32 có kiểm thử chạy từng lời giải trong `Program.cs` để bắt lỗi trùng tên biến. D37 trỏ đúng `KenticoContentExamples.cs`. D56 có ca bổ sung cả trang lẫn bài 9.
+- Node 22.22.2, npm 10.9.7, .NET SDK 10.0.401. Đạt `npm run content:check -- --release`, `npm run build:release` gồm kiểm kiểu và 29 kiểm thử Vitest. Đạt 16 kiểm thử Playwright và `npm run release:check` với 654 tệp, một ZIP gồm 2.297 mục. Gói tải qua máy chủ cục bộ khớp bản dựng. Từ gói lab chạy năm bộ kiểm tra .NET cùng ca bổ sung D32, tổng 30 đạt. Riêng D28 cần `P6_SQL_SERVER` nên bỏ qua. Đặt thư mục tạm trên ổ D do ổ C sắp đầy.
+- Tự thử lời giải và thao tác trong bản sao giải nén của D30, D32, D34, D35, D54 và D56. D54 hai gói đều trả 200 và mã 8, tiêu đề đổi rồi trở về bản gốc. D56 chạy riêng `RelatedForSeven` cho mã 9, 1. Kiểm tra 60 trang ở 320 px khi mở gợi ý và lời giải của 100 bài tập, không còn tràn ngang.
+- Còn cần người học mới thử sức trong thời lượng dự kiến và môi trường riêng để kiểm trực tiếp SQL Server, quyền biên tập, xuất bản và xem trước trên Xperience. Chưa triển khai lên máy chủ.

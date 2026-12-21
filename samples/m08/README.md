@@ -1,6 +1,6 @@
 # M08 · Feature, hồi quy và phát hành
 
-M08 dùng M07 Web/Builder và cùng seed M05–M06. Từ ZIP, chạy `dotnet run --project m08/solution/Site -- --urls http://127.0.0.1:5169`. Khi chạy repo thêm samples/ trước đường dẫn. Mở /vi-VN/landing, /vi-VN/landing?category=cms, /vi-VN/landing?category=web và /en-US/landing. Bộ lọc phía fixture minh họa dữ liệu mà một property widget sẽ mang. Trong BuilderBridge, ArticlesProperties có category selector từ hai mã lab.
+M08 dùng M07 Web/Builder và cùng seed M05–M06. Trong thư mục của ngày học, cạnh global.json, chạy `dotnet run --project m08/solution/Site -- --urls http://127.0.0.1:5169`. Khi chạy repo thêm samples/ trước đường dẫn. Mở /vi-VN/landing, /vi-VN/landing?category=cms, /vi-VN/landing?category=web và /en-US/landing. Bộ lọc phía fixture minh họa dữ liệu mà một property widget sẽ mang. Trong BuilderBridge, ArticlesProperties có category selector từ hai mã lab.
 
 D52 chạy `dotnet test m06/solution/Checks --filter ListingHasStablePagesRelatedAndEmptyResults` trên bản sao làm việc. Bỏ predicate loại ID hiện tại tại RelatedAsync, chạy lại và quan sát danh sách sai. Khôi phục predicate, bộ test phải đạt. View vẫn nhận IReadOnlyList<ListingItem>.
 

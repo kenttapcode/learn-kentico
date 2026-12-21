@@ -11,8 +11,8 @@
     "d37"
   ],
   "outcomes": [
-    "Dựng Detail với title/description fallback.",
-    "Xác định phản hồi khi article hoặc đường dẫn thiếu."
+    "Chọn tiêu đề và mô tả thay thế khi chưa nhập thông tin SEO.",
+    "Trả 404 nếu không tìm thấy bài hoặc đường dẫn tương ứng."
   ],
   "tags": [
     "Mapping",
@@ -87,15 +87,21 @@ Visitor mở permalink tới Razor. Trang phải có heading, metadata và nội
 
 Ôn [ngày 37](#/lesson/d37). Dành 10 phút ôn và chuẩn bị, 30 phút đọc và chạy ví dụ, 55 phút làm hai bài, 15 phút quiz và 10 phút rà lỗi.
 
-## Cơ chế cần nắm {#theory}
+## Vì sao một trang có hai tiêu đề? {#theory}
 
-Adapter map TreeNode, mapper áp dụng quy tắc nghiệp vụ, controller xử lý kết quả vắng và view xuất HTML từ ViewModel. Catalog fixture dùng SeoTitle hoặc Title và SeoDescription hoặc Summary. Với metadata built-in của Kentico, chọn tính năng page type thích hợp và đối chiếu cách đọc trên track hiện tại. Lab dùng field tự định nghĩa để quan sát rõ mapping.
+Mở bài Razor, so dòng chữ lớn trên trang với tên trên thẻ trình duyệt. Chúng có thể giống nhau vì trường SEO trống. Mở tiếp bài Routing để kiểm tra trường hợp có tiêu đề SEO riêng. Tìm giá trị được chọn khi chuyển dữ liệu trang sang đối tượng dùng để hiển thị.
+
+Hãy tìm nơi đầu tiên dữ liệu đổi hình dạng. Đoạn kết nối với CMS (adapter) đọc trường trên `TreeNode`. Hàm chuyển đổi (mapper) chọn giá trị đưa lên giao diện. Controller quyết định trả trang hay báo 404. Cuối cùng, Razor đặt dữ liệu vào HTML.
+
+Trong mẫu, nếu `SeoTitle` trống thì lấy `Title`. Nếu `SeoDescription` trống thì lấy `Summary`. Đó là hai giá trị thay thế (**fallback**) độc lập. Một bài có thể có tiêu đề SEO riêng nhưng vẫn dùng phần tóm tắt làm mô tả.
 
 ## Liên hệ với React và TypeScript {#comparison}
 
 Component chỉ nên nhận props trình bày. Razor nhận DetailPage chứa article, breadcrumb và related; DbContext hoặc IPageRetriever ở bên ngoài view.
 
 ## Chạy và lần theo ví dụ {#examples}
+
+Để thử các đường dẫn trong ví dụ, chạy `dotnet run --project m06/solution/Web -- --urls http://127.0.0.1:5167` từ `d38`. Mở đường dẫn sau `http://127.0.0.1:5167`. Lệnh build bên dưới chỉ kiểm tra mã tích hợp Kentico. Dùng terminal khác để chạy lệnh đó.
 
 ::sample{id="demo-d38"}
 
@@ -107,9 +113,9 @@ Chi tiết bài tái sử dụng ViewModel riêng dựa trên mạch MVC M03. Kh
 
 ## Thực hành {#exercises}
 
-Ghi các ô title, heading, description và status cho hai route có bài lẫn một route thiếu.
+Mở `/vi-VN/articles/razor` rồi `/vi-VN/articles/routing`. Trong **Elements**, tìm `h1` của nội dung, `title` trong `head` và `meta` có `name="description"`. Đọc giá trị `content` của thẻ này. So với thuộc tính `Summary` trong dữ liệu mẫu.
 
-Mở lần lượt /vi-VN/articles/razor và /vi-VN/articles/routing. So h1 với title trong HTML, rồi thay slug bằng missing. Tìm nhánh trả 404 trong controller.
+Tiếp theo mở `/vi-VN/articles/missing`. Tìm `Detail` trong `m06/solution/Web/Controllers/ContentController.cs`. Nếu không tìm thấy dữ liệu, ứng dụng cần trả 404 trước khi đưa dữ liệu vào `Views/Content/Detail.cshtml`.
 
 ::exercise{id="ex38-seo"}
 

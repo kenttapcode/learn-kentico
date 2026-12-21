@@ -1,6 +1,6 @@
 # D56 · Ticket bàn giao
 
-Làm trên bản sao ZIP trong 120 phút. Rubric 100 điểm gồm trace 20, feature và sửa lỗi 25, test ca biên 20, hiểu public/preview/culture và version 15, runbook/rollback 10, quiz cuối 10. Mốc tự đánh giá là 75/100.
+Làm trên bản sao thư mục d56 trong 120 phút. Rubric 100 điểm gồm trace 20, feature và sửa lỗi 25, test ca biên 20, hiểu public/preview/culture và version 15, runbook/rollback 10, quiz cuối 10. Mốc tự đánh giá là 75/100.
 
 1. Trace một GET /en-US/landing?category=web tới CategoryArticles, ContentFeatures và Razor. Ghi cách tham số category và culture ảnh hưởng dữ liệu.
 2. Tái hiện ticket một bài lọt vào related của chính nó. Tạm bỏ điều kiện loại ID trong bản làm việc, chọn ca test hiện có hoặc thêm case riêng, ghi log đỏ. Sửa và nộp patch, log xanh. Kiểm cả bài có tiêu đề trùng.
